@@ -1,69 +1,69 @@
 ---
-title: Java 序列化详解
+title: Java 序列化詳解
 category: Java
 tag:
-  - Java基础
+  - Java基礎
 head:
   - - meta
     - name: keywords
-      content: 序列化,反序列化,Serializable,transient,serialVersionUID,ObjectInputStream,ObjectOutputStream,协议
+      content: 序列化,反序列化,Serializable,transient,serialVersionUID,ObjectInputStream,ObjectOutputStream,協議
   - - meta
     - name: description
-      content: 讲解 Java 对象的序列化/反序列化机制与关键细节，涵盖 transient、版本号与常见应用场景。
+      content: 講解 Java 對象的序列化/反序列化機制與關鍵細節，涵蓋 transient、版本號與常見應用場景。
 ---
 
-## 什么是序列化和反序列化?
+## 什麼是序列化和反序列化?
 
-如果我们需要持久化 Java 对象比如将 Java 对象保存在文件中，或者在网络传输 Java 对象，这些场景都需要用到序列化。
+如果我們需要持久化 Java 對象比如將 Java 對象保存在文件中，或者在網絡傳輸 Java 對象，這些場景都需要用到序列化。
 
-简单来说：
+簡單來說：
 
-- **序列化**：将数据结构或对象转换成可以存储或传输的形式，通常是二进制字节流，也可以是 JSON, XML 等文本格式
-- **反序列化**：将在序列化过程中所生成的数据转换为原始数据结构或者对象的过程
+- **序列化**：將數據結構或對象轉換成可以存儲或傳輸的形式，通常是二進制字節流，也可以是 JSON, XML 等文本格式
+- **反序列化**：將在序列化過程中所生成的數據轉換爲原始數據結構或者對象的過程
 
-对于 Java 这种面向对象编程语言来说，我们序列化的都是对象（Object）也就是实例化后的类(Class)，但是在 C++这种半面向对象的语言中，struct(结构体)定义的是数据结构类型，而 class 对应的是对象类型。
+對於 Java 這種面向對象編程語言來說，我們序列化的都是對象（Object）也就是實例化後的類(Class)，但是在 C++這種半面向對象的語言中，struct(結構體)定義的是數據結構類型，而 class 對應的是對象類型。
 
-下面是序列化和反序列化常见应用场景：
+下面是序列化和反序列化常見應用場景：
 
-- 对象在进行网络传输（比如远程方法调用 RPC 的时候）之前需要先被序列化，接收到序列化的对象之后需要再进行反序列化；
-- 将对象存储到文件之前需要进行序列化，将对象从文件中读取出来需要进行反序列化；
-- 将对象存储到数据库（如 Redis）之前需要用到序列化，将对象从缓存数据库中读取出来需要反序列化；
-- 将对象存储到内存之前需要进行序列化，从内存中读取出来之后需要进行反序列化。
+- 對象在進行網絡傳輸（比如遠程方法調用 RPC 的時候）之前需要先被序列化，接收到序列化的對象之後需要再進行反序列化；
+- 將對象存儲到文件之前需要進行序列化，將對象從文件中讀取出來需要進行反序列化；
+- 將對象存儲到數據庫（如 Redis）之前需要用到序列化，將對象從緩存數據庫中讀取出來需要反序列化；
+- 將對象存儲到內存之前需要進行序列化，從內存中讀取出來之後需要進行反序列化。
 
-维基百科是如是介绍序列化的：
+維基百科是如是介紹序列化的：
 
-> **序列化**（serialization）在计算机科学的数据处理中，是指将数据结构或对象状态转换成可取用格式（例如存成文件，存于缓冲，或经由网络中发送），以留待后续在相同或另一台计算机环境中，能恢复原先状态的过程。依照序列化格式重新获取字节的结果时，可以利用它来产生与原始对象相同语义的副本。对于许多对象，像是使用大量引用的复杂对象，这种序列化重建的过程并不容易。面向对象中的对象序列化，并不概括之前原始对象所关系的函数。这种过程也称为对象编组（marshalling）。从一系列字节提取数据结构的反向操作，是反序列化（也称为解编组、deserialization、unmarshalling）。
+> **序列化**（serialization）在計算機科學的數據處理中，是指將數據結構或對象狀態轉換成可取用格式（例如存成文件，存於緩衝，或經由網絡中發送），以留待後續在相同或另一臺計算機環境中，能恢復原先狀態的過程。依照序列化格式重新獲取字節的結果時，可以利用它來產生與原始對象相同語義的副本。對於許多對象，像是使用大量引用的複雜對象，這種序列化重建的過程並不容易。面向對象中的對象序列化，並不概括之前原始對象所關係的函數。這種過程也稱爲對象編組（marshalling）。從一系列字節提取數據結構的反向操作，是反序列化（也稱爲解編組、deserialization、unmarshalling）。
 
-综上：**序列化的主要目的是通过网络传输对象或者说是将对象存储到文件系统、数据库、内存中。**
+綜上：**序列化的主要目的是通過網絡傳輸對象或者說是將對象存儲到文件系統、數據庫、內存中。**
 
 ![](https://oss.javaguide.cn/github/javaguide/a478c74d-2c48-40ae-9374-87aacf05188c.png)
 
 <p style="text-align:right;font-size:13px;color:gray">https://www.corejavaguru.com/java/serialization/interview-questions-1</p>
 
-**序列化协议对应于 TCP/IP 4 层模型的哪一层？**
+**序列化協議對應於 TCP/IP 4 層模型的哪一層？**
 
-我们知道网络通信的双方必须要采用和遵守相同的协议。TCP/IP 四层模型是下面这样的，序列化协议属于哪一层呢？
+我們知道網絡通信的雙方必須要採用和遵守相同的協議。TCP/IP 四層模型是下面這樣的，序列化協議屬於哪一層呢？
 
-1. 应用层
-2. 传输层
-3. 网络层
-4. 网络接口层
+1. 應用層
+2. 傳輸層
+3. 網絡層
+4. 網絡接口層
 
-![TCP/IP 四层模型](https://oss.javaguide.cn/github/javaguide/cs-basics/network/tcp-ip-4-model.png)
+![TCP/IP 四層模型](https://oss.javaguide.cn/github/javaguide/cs-basics/network/tcp-ip-4-model.png)
 
-如上图所示，OSI 七层协议模型中，表示层做的事情主要就是对应用层的用户数据进行处理转换为二进制流。反过来的话，就是将二进制流转换成应用层的用户数据。这不就对应的是序列化和反序列化么？
+如上圖所示，OSI 七層協議模型中，表示層做的事情主要就是對應用層的用戶數據進行處理轉換爲二進制流。反過來的話，就是將二進制流轉換成應用層的用戶數據。這不就對應的是序列化和反序列化麼？
 
-因为，OSI 七层协议模型中的应用层、表示层和会话层对应的都是 TCP/IP 四层模型中的应用层，所以序列化协议属于 TCP/IP 协议应用层的一部分。
+因爲，OSI 七層協議模型中的應用層、表示層和會話層對應的都是 TCP/IP 四層模型中的應用層，所以序列化協議屬於 TCP/IP 協議應用層的一部分。
 
-## 常见序列化协议有哪些？
+## 常見序列化協議有哪些？
 
-JDK 自带的序列化方式一般不会用 ，因为序列化效率低并且存在安全问题。比较常用的序列化协议有 Hessian、Kryo、Protobuf、ProtoStuff，这些都是基于二进制的序列化协议。
+JDK 自帶的序列化方式一般不會用 ，因爲序列化效率低並且存在安全問題。比較常用的序列化協議有 Hessian、Kryo、Protobuf、ProtoStuff，這些都是基於二進制的序列化協議。
 
-像 JSON 和 XML 这种属于文本类序列化方式。虽然可读性比较好，但是性能较差，一般不会选择。
+像 JSON 和 XML 這種屬於文本類序列化方式。雖然可讀性比較好，但是性能較差，一般不會選擇。
 
-### JDK 自带的序列化方式
+### JDK 自帶的序列化方式
 
-JDK 自带的序列化，只需实现 `java.io.Serializable`接口即可。
+JDK 自帶的序列化，只需實現 `java.io.Serializable`接口即可。
 
 ```java
 @AllArgsConstructor
@@ -82,55 +82,55 @@ public class RpcRequest implements Serializable {
 }
 ```
 
-**serialVersionUID 有什么作用？**
+**serialVersionUID 有什麼作用？**
 
-序列化号 `serialVersionUID` 属于版本控制的作用。反序列化时，会检查 `serialVersionUID` 是否和当前类的 `serialVersionUID` 一致。如果 `serialVersionUID` 不一致则会抛出 `InvalidClassException` 异常。强烈推荐每个序列化类都手动指定其 `serialVersionUID`，如果不手动指定，那么编译器会动态生成默认的 `serialVersionUID`。
+序列化號 `serialVersionUID` 屬於版本控制的作用。反序列化時，會檢查 `serialVersionUID` 是否和當前類的 `serialVersionUID` 一致。如果 `serialVersionUID` 不一致則會拋出 `InvalidClassException` 異常。強烈推薦每個序列化類都手動指定其 `serialVersionUID`，如果不手動指定，那麼編譯器會動態生成默認的 `serialVersionUID`。
 
-**serialVersionUID 不是被 static 变量修饰了吗？为什么还会被“序列化”？**
+**serialVersionUID 不是被 static 變量修飾了嗎？爲什麼還會被“序列化”？**
 
-~~`static` 修饰的变量是静态变量，位于方法区，本身是不会被序列化的。 `static` 变量是属于类的而不是对象。你反序列之后，`static` 变量的值就像是默认赋予给了对象一样，看着就像是 `static` 变量被序列化，实际只是假象罢了。~~
+~~`static` 修飾的變量是靜態變量，位於方法區，本身是不會被序列化的。 `static` 變量是屬於類的而不是對象。你反序列之後，`static` 變量的值就像是默認賦予給了對象一樣，看着就像是 `static` 變量被序列化，實際只是假象罷了。~~
 
-**🐛 修正（参见：[issue#2174](https://github.com/Snailclimb/JavaGuide/issues/2174)）**：
+**🐛 修正（參見：[issue#2174](https://github.com/Snailclimb/JavaGuide/issues/2174)）**：
 
-通常情况下，`static` 变量是属于类的，不属于任何单个对象实例，所以它们本身不会被包含在对象序列化的数据流里。序列化保存的是对象的状态（也就是实例变量的值）。然而，`serialVersionUID` 是一个特例，`serialVersionUID` 的序列化做了特殊处理。关键在于，`serialVersionUID` 不是作为对象状态的一部分被序列化的，而是被序列化机制本身用作一个特殊的“指纹”或“版本号”。
+通常情況下，`static` 變量是屬於類的，不屬於任何單個對象實例，所以它們本身不會被包含在對象序列化的數據流裏。序列化保存的是對象的狀態（也就是實例變量的值）。然而，`serialVersionUID` 是一個特例，`serialVersionUID` 的序列化做了特殊處理。關鍵在於，`serialVersionUID` 不是作爲對象狀態的一部分被序列化的，而是被序列化機制本身用作一個特殊的“指紋”或“版本號”。
 
-当一个对象被序列化时，`serialVersionUID` 会被写入到序列化的二进制流中（像是在保存一个版本号，而不是保存 `static` 变量本身的状态）；在反序列化时，也会解析它并做一致性判断，以此来验证序列化对象的版本一致性。如果两者不匹配，反序列化过程将抛出 `InvalidClassException`，因为这通常意味着序列化的类的定义已经发生了更改，可能不再兼容。
+當一個對象被序列化時，`serialVersionUID` 會被寫入到序列化的二進制流中（像是在保存一個版本號，而不是保存 `static` 變量本身的狀態）；在反序列化時，也會解析它並做一致性判斷，以此來驗證序列化對象的版本一致性。如果兩者不匹配，反序列化過程將拋出 `InvalidClassException`，因爲這通常意味着序列化的類的定義已經發生了更改，可能不再兼容。
 
-官方说明如下：
+官方說明如下：
 
 > A serializable class can declare its own serialVersionUID explicitly by declaring a field named `"serialVersionUID"` that must be `static`, `final`, and of type `long`;
 >
-> 如果想显式指定 `serialVersionUID` ，则需要在类中使用 `static` 和 `final` 关键字来修饰一个 `long` 类型的变量，变量名字必须为 `"serialVersionUID"` 。
+> 如果想顯式指定 `serialVersionUID` ，則需要在類中使用 `static` 和 `final` 關鍵字來修飾一個 `long` 類型的變量，變量名字必須爲 `"serialVersionUID"` 。
 
-也就是说，`serialVersionUID` 本身（作为 static 变量）确实不作为对象状态被序列化。但是，它的值被 Java 序列化机制特殊处理了——作为一个版本标识符被读取并写入序列化流中，用于在反序列化时进行版本兼容性检查。
+也就是說，`serialVersionUID` 本身（作爲 static 變量）確實不作爲對象狀態被序列化。但是，它的值被 Java 序列化機制特殊處理了——作爲一個版本標識符被讀取並寫入序列化流中，用於在反序列化時進行版本兼容性檢查。
 
-**如果有些字段不想进行序列化怎么办？**
+**如果有些字段不想進行序列化怎麼辦？**
 
-对于不想进行序列化的变量，可以使用 `transient` 关键字修饰。
+對於不想進行序列化的變量，可以使用 `transient` 關鍵字修飾。
 
-`transient` 关键字的作用是：阻止实例中那些用此关键字修饰的变量序列化；当对象被反序列化时，被 `transient` 修饰的变量值不会被持久化和恢复。
+`transient` 關鍵字的作用是：阻止實例中那些用此關鍵字修飾的變量序列化；當對象被反序列化時，被 `transient` 修飾的變量值不會被持久化和恢復。
 
-关于 `transient` 还有几点注意：
+關於 `transient` 還有幾點注意：
 
-- `transient` 只能修饰变量，不能修饰类和方法。
-- `transient` 修饰的变量，在反序列化后变量值将会被置成类型的默认值。例如，如果是修饰 `int` 类型，那么反序列后结果就是 `0`。
-- `static` 变量因为不属于任何对象(Object)，所以无论有没有 `transient` 关键字修饰，均不会被序列化。
+- `transient` 只能修飾變量，不能修飾類和方法。
+- `transient` 修飾的變量，在反序列化後變量值將會被置成類型的默認值。例如，如果是修飾 `int` 類型，那麼反序列後結果就是 `0`。
+- `static` 變量因爲不屬於任何對象(Object)，所以無論有沒有 `transient` 關鍵字修飾，均不會被序列化。
 
-**为什么不推荐使用 JDK 自带的序列化？**
+**爲什麼不推薦使用 JDK 自帶的序列化？**
 
-我们很少或者说几乎不会直接使用 JDK 自带的序列化方式，主要原因有下面这些原因：
+我們很少或者說幾乎不會直接使用 JDK 自帶的序列化方式，主要原因有下面這些原因：
 
-- **不支持跨语言调用** : 如果调用的是其他语言开发的服务的时候就不支持了。
-- **性能差**：相比于其他序列化框架性能更低，主要原因是序列化之后的字节数组体积较大，导致传输成本加大。
-- **存在安全问题**：序列化和反序列化本身并不存在问题。但当输入的反序列化的数据可被用户控制，那么攻击者即可通过构造恶意输入，让反序列化产生非预期的对象，在此过程中执行构造的任意代码。相关阅读：[应用安全:JAVA 反序列化漏洞之殇 - Cryin](https://cryin.github.io/blog/secure-development-java-deserialization-vulnerability/)、[Java 反序列化安全漏洞怎么回事? - Monica](https://www.zhihu.com/question/37562657/answer/1916596031)。
+- **不支持跨語言調用** : 如果調用的是其他語言開發的服務的時候就不支持了。
+- **性能差**：相比於其他序列化框架性能更低，主要原因是序列化之後的字節數組體積較大，導致傳輸成本加大。
+- **存在安全問題**：序列化和反序列化本身並不存在問題。但當輸入的反序列化的數據可被用戶控制，那麼攻擊者即可通過構造惡意輸入，讓反序列化產生非預期的對象，在此過程中執行構造的任意代碼。相關閱讀：[應用安全:JAVA 反序列化漏洞之殤 - Cryin](https://cryin.github.io/blog/secure-development-java-deserialization-vulnerability/)、[Java 反序列化安全漏洞怎麼回事? - Monica](https://www.zhihu.com/question/37562657/answer/1916596031)。
 
 ### Kryo
 
-Kryo 是一个高性能的序列化/反序列化工具，由于其变长存储特性并使用了字节码生成机制，拥有较高的运行速度和较小的字节码体积。
+Kryo 是一個高性能的序列化/反序列化工具，由於其變長存儲特性並使用了字節碼生成機制，擁有較高的運行速度和較小的字節碼體積。
 
-另外，Kryo 已经是一种非常成熟的序列化实现了，已经在 Twitter、Groupon、Yahoo 以及多个著名开源项目（如 Hive、Storm）中广泛的使用。
+另外，Kryo 已經是一種非常成熟的序列化實現了，已經在 Twitter、Groupon、Yahoo 以及多個著名開源項目（如 Hive、Storm）中廣泛的使用。
 
-[guide-rpc-framework](https://github.com/Snailclimb/guide-rpc-framework) 就是使用的 kryo 进行序列化，序列化和反序列化相关的代码如下：
+[guide-rpc-framework](https://github.com/Snailclimb/guide-rpc-framework) 就是使用的 kryo 進行序列化，序列化和反序列化相關的代碼如下：
 
 ```java
 /**
@@ -157,7 +157,7 @@ public class KryoSerializer implements Serializer {
         try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
              Output output = new Output(byteArrayOutputStream)) {
             Kryo kryo = kryoThreadLocal.get();
-            // Object->byte:将对象序列化为byte数组
+            // Object->byte:將對象序列化爲byte數組
             kryo.writeObject(output, obj);
             kryoThreadLocal.remove();
             return output.toBytes();
@@ -171,7 +171,7 @@ public class KryoSerializer implements Serializer {
         try (ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bytes);
              Input input = new Input(byteArrayInputStream)) {
             Kryo kryo = kryoThreadLocal.get();
-            // byte->Object:从byte数组中反序列化出对象
+            // byte->Object:從byte數組中反序列化出對象
             Object o = kryo.readObject(input, clazz);
             kryoThreadLocal.remove();
             return clazz.cast(o);
@@ -187,20 +187,20 @@ GitHub 地址：[https://github.com/EsotericSoftware/kryo](https://github.com/Es
 
 ### Protobuf
 
-Protobuf 出自于 Google，性能还比较优秀，也支持多种语言，同时还是跨平台的。就是在使用中过于繁琐，因为你需要自己定义 IDL 文件和生成对应的序列化代码。这样虽然不灵活，但是，另一方面导致 protobuf 没有序列化漏洞的风险。
+Protobuf 出自於 Google，性能還比較優秀，也支持多種語言，同時還是跨平臺的。就是在使用中過於繁瑣，因爲你需要自己定義 IDL 文件和生成對應的序列化代碼。這樣雖然不靈活，但是，另一方面導致 protobuf 沒有序列化漏洞的風險。
 
-> Protobuf 包含序列化格式的定义、各种语言的库以及一个 IDL 编译器。正常情况下你需要定义 proto 文件，然后使用 IDL 编译器编译成你需要的语言
+> Protobuf 包含序列化格式的定義、各種語言的庫以及一個 IDL 編譯器。正常情況下你需要定義 proto 文件，然後使用 IDL 編譯器編譯成你需要的語言
 
-一个简单的 proto 文件如下：
+一個簡單的 proto 文件如下：
 
 ```protobuf
 // protobuf的版本
 syntax = "proto3";
-// SearchRequest会被编译成不同的编程语言的相应对象，比如Java中的class、Go中的struct
+// SearchRequest會被編譯成不同的編程語言的相應對象，比如Java中的class、Go中的struct
 message Person {
-  //string类型字段
+  //string類型字段
   string name = 1;
-  // int 类型字段
+  // int 類型字段
   int32 age = 2;
 }
 ```
@@ -209,28 +209,28 @@ GitHub 地址：[https://github.com/protocolbuffers/protobuf](https://github.com
 
 ### ProtoStuff
 
-由于 Protobuf 的易用性较差，它的哥哥 Protostuff 诞生了。
+由於 Protobuf 的易用性較差，它的哥哥 Protostuff 誕生了。
 
-protostuff 基于 Google protobuf，但是提供了更多的功能和更简易的用法。虽然更加易用，但是不代表 ProtoStuff 性能更差。
+protostuff 基於 Google protobuf，但是提供了更多的功能和更簡易的用法。雖然更加易用，但是不代表 ProtoStuff 性能更差。
 
 GitHub 地址：[https://github.com/protostuff/protostuff](https://github.com/protostuff/protostuff)。
 
 ### Hessian
 
-Hessian 是一个轻量级的，自定义描述的二进制 RPC 协议。Hessian 是一个比较老的序列化实现了，并且同样也是跨语言的。
+Hessian 是一個輕量級的，自定義描述的二進制 RPC 協議。Hessian 是一個比較老的序列化實現了，並且同樣也是跨語言的。
 
 ![](https://oss.javaguide.cn/github/javaguide/8613ec4c-bde5-47bf-897e-99e0f90b9fa3.png)
 
-Dubbo2.x 默认启用的序列化方式是 Hessian2 ,但是，Dubbo 对 Hessian2 进行了修改，不过大体结构还是差不多。
+Dubbo2.x 默認啓用的序列化方式是 Hessian2 ,但是，Dubbo 對 Hessian2 進行了修改，不過大體結構還是差不多。
 
-### 总结
+### 總結
 
-Kryo 是专门针对 Java 语言序列化方式并且性能非常好，如果你的应用是专门针对 Java 语言的话可以考虑使用，并且 Dubbo 官网的一篇文章中提到说推荐使用 Kryo 作为生产环境的序列化方式。(文章地址：<https://cn.dubbo.apache.org/zh-cn/docsv2.7/user/serialization/>）。
+Kryo 是專門針對 Java 語言序列化方式並且性能非常好，如果你的應用是專門針對 Java 語言的話可以考慮使用，並且 Dubbo 官網的一篇文章中提到說推薦使用 Kryo 作爲生產環境的序列化方式。(文章地址：<https://cn.dubbo.apache.org/zh-cn/docsv2.7/user/serialization/>）。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/569e541a-22b2-4846-aa07-0ad479f07440-20230814090158124.png)
 
-像 Protobuf、 ProtoStuff、hessian 这类都是跨语言的序列化方式，如果有跨语言需求的话可以考虑使用。
+像 Protobuf、 ProtoStuff、hessian 這類都是跨語言的序列化方式，如果有跨語言需求的話可以考慮使用。
 
-除了我上面介绍到的序列化方式的话，还有像 Thrift，Avro 这些。
+除了我上面介紹到的序列化方式的話，還有像 Thrift，Avro 這些。
 
 <!-- @include: @article-footer.snippet.md -->

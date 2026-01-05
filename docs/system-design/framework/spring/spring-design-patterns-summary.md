@@ -1,48 +1,48 @@
 ---
-title: Spring 中的设计模式详解
+title: Spring 中的設計模式詳解
 category: 框架
 tag:
   - Spring
 ---
 
-“JDK 中用到了哪些设计模式? Spring 中用到了哪些设计模式? ”这两个问题，在面试中比较常见。
+“JDK 中用到了哪些設計模式? Spring 中用到了哪些設計模式? ”這兩個問題，在面試中比較常見。
 
-我在网上搜索了一下关于 Spring 中设计模式的讲解几乎都是千篇一律，而且大部分都年代久远。所以，花了几天时间自己总结了一下。
+我在網上搜索了一下關於 Spring 中設計模式的講解幾乎都是千篇一律，而且大部分都年代久遠。所以，花了幾天時間自己總結了一下。
 
-由于我的个人能力有限，文中如有任何错误各位都可以指出。另外，文章篇幅有限，对于设计模式以及一些源码的解读我只是一笔带过，这篇文章的主要目的是回顾一下 Spring 中的设计模式。
+由於我的個人能力有限，文中如有任何錯誤各位都可以指出。另外，文章篇幅有限，對於設計模式以及一些源碼的解讀我只是一筆帶過，這篇文章的主要目的是回顧一下 Spring 中的設計模式。
 
-## 控制反转(IoC)和依赖注入(DI)
+## 控制反轉(IoC)和依賴注入(DI)
 
-**IoC(Inversion of Control,控制反转)** 是 Spring 中一个非常非常重要的概念，它不是什么技术，而是一种解耦的设计思想。IoC 的主要目的是借助于“第三方”(Spring 中的 IoC 容器) 实现具有依赖关系的对象之间的解耦(IOC 容器管理对象，你只管使用即可)，从而降低代码之间的耦合度。
+**IoC(Inversion of Control,控制反轉)** 是 Spring 中一個非常非常重要的概念，它不是什麼技術，而是一種解耦的設計思想。IoC 的主要目的是藉助於“第三方”(Spring 中的 IoC 容器) 實現具有依賴關係的對象之間的解耦(IOC 容器管理對象，你只管使用即可)，從而降低代碼之間的耦合度。
 
-**IoC 是一个原则，而不是一个模式，以下模式（但不限于）实现了 IoC 原则。**
+**IoC 是一個原則，而不是一個模式，以下模式（但不限於）實現了 IoC 原則。**
 
 ![ioc-patterns](https://oss.javaguide.cn/github/javaguide/ioc-patterns.png)
 
-**Spring IoC 容器就像是一个工厂一样，当我们需要创建一个对象的时候，只需要配置好配置文件/注解即可，完全不用考虑对象是如何被创建出来的。** IoC 容器负责创建对象，将对象连接在一起，配置这些对象，并从创建中处理这些对象的整个生命周期，直到它们被完全销毁。
+**Spring IoC 容器就像是一個工廠一樣，當我們需要創建一個對象的時候，只需要配置好配置文件/註解即可，完全不用考慮對象是如何被創建出來的。** IoC 容器負責創建對象，將對象連接在一起，配置這些對象，並從創建中處理這些對象的整個生命週期，直到它們被完全銷燬。
 
-在实际项目中一个 Service 类如果有几百甚至上千个类作为它的底层，我们需要实例化这个 Service，你可能要每次都要搞清这个 Service 所有底层类的构造函数，这可能会把人逼疯。如果利用 IOC 的话，你只需要配置好，然后在需要的地方引用就行了，这大大增加了项目的可维护性且降低了开发难度。
+在實際項目中一個 Service 類如果有幾百甚至上千個類作爲它的底層，我們需要實例化這個 Service，你可能要每次都要搞清這個 Service 所有底層類的構造函數，這可能會把人逼瘋。如果利用 IOC 的話，你只需要配置好，然後在需要的地方引用就行了，這大大增加了項目的可維護性且降低了開發難度。
 
-> 关于 Spring IOC 的理解，推荐看这一下知乎的一个回答：<https://www.zhihu.com/question/23277575/answer/169698662> ，非常不错。
+> 關於 Spring IOC 的理解，推薦看這一下知乎的一個回答：<https://www.zhihu.com/question/23277575/answer/169698662> ，非常不錯。
 
-**控制反转怎么理解呢?** 举个例子："对象 a 依赖了对象 b，当对象 a 需要使用 对象 b 的时候必须自己去创建。但是当系统引入了 IOC 容器后， 对象 a 和对象 b 之间就失去了直接的联系。这个时候，当对象 a 需要使用 对象 b 的时候， 我们可以指定 IOC 容器去创建一个对象 b 注入到对象 a 中"。 对象 a 获得依赖对象 b 的过程,由主动行为变为了被动行为，控制权反转，这就是控制反转名字的由来。
+**控制反轉怎麼理解呢?** 舉個例子："對象 a 依賴了對象 b，當對象 a 需要使用 對象 b 的時候必須自己去創建。但是當系統引入了 IOC 容器後， 對象 a 和對象 b 之間就失去了直接的聯繫。這個時候，當對象 a 需要使用 對象 b 的時候， 我們可以指定 IOC 容器去創建一個對象 b 注入到對象 a 中"。 對象 a 獲得依賴對象 b 的過程,由主動行爲變爲了被動行爲，控制權反轉，這就是控制反轉名字的由來。
 
-**DI(Dependency Inject,依赖注入)是实现控制反转的一种设计模式，依赖注入就是将实例变量传入到一个对象中去。**
+**DI(Dependency Inject,依賴注入)是實現控制反轉的一種設計模式，依賴注入就是將實例變量傳入到一個對象中去。**
 
-## 工厂设计模式
+## 工廠設計模式
 
-Spring 使用工厂模式可以通过 `BeanFactory` 或 `ApplicationContext` 创建 bean 对象。
+Spring 使用工廠模式可以通過 `BeanFactory` 或 `ApplicationContext` 創建 bean 對象。
 
-**两者对比：**
+**兩者對比：**
 
-- `BeanFactory`：延迟注入(使用到某个 bean 的时候才会注入),相比于`ApplicationContext` 来说会占用更少的内存，程序启动速度更快。
-- `ApplicationContext`：容器启动的时候，不管你用没用到，一次性创建所有 bean 。`BeanFactory` 仅提供了最基本的依赖注入支持，`ApplicationContext` 扩展了 `BeanFactory` ,除了有`BeanFactory`的功能还有额外更多功能，所以一般开发人员使用`ApplicationContext`会更多。
+- `BeanFactory`：延遲注入(使用到某個 bean 的時候纔會注入),相比於`ApplicationContext` 來說會佔用更少的內存，程序啓動速度更快。
+- `ApplicationContext`：容器啓動的時候，不管你用沒用到，一次性創建所有 bean 。`BeanFactory` 僅提供了最基本的依賴注入支持，`ApplicationContext` 擴展了 `BeanFactory` ,除了有`BeanFactory`的功能還有額外更多功能，所以一般開發人員使用`ApplicationContext`會更多。
 
-`ApplicationContext` 的三个实现类：
+`ApplicationContext` 的三個實現類：
 
-1. `ClassPathXmlApplication`：把上下文文件当成类路径资源。
-2. `FileSystemXmlApplication`：从文件系统中的 XML 文件载入上下文定义信息。
-3. `XmlWebApplicationContext`：从 Web 系统中的 XML 文件载入上下文定义信息。
+1. `ClassPathXmlApplication`：把上下文文件當成類路徑資源。
+2. `FileSystemXmlApplication`：從文件系統中的 XML 文件載入上下文定義信息。
+3. `XmlWebApplicationContext`：從 Web 系統中的 XML 文件載入上下文定義信息。
 
 Example:
 
@@ -61,49 +61,49 @@ public class App {
 }
 ```
 
-## 单例设计模式
+## 單例設計模式
 
-在我们的系统中，有一些对象其实我们只需要一个，比如说：线程池、缓存、对话框、注册表、日志对象、充当打印机、显卡等设备驱动程序的对象。事实上，这一类对象只能有一个实例，如果制造出多个实例就可能会导致一些问题的产生，比如：程序的行为异常、资源使用过量、或者不一致性的结果。
+在我們的系統中，有一些對象其實我們只需要一個，比如說：線程池、緩存、對話框、註冊表、日誌對象、充當打印機、顯卡等設備驅動程序的對象。事實上，這一類對象只能有一個實例，如果製造出多個實例就可能會導致一些問題的產生，比如：程序的行爲異常、資源使用過量、或者不一致性的結果。
 
-**使用单例模式的好处** :
+**使用單例模式的好處** :
 
-- 对于频繁使用的对象，可以省略创建对象所花费的时间，这对于那些重量级对象而言，是非常可观的一笔系统开销；
-- 由于 new 操作的次数减少，因而对系统内存的使用频率也会降低，这将减轻 GC 压力，缩短 GC 停顿时间。
+- 對於頻繁使用的對象，可以省略創建對象所花費的時間，這對於那些重量級對象而言，是非常可觀的一筆系統開銷；
+- 由於 new 操作的次數減少，因而對系統內存的使用頻率也會降低，這將減輕 GC 壓力，縮短 GC 停頓時間。
 
-**Spring 中 bean 的默认作用域就是 singleton(单例)的。** 除了 singleton 作用域，Spring 中 bean 还有下面几种作用域：
+**Spring 中 bean 的默認作用域就是 singleton(單例)的。** 除了 singleton 作用域，Spring 中 bean 還有下面幾種作用域：
 
-- **prototype** : 每次获取都会创建一个新的 bean 实例。也就是说，连续 `getBean()` 两次，得到的是不同的 Bean 实例。
-- **request** （仅 Web 应用可用）: 每一次 HTTP 请求都会产生一个新的 bean（请求 bean），该 bean 仅在当前 HTTP request 内有效。
-- **session** （仅 Web 应用可用） : 每一次来自新 session 的 HTTP 请求都会产生一个新的 bean（会话 bean），该 bean 仅在当前 HTTP session 内有效。
-- **application/global-session** （仅 Web 应用可用）：每个 Web 应用在启动时创建一个 Bean（应用 Bean），，该 bean 仅在当前应用启动时间内有效。
-- **websocket** （仅 Web 应用可用）：每一次 WebSocket 会话产生一个新的 bean。
+- **prototype** : 每次獲取都會創建一個新的 bean 實例。也就是說，連續 `getBean()` 兩次，得到的是不同的 Bean 實例。
+- **request** （僅 Web 應用可用）: 每一次 HTTP 請求都會產生一個新的 bean（請求 bean），該 bean 僅在當前 HTTP request 內有效。
+- **session** （僅 Web 應用可用） : 每一次來自新 session 的 HTTP 請求都會產生一個新的 bean（會話 bean），該 bean 僅在當前 HTTP session 內有效。
+- **application/global-session** （僅 Web 應用可用）：每個 Web 應用在啓動時創建一個 Bean（應用 Bean），，該 bean 僅在當前應用啓動時間內有效。
+- **websocket** （僅 Web 應用可用）：每一次 WebSocket 會話產生一個新的 bean。
 
-Spring 通过 `ConcurrentHashMap` 实现单例注册表的特殊方式实现单例模式。
+Spring 通過 `ConcurrentHashMap` 實現單例註冊表的特殊方式實現單例模式。
 
-Spring 实现单例的核心代码如下：
+Spring 實現單例的核心代碼如下：
 
 ```java
-// 通过 ConcurrentHashMap（线程安全） 实现单例注册表
+// 通過 ConcurrentHashMap（線程安全） 實現單例註冊表
 private final Map<String, Object> singletonObjects = new ConcurrentHashMap<String, Object>(64);
 
 public Object getSingleton(String beanName, ObjectFactory<?> singletonFactory) {
         Assert.notNull(beanName, "'beanName' must not be null");
         synchronized (this.singletonObjects) {
-            // 检查缓存中是否存在实例
+            // 檢查緩存中是否存在實例
             Object singletonObject = this.singletonObjects.get(beanName);
             if (singletonObject == null) {
-                //...省略了很多代码
+                //...省略了很多代碼
                 try {
                     singletonObject = singletonFactory.getObject();
                 }
-                //...省略了很多代码
-                // 如果实例对象在不存在，我们注册到单例注册表中。
+                //...省略了很多代碼
+                // 如果實例對象在不存在，我們註冊到單例註冊表中。
                 addSingleton(beanName, singletonObject);
             }
             return (singletonObject != NULL_OBJECT ? singletonObject : null);
         }
     }
-    //将对象添加到单例注册表
+    //將對象添加到單例註冊表
     protected void addSingleton(String beanName, Object singletonObject) {
             synchronized (this.singletonObjects) {
                 this.singletonObjects.put(beanName, (singletonObject != null ? singletonObject : NULL_OBJECT));
@@ -113,46 +113,46 @@ public Object getSingleton(String beanName, ObjectFactory<?> singletonFactory) {
 }
 ```
 
-**单例 Bean 存在线程安全问题吗？**
+**單例 Bean 存在線程安全問題嗎？**
 
-大部分时候我们并没有在项目中使用多线程，所以很少有人会关注这个问题。单例 Bean 存在线程问题，主要是因为当多个线程操作同一个对象的时候是存在资源竞争的。
+大部分時候我們並沒有在項目中使用多線程，所以很少有人會關注這個問題。單例 Bean 存在線程問題，主要是因爲當多個線程操作同一個對象的時候是存在資源競爭的。
 
-常见的有两种解决办法：
+常見的有兩種解決辦法：
 
-1. 在 Bean 中尽量避免定义可变的成员变量。
-2. 在类中定义一个 `ThreadLocal` 成员变量，将需要的可变成员变量保存在 `ThreadLocal` 中（推荐的一种方式）。
+1. 在 Bean 中儘量避免定義可變的成員變量。
+2. 在類中定義一個 `ThreadLocal` 成員變量，將需要的可變成員變量保存在 `ThreadLocal` 中（推薦的一種方式）。
 
-不过，大部分 Bean 实际都是无状态（没有实例变量）的（比如 Dao、Service），这种情况下， Bean 是线程安全的。
+不過，大部分 Bean 實際都是無狀態（沒有實例變量）的（比如 Dao、Service），這種情況下， Bean 是線程安全的。
 
-## 代理设计模式
+## 代理設計模式
 
-### 代理模式在 AOP 中的应用
+### 代理模式在 AOP 中的應用
 
-**AOP(Aspect-Oriented Programming，面向切面编程)** 能够将那些与业务无关，却为业务模块所共同调用的逻辑或责任（例如事务处理、日志管理、权限控制等）封装起来，便于减少系统的重复代码，降低模块间的耦合度，并有利于未来的可拓展性和可维护性。
+**AOP(Aspect-Oriented Programming，面向切面編程)** 能夠將那些與業務無關，卻爲業務模塊所共同調用的邏輯或責任（例如事務處理、日誌管理、權限控制等）封裝起來，便於減少系統的重複代碼，降低模塊間的耦合度，並有利於未來的可拓展性和可維護性。
 
-Spring AOP 就是基于动态代理的，如果要代理的对象，实现了某个接口，那么 Spring AOP 会使用 **JDK Proxy**，去创建代理对象，而对于没有实现接口的对象，就无法使用 JDK Proxy 去进行代理了，这时候 Spring AOP 会使用 **Cglib** 生成一个被代理对象的子类来作为代理，如下图所示：
+Spring AOP 就是基於動態代理的，如果要代理的對象，實現了某個接口，那麼 Spring AOP 會使用 **JDK Proxy**，去創建代理對象，而對於沒有實現接口的對象，就無法使用 JDK Proxy 去進行代理了，這時候 Spring AOP 會使用 **Cglib** 生成一個被代理對象的子類來作爲代理，如下圖所示：
 
 ![SpringAOPProcess](https://oss.javaguide.cn/github/javaguide/SpringAOPProcess.jpg)
 
-当然，你也可以使用 AspectJ ,Spring AOP 已经集成了 AspectJ ，AspectJ 应该算的上是 Java 生态系统中最完整的 AOP 框架了。
+當然，你也可以使用 AspectJ ,Spring AOP 已經集成了 AspectJ ，AspectJ 應該算的上是 Java 生態系統中最完整的 AOP 框架了。
 
-使用 AOP 之后我们可以把一些通用功能抽象出来，在需要用到的地方直接使用即可，这样大大简化了代码量。我们需要增加新功能时也方便，这样也提高了系统扩展性。日志功能、事务管理等等场景都用到了 AOP 。
+使用 AOP 之後我們可以把一些通用功能抽象出來，在需要用到的地方直接使用即可，這樣大大簡化了代碼量。我們需要增加新功能時也方便，這樣也提高了系統擴展性。日誌功能、事務管理等等場景都用到了 AOP 。
 
-### Spring AOP 和 AspectJ AOP 有什么区别?
+### Spring AOP 和 AspectJ AOP 有什麼區別?
 
-**Spring AOP 属于运行时增强，而 AspectJ 是编译时增强。** Spring AOP 基于代理(Proxying)，而 AspectJ 基于字节码操作(Bytecode Manipulation)。
+**Spring AOP 屬於運行時增強，而 AspectJ 是編譯時增強。** Spring AOP 基於代理(Proxying)，而 AspectJ 基於字節碼操作(Bytecode Manipulation)。
 
-Spring AOP 已经集成了 AspectJ ，AspectJ 应该算的上是 Java 生态系统中最完整的 AOP 框架了。AspectJ 相比于 Spring AOP 功能更加强大，但是 Spring AOP 相对来说更简单。
+Spring AOP 已經集成了 AspectJ ，AspectJ 應該算的上是 Java 生態系統中最完整的 AOP 框架了。AspectJ 相比於 Spring AOP 功能更加強大，但是 Spring AOP 相對來說更簡單。
 
-如果我们的切面比较少，那么两者性能差异不大。但是，当切面太多的话，最好选择 AspectJ ，它比 Spring AOP 快很多。
+如果我們的切面比較少，那麼兩者性能差異不大。但是，當切面太多的話，最好選擇 AspectJ ，它比 Spring AOP 快很多。
 
 ## 模板方法
 
-模板方法模式是一种行为设计模式，它定义一个操作中的算法的骨架，而将一些步骤延迟到子类中。 模板方法使得子类可以不改变一个算法的结构即可重定义该算法的某些特定步骤的实现方式。
+模板方法模式是一種行爲設計模式，它定義一個操作中的算法的骨架，而將一些步驟延遲到子類中。 模板方法使得子類可以不改變一個算法的結構即可重定義該算法的某些特定步驟的實現方式。
 
 ```java
 public abstract class Template {
-    //这是我们的模板方法
+    //這是我們的模板方法
     public final void TemplateMethod(){
         PrimitiveOperation1();
         PrimitiveOperation2();
@@ -160,10 +160,10 @@ public abstract class Template {
     }
 
     protected void  PrimitiveOperation1(){
-        //当前类实现
+        //當前類實現
     }
 
-    //被子类实现的方法
+    //被子類實現的方法
     protected abstract void PrimitiveOperation2();
     protected abstract void PrimitiveOperation3();
 
@@ -172,41 +172,41 @@ public class TemplateImpl extends Template {
 
     @Override
     public void PrimitiveOperation2() {
-        //当前类实现
+        //當前類實現
     }
 
     @Override
     public void PrimitiveOperation3() {
-        //当前类实现
+        //當前類實現
     }
 }
 
 ```
 
-Spring 中 `JdbcTemplate`、`HibernateTemplate` 等以 Template 结尾的对数据库操作的类，它们就使用到了模板模式。一般情况下，我们都是使用继承的方式来实现模板模式，但是 Spring 并没有使用这种方式，而是使用 Callback 模式与模板方法模式配合，既达到了代码复用的效果，同时增加了灵活性。
+Spring 中 `JdbcTemplate`、`HibernateTemplate` 等以 Template 結尾的對數據庫操作的類，它們就使用到了模板模式。一般情況下，我們都是使用繼承的方式來實現模板模式，但是 Spring 並沒有使用這種方式，而是使用 Callback 模式與模板方法模式配合，既達到了代碼複用的效果，同時增加了靈活性。
 
-## 观察者模式
+## 觀察者模式
 
-观察者模式是一种对象行为型模式。它表示的是一种对象与对象之间具有依赖关系，当一个对象发生改变的时候，依赖这个对象的所有对象也会做出反应。Spring 事件驱动模型就是观察者模式很经典的一个应用。Spring 事件驱动模型非常有用，在很多场景都可以解耦我们的代码。比如我们每次添加商品的时候都需要重新更新商品索引，这个时候就可以利用观察者模式来解决这个问题。
+觀察者模式是一種對象行爲型模式。它表示的是一種對象與對象之間具有依賴關係，當一個對象發生改變的時候，依賴這個對象的所有對象也會做出反應。Spring 事件驅動模型就是觀察者模式很經典的一個應用。Spring 事件驅動模型非常有用，在很多場景都可以解耦我們的代碼。比如我們每次添加商品的時候都需要重新更新商品索引，這個時候就可以利用觀察者模式來解決這個問題。
 
-### Spring 事件驱动模型中的三种角色
+### Spring 事件驅動模型中的三種角色
 
 #### 事件角色
 
-`ApplicationEvent` (`org.springframework.context`包下)充当事件的角色,这是一个抽象类，它继承了`java.util.EventObject`并实现了 `java.io.Serializable`接口。
+`ApplicationEvent` (`org.springframework.context`包下)充當事件的角色,這是一個抽象類，它繼承了`java.util.EventObject`並實現了 `java.io.Serializable`接口。
 
-Spring 中默认存在以下事件，他们都是对 `ApplicationContextEvent` 的实现(继承自`ApplicationContextEvent`)：
+Spring 中默認存在以下事件，他們都是對 `ApplicationContextEvent` 的實現(繼承自`ApplicationContextEvent`)：
 
-- `ContextStartedEvent`：`ApplicationContext` 启动后触发的事件;
-- `ContextStoppedEvent`：`ApplicationContext` 停止后触发的事件;
-- `ContextRefreshedEvent`：`ApplicationContext` 初始化或刷新完成后触发的事件;
-- `ContextClosedEvent`：`ApplicationContext` 关闭后触发的事件。
+- `ContextStartedEvent`：`ApplicationContext` 啓動後觸發的事件;
+- `ContextStoppedEvent`：`ApplicationContext` 停止後觸發的事件;
+- `ContextRefreshedEvent`：`ApplicationContext` 初始化或刷新完成後觸發的事件;
+- `ContextClosedEvent`：`ApplicationContext` 關閉後觸發的事件。
 
 ![ApplicationEvent-Subclass](https://oss.javaguide.cn/github/javaguide/ApplicationEvent-Subclass.png)
 
-#### 事件监听者角色
+#### 事件監聽者角色
 
-`ApplicationListener` 充当了事件监听者角色，它是一个接口，里面只定义了一个 `onApplicationEvent()`方法来处理`ApplicationEvent`。`ApplicationListener`接口类源码如下，可以看出接口定义看出接口中的事件只要实现了 `ApplicationEvent`就可以了。所以，在 Spring 中我们只要实现 `ApplicationListener` 接口的 `onApplicationEvent()` 方法即可完成监听事件
+`ApplicationListener` 充當了事件監聽者角色，它是一個接口，裏面只定義了一個 `onApplicationEvent()`方法來處理`ApplicationEvent`。`ApplicationListener`接口類源碼如下，可以看出接口定義看出接口中的事件只要實現了 `ApplicationEvent`就可以了。所以，在 Spring 中我們只要實現 `ApplicationListener` 接口的 `onApplicationEvent()` 方法即可完成監聽事件
 
 ```java
 package org.springframework.context;
@@ -217,9 +217,9 @@ public interface ApplicationListener<E extends ApplicationEvent> extends EventLi
 }
 ```
 
-#### 事件发布者角色
+#### 事件發佈者角色
 
-`ApplicationEventPublisher` 充当了事件的发布者，它也是一个接口。
+`ApplicationEventPublisher` 充當了事件的發佈者，它也是一個接口。
 
 ```java
 @FunctionalInterface
@@ -233,18 +233,18 @@ public interface ApplicationEventPublisher {
 
 ```
 
-`ApplicationEventPublisher` 接口的`publishEvent()`这个方法在`AbstractApplicationContext`类中被实现，阅读这个方法的实现，你会发现实际上事件真正是通过`ApplicationEventMulticaster`来广播出去的。具体内容过多，就不在这里分析了，后面可能会单独写一篇文章提到。
+`ApplicationEventPublisher` 接口的`publishEvent()`這個方法在`AbstractApplicationContext`類中被實現，閱讀這個方法的實現，你會發現實際上事件真正是通過`ApplicationEventMulticaster`來廣播出去的。具體內容過多，就不在這裏分析了，後面可能會單獨寫一篇文章提到。
 
-### Spring 的事件流程总结
+### Spring 的事件流程總結
 
-1. 定义一个事件: 实现一个继承自 `ApplicationEvent`，并且写相应的构造函数；
-2. 定义一个事件监听者：实现 `ApplicationListener` 接口，重写 `onApplicationEvent()` 方法；
-3. 使用事件发布者发布消息: 可以通过 `ApplicationEventPublisher` 的 `publishEvent()` 方法发布消息。
+1. 定義一個事件: 實現一個繼承自 `ApplicationEvent`，並且寫相應的構造函數；
+2. 定義一個事件監聽者：實現 `ApplicationListener` 接口，重寫 `onApplicationEvent()` 方法；
+3. 使用事件發佈者發佈消息: 可以通過 `ApplicationEventPublisher` 的 `publishEvent()` 方法發佈消息。
 
 Example:
 
 ```java
-// 定义一个事件,继承自ApplicationEvent并且写相应的构造函数
+// 定義一個事件,繼承自ApplicationEvent並且寫相應的構造函數
 public class DemoEvent extends ApplicationEvent{
     private static final long serialVersionUID = 1L;
 
@@ -260,7 +260,7 @@ public class DemoEvent extends ApplicationEvent{
           }
 
 
-// 定义一个事件监听者,实现ApplicationListener接口，重写 onApplicationEvent() 方法；
+// 定義一個事件監聽者,實現ApplicationListener接口，重寫 onApplicationEvent() 方法；
 @Component
 public class DemoListener implements ApplicationListener<DemoEvent>{
 
@@ -272,7 +272,7 @@ public class DemoListener implements ApplicationListener<DemoEvent>{
     }
 
 }
-// 发布事件，可以通过ApplicationEventPublisher  的 publishEvent() 方法发布消息。
+// 發佈事件，可以通過ApplicationEventPublisher  的 publishEvent() 方法發佈消息。
 @Component
 public class DemoPublisher {
 
@@ -280,34 +280,34 @@ public class DemoPublisher {
     ApplicationContext applicationContext;
 
     public void publish(String message){
-        //发布事件
+        //發佈事件
         applicationContext.publishEvent(new DemoEvent(this, message));
     }
 }
 
 ```
 
-当调用 `DemoPublisher` 的 `publish()` 方法的时候，比如 `demoPublisher.publish("你好")` ，控制台就会打印出:`接收到的信息是：你好` 。
+當調用 `DemoPublisher` 的 `publish()` 方法的時候，比如 `demoPublisher.publish("你好")` ，控制檯就會打印出:`接收到的信息是：你好` 。
 
-## 适配器模式
+## 適配器模式
 
-适配器模式(Adapter Pattern) 将一个接口转换成客户希望的另一个接口，适配器模式使接口不兼容的那些类可以一起工作。
+適配器模式(Adapter Pattern) 將一個接口轉換成客戶希望的另一個接口，適配器模式使接口不兼容的那些類可以一起工作。
 
-### Spring AOP 中的适配器模式
+### Spring AOP 中的適配器模式
 
-我们知道 Spring AOP 的实现是基于代理模式，但是 Spring AOP 的增强或通知(Advice)使用到了适配器模式，与之相关的接口是`AdvisorAdapter` 。
+我們知道 Spring AOP 的實現是基於代理模式，但是 Spring AOP 的增強或通知(Advice)使用到了適配器模式，與之相關的接口是`AdvisorAdapter` 。
 
-Advice 常用的类型有：`BeforeAdvice`（目标方法调用前,前置通知）、`AfterAdvice`（目标方法调用后,后置通知）、`AfterReturningAdvice`(目标方法执行结束后，return 之前)等等。每个类型 Advice（通知）都有对应的拦截器:`MethodBeforeAdviceInterceptor`、`AfterReturningAdviceInterceptor`、`ThrowsAdviceInterceptor` 等等。
+Advice 常用的類型有：`BeforeAdvice`（目標方法調用前,前置通知）、`AfterAdvice`（目標方法調用後,後置通知）、`AfterReturningAdvice`(目標方法執行結束後，return 之前)等等。每個類型 Advice（通知）都有對應的攔截器:`MethodBeforeAdviceInterceptor`、`AfterReturningAdviceInterceptor`、`ThrowsAdviceInterceptor` 等等。
 
-Spring 预定义的通知要通过对应的适配器，适配成 `MethodInterceptor` 接口(方法拦截器)类型的对象（如：`MethodBeforeAdviceAdapter` 通过调用 `getInterceptor` 方法，将 `MethodBeforeAdvice` 适配成 `MethodBeforeAdviceInterceptor` ）。
+Spring 預定義的通知要通過對應的適配器，適配成 `MethodInterceptor` 接口(方法攔截器)類型的對象（如：`MethodBeforeAdviceAdapter` 通過調用 `getInterceptor` 方法，將 `MethodBeforeAdvice` 適配成 `MethodBeforeAdviceInterceptor` ）。
 
-### Spring MVC 中的适配器模式
+### Spring MVC 中的適配器模式
 
-在 Spring MVC 中，`DispatcherServlet` 根据请求信息调用 `HandlerMapping`，解析请求对应的 `Handler`。解析到对应的 `Handler`（也就是我们平常说的 `Controller` 控制器）后，开始由`HandlerAdapter` 适配器处理。`HandlerAdapter` 作为期望接口，具体的适配器实现类用于对目标类进行适配，`Controller` 作为需要适配的类。
+在 Spring MVC 中，`DispatcherServlet` 根據請求信息調用 `HandlerMapping`，解析請求對應的 `Handler`。解析到對應的 `Handler`（也就是我們平常說的 `Controller` 控制器）後，開始由`HandlerAdapter` 適配器處理。`HandlerAdapter` 作爲期望接口，具體的適配器實現類用於對目標類進行適配，`Controller` 作爲需要適配的類。
 
-**为什么要在 Spring MVC 中使用适配器模式？**
+**爲什麼要在 Spring MVC 中使用適配器模式？**
 
-Spring MVC 中的 `Controller` 种类众多，不同类型的 `Controller` 通过不同的方法来对请求进行处理。如果不利用适配器模式的话，`DispatcherServlet` 直接获取对应类型的 `Controller`，需要的自行来判断，像下面这段代码一样：
+Spring MVC 中的 `Controller` 種類衆多，不同類型的 `Controller` 通過不同的方法來對請求進行處理。如果不利用適配器模式的話，`DispatcherServlet` 直接獲取對應類型的 `Controller`，需要的自行來判斷，像下面這段代碼一樣：
 
 ```java
 if(mappedHandler.getHandler() instanceof MultiActionController){
@@ -319,32 +319,32 @@ if(mappedHandler.getHandler() instanceof MultiActionController){
 }
 ```
 
-假如我们再增加一个 `Controller`类型就要在上面代码中再加入一行 判断语句，这种形式就使得程序难以维护，也违反了设计模式中的开闭原则 – 对扩展开放，对修改关闭。
+假如我們再增加一個 `Controller`類型就要在上面代碼中再加入一行 判斷語句，這種形式就使得程序難以維護，也違反了設計模式中的開閉原則 – 對擴展開放，對修改關閉。
 
-## 装饰者模式
+## 裝飾者模式
 
-装饰者模式可以动态地给对象添加一些额外的属性或行为。相比于使用继承，装饰者模式更加灵活。简单点儿说就是当我们需要修改原有的功能，但我们又不愿直接去修改原有的代码时，设计一个 Decorator 套在原有代码外面。其实在 JDK 中就有很多地方用到了装饰者模式，比如 `InputStream`家族，`InputStream` 类下有 `FileInputStream` (读取文件)、`BufferedInputStream` (增加缓存,使读取文件速度大大提升)等子类都在不修改`InputStream` 代码的情况下扩展了它的功能。
+裝飾者模式可以動態地給對象添加一些額外的屬性或行爲。相比於使用繼承，裝飾者模式更加靈活。簡單點兒說就是當我們需要修改原有的功能，但我們又不願直接去修改原有的代碼時，設計一個 Decorator 套在原有代碼外面。其實在 JDK 中就有很多地方用到了裝飾者模式，比如 `InputStream`家族，`InputStream` 類下有 `FileInputStream` (讀取文件)、`BufferedInputStream` (增加緩存,使讀取文件速度大大提升)等子類都在不修改`InputStream` 代碼的情況下擴展了它的功能。
 
-![装饰者模式示意图](https://oss.javaguide.cn/github/javaguide/Decorator.jpg)
+![裝飾者模式示意圖](https://oss.javaguide.cn/github/javaguide/Decorator.jpg)
 
-Spring 中配置 DataSource 的时候，DataSource 可能是不同的数据库和数据源。我们能否根据客户的需求在少修改原有类的代码下动态切换不同的数据源？这个时候就要用到装饰者模式(这一点我自己还没太理解具体原理)。Spring 中用到的包装器模式在类名上含有 `Wrapper`或者 `Decorator`。这些类基本上都是动态地给一个对象添加一些额外的职责
+Spring 中配置 DataSource 的時候，DataSource 可能是不同的數據庫和數據源。我們能否根據客戶的需求在少修改原有類的代碼下動態切換不同的數據源？這個時候就要用到裝飾者模式(這一點我自己還沒太理解具體原理)。Spring 中用到的包裝器模式在類名上含有 `Wrapper`或者 `Decorator`。這些類基本上都是動態地給一個對象添加一些額外的職責
 
-## 总结
+## 總結
 
-Spring 框架中用到了哪些设计模式？
+Spring 框架中用到了哪些設計模式？
 
-- **工厂设计模式** : Spring 使用工厂模式通过 `BeanFactory`、`ApplicationContext` 创建 bean 对象。
-- **代理设计模式** : Spring AOP 功能的实现。
-- **单例设计模式** : Spring 中的 Bean 默认都是单例的。
-- **模板方法模式** : Spring 中 `jdbcTemplate`、`hibernateTemplate` 等以 Template 结尾的对数据库操作的类，它们就使用到了模板模式。
-- **包装器设计模式** : 我们的项目需要连接多个数据库，而且不同的客户在每次访问中根据需要会去访问不同的数据库。这种模式让我们可以根据客户的需求能够动态切换不同的数据源。
-- **观察者模式:** Spring 事件驱动模型就是观察者模式很经典的一个应用。
-- **适配器模式** :Spring AOP 的增强或通知(Advice)使用到了适配器模式、spring MVC 中也是用到了适配器模式适配`Controller`。
+- **工廠設計模式** : Spring 使用工廠模式通過 `BeanFactory`、`ApplicationContext` 創建 bean 對象。
+- **代理設計模式** : Spring AOP 功能的實現。
+- **單例設計模式** : Spring 中的 Bean 默認都是單例的。
+- **模板方法模式** : Spring 中 `jdbcTemplate`、`hibernateTemplate` 等以 Template 結尾的對數據庫操作的類，它們就使用到了模板模式。
+- **包裝器設計模式** : 我們的項目需要連接多個數據庫，而且不同的客戶在每次訪問中根據需要會去訪問不同的數據庫。這種模式讓我們可以根據客戶的需求能夠動態切換不同的數據源。
+- **觀察者模式:** Spring 事件驅動模型就是觀察者模式很經典的一個應用。
+- **適配器模式** :Spring AOP 的增強或通知(Advice)使用到了適配器模式、spring MVC 中也是用到了適配器模式適配`Controller`。
 - ……
 
-## 参考
+## 參考
 
-- 《Spring 技术内幕》
+- 《Spring 技術內幕》
 - <https://blog.eduonix.com/java-programming-2/learn-design-patterns-used-spring-framework/>
 - <https://www.tutorialsteacher.com/ioc/inversion-of-control>
 - <https://design-patterns.readthedocs.io/zh_CN/latest/behavioral_patterns/observer.html>

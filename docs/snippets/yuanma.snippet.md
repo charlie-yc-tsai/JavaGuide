@@ -1,25 +1,25 @@
-[《Java 必读源码系列》](../zhuanlan/source-code-reading.md)（点击链接即可查看详细介绍）的部分内容展示如下。
+[《Java 必讀源碼系列》](../zhuanlan/source-code-reading.md)（點擊鏈接即可查看詳細介紹）的部分內容展示如下。
 
-![《Java 必读源码系列》](https://oss.javaguide.cn/xingqiu/image-20220621091832348.png)
+![《Java 必讀源碼系列》](https://oss.javaguide.cn/xingqiu/image-20220621091832348.png)
 
-为了帮助更多同学准备 Java 面试以及学习 Java ，我创建了一个纯粹的[Java 面试知识星球](../about-the-author/zhishixingqiu-two-years.md)。虽然收费只有培训班/训练营的百分之一，但是知识星球里的内容质量更高，提供的服务也更全面，非常适合准备 Java 面试和学习 Java 的同学。
+爲了幫助更多同學準備 Java 面試以及學習 Java ，我創建了一個純粹的[Java 面試知識星球](../about-the-author/zhishixingqiu-two-years.md)。雖然收費只有培訓班/訓練營的百分之一，但是知識星球裏的內容質量更高，提供的服務也更全面，非常適合準備 Java 面試和學習 Java 的同學。
 
-**欢迎准备 Java 面试以及学习 Java 的同学加入我的 [知识星球](../about-the-author/zhishixingqiu-two-years.md)，干货非常多，学习氛围也很不错！收费虽然是白菜价，但星球里的内容或许比你参加上万的培训班质量还要高。**
+**歡迎準備 Java 面試以及學習 Java 的同學加入我的 [知識星球](../about-the-author/zhishixingqiu-two-years.md)，乾貨非常多，學習氛圍也很不錯！收費雖然是白菜價，但星球裏的內容或許比你參加上萬的培訓班質量還要高。**
 
-下面是星球提供的部分服务（点击下方图片即可获取知识星球的详细介绍）：
+下面是星球提供的部分服務（點擊下方圖片即可獲取知識星球的詳細介紹）：
 
-[![星球服务](https://oss.javaguide.cn/xingqiu/xingqiufuwu.png)](../about-the-author/zhishixingqiu-two-years.md)
+[![星球服務](https://oss.javaguide.cn/xingqiu/xingqiufuwu.png)](../about-the-author/zhishixingqiu-two-years.md)
 
-**我有自己的原则，不割韭菜，用心做内容，真心希望帮助到你！**
+**我有自己的原則，不割韭菜，用心做內容，真心希望幫助到你！**
 
-如果你感兴趣的话，不妨花 3 分钟左右看看星球的详细介绍：[JavaGuide 知识星球详细介绍](../about-the-author/zhishixingqiu-two-years.md) 。
+如果你感興趣的話，不妨花 3 分鐘左右看看星球的詳細介紹：[JavaGuide 知識星球詳細介紹](../about-the-author/zhishixingqiu-two-years.md) 。
 
-这里再送一个 **30** 元的星球专属优惠券，数量有限（价格即将上调。老用户续费半价 ，微信扫码即可续费）！
+這裏再送一個 **30** 元的星球專屬優惠券，數量有限（價格即將上調。老用戶續費半價 ，微信掃碼即可續費）！
 
-![知识星球30元优惠卷](https://oss.javaguide.cn/xingqiu/xingqiuyouhuijuan-30.jpg)
+![知識星球30元優惠卷](https://oss.javaguide.cn/xingqiu/xingqiuyouhuijuan-30.jpg)
 
-进入星球之后，记得查看 **[星球使用指南](https://t.zsxq.com/0d18KSarv)** （一定要看！！！） 和 **[星球优质主题汇总](https://t.zsxq.com/12uSKgTIm)** 。
+進入星球之後，記得查看 **[星球使用指南](https://t.zsxq.com/0d18KSarv)** （一定要看！！！） 和 **[星球優質主題彙總](https://t.zsxq.com/12uSKgTIm)** 。
 
-**无任何套路，无任何潜在收费项。用心做内容，不割韭菜！**
+**無任何套路，無任何潛在收費項。用心做內容，不割韭菜！**
 
-不过， **一定要确定需要再进** 。并且， **三天之内觉得内容不满意可以全额退款** 。
+不過， **一定要確定需要再進** 。並且， **三天之內覺得內容不滿意可以全額退款** 。

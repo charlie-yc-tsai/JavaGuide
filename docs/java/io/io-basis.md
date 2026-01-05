@@ -1,53 +1,53 @@
 ---
-title: Java IO 基础知识总结
+title: Java IO 基礎知識總結
 category: Java
 tag:
   - Java IO
-  - Java基础
+  - Java基礎
 head:
   - - meta
     - name: keywords
-      content: IO 基础,字节流,字符流,缓冲,文件操作,InputStream,Reader,OutputStream,Writer
+      content: IO 基礎,字節流,字符流,緩衝,文件操作,InputStream,Reader,OutputStream,Writer
   - - meta
     - name: description
-      content: 概述 Java IO 的基础概念与核心类，理解字节/字符流、缓冲与文件读写。
+      content: 概述 Java IO 的基礎概念與核心類，理解字節/字符流、緩衝與文件讀寫。
 ---
 
 <!-- @include: @small-advertisement.snippet.md -->
 
-## IO 流简介
+## IO 流簡介
 
-IO 即 `Input/Output`，输入和输出。数据输入到计算机内存的过程即输入，反之输出到外部存储（比如数据库，文件，远程主机）的过程即输出。数据传输过程类似于水流，因此称为 IO 流。IO 流在 Java 中分为输入流和输出流，而根据数据的处理方式又分为字节流和字符流。
+IO 即 `Input/Output`，輸入和輸出。數據輸入到計算機內存的過程即輸入，反之輸出到外部存儲（比如數據庫，文件，遠程主機）的過程即輸出。數據傳輸過程類似於水流，因此稱爲 IO 流。IO 流在 Java 中分爲輸入流和輸出流，而根據數據的處理方式又分爲字節流和字符流。
 
-Java IO 流的 40 多个类都是从如下 4 个抽象类基类中派生出来的。
+Java IO 流的 40 多個類都是從如下 4 個抽象類基類中派生出來的。
 
-- `InputStream`/`Reader`: 所有的输入流的基类，前者是字节输入流，后者是字符输入流。
-- `OutputStream`/`Writer`: 所有输出流的基类，前者是字节输出流，后者是字符输出流。
+- `InputStream`/`Reader`: 所有的輸入流的基類，前者是字節輸入流，後者是字符輸入流。
+- `OutputStream`/`Writer`: 所有輸出流的基類，前者是字節輸出流，後者是字符輸出流。
 
-## 字节流
+## 字節流
 
-### InputStream（字节输入流）
+### InputStream（字節輸入流）
 
-`InputStream`用于从源头（通常是文件）读取数据（字节信息）到内存中，`java.io.InputStream`抽象类是所有字节输入流的父类。
+`InputStream`用於從源頭（通常是文件）讀取數據（字節信息）到內存中，`java.io.InputStream`抽象類是所有字節輸入流的父類。
 
 `InputStream` 常用方法：
 
-- `read()`：返回输入流中下一个字节的数据。返回的值介于 0 到 255 之间。如果未读取任何字节，则代码返回 `-1` ，表示文件结束。
-- `read(byte b[ ])` : 从输入流中读取一些字节存储到数组 `b` 中。如果数组 `b` 的长度为零，则不读取。如果没有可用字节读取，返回 `-1`。如果有可用字节读取，则最多读取的字节数最多等于 `b.length` ， 返回读取的字节数。这个方法等价于 `read(b, 0, b.length)`。
-- `read(byte b[], int off, int len)`：在`read(byte b[ ])` 方法的基础上增加了 `off` 参数（偏移量）和 `len` 参数（要读取的最大字节数）。
-- `skip(long n)`：忽略输入流中的 n 个字节 ,返回实际忽略的字节数。
-- `available()`：返回输入流中可以读取的字节数。
-- `close()`：关闭输入流释放相关的系统资源。
+- `read()`：返回輸入流中下一個字節的數據。返回的值介於 0 到 255 之間。如果未讀取任何字節，則代碼返回 `-1` ，表示文件結束。
+- `read(byte b[ ])` : 從輸入流中讀取一些字節存儲到數組 `b` 中。如果數組 `b` 的長度爲零，則不讀取。如果沒有可用字節讀取，返回 `-1`。如果有可用字節讀取，則最多讀取的字節數最多等於 `b.length` ， 返回讀取的字節數。這個方法等價於 `read(b, 0, b.length)`。
+- `read(byte b[], int off, int len)`：在`read(byte b[ ])` 方法的基礎上增加了 `off` 參數（偏移量）和 `len` 參數（要讀取的最大字節數）。
+- `skip(long n)`：忽略輸入流中的 n 個字節 ,返回實際忽略的字節數。
+- `available()`：返回輸入流中可以讀取的字節數。
+- `close()`：關閉輸入流釋放相關的系統資源。
 
-从 Java 9 开始，`InputStream` 新增加了多个实用的方法：
+從 Java 9 開始，`InputStream` 新增加了多個實用的方法：
 
-- `readAllBytes()`：读取输入流中的所有字节，返回字节数组。
-- `readNBytes(byte[] b, int off, int len)`：阻塞直到读取 `len` 个字节。
-- `transferTo(OutputStream out)`：将所有字节从一个输入流传递到一个输出流。
+- `readAllBytes()`：讀取輸入流中的所有字節，返回字節數組。
+- `readNBytes(byte[] b, int off, int len)`：阻塞直到讀取 `len` 個字節。
+- `transferTo(OutputStream out)`：將所有字節從一個輸入流傳遞到一個輸出流。
 
-`FileInputStream` 是一个比较常用的字节输入流对象，可直接指定文件路径，可以直接读取单字节数据，也可以读取至字节数组中。
+`FileInputStream` 是一個比較常用的字節輸入流對象，可直接指定文件路徑，可以直接讀取單字節數據，也可以讀取至字節數組中。
 
-`FileInputStream` 代码示例：
+`FileInputStream` 代碼示例：
 
 ```java
 try (InputStream fis = new FileInputStream("input.txt")) {
@@ -65,11 +65,11 @@ try (InputStream fis = new FileInputStream("input.txt")) {
 }
 ```
 
-`input.txt` 文件内容：
+`input.txt` 文件內容：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220419155214614.png)
 
-输出：
+輸出：
 
 ```plain
 Number of remaining bytes:11
@@ -77,31 +77,31 @@ The actual number of bytes skipped:2
 The content read from file:JavaGuide
 ```
 
-不过，一般我们是不会直接单独使用 `FileInputStream` ，通常会配合 `BufferedInputStream`（字节缓冲输入流，后文会讲到）来使用。
+不過，一般我們是不會直接單獨使用 `FileInputStream` ，通常會配合 `BufferedInputStream`（字節緩衝輸入流，後文會講到）來使用。
 
-像下面这段代码在我们的项目中就比较常见，我们通过 `readAllBytes()` 读取输入流所有字节并将其直接赋值给一个 `String` 对象。
+像下面這段代碼在我們的項目中就比較常見，我們通過 `readAllBytes()` 讀取輸入流所有字節並將其直接賦值給一個 `String` 對象。
 
 ```java
-// 新建一个 BufferedInputStream 对象
+// 新建一個 BufferedInputStream 對象
 BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream("input.txt"));
-// 读取文件的内容并复制到 String 对象中
+// 讀取文件的內容並複製到 String 對象中
 String result = new String(bufferedInputStream.readAllBytes());
 System.out.println(result);
 ```
 
-`DataInputStream` 用于读取指定类型数据，不能单独使用，必须结合其它流，比如 `FileInputStream` 。
+`DataInputStream` 用於讀取指定類型數據，不能單獨使用，必須結合其它流，比如 `FileInputStream` 。
 
 ```java
 FileInputStream fileInputStream = new FileInputStream("input.txt");
-//必须将fileInputStream作为构造参数才能使用
+//必須將fileInputStream作爲構造參數才能使用
 DataInputStream dataInputStream = new DataInputStream(fileInputStream);
-//可以读取任意具体的类型数据
+//可以讀取任意具體的類型數據
 dataInputStream.readBoolean();
 dataInputStream.readInt();
 dataInputStream.readUTF();
 ```
 
-`ObjectInputStream` 用于从输入流中读取 Java 对象（反序列化），`ObjectOutputStream` 用于将对象写入到输出流(序列化)。
+`ObjectInputStream` 用於從輸入流中讀取 Java 對象（反序列化），`ObjectOutputStream` 用於將對象寫入到輸出流(序列化)。
 
 ```java
 ObjectInputStream input = new ObjectInputStream(new FileInputStream("object.data"));
@@ -109,23 +109,23 @@ MyClass object = (MyClass) input.readObject();
 input.close();
 ```
 
-另外，用于序列化和反序列化的类必须实现 `Serializable` 接口，对象中如果有属性不想被序列化，使用 `transient` 修饰。
+另外，用於序列化和反序列化的類必須實現 `Serializable` 接口，對象中如果有屬性不想被序列化，使用 `transient` 修飾。
 
-### OutputStream（字节输出流）
+### OutputStream（字節輸出流）
 
-`OutputStream`用于将数据（字节信息）写入到目的地（通常是文件），`java.io.OutputStream`抽象类是所有字节输出流的父类。
+`OutputStream`用於將數據（字節信息）寫入到目的地（通常是文件），`java.io.OutputStream`抽象類是所有字節輸出流的父類。
 
 `OutputStream` 常用方法：
 
-- `write(int b)`：将特定字节写入输出流。
-- `write(byte b[ ])` : 将数组`b` 写入到输出流，等价于 `write(b, 0, b.length)` 。
-- `write(byte[] b, int off, int len)` : 在`write(byte b[ ])` 方法的基础上增加了 `off` 参数（偏移量）和 `len` 参数（要读取的最大字节数）。
-- `flush()`：刷新此输出流并强制写出所有缓冲的输出字节。
-- `close()`：关闭输出流释放相关的系统资源。
+- `write(int b)`：將特定字節寫入輸出流。
+- `write(byte b[ ])` : 將數組`b` 寫入到輸出流，等價於 `write(b, 0, b.length)` 。
+- `write(byte[] b, int off, int len)` : 在`write(byte b[ ])` 方法的基礎上增加了 `off` 參數（偏移量）和 `len` 參數（要讀取的最大字節數）。
+- `flush()`：刷新此輸出流並強制寫出所有緩衝的輸出字節。
+- `close()`：關閉輸出流釋放相關的系統資源。
 
-`FileOutputStream` 是最常用的字节输出流对象，可直接指定文件路径，可以直接输出单字节数据，也可以输出指定的字节数组。
+`FileOutputStream` 是最常用的字節輸出流對象，可直接指定文件路徑，可以直接輸出單字節數據，也可以輸出指定的字節數組。
 
-`FileOutputStream` 代码示例：
+`FileOutputStream` 代碼示例：
 
 ```java
 try (FileOutputStream output = new FileOutputStream("output.txt")) {
@@ -136,29 +136,29 @@ try (FileOutputStream output = new FileOutputStream("output.txt")) {
 }
 ```
 
-运行结果：
+運行結果：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220419155514392.png)
 
-类似于 `FileInputStream`，`FileOutputStream` 通常也会配合 `BufferedOutputStream`（字节缓冲输出流，后文会讲到）来使用。
+類似於 `FileInputStream`，`FileOutputStream` 通常也會配合 `BufferedOutputStream`（字節緩衝輸出流，後文會講到）來使用。
 
 ```java
 FileOutputStream fileOutputStream = new FileOutputStream("output.txt");
 BufferedOutputStream bos = new BufferedOutputStream(fileOutputStream)
 ```
 
-**`DataOutputStream`** 用于写入指定类型数据，不能单独使用，必须结合其它流，比如 `FileOutputStream` 。
+**`DataOutputStream`** 用於寫入指定類型數據，不能單獨使用，必須結合其它流，比如 `FileOutputStream` 。
 
 ```java
-// 输出流
+// 輸出流
 FileOutputStream fileOutputStream = new FileOutputStream("out.txt");
 DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
-// 输出任意数据类型
+// 輸出任意數據類型
 dataOutputStream.writeBoolean(true);
 dataOutputStream.writeByte(1);
 ```
 
-`ObjectInputStream` 用于从输入流中读取 Java 对象（`ObjectInputStream`,反序列化），`ObjectOutputStream`将对象写入到输出流(`ObjectOutputStream`，序列化)。
+`ObjectInputStream` 用於從輸入流中讀取 Java 對象（`ObjectInputStream`,反序列化），`ObjectOutputStream`將對象寫入到輸出流(`ObjectOutputStream`，序列化)。
 
 ```java
 ObjectOutputStream output = new ObjectOutputStream(new FileOutputStream("file.txt")
@@ -168,18 +168,18 @@ output.writeObject(person);
 
 ## 字符流
 
-不管是文件读写还是网络发送接收，信息的最小存储单元都是字节。 **那为什么 I/O 流操作要分为字节流操作和字符流操作呢？**
+不管是文件讀寫還是網絡發送接收，信息的最小存儲單元都是字節。 **那爲什麼 I/O 流操作要分爲字節流操作和字符流操作呢？**
 
-个人认为主要有两点原因：
+個人認爲主要有兩點原因：
 
-- 字符流是由 Java 虚拟机将字节转换得到的，这个过程还算是比较耗时。
-- 如果我们不知道编码类型就很容易出现乱码问题。
+- 字符流是由 Java 虛擬機將字節轉換得到的，這個過程還算是比較耗時。
+- 如果我們不知道編碼類型就很容易出現亂碼問題。
 
-乱码问题这个很容易就可以复现，我们只需要将上面提到的 `FileInputStream` 代码示例中的 `input.txt` 文件内容改为中文即可，原代码不需要改动。
+亂碼問題這個很容易就可以復現，我們只需要將上面提到的 `FileInputStream` 代碼示例中的 `input.txt` 文件內容改爲中文即可，原代碼不需要改動。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220419154632551.png)
 
-输出：
+輸出：
 
 ```java
 Number of remaining bytes:9
@@ -187,40 +187,40 @@ The actual number of bytes skipped:2
 The content read from file:§å®¶å¥½
 ```
 
-可以很明显地看到读取出来的内容已经变成了乱码。
+可以很明顯地看到讀取出來的內容已經變成了亂碼。
 
-因此，I/O 流就干脆提供了一个直接操作字符的接口，方便我们平时对字符进行流操作。如果音频文件、图片等媒体文件用字节流比较好，如果涉及到字符的话使用字符流比较好。
+因此，I/O 流就乾脆提供了一個直接操作字符的接口，方便我們平時對字符進行流操作。如果音頻文件、圖片等媒體文件用字節流比較好，如果涉及到字符的話使用字符流比較好。
 
-字符流默认采用的是 `Unicode` 编码，我们可以通过构造方法自定义编码。
+字符流默認採用的是 `Unicode` 編碼，我們可以通過構造方法自定義編碼。
 
-Unicode 本身只是一种字符集，它为每个字符分配一个唯一的数字编号，并没有规定具体的存储方式。UTF-8、UTF-16、UTF-32 都是 Unicode 的编码方式，它们使用不同的字节数来表示 Unicode 字符。例如，UTF-8 :英文占 1 字节，中文占 3 字节。
+Unicode 本身只是一種字符集，它爲每個字符分配一個唯一的數字編號，並沒有規定具體的存儲方式。UTF-8、UTF-16、UTF-32 都是 Unicode 的編碼方式，它們使用不同的字節數來表示 Unicode 字符。例如，UTF-8 :英文佔 1 字節，中文佔 3 字節。
 
-### Reader（字符输入流）
+### Reader（字符輸入流）
 
-`Reader`用于从源头（通常是文件）读取数据（字符信息）到内存中，`java.io.Reader`抽象类是所有字符输入流的父类。
+`Reader`用於從源頭（通常是文件）讀取數據（字符信息）到內存中，`java.io.Reader`抽象類是所有字符輸入流的父類。
 
-`Reader` 用于读取文本， `InputStream` 用于读取原始字节。
+`Reader` 用於讀取文本， `InputStream` 用於讀取原始字節。
 
 `Reader` 常用方法：
 
-- `read()` : 从输入流读取一个字符。
-- `read(char[] cbuf)` : 从输入流中读取一些字符，并将它们存储到字符数组 `cbuf`中，等价于 `read(cbuf, 0, cbuf.length)` 。
-- `read(char[] cbuf, int off, int len)`：在`read(char[] cbuf)` 方法的基础上增加了 `off` 参数（偏移量）和 `len` 参数（要读取的最大字符数）。
-- `skip(long n)`：忽略输入流中的 n 个字符 ,返回实际忽略的字符数。
-- `close()` : 关闭输入流并释放相关的系统资源。
+- `read()` : 從輸入流讀取一個字符。
+- `read(char[] cbuf)` : 從輸入流中讀取一些字符，並將它們存儲到字符數組 `cbuf`中，等價於 `read(cbuf, 0, cbuf.length)` 。
+- `read(char[] cbuf, int off, int len)`：在`read(char[] cbuf)` 方法的基礎上增加了 `off` 參數（偏移量）和 `len` 參數（要讀取的最大字符數）。
+- `skip(long n)`：忽略輸入流中的 n 個字符 ,返回實際忽略的字符數。
+- `close()` : 關閉輸入流並釋放相關的系統資源。
 
-`InputStreamReader` 是字节流转换为字符流的桥梁，其子类 `FileReader` 是基于该基础上的封装，可以直接操作字符文件。
+`InputStreamReader` 是字節流轉換爲字符流的橋樑，其子類 `FileReader` 是基於該基礎上的封裝，可以直接操作字符文件。
 
 ```java
-// 字节流转换为字符流的桥梁
+// 字節流轉換爲字符流的橋樑
 public class InputStreamReader extends Reader {
 }
-// 用于读取字符文件
+// 用於讀取字符文件
 public class FileReader extends InputStreamReader {
 }
 ```
 
-`FileReader` 代码示例：
+`FileReader` 代碼示例：
 
 ```java
 try (FileReader fileReader = new FileReader("input.txt");) {
@@ -236,45 +236,45 @@ try (FileReader fileReader = new FileReader("input.txt");) {
 }
 ```
 
-`input.txt` 文件内容：
+`input.txt` 文件內容：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220419154632551.png)
 
-输出：
+輸出：
 
 ```plain
 The actual number of bytes skipped:3
 The content read from file:我是Guide。
 ```
 
-### Writer（字符输出流）
+### Writer（字符輸出流）
 
-`Writer`用于将数据（字符信息）写入到目的地（通常是文件），`java.io.Writer`抽象类是所有字符输出流的父类。
+`Writer`用於將數據（字符信息）寫入到目的地（通常是文件），`java.io.Writer`抽象類是所有字符輸出流的父類。
 
 `Writer` 常用方法：
 
-- `write(int c)` : 写入单个字符。
-- `write(char[] cbuf)`：写入字符数组 `cbuf`，等价于`write(cbuf, 0, cbuf.length)`。
-- `write(char[] cbuf, int off, int len)`：在`write(char[] cbuf)` 方法的基础上增加了 `off` 参数（偏移量）和 `len` 参数（要读取的最大字符数）。
-- `write(String str)`：写入字符串，等价于 `write(str, 0, str.length())` 。
-- `write(String str, int off, int len)`：在`write(String str)` 方法的基础上增加了 `off` 参数（偏移量）和 `len` 参数（要读取的最大字符数）。
-- `append(CharSequence csq)`：将指定的字符序列附加到指定的 `Writer` 对象并返回该 `Writer` 对象。
-- `append(char c)`：将指定的字符附加到指定的 `Writer` 对象并返回该 `Writer` 对象。
-- `flush()`：刷新此输出流并强制写出所有缓冲的输出字符。
-- `close()`:关闭输出流释放相关的系统资源。
+- `write(int c)` : 寫入單個字符。
+- `write(char[] cbuf)`：寫入字符數組 `cbuf`，等價於`write(cbuf, 0, cbuf.length)`。
+- `write(char[] cbuf, int off, int len)`：在`write(char[] cbuf)` 方法的基礎上增加了 `off` 參數（偏移量）和 `len` 參數（要讀取的最大字符數）。
+- `write(String str)`：寫入字符串，等價於 `write(str, 0, str.length())` 。
+- `write(String str, int off, int len)`：在`write(String str)` 方法的基礎上增加了 `off` 參數（偏移量）和 `len` 參數（要讀取的最大字符數）。
+- `append(CharSequence csq)`：將指定的字符序列附加到指定的 `Writer` 對象並返回該 `Writer` 對象。
+- `append(char c)`：將指定的字符附加到指定的 `Writer` 對象並返回該 `Writer` 對象。
+- `flush()`：刷新此輸出流並強制寫出所有緩衝的輸出字符。
+- `close()`:關閉輸出流釋放相關的系統資源。
 
-`OutputStreamWriter` 是字符流转换为字节流的桥梁，其子类 `FileWriter` 是基于该基础上的封装，可以直接将字符写入到文件。
+`OutputStreamWriter` 是字符流轉換爲字節流的橋樑，其子類 `FileWriter` 是基於該基礎上的封裝，可以直接將字符寫入到文件。
 
 ```java
-// 字符流转换为字节流的桥梁
+// 字符流轉換爲字節流的橋樑
 public class OutputStreamWriter extends Writer {
 }
-// 用于写入字符到文件
+// 用於寫入字符到文件
 public class FileWriter extends OutputStreamWriter {
 }
 ```
 
-`FileWriter` 代码示例：
+`FileWriter` 代碼示例：
 
 ```java
 try (Writer output = new FileWriter("output.txt")) {
@@ -284,43 +284,43 @@ try (Writer output = new FileWriter("output.txt")) {
 }
 ```
 
-输出结果：
+輸出結果：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220419155802288.png)
 
-## 字节缓冲流
+## 字節緩衝流
 
-IO 操作是很消耗性能的，缓冲流将数据加载至缓冲区，一次性读取/写入多个字节，从而避免频繁的 IO 操作，提高流的传输效率。
+IO 操作是很消耗性能的，緩衝流將數據加載至緩衝區，一次性讀取/寫入多個字節，從而避免頻繁的 IO 操作，提高流的傳輸效率。
 
-字节缓冲流这里采用了装饰器模式来增强 `InputStream` 和`OutputStream`子类对象的功能。
+字節緩衝流這裏採用了裝飾器模式來增強 `InputStream` 和`OutputStream`子類對象的功能。
 
-举个例子，我们可以通过 `BufferedInputStream`（字节缓冲输入流）来增强 `FileInputStream` 的功能。
+舉個例子，我們可以通過 `BufferedInputStream`（字節緩衝輸入流）來增強 `FileInputStream` 的功能。
 
 ```java
-// 新建一个 BufferedInputStream 对象
+// 新建一個 BufferedInputStream 對象
 BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream("input.txt"));
 ```
 
-字节流和字节缓冲流的性能差别主要体现在我们使用两者的时候都是调用 `write(int b)` 和 `read()` 这两个一次只读取一个字节的方法的时候。由于字节缓冲流内部有缓冲区（字节数组），因此，字节缓冲流会先将读取到的字节存放在缓存区，大幅减少 IO 次数，提高读取效率。
+字節流和字節緩衝流的性能差別主要體現在我們使用兩者的時候都是調用 `write(int b)` 和 `read()` 這兩個一次只讀取一個字節的方法的時候。由於字節緩衝流內部有緩衝區（字節數組），因此，字節緩衝流會先將讀取到的字節存放在緩存區，大幅減少 IO 次數，提高讀取效率。
 
-我使用 `write(int b)` 和 `read()` 方法，分别通过字节流和字节缓冲流复制一个 `524.9 mb` 的 PDF 文件耗时对比如下：
+我使用 `write(int b)` 和 `read()` 方法，分別通過字節流和字節緩衝流複製一個 `524.9 mb` 的 PDF 文件耗時對比如下：
 
 ```plain
-使用缓冲流复制PDF文件总耗时:15428 毫秒
-使用普通字节流复制PDF文件总耗时:2555062 毫秒
+使用緩衝流複製PDF文件總耗時:15428 毫秒
+使用普通字節流複製PDF文件總耗時:2555062 毫秒
 ```
 
-两者耗时差别非常大，缓冲流耗费的时间是字节流的 1/165。
+兩者耗時差別非常大，緩衝流耗費的時間是字節流的 1/165。
 
-测试代码如下:
+測試代碼如下:
 
 ```java
 @Test
 void copy_pdf_to_another_pdf_buffer_stream() {
-    // 记录开始时间
+    // 記錄開始時間
     long start = System.currentTimeMillis();
-    try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream("深入理解计算机操作系统.pdf"));
-         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("深入理解计算机操作系统-副本.pdf"))) {
+    try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream("深入理解計算機操作系統.pdf"));
+         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("深入理解計算機操作系統-副本.pdf"))) {
         int content;
         while ((content = bis.read()) != -1) {
             bos.write(content);
@@ -328,17 +328,17 @@ void copy_pdf_to_another_pdf_buffer_stream() {
     } catch (IOException e) {
         e.printStackTrace();
     }
-    // 记录结束时间
+    // 記錄結束時間
     long end = System.currentTimeMillis();
-    System.out.println("使用缓冲流复制PDF文件总耗时:" + (end - start) + " 毫秒");
+    System.out.println("使用緩衝流複製PDF文件總耗時:" + (end - start) + " 毫秒");
 }
 
 @Test
 void copy_pdf_to_another_pdf_stream() {
-    // 记录开始时间
+    // 記錄開始時間
     long start = System.currentTimeMillis();
-    try (FileInputStream fis = new FileInputStream("深入理解计算机操作系统.pdf");
-         FileOutputStream fos = new FileOutputStream("深入理解计算机操作系统-副本.pdf")) {
+    try (FileInputStream fis = new FileInputStream("深入理解計算機操作系統.pdf");
+         FileOutputStream fos = new FileOutputStream("深入理解計算機操作系統-副本.pdf")) {
         int content;
         while ((content = fis.read()) != -1) {
             fos.write(content);
@@ -346,32 +346,32 @@ void copy_pdf_to_another_pdf_stream() {
     } catch (IOException e) {
         e.printStackTrace();
     }
-    // 记录结束时间
+    // 記錄結束時間
     long end = System.currentTimeMillis();
-    System.out.println("使用普通流复制PDF文件总耗时:" + (end - start) + " 毫秒");
+    System.out.println("使用普通流複製PDF文件總耗時:" + (end - start) + " 毫秒");
 }
 ```
 
-如果是调用 `read(byte b[])` 和 `write(byte b[], int off, int len)` 这两个写入一个字节数组的方法的话，只要字节数组的大小合适，两者的性能差距其实不大，基本可以忽略。
+如果是調用 `read(byte b[])` 和 `write(byte b[], int off, int len)` 這兩個寫入一個字節數組的方法的話，只要字節數組的大小合適，兩者的性能差距其實不大，基本可以忽略。
 
-这次我们使用 `read(byte b[])` 和 `write(byte b[], int off, int len)` 方法，分别通过字节流和字节缓冲流复制一个 524.9 mb 的 PDF 文件耗时对比如下：
+這次我們使用 `read(byte b[])` 和 `write(byte b[], int off, int len)` 方法，分別通過字節流和字節緩衝流複製一個 524.9 mb 的 PDF 文件耗時對比如下：
 
 ```plain
-使用缓冲流复制PDF文件总耗时:695 毫秒
-使用普通字节流复制PDF文件总耗时:989 毫秒
+使用緩衝流複製PDF文件總耗時:695 毫秒
+使用普通字節流複製PDF文件總耗時:989 毫秒
 ```
 
-两者耗时差别不是很大，缓冲流的性能要略微好一点点。
+兩者耗時差別不是很大，緩衝流的性能要略微好一點點。
 
-测试代码如下：
+測試代碼如下：
 
 ```java
 @Test
 void copy_pdf_to_another_pdf_with_byte_array_buffer_stream() {
-    // 记录开始时间
+    // 記錄開始時間
     long start = System.currentTimeMillis();
-    try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream("深入理解计算机操作系统.pdf"));
-         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("深入理解计算机操作系统-副本.pdf"))) {
+    try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream("深入理解計算機操作系統.pdf"));
+         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("深入理解計算機操作系統-副本.pdf"))) {
         int len;
         byte[] bytes = new byte[4 * 1024];
         while ((len = bis.read(bytes)) != -1) {
@@ -380,17 +380,17 @@ void copy_pdf_to_another_pdf_with_byte_array_buffer_stream() {
     } catch (IOException e) {
         e.printStackTrace();
     }
-    // 记录结束时间
+    // 記錄結束時間
     long end = System.currentTimeMillis();
-    System.out.println("使用缓冲流复制PDF文件总耗时:" + (end - start) + " 毫秒");
+    System.out.println("使用緩衝流複製PDF文件總耗時:" + (end - start) + " 毫秒");
 }
 
 @Test
 void copy_pdf_to_another_pdf_with_byte_array_stream() {
-    // 记录开始时间
+    // 記錄開始時間
     long start = System.currentTimeMillis();
-    try (FileInputStream fis = new FileInputStream("深入理解计算机操作系统.pdf");
-         FileOutputStream fos = new FileOutputStream("深入理解计算机操作系统-副本.pdf")) {
+    try (FileInputStream fis = new FileInputStream("深入理解計算機操作系統.pdf");
+         FileOutputStream fos = new FileOutputStream("深入理解計算機操作系統-副本.pdf")) {
         int len;
         byte[] bytes = new byte[4 * 1024];
         while ((len = fis.read(bytes)) != -1) {
@@ -399,30 +399,30 @@ void copy_pdf_to_another_pdf_with_byte_array_stream() {
     } catch (IOException e) {
         e.printStackTrace();
     }
-    // 记录结束时间
+    // 記錄結束時間
     long end = System.currentTimeMillis();
-    System.out.println("使用普通流复制PDF文件总耗时:" + (end - start) + " 毫秒");
+    System.out.println("使用普通流複製PDF文件總耗時:" + (end - start) + " 毫秒");
 }
 ```
 
-### BufferedInputStream（字节缓冲输入流）
+### BufferedInputStream（字節緩衝輸入流）
 
-`BufferedInputStream` 从源头（通常是文件）读取数据（字节信息）到内存的过程中不会一个字节一个字节的读取，而是会先将读取到的字节存放在缓存区，并从内部缓冲区中单独读取字节。这样大幅减少了 IO 次数，提高了读取效率。
+`BufferedInputStream` 從源頭（通常是文件）讀取數據（字節信息）到內存的過程中不會一個字節一個字節的讀取，而是會先將讀取到的字節存放在緩存區，並從內部緩衝區中單獨讀取字節。這樣大幅減少了 IO 次數，提高了讀取效率。
 
-`BufferedInputStream` 内部维护了一个缓冲区，这个缓冲区实际就是一个字节数组，通过阅读 `BufferedInputStream` 源码即可得到这个结论。
+`BufferedInputStream` 內部維護了一個緩衝區，這個緩衝區實際就是一個字節數組，通過閱讀 `BufferedInputStream` 源碼即可得到這個結論。
 
 ```java
 public
 class BufferedInputStream extends FilterInputStream {
-    // 内部缓冲区数组
+    // 內部緩衝區數組
     protected volatile byte buf[];
-    // 缓冲区的默认大小
+    // 緩衝區的默認大小
     private static int DEFAULT_BUFFER_SIZE = 8192;
-    // 使用默认的缓冲区大小
+    // 使用默認的緩衝區大小
     public BufferedInputStream(InputStream in) {
         this(in, DEFAULT_BUFFER_SIZE);
     }
-    // 自定义缓冲区大小
+    // 自定義緩衝區大小
     public BufferedInputStream(InputStream in, int size) {
         super(in);
         if (size <= 0) {
@@ -433,11 +433,11 @@ class BufferedInputStream extends FilterInputStream {
 }
 ```
 
-缓冲区的大小默认为 **8192** 字节，当然了，你也可以通过 `BufferedInputStream(InputStream in, int size)` 这个构造方法来指定缓冲区的大小。
+緩衝區的大小默認爲 **8192** 字節，當然了，你也可以通過 `BufferedInputStream(InputStream in, int size)` 這個構造方法來指定緩衝區的大小。
 
-### BufferedOutputStream（字节缓冲输出流）
+### BufferedOutputStream（字節緩衝輸出流）
 
-`BufferedOutputStream` 将数据（字节信息）写入到目的地（通常是文件）的过程中不会一个字节一个字节的写入，而是会先将要写入的字节存放在缓存区，并从内部缓冲区中单独写入字节。这样大幅减少了 IO 次数，提高了效率
+`BufferedOutputStream` 將數據（字節信息）寫入到目的地（通常是文件）的過程中不會一個字節一個字節的寫入，而是會先將要寫入的字節存放在緩存區，並從內部緩衝區中單獨寫入字節。這樣大幅減少了 IO 次數，提高了效率
 
 ```java
 try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("output.txt"))) {
@@ -448,24 +448,24 @@ try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream("o
 }
 ```
 
-类似于 `BufferedInputStream` ，`BufferedOutputStream` 内部也维护了一个缓冲区，并且，这个缓存区的大小也是 **8192** 字节。
+類似於 `BufferedInputStream` ，`BufferedOutputStream` 內部也維護了一個緩衝區，並且，這個緩存區的大小也是 **8192** 字節。
 
-## 字符缓冲流
+## 字符緩衝流
 
-`BufferedReader` （字符缓冲输入流）和 `BufferedWriter`（字符缓冲输出流）类似于 `BufferedInputStream`（字节缓冲输入流）和`BufferedOutputStream`（字节缓冲输入流），内部都维护了一个字节数组作为缓冲区。不过，前者主要是用来操作字符信息。
+`BufferedReader` （字符緩衝輸入流）和 `BufferedWriter`（字符緩衝輸出流）類似於 `BufferedInputStream`（字節緩衝輸入流）和`BufferedOutputStream`（字節緩衝輸入流），內部都維護了一個字節數組作爲緩衝區。不過，前者主要是用來操作字符信息。
 
 ## 打印流
 
-下面这段代码大家经常使用吧？
+下面這段代碼大家經常使用吧？
 
 ```java
 System.out.print("Hello！");
 System.out.println("Hello！");
 ```
 
-`System.out` 实际是用于获取一个 `PrintStream` 对象，`print`方法实际调用的是 `PrintStream` 对象的 `write` 方法。
+`System.out` 實際是用於獲取一個 `PrintStream` 對象，`print`方法實際調用的是 `PrintStream` 對象的 `write` 方法。
 
-`PrintStream` 属于字节打印流，与之对应的是 `PrintWriter` （字符打印流）。`PrintStream` 是 `OutputStream` 的子类，`PrintWriter` 是 `Writer` 的子类。
+`PrintStream` 屬於字節打印流，與之對應的是 `PrintWriter` （字符打印流）。`PrintStream` 是 `OutputStream` 的子類，`PrintWriter` 是 `Writer` 的子類。
 
 ```java
 public class PrintStream extends FilterOutputStream
@@ -475,83 +475,83 @@ public class PrintWriter extends Writer {
 }
 ```
 
-## 随机访问流
+## 隨機訪問流
 
-这里要介绍的随机访问流指的是支持随意跳转到文件的任意位置进行读写的 `RandomAccessFile` 。
+這裏要介紹的隨機訪問流指的是支持隨意跳轉到文件的任意位置進行讀寫的 `RandomAccessFile` 。
 
-`RandomAccessFile` 的构造方法如下，我们可以指定 `mode`（读写模式）。
+`RandomAccessFile` 的構造方法如下，我們可以指定 `mode`（讀寫模式）。
 
 ```java
-// openAndDelete 参数默认为 false 表示打开文件并且这个文件不会被删除
+// openAndDelete 參數默認爲 false 表示打開文件並且這個文件不會被刪除
 public RandomAccessFile(File file, String mode)
     throws FileNotFoundException {
     this(file, mode, false);
 }
 // 私有方法
 private RandomAccessFile(File file, String mode, boolean openAndDelete)  throws FileNotFoundException{
-  // 省略大部分代码
+  // 省略大部分代碼
 }
 ```
 
-读写模式主要有下面四种：
+讀寫模式主要有下面四種：
 
-- `r` : 只读模式。
-- `rw`: 读写模式
-- `rws`: 相对于 `rw`，`rws` 同步更新对“文件的内容”或“元数据”的修改到外部存储设备。
-- `rwd` : 相对于 `rw`，`rwd` 同步更新对“文件的内容”的修改到外部存储设备。
+- `r` : 只讀模式。
+- `rw`: 讀寫模式
+- `rws`: 相對於 `rw`，`rws` 同步更新對“文件的內容”或“元數據”的修改到外部存儲設備。
+- `rwd` : 相對於 `rw`，`rwd` 同步更新對“文件的內容”的修改到外部存儲設備。
 
-文件内容指的是文件中实际保存的数据，元数据则是用来描述文件属性比如文件的大小信息、创建和修改时间。
+文件內容指的是文件中實際保存的數據，元數據則是用來描述文件屬性比如文件的大小信息、創建和修改時間。
 
-`RandomAccessFile` 中有一个文件指针用来表示下一个将要被写入或者读取的字节所处的位置。我们可以通过 `RandomAccessFile` 的 `seek(long pos)` 方法来设置文件指针的偏移量（距文件开头 `pos` 个字节处）。如果想要获取文件指针当前的位置的话，可以使用 `getFilePointer()` 方法。
+`RandomAccessFile` 中有一個文件指針用來表示下一個將要被寫入或者讀取的字節所處的位置。我們可以通過 `RandomAccessFile` 的 `seek(long pos)` 方法來設置文件指針的偏移量（距文件開頭 `pos` 個字節處）。如果想要獲取文件指針當前的位置的話，可以使用 `getFilePointer()` 方法。
 
-`RandomAccessFile` 代码示例：
+`RandomAccessFile` 代碼示例：
 
 ```java
 RandomAccessFile randomAccessFile = new RandomAccessFile(new File("input.txt"), "rw");
-System.out.println("读取之前的偏移量：" + randomAccessFile.getFilePointer() + ",当前读取到的字符" + (char) randomAccessFile.read() + "，读取之后的偏移量：" + randomAccessFile.getFilePointer());
-// 指针当前偏移量为 6
+System.out.println("讀取之前的偏移量：" + randomAccessFile.getFilePointer() + ",當前讀取到的字符" + (char) randomAccessFile.read() + "，讀取之後的偏移量：" + randomAccessFile.getFilePointer());
+// 指針當前偏移量爲 6
 randomAccessFile.seek(6);
-System.out.println("读取之前的偏移量：" + randomAccessFile.getFilePointer() + ",当前读取到的字符" + (char) randomAccessFile.read() + "，读取之后的偏移量：" + randomAccessFile.getFilePointer());
-// 从偏移量 7 的位置开始往后写入字节数据
+System.out.println("讀取之前的偏移量：" + randomAccessFile.getFilePointer() + ",當前讀取到的字符" + (char) randomAccessFile.read() + "，讀取之後的偏移量：" + randomAccessFile.getFilePointer());
+// 從偏移量 7 的位置開始往後寫入字節數據
 randomAccessFile.write(new byte[]{'H', 'I', 'J', 'K'});
-// 指针当前偏移量为 0，回到起始位置
+// 指針當前偏移量爲 0，回到起始位置
 randomAccessFile.seek(0);
-System.out.println("读取之前的偏移量：" + randomAccessFile.getFilePointer() + ",当前读取到的字符" + (char) randomAccessFile.read() + "，读取之后的偏移量：" + randomAccessFile.getFilePointer());
+System.out.println("讀取之前的偏移量：" + randomAccessFile.getFilePointer() + ",當前讀取到的字符" + (char) randomAccessFile.read() + "，讀取之後的偏移量：" + randomAccessFile.getFilePointer());
 ```
 
-`input.txt` 文件内容：
+`input.txt` 文件內容：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220421162050158.png)
 
-输出：
+輸出：
 
 ```plain
-读取之前的偏移量：0,当前读取到的字符A，读取之后的偏移量：1
-读取之前的偏移量：6,当前读取到的字符G，读取之后的偏移量：7
-读取之前的偏移量：0,当前读取到的字符A，读取之后的偏移量：1
+讀取之前的偏移量：0,當前讀取到的字符A，讀取之後的偏移量：1
+讀取之前的偏移量：6,當前讀取到的字符G，讀取之後的偏移量：7
+讀取之前的偏移量：0,當前讀取到的字符A，讀取之後的偏移量：1
 ```
 
-`input.txt` 文件内容变为 `ABCDEFGHIJK` 。
+`input.txt` 文件內容變爲 `ABCDEFGHIJK` 。
 
-`RandomAccessFile` 的 `write` 方法在写入对象的时候如果对应的位置已经有数据的话，会将其覆盖掉。
+`RandomAccessFile` 的 `write` 方法在寫入對象的時候如果對應的位置已經有數據的話，會將其覆蓋掉。
 
 ```java
 RandomAccessFile randomAccessFile = new RandomAccessFile(new File("input.txt"), "rw");
 randomAccessFile.write(new byte[]{'H', 'I', 'J', 'K'});
 ```
 
-假设运行上面这段程序之前 `input.txt` 文件内容变为 `ABCD` ，运行之后则变为 `HIJK` 。
+假設運行上面這段程序之前 `input.txt` 文件內容變爲 `ABCD` ，運行之後則變爲 `HIJK` 。
 
-`RandomAccessFile` 比较常见的一个应用就是实现大文件的 **断点续传** 。何谓断点续传？简单来说就是上传文件中途暂停或失败（比如遇到网络问题）之后，不需要重新上传，只需要上传那些未成功上传的文件分片即可。分片（先将文件切分成多个文件分片）上传是断点续传的基础。
+`RandomAccessFile` 比較常見的一個應用就是實現大文件的 **斷點續傳** 。何謂斷點續傳？簡單來說就是上傳文件中途暫停或失敗（比如遇到網絡問題）之後，不需要重新上傳，只需要上傳那些未成功上傳的文件分片即可。分片（先將文件切分成多個文件分片）上傳是斷點續傳的基礎。
 
-`RandomAccessFile` 可以帮助我们合并文件分片，示例代码如下：
+`RandomAccessFile` 可以幫助我們合併文件分片，示例代碼如下：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/io/20210609164749122.png)
 
-我在[《Java 面试指北》](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html)中详细介绍了大文件的上传问题。
+我在[《Java 面試指北》](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html)中詳細介紹了大文件的上傳問題。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220428104115362.png)
 
-`RandomAccessFile` 的实现依赖于 `FileDescriptor` (文件描述符) 和 `FileChannel` （内存映射文件）。
+`RandomAccessFile` 的實現依賴於 `FileDescriptor` (文件描述符) 和 `FileChannel` （內存映射文件）。
 
 <!-- @include: @article-footer.snippet.md -->

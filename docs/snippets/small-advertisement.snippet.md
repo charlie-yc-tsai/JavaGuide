@@ -1,6 +1,6 @@
-::: tip 这是一则或许对你有用的小广告
+::: tip 這是一則或許對你有用的小廣告
 
-- **面试专版**：准备 Java 面试的小伙伴可以考虑面试专版：**[《Java 面试指北 》](../zhuanlan/java-mian-shi-zhi-bei.md)** (质量非常高，专为面试打造，配合 JavaGuide 食用效果最佳)。
-- **知识星球**：技术专栏/一对一提问/简历修改/求职指南/面试打卡/不定时福利，欢迎加入 **[JavaGuide 官方知识星球](../about-the-author/zhishixingqiu-two-years.md)**。
+- **面試專版**：準備 Java 面試的小夥伴可以考慮面試專版：**[《Java 面試指北 》](../zhuanlan/java-mian-shi-zhi-bei.md)** (質量非常高，專爲面試打造，配合 JavaGuide 食用效果最佳)。
+- **知識星球**：技術專欄/一對一提問/簡歷修改/求職指南/面試打卡/不定時福利，歡迎加入 **[JavaGuide 官方知識星球](../about-the-author/zhishixingqiu-two-years.md)**。
 
 :::

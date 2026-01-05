@@ -1,217 +1,217 @@
 ---
-title: Redis持久化机制详解
-category: 数据库
+title: Redis持久化機制詳解
+category: 數據庫
 tag:
   - Redis
 head:
   - - meta
     - name: keywords
-      content: Redis持久化机制详解
+      content: Redis持久化機制詳解
   - - meta
     - name: description
-      content: Redis 不同于 Memcached 的很重要一点就是，Redis 支持持久化，而且支持 3 种持久化方式:快照（snapshotting，RDB）、只追加文件（append-only file, AOF）、RDB 和 AOF 的混合持久化(Redis 4.0 新增)。
+      content: Redis 不同於 Memcached 的很重要一點就是，Redis 支持持久化，而且支持 3 種持久化方式:快照（snapshotting，RDB）、只追加文件（append-only file, AOF）、RDB 和 AOF 的混合持久化(Redis 4.0 新增)。
 ---
 
-使用缓存的时候，我们经常需要对内存中的数据进行持久化也就是将内存中的数据写入到硬盘中。大部分原因是为了之后重用数据（比如重启机器、机器故障之后恢复数据），或者是为了做数据同步（比如 Redis 集群的主从节点通过 RDB 文件同步数据）。
+使用緩存的時候，我們經常需要對內存中的數據進行持久化也就是將內存中的數據寫入到硬盤中。大部分原因是爲了之後重用數據（比如重啓機器、機器故障之後恢復數據），或者是爲了做數據同步（比如 Redis 集羣的主從節點通過 RDB 文件同步數據）。
 
-Redis 不同于 Memcached 的很重要一点就是，Redis 支持持久化，而且支持 3 种持久化方式:
+Redis 不同於 Memcached 的很重要一點就是，Redis 支持持久化，而且支持 3 種持久化方式:
 
 - 快照（snapshotting，RDB）
 - 只追加文件（append-only file, AOF）
 - RDB 和 AOF 的混合持久化(Redis 4.0 新增)
 
-官方文档地址：<https://redis.io/topics/persistence> 。
+官方文檔地址：<https://redis.io/topics/persistence> 。
 
 ![](https://oss.javaguide.cn/github/javaguide/database/redis/redis4.0-persitence.png)
 
 ## RDB 持久化
 
-### 什么是 RDB 持久化？
+### 什麼是 RDB 持久化？
 
-Redis 可以通过创建快照来获得存储在内存里面的数据在 **某个时间点** 上的副本。Redis 创建快照之后，可以对快照进行备份，可以将快照复制到其他服务器从而创建具有相同数据的服务器副本（Redis 主从结构，主要用来提高 Redis 性能），还可以将快照留在原地以便重启服务器的时候使用。
+Redis 可以通過創建快照來獲得存儲在內存裏面的數據在 **某個時間點** 上的副本。Redis 創建快照之後，可以對快照進行備份，可以將快照複製到其他服務器從而創建具有相同數據的服務器副本（Redis 主從結構，主要用來提高 Redis 性能），還可以將快照留在原地以便重啓服務器的時候使用。
 
-快照持久化是 Redis 默认采用的持久化方式，在 `redis.conf` 配置文件中默认有此下配置：
+快照持久化是 Redis 默認採用的持久化方式，在 `redis.conf` 配置文件中默認有此下配置：
 
 ```clojure
-save 900 1           #在900秒(15分钟)之后，如果至少有1个key发生变化，Redis就会自动触发bgsave命令创建快照。
+save 900 1           #在900秒(15分鐘)之後，如果至少有1個key發生變化，Redis就會自動觸發bgsave命令創建快照。
 
-save 300 10          #在300秒(5分钟)之后，如果至少有10个key发生变化，Redis就会自动触发bgsave命令创建快照。
+save 300 10          #在300秒(5分鐘)之後，如果至少有10個key發生變化，Redis就會自動觸發bgsave命令創建快照。
 
-save 60 10000        #在60秒(1分钟)之后，如果至少有10000个key发生变化，Redis就会自动触发bgsave命令创建快照。
+save 60 10000        #在60秒(1分鐘)之後，如果至少有10000個key發生變化，Redis就會自動觸發bgsave命令創建快照。
 ```
 
-### RDB 创建快照时会阻塞主线程吗？
+### RDB 創建快照時會阻塞主線程嗎？
 
-Redis 提供了两个命令来生成 RDB 快照文件：
+Redis 提供了兩個命令來生成 RDB 快照文件：
 
-- `save` : 同步保存操作，会阻塞 Redis 主线程；
-- `bgsave` : fork 出一个子进程，子进程执行，不会阻塞 Redis 主线程，默认选项。
+- `save` : 同步保存操作，會阻塞 Redis 主線程；
+- `bgsave` : fork 出一個子進程，子進程執行，不會阻塞 Redis 主線程，默認選項。
 
-> 这里说 Redis 主线程而不是主进程的主要是因为 Redis 启动之后主要是通过单线程的方式完成主要的工作。如果你想将其描述为 Redis 主进程，也没毛病。
+> 這裏說 Redis 主線程而不是主進程的主要是因爲 Redis 啓動之後主要是通過單線程的方式完成主要的工作。如果你想將其描述爲 Redis 主進程，也沒毛病。
 
 ## AOF 持久化
 
-### 什么是 AOF 持久化？
+### 什麼是 AOF 持久化？
 
-与快照持久化相比，AOF 持久化的实时性更好。默认情况下 Redis 没有开启 AOF（append only file）方式的持久化（Redis 6.0 之后已经默认是开启了），可以通过 `appendonly` 参数开启：
+與快照持久化相比，AOF 持久化的實時性更好。默認情況下 Redis 沒有開啓 AOF（append only file）方式的持久化（Redis 6.0 之後已經默認是開啓了），可以通過 `appendonly` 參數開啓：
 
 ```bash
 appendonly yes
 ```
 
-开启 AOF 持久化后每执行一条会更改 Redis 中的数据的命令，Redis 就会将该命令写入到 AOF 缓冲区 `server.aof_buf` 中，然后再写入到 AOF 文件中（此时还在系统内核缓存区未同步到磁盘），最后再根据持久化方式（ `fsync`策略）的配置来决定何时将系统内核缓存区的数据同步到硬盘中的。
+開啓 AOF 持久化後每執行一條會更改 Redis 中的數據的命令，Redis 就會將該命令寫入到 AOF 緩衝區 `server.aof_buf` 中，然後再寫入到 AOF 文件中（此時還在系統內核緩存區未同步到磁盤），最後再根據持久化方式（ `fsync`策略）的配置來決定何時將系統內核緩存區的數據同步到硬盤中的。
 
-只有同步到磁盘中才算持久化保存了，否则依然存在数据丢失的风险，比如说：系统内核缓存区的数据还未同步，磁盘机器就宕机了，那这部分数据就算丢失了。
+只有同步到磁盤中才算持久化保存了，否則依然存在數據丟失的風險，比如說：系統內核緩存區的數據還未同步，磁盤機器就宕機了，那這部分數據就算丟失了。
 
-AOF 文件的保存位置和 RDB 文件的位置相同，都是通过 `dir` 参数设置的，默认的文件名是 `appendonly.aof`。
+AOF 文件的保存位置和 RDB 文件的位置相同，都是通過 `dir` 參數設置的，默認的文件名是 `appendonly.aof`。
 
-### AOF 工作基本流程是怎样的？
+### AOF 工作基本流程是怎樣的？
 
-AOF 持久化功能的实现可以简单分为 5 步：
+AOF 持久化功能的實現可以簡單分爲 5 步：
 
-1. **命令追加（append）**：所有的写命令会追加到 AOF 缓冲区中。
-2. **文件写入（write）**：将 AOF 缓冲区的数据写入到 AOF 文件中。这一步需要调用`write`函数（系统调用），`write`将数据写入到了系统内核缓冲区之后直接返回了（延迟写）。注意！！！此时并没有同步到磁盘。
-3. **文件同步（fsync）**：这一步才是持久化的核心！根据你在 `redis.conf` 文件里 `appendfsync` 配置的策略，Redis 会在不同的时机，调用 `fsync` 函数（系统调用）。`fsync` 针对单个文件操作，对其进行强制硬盘同步(文件在内核缓冲区里的数据写到硬盘)，`fsync` 将阻塞直到写入磁盘完成后返回，保证了数据持久化。
-4. **文件重写（rewrite）**：随着 AOF 文件越来越大，需要定期对 AOF 文件进行重写，达到压缩的目的。
-5. **重启加载（load）**：当 Redis 重启时，可以加载 AOF 文件进行数据恢复。
+1. **命令追加（append）**：所有的寫命令會追加到 AOF 緩衝區中。
+2. **文件寫入（write）**：將 AOF 緩衝區的數據寫入到 AOF 文件中。這一步需要調用`write`函數（系統調用），`write`將數據寫入到了系統內核緩衝區之後直接返回了（延遲寫）。注意！！！此時並沒有同步到磁盤。
+3. **文件同步（fsync）**：這一步纔是持久化的核心！根據你在 `redis.conf` 文件裏 `appendfsync` 配置的策略，Redis 會在不同的時機，調用 `fsync` 函數（系統調用）。`fsync` 針對單個文件操作，對其進行強制硬盤同步(文件在內核緩衝區裏的數據寫到硬盤)，`fsync` 將阻塞直到寫入磁盤完成後返回，保證了數據持久化。
+4. **文件重寫（rewrite）**：隨着 AOF 文件越來越大，需要定期對 AOF 文件進行重寫，達到壓縮的目的。
+5. **重啓加載（load）**：當 Redis 重啓時，可以加載 AOF 文件進行數據恢復。
 
-> Linux 系统直接提供了一些函数用于对文件和设备进行访问和控制，这些函数被称为 **系统调用（syscall）**。
+> Linux 系統直接提供了一些函數用於對文件和設備進行訪問和控制，這些函數被稱爲 **系統調用（syscall）**。
 
-这里对上面提到的一些 Linux 系统调用再做一遍解释：
+這裏對上面提到的一些 Linux 系統調用再做一遍解釋：
 
-- `write`：写入系统内核缓冲区之后直接返回（仅仅是写到缓冲区），不会立即同步到硬盘。虽然提高了效率，但也带来了数据丢失的风险。同步硬盘操作通常依赖于系统调度机制，Linux 内核通常为 30s 同步一次，具体值取决于写出的数据量和 I/O 缓冲区的状态。
-- `fsync`：`fsync`用于强制刷新系统内核缓冲区（同步到到磁盘），确保写磁盘操作结束才会返回。
+- `write`：寫入系統內核緩衝區之後直接返回（僅僅是寫到緩衝區），不會立即同步到硬盤。雖然提高了效率，但也帶來了數據丟失的風險。同步硬盤操作通常依賴於系統調度機制，Linux 內核通常爲 30s 同步一次，具體值取決於寫出的數據量和 I/O 緩衝區的狀態。
+- `fsync`：`fsync`用於強制刷新系統內核緩衝區（同步到到磁盤），確保寫磁盤操作結束纔會返回。
 
-AOF 工作流程图如下：
+AOF 工作流程圖如下：
 
 ![AOF 工作基本流程](https://oss.javaguide.cn/github/javaguide/database/redis/aof-work-process.png)
 
 ### AOF 持久化方式有哪些？
 
-在 Redis 的配置文件中存在三种不同的 AOF 持久化方式（ `fsync`策略），它们分别是：
+在 Redis 的配置文件中存在三種不同的 AOF 持久化方式（ `fsync`策略），它們分別是：
 
-1. `appendfsync always`：主线程调用 `write` 执行写操作后，会立刻调用 `fsync` 函数同步 AOF 文件（刷盘）。主线程会阻塞，直到 `fsync` 将数据完全刷到磁盘后才会返回。这种方式数据最安全，理论上不会有任何数据丢失。但因为每个写操作都会同步阻塞主线程，所以性能极差。
-2. `appendfsync everysec`：主线程调用 `write` 执行写操作后立即返回，由后台线程（ `aof_fsync` 线程）每秒钟调用 `fsync` 函数（系统调用）同步一次 AOF 文件（`write`+`fsync`，`fsync`间隔为 1 秒）。这种方式主线程的性能基本不受影响。在性能和数据安全之间做出了绝佳的平衡。不过，在 Redis 异常宕机时，最多可能丢失最近 1 秒内的数据。
-3. `appendfsync no`：主线程调用 `write` 执行写操作后立即返回，让操作系统决定何时进行同步，Linux 下一般为 30 秒一次（`write`但不`fsync`，`fsync` 的时机由操作系统决定）。 这种方式性能最好，因为避免了 `fsync` 的阻塞。但数据安全性最差，宕机时丢失的数据量不可控，取决于操作系统上一次同步的时间点。
+1. `appendfsync always`：主線程調用 `write` 執行寫操作後，會立刻調用 `fsync` 函數同步 AOF 文件（刷盤）。主線程會阻塞，直到 `fsync` 將數據完全刷到磁盤後纔會返回。這種方式數據最安全，理論上不會有任何數據丟失。但因爲每個寫操作都會同步阻塞主線程，所以性能極差。
+2. `appendfsync everysec`：主線程調用 `write` 執行寫操作後立即返回，由後臺線程（ `aof_fsync` 線程）每秒鐘調用 `fsync` 函數（系統調用）同步一次 AOF 文件（`write`+`fsync`，`fsync`間隔爲 1 秒）。這種方式主線程的性能基本不受影響。在性能和數據安全之間做出了絕佳的平衡。不過，在 Redis 異常宕機時，最多可能丟失最近 1 秒內的數據。
+3. `appendfsync no`：主線程調用 `write` 執行寫操作後立即返回，讓操作系統決定何時進行同步，Linux 下一般爲 30 秒一次（`write`但不`fsync`，`fsync` 的時機由操作系統決定）。 這種方式性能最好，因爲避免了 `fsync` 的阻塞。但數據安全性最差，宕機時丟失的數據量不可控，取決於操作系統上一次同步的時間點。
 
-可以看出：**这 3 种持久化方式的主要区别在于 `fsync` 同步 AOF 文件的时机（刷盘）**。
+可以看出：**這 3 種持久化方式的主要區別在於 `fsync` 同步 AOF 文件的時機（刷盤）**。
 
-为了兼顾数据和写入性能，可以考虑 `appendfsync everysec` 选项 ，让 Redis 每秒同步一次 AOF 文件，Redis 性能受到的影响较小。而且这样即使出现系统崩溃，用户最多只会丢失一秒之内产生的数据。当硬盘忙于执行写入操作的时候，Redis 还会优雅的放慢自己的速度以便适应硬盘的最大写入速度。
+爲了兼顧數據和寫入性能，可以考慮 `appendfsync everysec` 選項 ，讓 Redis 每秒同步一次 AOF 文件，Redis 性能受到的影響較小。而且這樣即使出現系統崩潰，用戶最多隻會丟失一秒之內產生的數據。當硬盤忙於執行寫入操作的時候，Redis 還會優雅的放慢自己的速度以便適應硬盤的最大寫入速度。
 
-从 Redis 7.0.0 开始，Redis 使用了 **Multi Part AOF** 机制。顾名思义，Multi Part AOF 就是将原来的单个 AOF 文件拆分成多个 AOF 文件。在 Multi Part AOF 中，AOF 文件被分为三种类型，分别为：
+從 Redis 7.0.0 開始，Redis 使用了 **Multi Part AOF** 機制。顧名思義，Multi Part AOF 就是將原來的單個 AOF 文件拆分成多個 AOF 文件。在 Multi Part AOF 中，AOF 文件被分爲三種類型，分別爲：
 
-- BASE：表示基础 AOF 文件，它一般由子进程通过重写产生，该文件最多只有一个。
-- INCR：表示增量 AOF 文件，它一般会在 AOFRW 开始执行时被创建，该文件可能存在多个。
-- HISTORY：表示历史 AOF 文件，它由 BASE 和 INCR AOF 变化而来，每次 AOFRW 成功完成时，本次 AOFRW 之前对应的 BASE 和 INCR AOF 都将变为 HISTORY，HISTORY 类型的 AOF 会被 Redis 自动删除。
+- BASE：表示基礎 AOF 文件，它一般由子進程通過重寫產生，該文件最多隻有一個。
+- INCR：表示增量 AOF 文件，它一般會在 AOFRW 開始執行時被創建，該文件可能存在多個。
+- HISTORY：表示歷史 AOF 文件，它由 BASE 和 INCR AOF 變化而來，每次 AOFRW 成功完成時，本次 AOFRW 之前對應的 BASE 和 INCR AOF 都將變爲 HISTORY，HISTORY 類型的 AOF 會被 Redis 自動刪除。
 
-Multi Part AOF 不是重点，了解即可，详细介绍可以看看阿里开发者的[Redis 7.0 Multi Part AOF 的设计和实现](https://zhuanlan.zhihu.com/p/467217082) 这篇文章。
+Multi Part AOF 不是重點，瞭解即可，詳細介紹可以看看阿里開發者的[Redis 7.0 Multi Part AOF 的設計和實現](https://zhuanlan.zhihu.com/p/467217082) 這篇文章。
 
-**相关 issue**：[Redis 的 AOF 方式 #783](https://github.com/Snailclimb/JavaGuide/issues/783)。
+**相關 issue**：[Redis 的 AOF 方式 #783](https://github.com/Snailclimb/JavaGuide/issues/783)。
 
-### AOF 为什么是在执行完命令之后记录日志？
+### AOF 爲什麼是在執行完命令之後記錄日誌？
 
-关系型数据库（如 MySQL）通常都是执行命令之前记录日志（方便故障恢复），而 Redis AOF 持久化机制是在执行完命令之后再记录日志。
+關係型數據庫（如 MySQL）通常都是執行命令之前記錄日誌（方便故障恢復），而 Redis AOF 持久化機制是在執行完命令之後再記錄日誌。
 
-![AOF 记录日志过程](https://oss.javaguide.cn/github/javaguide/database/redis/redis-aof-write-log-disc.png)
+![AOF 記錄日誌過程](https://oss.javaguide.cn/github/javaguide/database/redis/redis-aof-write-log-disc.png)
 
-**为什么是在执行完命令之后记录日志呢？**
+**爲什麼是在執行完命令之後記錄日誌呢？**
 
-- 避免额外的检查开销，AOF 记录日志不会对命令进行语法检查；
-- 在命令执行完之后再记录，不会阻塞当前的命令执行。
+- 避免額外的檢查開銷，AOF 記錄日誌不會對命令進行語法檢查；
+- 在命令執行完之後再記錄，不會阻塞當前的命令執行。
 
-这样也带来了风险（我在前面介绍 AOF 持久化的时候也提到过）：
+這樣也帶來了風險（我在前面介紹 AOF 持久化的時候也提到過）：
 
-- 如果刚执行完命令 Redis 就宕机会导致对应的修改丢失；
-- 可能会阻塞后续其他命令的执行（AOF 记录日志是在 Redis 主线程中进行的）。
+- 如果剛執行完命令 Redis 就宕機會導致對應的修改丟失；
+- 可能會阻塞後續其他命令的執行（AOF 記錄日誌是在 Redis 主線程中進行的）。
 
-### AOF 重写了解吗？
+### AOF 重寫了解嗎？
 
-当 AOF 变得太大时，Redis 能够在后台自动重写 AOF 产生一个新的 AOF 文件，这个新的 AOF 文件和原有的 AOF 文件所保存的数据库状态一样，但体积更小。
+當 AOF 變得太大時，Redis 能夠在後臺自動重寫 AOF 產生一個新的 AOF 文件，這個新的 AOF 文件和原有的 AOF 文件所保存的數據庫狀態一樣，但體積更小。
 
-![AOF 重写](https://oss.javaguide.cn/github/javaguide/database/redis/aof-rewrite.png)
+![AOF 重寫](https://oss.javaguide.cn/github/javaguide/database/redis/aof-rewrite.png)
 
-> AOF 重写（rewrite） 是一个有歧义的名字，该功能是通过读取数据库中的键值对来实现的，程序无须对现有 AOF 文件进行任何读入、分析或者写入操作。
+> AOF 重寫（rewrite） 是一個有歧義的名字，該功能是通過讀取數據庫中的鍵值對來實現的，程序無須對現有 AOF 文件進行任何讀入、分析或者寫入操作。
 
-由于 AOF 重写会进行大量的写入操作，为了避免对 Redis 正常处理命令请求造成影响，Redis 将 AOF 重写程序放到子进程里执行。
+由於 AOF 重寫會進行大量的寫入操作，爲了避免對 Redis 正常處理命令請求造成影響，Redis 將 AOF 重寫程序放到子進程裏執行。
 
-AOF 文件重写期间，Redis 还会维护一个 **AOF 重写缓冲区**，该缓冲区会在子进程创建新 AOF 文件期间，记录服务器执行的所有写命令。当子进程完成创建新 AOF 文件的工作之后，服务器会将重写缓冲区中的所有内容追加到新 AOF 文件的末尾，使得新的 AOF 文件保存的数据库状态与现有的数据库状态一致。最后，服务器用新的 AOF 文件替换旧的 AOF 文件，以此来完成 AOF 文件重写操作。
+AOF 文件重寫期間，Redis 還會維護一個 **AOF 重寫緩衝區**，該緩衝區會在子進程創建新 AOF 文件期間，記錄服務器執行的所有寫命令。當子進程完成創建新 AOF 文件的工作之後，服務器會將重寫緩衝區中的所有內容追加到新 AOF 文件的末尾，使得新的 AOF 文件保存的數據庫狀態與現有的數據庫狀態一致。最後，服務器用新的 AOF 文件替換舊的 AOF 文件，以此來完成 AOF 文件重寫操作。
 
-开启 AOF 重写功能，可以调用 `BGREWRITEAOF` 命令手动执行，也可以设置下面两个配置项，让程序自动决定触发时机：
+開啓 AOF 重寫功能，可以調用 `BGREWRITEAOF` 命令手動執行，也可以設置下面兩個配置項，讓程序自動決定觸發時機：
 
-- `auto-aof-rewrite-min-size`：如果 AOF 文件大小小于该值，则不会触发 AOF 重写。默认值为 64 MB;
-- `auto-aof-rewrite-percentage`：执行 AOF 重写时，当前 AOF 大小（aof_current_size）和上一次重写时 AOF 大小（aof_base_size）的比值。如果当前 AOF 文件大小增加了这个百分比值，将触发 AOF 重写。将此值设置为 0 将禁用自动 AOF 重写。默认值为 100。
+- `auto-aof-rewrite-min-size`：如果 AOF 文件大小小於該值，則不會觸發 AOF 重寫。默認值爲 64 MB;
+- `auto-aof-rewrite-percentage`：執行 AOF 重寫時，當前 AOF 大小（aof_current_size）和上一次重寫時 AOF 大小（aof_base_size）的比值。如果當前 AOF 文件大小增加了這個百分比值，將觸發 AOF 重寫。將此值設置爲 0 將禁用自動 AOF 重寫。默認值爲 100。
 
-Redis 7.0 版本之前，如果在重写期间有写入命令，AOF 可能会使用大量内存，重写期间到达的所有写入命令都会写入磁盘两次。
+Redis 7.0 版本之前，如果在重寫期間有寫入命令，AOF 可能會使用大量內存，重寫期間到達的所有寫入命令都會寫入磁盤兩次。
 
-Redis 7.0 版本之后，AOF 重写机制得到了优化改进。下面这段内容摘自阿里开发者的[从 Redis7.0 发布看 Redis 的过去与未来](https://mp.weixin.qq.com/s/RnoPPL7jiFSKkx3G4p57Pg) 这篇文章。
+Redis 7.0 版本之後，AOF 重寫機制得到了優化改進。下面這段內容摘自阿里開發者的[從 Redis7.0 發佈看 Redis 的過去與未來](https://mp.weixin.qq.com/s/RnoPPL7jiFSKkx3G4p57Pg) 這篇文章。
 
-> AOF 重写期间的增量数据如何处理一直是个问题，在过去写期间的增量数据需要在内存中保留，写结束后再把这部分增量数据写入新的 AOF 文件中以保证数据完整性。可以看出来 AOF 写会额外消耗内存和磁盘 IO，这也是 Redis AOF 写的痛点，虽然之前也进行过多次改进但是资源消耗的本质问题一直没有解决。
+> AOF 重寫期間的增量數據如何處理一直是個問題，在過去寫期間的增量數據需要在內存中保留，寫結束後再把這部分增量數據寫入新的 AOF 文件中以保證數據完整性。可以看出來 AOF 寫會額外消耗內存和磁盤 IO，這也是 Redis AOF 寫的痛點，雖然之前也進行過多次改進但是資源消耗的本質問題一直沒有解決。
 >
-> 阿里云的 Redis 企业版在最初也遇到了这个问题，在内部经过多次迭代开发，实现了 Multi-part AOF 机制来解决，同时也贡献给了社区并随此次 7.0 发布。具体方法是采用 base（全量数据）+inc（增量数据）独立文件存储的方式，彻底解决内存和 IO 资源的浪费，同时也支持对历史 AOF 文件的保存管理，结合 AOF 文件中的时间信息还可以实现 PITR 按时间点恢复（阿里云企业版 Tair 已支持），这进一步增强了 Redis 的数据可靠性，满足用户数据回档等需求。
+> 阿里雲的 Redis 企業版在最初也遇到了這個問題，在內部經過多次迭代開發，實現了 Multi-part AOF 機制來解決，同時也貢獻給了社區並隨此次 7.0 發佈。具體方法是採用 base（全量數據）+inc（增量數據）獨立文件存儲的方式，徹底解決內存和 IO 資源的浪費，同時也支持對歷史 AOF 文件的保存管理，結合 AOF 文件中的時間信息還可以實現 PITR 按時間點恢復（阿里雲企業版 Tair 已支持），這進一步增強了 Redis 的數據可靠性，滿足用戶數據回檔等需求。
 
-**相关 issue**：[Redis AOF 重写描述不准确 #1439](https://github.com/Snailclimb/JavaGuide/issues/1439)。
+**相關 issue**：[Redis AOF 重寫描述不準確 #1439](https://github.com/Snailclimb/JavaGuide/issues/1439)。
 
-### AOF 校验机制了解吗？
+### AOF 校驗機制瞭解嗎？
 
-纯 AOF 模式下，Redis 不会对整个 AOF 文件使用校验和（如 CRC64），而是通过逐条解析文件中的命令来验证文件的有效性。如果解析过程中发现语法错误（如命令不完整、格式错误），Redis 会终止加载并报错，从而避免错误数据载入内存。
+純 AOF 模式下，Redis 不會對整個 AOF 文件使用校驗和（如 CRC64），而是通過逐條解析文件中的命令來驗證文件的有效性。如果解析過程中發現語法錯誤（如命令不完整、格式錯誤），Redis 會終止加載並報錯，從而避免錯誤數據載入內存。
 
-在 **混合持久化模式**（Redis 4.0 引入）下，AOF 文件由两部分组成：
+在 **混合持久化模式**（Redis 4.0 引入）下，AOF 文件由兩部分組成：
 
-- **RDB 快照部分**：文件以固定的 `REDIS` 字符开头，存储某一时刻的内存数据快照，并在快照数据末尾附带一个 CRC64 校验和（位于 RDB 数据块尾部、AOF 增量部分之前）。
-- **AOF 增量部分**：紧随 RDB 快照部分之后，记录 RDB 快照生成后的增量写命令。这部分增量命令以 Redis 协议格式逐条记录，无整体或全局校验和。
+- **RDB 快照部分**：文件以固定的 `REDIS` 字符開頭，存儲某一時刻的內存數據快照，並在快照數據末尾附帶一個 CRC64 校驗和（位於 RDB 數據塊尾部、AOF 增量部分之前）。
+- **AOF 增量部分**：緊隨 RDB 快照部分之後，記錄 RDB 快照生成後的增量寫命令。這部分增量命令以 Redis 協議格式逐條記錄，無整體或全局校驗和。
 
-RDB 文件结构的核心部分如下：
+RDB 文件結構的核心部分如下：
 
-| **字段**          | **解释**                                       |
+| **字段**          | **解釋**                                       |
 | ----------------- | ---------------------------------------------- |
-| `"REDIS"`         | 固定以该字符串开始                             |
-| `RDB_VERSION`     | RDB 文件的版本号                               |
-| `DB_NUM`          | Redis 数据库编号，指明数据需要存放到哪个数据库 |
-| `KEY_VALUE_PAIRS` | Redis 中具体键值对的存储                       |
-| `EOF`             | RDB 文件结束标志                               |
-| `CHECK_SUM`       | 8 字节确保 RDB 完整性的校验和                  |
+| `"REDIS"`         | 固定以該字符串開始                             |
+| `RDB_VERSION`     | RDB 文件的版本號                               |
+| `DB_NUM`          | Redis 數據庫編號，指明數據需要存放到哪個數據庫 |
+| `KEY_VALUE_PAIRS` | Redis 中具體鍵值對的存儲                       |
+| `EOF`             | RDB 文件結束標誌                               |
+| `CHECK_SUM`       | 8 字節確保 RDB 完整性的校驗和                  |
 
-Redis 启动并加载 AOF 文件时，首先会校验文件开头 RDB 快照部分的数据完整性，即计算该部分数据的 CRC64 校验和，并与紧随 RDB 数据之后、AOF 增量部分之前存储的 CRC64 校验和值进行比较。如果 CRC64 校验和不匹配，Redis 将拒绝启动并报告错误。
+Redis 啓動並加載 AOF 文件時，首先會校驗文件開頭 RDB 快照部分的數據完整性，即計算該部分數據的 CRC64 校驗和，並與緊隨 RDB 數據之後、AOF 增量部分之前存儲的 CRC64 校驗和值進行比較。如果 CRC64 校驗和不匹配，Redis 將拒絕啓動並報告錯誤。
 
-RDB 部分校验通过后，Redis 随后逐条解析 AOF 部分的增量命令。如果解析过程中出现错误（如不完整的命令或格式错误），Redis 会停止继续加载后续命令，并报告错误，但此时 Redis 已经成功加载了 RDB 快照部分的数据。
+RDB 部分校驗通過後，Redis 隨後逐條解析 AOF 部分的增量命令。如果解析過程中出現錯誤（如不完整的命令或格式錯誤），Redis 會停止繼續加載後續命令，並報告錯誤，但此時 Redis 已經成功加載了 RDB 快照部分的數據。
 
-## Redis 4.0 对于持久化机制做了什么优化？
+## Redis 4.0 對於持久化機制做了什麼優化？
 
-由于 RDB 和 AOF 各有优势，于是，Redis 4.0 开始支持 RDB 和 AOF 的混合持久化（默认关闭，可以通过配置项 `aof-use-rdb-preamble` 开启）。
+由於 RDB 和 AOF 各有優勢，於是，Redis 4.0 開始支持 RDB 和 AOF 的混合持久化（默認關閉，可以通過配置項 `aof-use-rdb-preamble` 開啓）。
 
-如果把混合持久化打开，AOF 重写的时候就直接把 RDB 的内容写到 AOF 文件开头。这样做的好处是可以结合 RDB 和 AOF 的优点, 快速加载同时避免丢失过多的数据。当然缺点也是有的， AOF 里面的 RDB 部分是压缩格式不再是 AOF 格式，可读性较差。
+如果把混合持久化打開，AOF 重寫的時候就直接把 RDB 的內容寫到 AOF 文件開頭。這樣做的好處是可以結合 RDB 和 AOF 的優點, 快速加載同時避免丟失過多的數據。當然缺點也是有的， AOF 裏面的 RDB 部分是壓縮格式不再是 AOF 格式，可讀性較差。
 
-官方文档地址：<https://redis.io/topics/persistence>
+官方文檔地址：<https://redis.io/topics/persistence>
 
 ![](https://oss.javaguide.cn/github/javaguide/database/redis/redis4.0-persitence.png)
 
-## 如何选择 RDB 和 AOF？
+## 如何選擇 RDB 和 AOF？
 
-关于 RDB 和 AOF 的优缺点，官网上面也给了比较详细的说明[Redis persistence](https://redis.io/docs/manual/persistence/)，这里结合自己的理解简单总结一下。
+關於 RDB 和 AOF 的優缺點，官網上面也給了比較詳細的說明[Redis persistence](https://redis.io/docs/manual/persistence/)，這裏結合自己的理解簡單總結一下。
 
-**RDB 比 AOF 优秀的地方**：
+**RDB 比 AOF 優秀的地方**：
 
-- RDB 文件存储的内容是经过压缩的二进制数据， 保存着某个时间点的数据集，文件很小，适合做数据的备份，灾难恢复。AOF 文件存储的是每一次写命令，类似于 MySQL 的 binlog 日志，通常会比 RDB 文件大很多。当 AOF 变得太大时，Redis 能够在后台自动重写 AOF。新的 AOF 文件和原有的 AOF 文件所保存的数据库状态一样，但体积更小。不过， Redis 7.0 版本之前，如果在重写期间有写入命令，AOF 可能会使用大量内存，重写期间到达的所有写入命令都会写入磁盘两次。
-- 使用 RDB 文件恢复数据，直接解析还原数据即可，不需要一条一条地执行命令，速度非常快。而 AOF 则需要依次执行每个写命令，速度非常慢。也就是说，与 AOF 相比，恢复大数据集的时候，RDB 速度更快。
+- RDB 文件存儲的內容是經過壓縮的二進制數據， 保存着某個時間點的數據集，文件很小，適合做數據的備份，災難恢復。AOF 文件存儲的是每一次寫命令，類似於 MySQL 的 binlog 日誌，通常會比 RDB 文件大很多。當 AOF 變得太大時，Redis 能夠在後臺自動重寫 AOF。新的 AOF 文件和原有的 AOF 文件所保存的數據庫狀態一樣，但體積更小。不過， Redis 7.0 版本之前，如果在重寫期間有寫入命令，AOF 可能會使用大量內存，重寫期間到達的所有寫入命令都會寫入磁盤兩次。
+- 使用 RDB 文件恢復數據，直接解析還原數據即可，不需要一條一條地執行命令，速度非常快。而 AOF 則需要依次執行每個寫命令，速度非常慢。也就是說，與 AOF 相比，恢復大數據集的時候，RDB 速度更快。
 
-**AOF 比 RDB 优秀的地方**：
+**AOF 比 RDB 優秀的地方**：
 
-- RDB 的数据安全性不如 AOF，没有办法实时或者秒级持久化数据。生成 RDB 文件的过程是比较繁重的， 虽然 BGSAVE 子进程写入 RDB 文件的工作不会阻塞主线程，但会对机器的 CPU 资源和内存资源产生影响，严重的情况下甚至会直接把 Redis 服务干宕机。AOF 支持秒级数据丢失（取决 fsync 策略，如果是 everysec，最多丢失 1 秒的数据），仅仅是追加命令到 AOF 文件，操作轻量。
-- RDB 文件是以特定的二进制格式保存的，并且在 Redis 版本演进中有多个版本的 RDB，所以存在老版本的 Redis 服务不兼容新版本的 RDB 格式的问题。
-- AOF 以一种易于理解和解析的格式包含所有操作的日志。你可以轻松地导出 AOF 文件进行分析，你也可以直接操作 AOF 文件来解决一些问题。比如，如果执行`FLUSHALL`命令意外地刷新了所有内容后，只要 AOF 文件没有被重写，删除最新命令并重启即可恢复之前的状态。
+- RDB 的數據安全性不如 AOF，沒有辦法實時或者秒級持久化數據。生成 RDB 文件的過程是比較繁重的， 雖然 BGSAVE 子進程寫入 RDB 文件的工作不會阻塞主線程，但會對機器的 CPU 資源和內存資源產生影響，嚴重的情況下甚至會直接把 Redis 服務幹宕機。AOF 支持秒級數據丟失（取決 fsync 策略，如果是 everysec，最多丟失 1 秒的數據），僅僅是追加命令到 AOF 文件，操作輕量。
+- RDB 文件是以特定的二進制格式保存的，並且在 Redis 版本演進中有多個版本的 RDB，所以存在老版本的 Redis 服務不兼容新版本的 RDB 格式的問題。
+- AOF 以一種易於理解和解析的格式包含所有操作的日誌。你可以輕鬆地導出 AOF 文件進行分析，你也可以直接操作 AOF 文件來解決一些問題。比如，如果執行`FLUSHALL`命令意外地刷新了所有內容後，只要 AOF 文件沒有被重寫，刪除最新命令並重啓即可恢復之前的狀態。
 
-**综上**：
+**綜上**：
 
-- Redis 保存的数据丢失一些也没什么影响的话，可以选择使用 RDB。
-- 不建议单独使用 AOF，因为时不时地创建一个 RDB 快照可以进行数据库备份、更快的重启以及解决 AOF 引擎错误。
-- 如果保存的数据要求安全性比较高的话，建议同时开启 RDB 和 AOF 持久化或者开启 RDB 和 AOF 混合持久化。
+- Redis 保存的數據丟失一些也沒什麼影響的話，可以選擇使用 RDB。
+- 不建議單獨使用 AOF，因爲時不時地創建一個 RDB 快照可以進行數據庫備份、更快的重啓以及解決 AOF 引擎錯誤。
+- 如果保存的數據要求安全性比較高的話，建議同時開啓 RDB 和 AOF 持久化或者開啓 RDB 和 AOF 混合持久化。
 
-## 参考
+## 參考
 
-- 《Redis 设计与实现》
-- Redis persistence - Redis 官方文档：<https://redis.io/docs/management/persistence/>
+- 《Redis 設計與實現》
+- Redis persistence - Redis 官方文檔：<https://redis.io/docs/management/persistence/>
 - The difference between AOF and RDB persistence：<https://www.sobyte.net/post/2022-04/redis-rdb-and-aof/>
-- Redis AOF 持久化详解 - 程序员历小冰：<http://remcarpediem.net/article/376c55d8/>
-- Redis RDB 与 AOF 持久化 · Analyze：<https://wingsxdu.com/posts/database/redis/rdb-and-aof/>
+- Redis AOF 持久化詳解 - 程序員歷小冰：<http://remcarpediem.net/article/376c55d8/>
+- Redis RDB 與 AOF 持久化 · Analyze：<https://wingsxdu.com/posts/database/redis/rdb-and-aof/>
 
 <!-- @include: @article-footer.snippet.md -->

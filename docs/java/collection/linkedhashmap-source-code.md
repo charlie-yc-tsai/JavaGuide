@@ -1,34 +1,34 @@
 ---
-title: LinkedHashMap 源码分析
+title: LinkedHashMap 源碼分析
 category: Java
 tag:
   - Java集合
 head:
   - - meta
     - name: keywords
-      content: LinkedHashMap,插入顺序,访问顺序,双向链表,LRU,迭代有序,HashMap 扩展,遍历效率
+      content: LinkedHashMap,插入順序,訪問順序,雙向鏈表,LRU,迭代有序,HashMap 擴展,遍歷效率
   - - meta
     - name: description
-      content: 解析 LinkedHashMap 在 HashMap 基础上维护双向链表以实现插入/访问有序的机制，及其在 LRU 缓存等场景的应用。
+      content: 解析 LinkedHashMap 在 HashMap 基礎上維護雙向鏈表以實現插入/訪問有序的機制，及其在 LRU 緩存等場景的應用。
 ---
 
-## LinkedHashMap 简介
+## LinkedHashMap 簡介
 
-`LinkedHashMap` 是 Java 提供的一个集合类，它继承自 `HashMap`，并在 `HashMap` 基础上维护一条双向链表，使得具备如下特性:
+`LinkedHashMap` 是 Java 提供的一個集合類，它繼承自 `HashMap`，並在 `HashMap` 基礎上維護一條雙向鏈表，使得具備如下特性:
 
-1. 支持遍历时会按照插入顺序有序进行迭代。
-2. 支持按照元素访问顺序排序,适用于封装 LRU 缓存工具。
-3. 因为内部使用双向链表维护各个节点，所以遍历时的效率和元素个数成正比，相较于和容量成正比的 HashMap 来说，迭代效率会高很多。
+1. 支持遍歷時會按照插入順序有序進行迭代。
+2. 支持按照元素訪問順序排序,適用於封裝 LRU 緩存工具。
+3. 因爲內部使用雙向鏈表維護各個節點，所以遍歷時的效率和元素個數成正比，相較於和容量成正比的 HashMap 來說，迭代效率會高很多。
 
-`LinkedHashMap` 逻辑结构如下图所示，它是在 `HashMap` 基础上在各个节点之间维护一条双向链表，使得原本散列在不同 bucket 上的节点、链表、红黑树有序关联起来。
+`LinkedHashMap` 邏輯結構如下圖所示，它是在 `HashMap` 基礎上在各個節點之間維護一條雙向鏈表，使得原本散列在不同 bucket 上的節點、鏈表、紅黑樹有序關聯起來。
 
-![LinkedHashMap 逻辑结构](https://oss.javaguide.cn/github/javaguide/java/collection/linkhashmap-structure-overview.png)
+![LinkedHashMap 邏輯結構](https://oss.javaguide.cn/github/javaguide/java/collection/linkhashmap-structure-overview.png)
 
 ## LinkedHashMap 使用示例
 
-### 插入顺序遍历
+### 插入順序遍歷
 
-如下所示，我们按照顺序往 `LinkedHashMap` 添加元素然后进行遍历。
+如下所示，我們按照順序往 `LinkedHashMap` 添加元素然後進行遍歷。
 
 ```java
 HashMap < String, String > map = new LinkedHashMap < > ();
@@ -42,7 +42,7 @@ for (Map.Entry < String, String > entry: map.entrySet()) {
 }
 ```
 
-输出：
+輸出：
 
 ```java
 a:2
@@ -51,13 +51,13 @@ r:1
 e:23
 ```
 
-可以看出，`LinkedHashMap` 的迭代顺序是和插入顺序一致的,这一点是 `HashMap` 所不具备的。
+可以看出，`LinkedHashMap` 的迭代順序是和插入順序一致的,這一點是 `HashMap` 所不具備的。
 
-### 访问顺序遍历
+### 訪問順序遍歷
 
-`LinkedHashMap` 定义了排序模式 `accessOrder`(boolean 类型，默认为 false)，访问顺序则为 true，插入顺序则为 false。
+`LinkedHashMap` 定義了排序模式 `accessOrder`(boolean 類型，默認爲 false)，訪問順序則爲 true，插入順序則爲 false。
 
-为了实现访问顺序遍历，我们可以使用传入 `accessOrder` 属性的 `LinkedHashMap` 构造方法，并将 `accessOrder` 设置为 true，表示其具备访问有序性。
+爲了實現訪問順序遍歷，我們可以使用傳入 `accessOrder` 屬性的 `LinkedHashMap` 構造方法，並將 `accessOrder` 設置爲 true，表示其具備訪問有序性。
 
 ```java
 LinkedHashMap<Integer, String> map = new LinkedHashMap<>(16, 0.75f, true);
@@ -66,16 +66,16 @@ map.put(2, "two");
 map.put(3, "three");
 map.put(4, "four");
 map.put(5, "five");
-//访问元素2,该元素会被移动至链表末端
+//訪問元素2,該元素會被移動至鏈表末端
 map.get(2);
-//访问元素3,该元素会被移动至链表末端
+//訪問元素3,該元素會被移動至鏈表末端
 map.get(3);
 for (Map.Entry<Integer, String> entry : map.entrySet()) {
     System.out.println(entry.getKey() + " : " + entry.getValue());
 }
 ```
 
-输出：
+輸出：
 
 ```java
 1 : one
@@ -85,19 +85,19 @@ for (Map.Entry<Integer, String> entry : map.entrySet()) {
 3 : three
 ```
 
-可以看出，`LinkedHashMap` 的迭代顺序是和访问顺序一致的。
+可以看出，`LinkedHashMap` 的迭代順序是和訪問順序一致的。
 
-### LRU 缓存
+### LRU 緩存
 
-从上一个我们可以了解到通过 `LinkedHashMap` 我们可以封装一个简易版的 LRU（**L**east **R**ecently **U**sed，最近最少使用） 缓存，确保当存放的元素超过容器容量时，将最近最少访问的元素移除。
+從上一個我們可以瞭解到通過 `LinkedHashMap` 我們可以封裝一個簡易版的 LRU（**L**east **R**ecently **U**sed，最近最少使用） 緩存，確保當存放的元素超過容器容量時，將最近最少訪問的元素移除。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/collection/lru-cache.png)
 
-具体实现思路如下：
+具體實現思路如下：
 
-- 继承 `LinkedHashMap`;
-- 构造方法中指定 `accessOrder` 为 true ，这样在访问元素时就会把该元素移动到链表尾部，链表首元素就是最近最少被访问的元素；
-- 重写`removeEldestEntry` 方法，该方法会返回一个 boolean 值，告知 `LinkedHashMap` 是否需要移除链表首元素（缓存容量有限）。
+- 繼承 `LinkedHashMap`;
+- 構造方法中指定 `accessOrder` 爲 true ，這樣在訪問元素時就會把該元素移動到鏈表尾部，鏈表首元素就是最近最少被訪問的元素；
+- 重寫`removeEldestEntry` 方法，該方法會返回一個 boolean 值，告知 `LinkedHashMap` 是否需要移除鏈表首元素（緩存容量有限）。
 
 ```java
 public class LRUCache<K, V> extends LinkedHashMap<K, V> {
@@ -109,7 +109,7 @@ public class LRUCache<K, V> extends LinkedHashMap<K, V> {
     }
 
     /**
-     * 判断size超过容量时返回true，告知LinkedHashMap移除最老的缓存项(即链表的第一个元素)
+     * 判斷size超過容量時返回true，告知LinkedHashMap移除最老的緩存項(即鏈表的第一個元素)
      */
     @Override
     protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
@@ -118,7 +118,7 @@ public class LRUCache<K, V> extends LinkedHashMap<K, V> {
 }
 ```
 
-测试代码如下，笔者初始化缓存容量为 3，然后按照次序先后添加 4 个元素。
+測試代碼如下，筆者初始化緩存容量爲 3，然後按照次序先後添加 4 個元素。
 
 ```java
 LRUCache<Integer, String> cache = new LRUCache<>(3);
@@ -132,7 +132,7 @@ for (int i = 1; i <= 5; i++) {
 }
 ```
 
-输出：
+輸出：
 
 ```java
 null
@@ -142,39 +142,39 @@ four
 five
 ```
 
-从输出结果来看，由于缓存容量为 3 ，因此，添加第 4 个元素时，第 1 个元素会被删除。添加第 5 个元素时，第 2 个元素会被删除。
+從輸出結果來看，由於緩存容量爲 3 ，因此，添加第 4 個元素時，第 1 個元素會被刪除。添加第 5 個元素時，第 2 個元素會被刪除。
 
-## LinkedHashMap 源码解析
+## LinkedHashMap 源碼解析
 
-### Node 的设计
+### Node 的設計
 
-在正式讨论 `LinkedHashMap` 前，我们先来聊聊 `LinkedHashMap` 节点 `Entry` 的设计,我们都知道 `HashMap` 的 bucket 上的因为冲突转为链表的节点会在符合以下两个条件时会将链表转为红黑树:
+在正式討論 `LinkedHashMap` 前，我們先來聊聊 `LinkedHashMap` 節點 `Entry` 的設計,我們都知道 `HashMap` 的 bucket 上的因爲衝突轉爲鏈表的節點會在符合以下兩個條件時會將鏈表轉爲紅黑樹:
 
-1. ~~链表上的节点个数达到树化的阈值 7，即`TREEIFY_THRESHOLD - 1`。~~
-2. bucket 的容量达到最小的树化容量即`MIN_TREEIFY_CAPACITY`。
+1. ~~鏈表上的節點個數達到樹化的閾值 7，即`TREEIFY_THRESHOLD - 1`。~~
+2. bucket 的容量達到最小的樹化容量即`MIN_TREEIFY_CAPACITY`。
 
-> **🐛 修正（参见：[issue#2147](https://github.com/Snailclimb/JavaGuide/issues/2147)）**：
+> **🐛 修正（參見：[issue#2147](https://github.com/Snailclimb/JavaGuide/issues/2147)）**：
 >
-> 链表上的节点个数达到树化的阈值是 8 而非 7。因为源码的判断是从链表初始元素开始遍历，下标是从 0 开始的，所以判断条件设置为 8-1=7，其实是迭代到尾部元素时再判断整个链表长度大于等于 8 才进行树化操作。
+> 鏈表上的節點個數達到樹化的閾值是 8 而非 7。因爲源碼的判斷是從鏈表初始元素開始遍歷，下標是從 0 開始的，所以判斷條件設置爲 8-1=7，其實是迭代到尾部元素時再判斷整個鏈表長度大於等於 8 才進行樹化操作。
 >
 > ![](https://oss.javaguide.cn/github/javaguide/java/jvm/LinkedHashMap-putval-TREEIFY.png)
 
-而 `LinkedHashMap` 是在 `HashMap` 的基础上为 bucket 上的每一个节点建立一条双向链表，这就使得转为红黑树的树节点也需要具备双向链表节点的特性，即每一个树节点都需要拥有两个引用存储前驱节点和后继节点的地址,所以对于树节点类 `TreeNode` 的设计就是一个比较棘手的问题。
+而 `LinkedHashMap` 是在 `HashMap` 的基礎上爲 bucket 上的每一個節點建立一條雙向鏈表，這就使得轉爲紅黑樹的樹節點也需要具備雙向鏈表節點的特性，即每一個樹節點都需要擁有兩個引用存儲前驅節點和後繼節點的地址,所以對於樹節點類 `TreeNode` 的設計就是一個比較棘手的問題。
 
-对此我们不妨来看看两者之间节点类的类图，可以看到:
+對此我們不妨來看看兩者之間節點類的類圖，可以看到:
 
-1. `LinkedHashMap` 的节点内部类 `Entry` 基于 `HashMap` 的基础上，增加 `before` 和 `after` 指针使节点具备双向链表的特性。
-2. `HashMap` 的树节点 `TreeNode` 继承了具备双向链表特性的 `LinkedHashMap` 的 `Entry`。
+1. `LinkedHashMap` 的節點內部類 `Entry` 基於 `HashMap` 的基礎上，增加 `before` 和 `after` 指針使節點具備雙向鏈表的特性。
+2. `HashMap` 的樹節點 `TreeNode` 繼承了具備雙向鏈表特性的 `LinkedHashMap` 的 `Entry`。
 
-![LinkedHashMap 和 HashMap 之间的关系](https://oss.javaguide.cn/github/javaguide/java/collection/map-hashmap-linkedhashmap.png)
+![LinkedHashMap 和 HashMap 之間的關係](https://oss.javaguide.cn/github/javaguide/java/collection/map-hashmap-linkedhashmap.png)
 
-很多读者此时就会有这样一个疑问，为什么 `HashMap` 的树节点 `TreeNode` 要通过 `LinkedHashMap` 获取双向链表的特性呢?为什么不直接在 `Node` 上实现前驱和后继指针呢?
+很多讀者此時就會有這樣一個疑問，爲什麼 `HashMap` 的樹節點 `TreeNode` 要通過 `LinkedHashMap` 獲取雙向鏈表的特性呢?爲什麼不直接在 `Node` 上實現前驅和後繼指針呢?
 
-先来回答第一个问题，我们都知道 `LinkedHashMap` 是在 `HashMap` 基础上对节点增加双向指针实现双向链表的特性,所以 `LinkedHashMap` 内部链表转红黑树时，对应的节点会转为树节点 `TreeNode`,为了保证使用 `LinkedHashMap` 时树节点具备双向链表的特性，所以树节点 `TreeNode` 需要继承 `LinkedHashMap` 的 `Entry`。
+先來回答第一個問題，我們都知道 `LinkedHashMap` 是在 `HashMap` 基礎上對節點增加雙向指針實現雙向鏈表的特性,所以 `LinkedHashMap` 內部鏈表轉紅黑樹時，對應的節點會轉爲樹節點 `TreeNode`,爲了保證使用 `LinkedHashMap` 時樹節點具備雙向鏈表的特性，所以樹節點 `TreeNode` 需要繼承 `LinkedHashMap` 的 `Entry`。
 
-再来说说第二个问题，我们直接在 `HashMap` 的节点 `Node` 上直接实现前驱和后继指针,然后 `TreeNode` 直接继承 `Node` 获取双向链表的特性为什么不行呢？其实这样做也是可以的。只不过这种做法会使得使用 `HashMap` 时存储键值对的节点类 `Node` 多了两个没有必要的引用，占用没必要的内存空间。
+再來說說第二個問題，我們直接在 `HashMap` 的節點 `Node` 上直接實現前驅和後繼指針,然後 `TreeNode` 直接繼承 `Node` 獲取雙向鏈表的特性爲什麼不行呢？其實這樣做也是可以的。只不過這種做法會使得使用 `HashMap` 時存儲鍵值對的節點類 `Node` 多了兩個沒有必要的引用，佔用沒必要的內存空間。
 
-所以，为了保证 `HashMap` 底层的节点类 `Node` 没有多余的引用，又要保证 `LinkedHashMap` 的节点类 `Entry` 拥有存储链表的引用，设计者就让 `LinkedHashMap` 的节点 `Entry` 去继承 Node 并增加存储前驱后继节点的引用 `before`、`after`，让需要用到链表特性的节点去实现需要的逻辑。然后树节点 `TreeNode` 再通过继承 `Entry` 获取 `before`、`after` 两个指针。
+所以，爲了保證 `HashMap` 底層的節點類 `Node` 沒有多餘的引用，又要保證 `LinkedHashMap` 的節點類 `Entry` 擁有存儲鏈表的引用，設計者就讓 `LinkedHashMap` 的節點 `Entry` 去繼承 Node 並增加存儲前驅後繼節點的引用 `before`、`after`，讓需要用到鏈表特性的節點去實現需要的邏輯。然後樹節點 `TreeNode` 再通過繼承 `Entry` 獲取 `before`、`after` 兩個指針。
 
 ```java
 static class Entry<K,V> extends HashMap.Node<K,V> {
@@ -185,7 +185,7 @@ static class Entry<K,V> extends HashMap.Node<K,V> {
     }
 ```
 
-但是这样做，不也使得使用 `HashMap` 时的 `TreeNode` 多了两个没有必要的引用吗?这不也是一种空间的浪费吗？
+但是這樣做，不也使得使用 `HashMap` 時的 `TreeNode` 多了兩個沒有必要的引用嗎?這不也是一種空間的浪費嗎？
 
 ```java
 static final class TreeNode<K,V> extends LinkedHashMap.Entry<K,V> {
@@ -194,7 +194,7 @@ static final class TreeNode<K,V> extends LinkedHashMap.Entry<K,V> {
 }
 ```
 
-对于这个问题,引用作者的一段注释，作者们认为在良好的 `hashCode` 算法时，`HashMap` 转红黑树的概率不大。就算转为红黑树变为树节点，也可能会因为移除或者扩容将 `TreeNode` 变为 `Node`，所以 `TreeNode` 的使用概率不算很大，对于这一点资源空间的浪费是可以接受的。
+對於這個問題,引用作者的一段註釋，作者們認爲在良好的 `hashCode` 算法時，`HashMap` 轉紅黑樹的概率不大。就算轉爲紅黑樹變爲樹節點，也可能會因爲移除或者擴容將 `TreeNode` 變爲 `Node`，所以 `TreeNode` 的使用概率不算很大，對於這一點資源空間的浪費是可以接受的。
 
 ```bash
 Because TreeNodes are about twice the size of regular nodes, we
@@ -206,9 +206,9 @@ rarely used.  Ideally, under random hashCodes, the frequency of
 nodes in bins follows a Poisson distribution
 ```
 
-### 构造方法
+### 構造方法
 
-`LinkedHashMap` 构造方法有 4 个实现也比较简单，直接调用父类即 `HashMap` 的构造方法完成初始化。
+`LinkedHashMap` 構造方法有 4 個實現也比較簡單，直接調用父類即 `HashMap` 的構造方法完成初始化。
 
 ```java
 public LinkedHashMap() {
@@ -234,70 +234,70 @@ public LinkedHashMap(int initialCapacity,
 }
 ```
 
-我们上面也提到了，默认情况下 `accessOrder` 为 false，如果我们要让 `LinkedHashMap` 实现键值对按照访问顺序排序(即将最近未访问的元素排在链表首部、最近访问的元素移动到链表尾部)，需要调用第 4 个构造方法将 `accessOrder` 设置为 true。
+我們上面也提到了，默認情況下 `accessOrder` 爲 false，如果我們要讓 `LinkedHashMap` 實現鍵值對按照訪問順序排序(即將最近未訪問的元素排在鏈表首部、最近訪問的元素移動到鏈表尾部)，需要調用第 4 個構造方法將 `accessOrder` 設置爲 true。
 
 ### get 方法
 
-`get` 方法是 `LinkedHashMap` 增删改查操作中唯一一个重写的方法， `accessOrder` 为 true 的情况下， 它会在元素查询完成之后，将当前访问的元素移到链表的末尾。
+`get` 方法是 `LinkedHashMap` 增刪改查操作中唯一一個重寫的方法， `accessOrder` 爲 true 的情況下， 它會在元素查詢完成之後，將當前訪問的元素移到鏈表的末尾。
 
 ```java
 public V get(Object key) {
      Node < K, V > e;
-     //获取key的键值对,若为空直接返回
+     //獲取key的鍵值對,若爲空直接返回
      if ((e = getNode(hash(key), key)) == null)
          return null;
-     //若accessOrder为true，则调用afterNodeAccess将当前元素移到链表末尾
+     //若accessOrder爲true，則調用afterNodeAccess將當前元素移到鏈表末尾
      if (accessOrder)
          afterNodeAccess(e);
-     //返回键值对的值
+     //返回鍵值對的值
      return e.value;
  }
 ```
 
-从源码可以看出，`get` 的执行步骤非常简单:
+從源碼可以看出，`get` 的執行步驟非常簡單:
 
-1. 调用父类即 `HashMap` 的 `getNode` 获取键值对，若为空则直接返回。
-2. 判断 `accessOrder` 是否为 true，若为 true 则说明需要保证 `LinkedHashMap` 的链表访问有序性，执行步骤 3。
-3. 调用 `LinkedHashMap` 重写的 `afterNodeAccess` 将当前元素添加到链表末尾。
+1. 調用父類即 `HashMap` 的 `getNode` 獲取鍵值對，若爲空則直接返回。
+2. 判斷 `accessOrder` 是否爲 true，若爲 true 則說明需要保證 `LinkedHashMap` 的鏈表訪問有序性，執行步驟 3。
+3. 調用 `LinkedHashMap` 重寫的 `afterNodeAccess` 將當前元素添加到鏈表末尾。
 
-关键点在于 `afterNodeAccess` 方法的实现，这个方法负责将元素移动到链表末尾。
+關鍵點在於 `afterNodeAccess` 方法的實現，這個方法負責將元素移動到鏈表末尾。
 
 ```java
 void afterNodeAccess(Node < K, V > e) { // move node to last
     LinkedHashMap.Entry < K, V > last;
-    //如果accessOrder 且当前节点不为链表尾节点
+    //如果accessOrder 且當前節點不爲鏈表尾節點
     if (accessOrder && (last = tail) != e) {
 
-        //获取当前节点、以及前驱节点和后继节点
+        //獲取當前節點、以及前驅節點和後繼節點
         LinkedHashMap.Entry < K, V > p =
             (LinkedHashMap.Entry < K, V > ) e, b = p.before, a = p.after;
 
-        //将当前节点的后继节点指针指向空，使其和后继节点断开联系
+        //將當前節點的後繼節點指針指向空，使其和後繼節點斷開聯繫
         p.after = null;
 
-        //如果前驱节点为空，则说明当前节点是链表的首节点，故将后继节点设置为首节点
+        //如果前驅節點爲空，則說明當前節點是鏈表的首節點，故將後繼節點設置爲首節點
         if (b == null)
             head = a;
         else
-            //如果前驱节点不为空，则让前驱节点指向后继节点
+            //如果前驅節點不爲空，則讓前驅節點指向後繼節點
             b.after = a;
 
-        //如果后继节点不为空，则让后继节点指向前驱节点
+        //如果後繼節點不爲空，則讓後繼節點指向前驅節點
         if (a != null)
             a.before = b;
         else
-            //如果后继节点为空，则说明当前节点在链表最末尾，直接让last 指向前驱节点,这个 else其实 没有意义，因为最开头if已经确保了p不是尾结点了，自然after不会是null
+            //如果後繼節點爲空，則說明當前節點在鏈表最末尾，直接讓last 指向前驅節點,這個 else其實 沒有意義，因爲最開頭if已經確保了p不是尾結點了，自然after不會是null
             last = b;
 
-        //如果last为空，则说明当前链表只有一个节点p，则将head指向p
+        //如果last爲空，則說明當前鏈表只有一個節點p，則將head指向p
         if (last == null)
             head = p;
         else {
-            //反之让p的前驱指针指向尾节点，再让尾节点的前驱指针指向p
+            //反之讓p的前驅指針指向尾節點，再讓尾節點的前驅指針指向p
             p.before = last;
             last.after = p;
         }
-        //tail指向p，自此将节点p移动到链表末尾
+        //tail指向p，自此將節點p移動到鏈表末尾
         tail = p;
 
         ++modCount;
@@ -305,25 +305,25 @@ void afterNodeAccess(Node < K, V > e) { // move node to last
 }
 ```
 
-从源码可以看出， `afterNodeAccess` 方法完成了下面这些操作:
+從源碼可以看出， `afterNodeAccess` 方法完成了下面這些操作:
 
-1. 如果 `accessOrder` 为 true 且链表尾部不为当前节点 p，我们则需要将当前节点移到链表尾部。
-2. 获取当前节点 p、以及它的前驱节点 b 和后继节点 a。
-3. 将当前节点 p 的后继指针设置为 null，使其和后继节点 p 断开联系。
-4. 尝试将前驱节点指向后继节点，若前驱节点为空，则说明当前节点 p 就是链表首节点，故直接将后继节点 a 设置为首节点，随后我们再将 p 追加到 a 的末尾。
-5. 再尝试让后继节点 a 指向前驱节点 b。
-6. 上述操作让前驱节点和后继节点完成关联，并将当前节点 p 独立出来，这一步则是将当前节点 p 追加到链表末端，如果链表末端为空，则说明当前链表只有一个节点 p，所以直接让 head 指向 p 即可。
-7. 上述操作已经将 p 成功到达链表末端，最后我们将 tail 指针即指向链表末端的指针指向 p 即可。
+1. 如果 `accessOrder` 爲 true 且鏈表尾部不爲當前節點 p，我們則需要將當前節點移到鏈表尾部。
+2. 獲取當前節點 p、以及它的前驅節點 b 和後繼節點 a。
+3. 將當前節點 p 的後繼指針設置爲 null，使其和後繼節點 p 斷開聯繫。
+4. 嘗試將前驅節點指向後繼節點，若前驅節點爲空，則說明當前節點 p 就是鏈表首節點，故直接將後繼節點 a 設置爲首節點，隨後我們再將 p 追加到 a 的末尾。
+5. 再嘗試讓後繼節點 a 指向前驅節點 b。
+6. 上述操作讓前驅節點和後繼節點完成關聯，並將當前節點 p 獨立出來，這一步則是將當前節點 p 追加到鏈表末端，如果鏈表末端爲空，則說明當前鏈表只有一個節點 p，所以直接讓 head 指向 p 即可。
+7. 上述操作已經將 p 成功到達鏈表末端，最後我們將 tail 指針即指向鏈表末端的指針指向 p 即可。
 
-可以结合这张图理解，展示了 key 为 13 的元素被移动到了链表尾部。
+可以結合這張圖理解，展示了 key 爲 13 的元素被移動到了鏈表尾部。
 
-![LinkedHashMap 移动元素 13 到链表尾部](https://oss.javaguide.cn/github/javaguide/java/collection/linkedhashmap-get.png)
+![LinkedHashMap 移動元素 13 到鏈表尾部](https://oss.javaguide.cn/github/javaguide/java/collection/linkedhashmap-get.png)
 
-看不太懂也没关系，知道这个方法的作用就够了，后续有时间再慢慢消化。
+看不太懂也沒關係，知道這個方法的作用就夠了，後續有時間再慢慢消化。
 
-### remove 方法后置操作——afterNodeRemoval
+### remove 方法後置操作——afterNodeRemoval
 
-`LinkedHashMap` 并没有对 `remove` 方法进行重写，而是直接继承 `HashMap` 的 `remove` 方法，为了保证键值对移除后双向链表中的节点也会同步被移除，`LinkedHashMap` 重写了 `HashMap` 的空实现方法 `afterNodeRemoval`。
+`LinkedHashMap` 並沒有對 `remove` 方法進行重寫，而是直接繼承 `HashMap` 的 `remove` 方法，爲了保證鍵值對移除後雙向鏈表中的節點也會同步被移除，`LinkedHashMap` 重寫了 `HashMap` 的空實現方法 `afterNodeRemoval`。
 
 ```java
 final Node<K,V> removeNode(int hash, Object key, Object value,
@@ -339,65 +339,65 @@ final Node<K,V> removeNode(int hash, Object key, Object value,
                     p.next = node.next;
                 ++modCount;
                 --size;
-                //HashMap的removeNode完成元素移除后会调用afterNodeRemoval进行移除后置操作
+                //HashMap的removeNode完成元素移除後會調用afterNodeRemoval進行移除後置操作
                 afterNodeRemoval(node);
                 return node;
             }
         }
         return null;
     }
-//空实现
+//空實現
 void afterNodeRemoval(Node<K,V> p) { }
 ```
 
-我们可以看到从 `HashMap` 继承来的 `remove` 方法内部调用的 `removeNode` 方法将节点从 bucket 删除后，调用了 `afterNodeRemoval`。
+我們可以看到從 `HashMap` 繼承來的 `remove` 方法內部調用的 `removeNode` 方法將節點從 bucket 刪除後，調用了 `afterNodeRemoval`。
 
 ```java
 void afterNodeRemoval(Node<K,V> e) { // unlink
 
-    //获取当前节点p、以及e的前驱节点b和后继节点a
+    //獲取當前節點p、以及e的前驅節點b和後繼節點a
         LinkedHashMap.Entry<K,V> p =
             (LinkedHashMap.Entry<K,V>)e, b = p.before, a = p.after;
-    //将p的前驱和后继指针都设置为null，使其和前驱、后继节点断开联系
+    //將p的前驅和後繼指針都設置爲null，使其和前驅、後繼節點斷開聯繫
         p.before = p.after = null;
 
-    //如果前驱节点为空，则说明当前节点p是链表首节点，让head指针指向后继节点a即可
+    //如果前驅節點爲空，則說明當前節點p是鏈表首節點，讓head指針指向後繼節點a即可
         if (b == null)
             head = a;
         else
-        //如果前驱节点b不为空，则让b直接指向后继节点a
+        //如果前驅節點b不爲空，則讓b直接指向後繼節點a
             b.after = a;
 
-    //如果后继节点为空，则说明当前节点p在链表末端，所以直接让tail指针指向前驱节点a即可
+    //如果後繼節點爲空，則說明當前節點p在鏈表末端，所以直接讓tail指針指向前驅節點a即可
         if (a == null)
             tail = b;
         else
-        //反之后继节点的前驱指针直接指向前驱节点
+        //反之後繼節點的前驅指針直接指向前驅節點
             a.before = b;
     }
 ```
 
-从源码可以看出， `afterNodeRemoval` 方法的整体操作就是让当前节点 p 和前驱节点、后继节点断开联系，等待 gc 回收，整体步骤为:
+從源碼可以看出， `afterNodeRemoval` 方法的整體操作就是讓當前節點 p 和前驅節點、後繼節點斷開聯繫，等待 gc 回收，整體步驟爲:
 
-1. 获取当前节点 p、以及 p 的前驱节点 b 和后继节点 a。
-2. 让当前节点 p 和其前驱、后继节点断开联系。
-3. 尝试让前驱节点 b 指向后继节点 a，若 b 为空则说明当前节点 p 在链表首部，我们直接将 head 指向后继节点 a 即可。
-4. 尝试让后继节点 a 指向前驱节点 b，若 a 为空则说明当前节点 p 在链表末端，所以直接让 tail 指针指向前驱节点 b 即可。
+1. 獲取當前節點 p、以及 p 的前驅節點 b 和後繼節點 a。
+2. 讓當前節點 p 和其前驅、後繼節點斷開聯繫。
+3. 嘗試讓前驅節點 b 指向後繼節點 a，若 b 爲空則說明當前節點 p 在鏈表首部，我們直接將 head 指向後繼節點 a 即可。
+4. 嘗試讓後繼節點 a 指向前驅節點 b，若 a 爲空則說明當前節點 p 在鏈表末端，所以直接讓 tail 指針指向前驅節點 b 即可。
 
-可以结合这张图理解，展示了 key 为 13 的元素被删除，也就是从链表中移除了这个元素。
+可以結合這張圖理解，展示了 key 爲 13 的元素被刪除，也就是從鏈表中移除了這個元素。
 
-![LinkedHashMap 删除元素 13](https://oss.javaguide.cn/github/javaguide/java/collection/linkedhashmap-remove.png)
+![LinkedHashMap 刪除元素 13](https://oss.javaguide.cn/github/javaguide/java/collection/linkedhashmap-remove.png)
 
-看不太懂也没关系，知道这个方法的作用就够了，后续有时间再慢慢消化。
+看不太懂也沒關係，知道這個方法的作用就夠了，後續有時間再慢慢消化。
 
-### put 方法后置操作——afterNodeInsertion
+### put 方法後置操作——afterNodeInsertion
 
-同样的 `LinkedHashMap` 并没有实现插入方法，而是直接继承 `HashMap` 的所有插入方法交由用户使用，但为了维护双向链表访问的有序性，它做了这样两件事:
+同樣的 `LinkedHashMap` 並沒有實現插入方法，而是直接繼承 `HashMap` 的所有插入方法交由用戶使用，但爲了維護雙向鏈表訪問的有序性，它做了這樣兩件事:
 
-1. 重写 `afterNodeAccess`(上文提到过),如果当前被插入的 key 已存在与 `map` 中，因为 `LinkedHashMap` 的插入操作会将新节点追加至链表末尾，所以对于存在的 key 则调用 `afterNodeAccess` 将其放到链表末端。
-2. 重写了 `HashMap` 的 `afterNodeInsertion` 方法，当 `removeEldestEntry` 返回 true 时，会将链表首节点移除。
+1. 重寫 `afterNodeAccess`(上文提到過),如果當前被插入的 key 已存在與 `map` 中，因爲 `LinkedHashMap` 的插入操作會將新節點追加至鏈表末尾，所以對於存在的 key 則調用 `afterNodeAccess` 將其放到鏈表末端。
+2. 重寫了 `HashMap` 的 `afterNodeInsertion` 方法，當 `removeEldestEntry` 返回 true 時，會將鏈表首節點移除。
 
-这一点我们可以在 `HashMap` 的插入操作核心方法 `putVal` 中看到。
+這一點我們可以在 `HashMap` 的插入操作核心方法 `putVal` 中看到。
 
 ```java
 final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
@@ -407,7 +407,7 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
                 V oldValue = e.value;
                 if (!onlyIfAbsent || oldValue == null)
                     e.value = value;
-                 //如果当前的key在map中存在，则调用afterNodeAccess
+                 //如果當前的key在map中存在，則調用afterNodeAccess
                 afterNodeAccess(e);
                 return oldValue;
             }
@@ -415,55 +415,55 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
         ++modCount;
         if (++size > threshold)
             resize();
-         //调用插入后置方法，该方法被LinkedHashMap重写
+         //調用插入後置方法，該方法被LinkedHashMap重寫
         afterNodeInsertion(evict);
         return null;
     }
 ```
 
-上述步骤的源码上文已经解释过了，所以这里我们着重了解一下 `afterNodeInsertion` 的工作流程，假设我们的重写了 `removeEldestEntry`，当链表 `size` 超过 `capacity` 时，就返回 true。
+上述步驟的源碼上文已經解釋過了，所以這裏我們着重瞭解一下 `afterNodeInsertion` 的工作流程，假設我們的重寫了 `removeEldestEntry`，當鏈表 `size` 超過 `capacity` 時，就返回 true。
 
 ```java
 /**
- * 判断size超过容量时返回true，告知LinkedHashMap移除最老的缓存项(即链表的第一个元素)
+ * 判斷size超過容量時返回true，告知LinkedHashMap移除最老的緩存項(即鏈表的第一個元素)
  */
 protected boolean removeEldestEntry(Map.Entry < K, V > eldest) {
     return size() > capacity;
 }
 ```
 
-以下图为例，假设笔者最后新插入了一个不存在的节点 19,假设 `capacity` 为 4，所以 `removeEldestEntry` 返回 true，我们要将链表首节点移除。
+以下圖爲例，假設筆者最後新插入了一個不存在的節點 19,假設 `capacity` 爲 4，所以 `removeEldestEntry` 返回 true，我們要將鏈表首節點移除。
 
 ![LinkedHashMap 中插入新元素 19](https://oss.javaguide.cn/github/javaguide/java/collection/linkedhashmap-after-insert-1.png)
 
-移除的步骤很简单，查看链表首节点是否存在，若存在则断开首节点和后继节点的关系，并让首节点指针指向下一节点，所以 head 指针指向了 12，节点 10 成为没有任何引用指向的空对象，等待 GC。
+移除的步驟很簡單，查看鏈表首節點是否存在，若存在則斷開首節點和後繼節點的關係，並讓首節點指針指向下一節點，所以 head 指針指向了 12，節點 10 成爲沒有任何引用指向的空對象，等待 GC。
 
 ![LinkedHashMap 中插入新元素 19](https://oss.javaguide.cn/github/javaguide/java/collection/linkedhashmap-after-insert-2.png)
 
 ```java
 void afterNodeInsertion(boolean evict) { // possibly remove eldest
         LinkedHashMap.Entry<K,V> first;
-        //如果evict为true且队首元素不为空以及removeEldestEntry返回true，则说明我们需要最老的元素(即在链表首部的元素)移除。
+        //如果evict爲true且隊首元素不爲空以及removeEldestEntry返回true，則說明我們需要最老的元素(即在鏈表首部的元素)移除。
         if (evict && (first = head) != null && removeEldestEntry(first)) {
-          //获取链表首部的键值对的key
+          //獲取鏈表首部的鍵值對的key
             K key = first.key;
-            //调用removeNode将元素从HashMap的bucket中移除，并和LinkedHashMap的双向链表断开，等待gc回收
+            //調用removeNode將元素從HashMap的bucket中移除，並和LinkedHashMap的雙向鏈表斷開，等待gc回收
             removeNode(hash(key), key, null, false, true);
         }
     }
 ```
 
-从源码可以看出， `afterNodeInsertion` 方法完成了下面这些操作:
+從源碼可以看出， `afterNodeInsertion` 方法完成了下面這些操作:
 
-1. 判断 `eldest` 是否为 true，只有为 true 才能说明可能需要将最年长的键值对(即链表首部的元素)进行移除，具体是否具体要进行移除，还得确定链表是否为空`((first = head) != null)`，以及 `removeEldestEntry` 方法是否返回 true，只有这两个方法返回 true 才能确定当前链表不为空，且链表需要进行移除操作了。
-2. 获取链表第一个元素的 key。
-3. 调用 `HashMap` 的 `removeNode` 方法，该方法我们上文提到过，它会将节点从 `HashMap` 的 bucket 中移除，并且 `LinkedHashMap` 还重写了 `removeNode` 中的 `afterNodeRemoval` 方法，所以这一步将通过调用 `removeNode` 将元素从 `HashMap` 的 bucket 中移除，并和 `LinkedHashMap` 的双向链表断开，等待 gc 回收。
+1. 判斷 `eldest` 是否爲 true，只有爲 true 才能說明可能需要將最年長的鍵值對(即鏈表首部的元素)進行移除，具體是否具體要進行移除，還得確定鏈表是否爲空`((first = head) != null)`，以及 `removeEldestEntry` 方法是否返回 true，只有這兩個方法返回 true 才能確定當前鏈表不爲空，且鏈表需要進行移除操作了。
+2. 獲取鏈表第一個元素的 key。
+3. 調用 `HashMap` 的 `removeNode` 方法，該方法我們上文提到過，它會將節點從 `HashMap` 的 bucket 中移除，並且 `LinkedHashMap` 還重寫了 `removeNode` 中的 `afterNodeRemoval` 方法，所以這一步將通過調用 `removeNode` 將元素從 `HashMap` 的 bucket 中移除，並和 `LinkedHashMap` 的雙向鏈表斷開，等待 gc 回收。
 
-## LinkedHashMap 和 HashMap 遍历性能比较
+## LinkedHashMap 和 HashMap 遍歷性能比較
 
-`LinkedHashMap` 维护了一个双向链表来记录数据插入的顺序，因此在迭代遍历生成的迭代器的时候，是按照双向链表的路径进行遍历的。这一点相比于 `HashMap` 那种遍历整个 bucket 的方式来说，高效许多。
+`LinkedHashMap` 維護了一個雙向鏈表來記錄數據插入的順序，因此在迭代遍歷生成的迭代器的時候，是按照雙向鏈表的路徑進行遍歷的。這一點相比於 `HashMap` 那種遍歷整個 bucket 的方式來說，高效許多。
 
-这一点我们可以从两者的迭代器中得以印证，先来看看 `HashMap` 的迭代器，可以看到 `HashMap` 迭代键值对时会用到一个 `nextNode` 方法，该方法会返回 next 指向的下一个元素，并会从 next 开始遍历 bucket 找到下一个 bucket 中不为空的元素 Node。
+這一點我們可以從兩者的迭代器中得以印證，先來看看 `HashMap` 的迭代器，可以看到 `HashMap` 迭代鍵值對時會用到一個 `nextNode` 方法，該方法會返回 next 指向的下一個元素，並會從 next 開始遍歷 bucket 找到下一個 bucket 中不爲空的元素 Node。
 
 ```java
  final class EntryIterator extends HashIterator
@@ -474,16 +474,16 @@ void afterNodeInsertion(boolean evict) { // possibly remove eldest
      }
  }
 
- //获取下一个Node
+ //獲取下一個Node
  final Node < K, V > nextNode() {
      Node < K, V > [] t;
-     //获取下一个元素next
+     //獲取下一個元素next
      Node < K, V > e = next;
      if (modCount != expectedModCount)
          throw new ConcurrentModificationException();
      if (e == null)
          throw new NoSuchElementException();
-     //将next指向bucket中下一个不为空的Node
+     //將next指向bucket中下一個不爲空的Node
      if ((next = (current = e).next) == null && (t = table) != null) {
          do {} while (index < t.length && (next = t[index++]) == null);
      }
@@ -491,7 +491,7 @@ void afterNodeInsertion(boolean evict) { // possibly remove eldest
  }
 ```
 
-相比之下 `LinkedHashMap` 的迭代器则是直接使用通过 `after` 指针快速定位到当前节点的后继节点，简洁高效许多。
+相比之下 `LinkedHashMap` 的迭代器則是直接使用通過 `after` 指針快速定位到當前節點的後繼節點，簡潔高效許多。
 
 ```java
  final class LinkedEntryIterator extends LinkedHashIterator
@@ -501,23 +501,23 @@ void afterNodeInsertion(boolean evict) { // possibly remove eldest
          return nextNode();
      }
  }
- //获取下一个Node
+ //獲取下一個Node
  final LinkedHashMap.Entry < K, V > nextNode() {
-     //获取下一个节点next
+     //獲取下一個節點next
      LinkedHashMap.Entry < K, V > e = next;
      if (modCount != expectedModCount)
          throw new ConcurrentModificationException();
      if (e == null)
          throw new NoSuchElementException();
-     //current 指针指向当前节点
+     //current 指針指向當前節點
      current = e;
-     //next直接当前节点的after指针快速定位到下一个节点
+     //next直接當前節點的after指針快速定位到下一個節點
      next = e.after;
      return e;
  }
 ```
 
-为了验证笔者所说的观点，笔者对这两个容器进行了压测，测试插入 1000w 和迭代 1000w 条数据的耗时，代码如下:
+爲了驗證筆者所說的觀點，筆者對這兩個容器進行了壓測，測試插入 1000w 和迭代 1000w 條數據的耗時，代碼如下:
 
 ```java
 int count = 1000_0000;
@@ -557,7 +557,7 @@ System.out.println("linkedHashMap get time: " + (end - start));
 System.out.println(num);
 ```
 
-从输出结果来看，因为 `LinkedHashMap` 需要维护双向链表的缘故，插入元素相较于 `HashMap` 会更耗时，但是有了双向链表明确的前后节点关系，迭代效率相对于前者高效了许多。不过，总体来说却别不大，毕竟数据量这么庞大。
+從輸出結果來看，因爲 `LinkedHashMap` 需要維護雙向鏈表的緣故，插入元素相較於 `HashMap` 會更耗時，但是有了雙向鏈表明確的前後節點關係，迭代效率相對於前者高效了許多。不過，總體來說卻別不大，畢竟數據量這麼龐大。
 
 ```bash
 map time putVal: 5880
@@ -567,31 +567,31 @@ linkedHashMap get time: 67
 63208969074998
 ```
 
-## LinkedHashMap 常见面试题
+## LinkedHashMap 常見面試題
 
-### 什么是 LinkedHashMap？
+### 什麼是 LinkedHashMap？
 
-`LinkedHashMap` 是 Java 集合框架中 `HashMap` 的一个子类，它继承了 `HashMap` 的所有属性和方法，并且在 `HashMap` 的基础重写了 `afterNodeRemoval`、`afterNodeInsertion`、`afterNodeAccess` 方法。使之拥有顺序插入和访问有序的特性。
+`LinkedHashMap` 是 Java 集合框架中 `HashMap` 的一個子類，它繼承了 `HashMap` 的所有屬性和方法，並且在 `HashMap` 的基礎重寫了 `afterNodeRemoval`、`afterNodeInsertion`、`afterNodeAccess` 方法。使之擁有順序插入和訪問有序的特性。
 
-### LinkedHashMap 如何按照插入顺序迭代元素？
+### LinkedHashMap 如何按照插入順序迭代元素？
 
-`LinkedHashMap` 按照插入顺序迭代元素是它的默认行为。`LinkedHashMap` 内部维护了一个双向链表，用于记录元素的插入顺序。因此，当使用迭代器迭代元素时，元素的顺序与它们最初插入的顺序相同。
+`LinkedHashMap` 按照插入順序迭代元素是它的默認行爲。`LinkedHashMap` 內部維護了一個雙向鏈表，用於記錄元素的插入順序。因此，當使用迭代器迭代元素時，元素的順序與它們最初插入的順序相同。
 
-### LinkedHashMap 如何按照访问顺序迭代元素？
+### LinkedHashMap 如何按照訪問順序迭代元素？
 
-`LinkedHashMap` 可以通过构造函数中的 `accessOrder` 参数指定按照访问顺序迭代元素。当 `accessOrder` 为 true 时，每次访问一个元素时，该元素会被移动到链表的末尾，因此下次访问该元素时，它就会成为链表中的最后一个元素，从而实现按照访问顺序迭代元素。
+`LinkedHashMap` 可以通過構造函數中的 `accessOrder` 參數指定按照訪問順序迭代元素。當 `accessOrder` 爲 true 時，每次訪問一個元素時，該元素會被移動到鏈表的末尾，因此下次訪問該元素時，它就會成爲鏈表中的最後一個元素，從而實現按照訪問順序迭代元素。
 
-### LinkedHashMap 如何实现 LRU 缓存？
+### LinkedHashMap 如何實現 LRU 緩存？
 
-将 `accessOrder` 设置为 true 并重写 `removeEldestEntry` 方法当链表大小超过容量时返回 true，使得每次访问一个元素时，该元素会被移动到链表的末尾。一旦插入操作让 `removeEldestEntry` 返回 true 时，视为缓存已满，`LinkedHashMap` 就会将链表首元素移除，由此我们就能实现一个 LRU 缓存。
+將 `accessOrder` 設置爲 true 並重寫 `removeEldestEntry` 方法當鏈表大小超過容量時返回 true，使得每次訪問一個元素時，該元素會被移動到鏈表的末尾。一旦插入操作讓 `removeEldestEntry` 返回 true 時，視爲緩存已滿，`LinkedHashMap` 就會將鏈表首元素移除，由此我們就能實現一個 LRU 緩存。
 
-### LinkedHashMap 和 HashMap 有什么区别？
+### LinkedHashMap 和 HashMap 有什麼區別？
 
-`LinkedHashMap` 和 `HashMap` 都是 Java 集合框架中的 Map 接口的实现类。它们的最大区别在于迭代元素的顺序。`HashMap` 迭代元素的顺序是不确定的，而 `LinkedHashMap` 提供了按照插入顺序或访问顺序迭代元素的功能。此外，`LinkedHashMap` 内部维护了一个双向链表，用于记录元素的插入顺序或访问顺序，而 `HashMap` 则没有这个链表。因此，`LinkedHashMap` 的插入性能可能会比 `HashMap` 略低，但它提供了更多的功能并且迭代效率相较于 `HashMap` 更加高效。
+`LinkedHashMap` 和 `HashMap` 都是 Java 集合框架中的 Map 接口的實現類。它們的最大區別在於迭代元素的順序。`HashMap` 迭代元素的順序是不確定的，而 `LinkedHashMap` 提供了按照插入順序或訪問順序迭代元素的功能。此外，`LinkedHashMap` 內部維護了一個雙向鏈表，用於記錄元素的插入順序或訪問順序，而 `HashMap` 則沒有這個鏈表。因此，`LinkedHashMap` 的插入性能可能會比 `HashMap` 略低，但它提供了更多的功能並且迭代效率相較於 `HashMap` 更加高效。
 
-## 参考文献
+## 參考文獻
 
-- LinkedHashMap 源码详细分析（JDK1.8）:<https://www.imooc.com/article/22931>
-- HashMap 与 LinkedHashMap:<https://www.cnblogs.com/Spground/p/8536148.html>
-- 源于 LinkedHashMap 源码: <https://leetcode.cn/problems/lru-cache/solution/yuan-yu-linkedhashmapyuan-ma-by-jeromememory/>
+- LinkedHashMap 源碼詳細分析（JDK1.8）:<https://www.imooc.com/article/22931>
+- HashMap 與 LinkedHashMap:<https://www.cnblogs.com/Spground/p/8536148.html>
+- 源於 LinkedHashMap 源碼: <https://leetcode.cn/problems/lru-cache/solution/yuan-yu-linkedhashmapyuan-ma-by-jeromememory/>
 <!-- @include: @article-footer.snippet.md -->

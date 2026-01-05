@@ -1,141 +1,141 @@
 ---
-title: RPC基础知识总结
-category: 分布式
+title: RPC基礎知識總結
+category: 分佈式
 tag:
   - rpc
 ---
 
-这篇文章会简单介绍一下 RPC 相关的基础概念。
+這篇文章會簡單介紹一下 RPC 相關的基礎概念。
 
-## RPC 是什么?
+## RPC 是什麼?
 
-**RPC（Remote Procedure Call）** 即远程过程调用，通过名字我们就能看出 RPC 关注的是远程调用而非本地调用。
+**RPC（Remote Procedure Call）** 即遠程過程調用，通過名字我們就能看出 RPC 關注的是遠程調用而非本地調用。
 
-**为什么要 RPC ？** 因为，两个不同的服务器上的服务提供的方法不在一个内存空间，所以，需要通过网络编程才能传递方法调用所需要的参数。并且，方法调用的结果也需要通过网络编程来接收。但是，如果我们自己手动网络编程来实现这个调用过程的话工作量是非常大的，因为，我们需要考虑底层传输方式（TCP 还是 UDP）、序列化方式等等方面。
+**爲什麼要 RPC ？** 因爲，兩個不同的服務器上的服務提供的方法不在一個內存空間，所以，需要通過網絡編程才能傳遞方法調用所需要的參數。並且，方法調用的結果也需要通過網絡編程來接收。但是，如果我們自己手動網絡編程來實現這個調用過程的話工作量是非常大的，因爲，我們需要考慮底層傳輸方式（TCP 還是 UDP）、序列化方式等等方面。
 
-**RPC 能帮助我们做什么呢？** 简单来说，通过 RPC 可以帮助我们调用远程计算机上某个服务的方法，这个过程就像调用本地方法一样简单。并且！我们不需要了解底层网络编程的具体细节。
+**RPC 能幫助我們做什麼呢？** 簡單來說，通過 RPC 可以幫助我們調用遠程計算機上某個服務的方法，這個過程就像調用本地方法一樣簡單。並且！我們不需要了解底層網絡編程的具體細節。
 
-举个例子：两个不同的服务 A、B 部署在两台不同的机器上，服务 A 如果想要调用服务 B 中的某个方法的话就可以通过 RPC 来做。
+舉個例子：兩個不同的服務 A、B 部署在兩臺不同的機器上，服務 A 如果想要調用服務 B 中的某個方法的話就可以通過 RPC 來做。
 
-一言蔽之：**RPC 的出现就是为了让你调用远程方法像调用本地方法一样简单。**
+一言蔽之：**RPC 的出現就是爲了讓你調用遠程方法像調用本地方法一樣簡單。**
 
-## RPC 的原理是什么?
+## RPC 的原理是什麼?
 
-为了能够帮助小伙伴们理解 RPC 原理，我们可以将整个 RPC 的 核心功能看作是下面 👇 5 个部分实现的：
+爲了能夠幫助小夥伴們理解 RPC 原理，我們可以將整個 RPC 的 核心功能看作是下面 👇 5 個部分實現的：
 
-1. **客户端（服务消费端）**：调用远程方法的一端。
-1. **客户端 Stub（桩）**：这其实就是一代理类。代理类主要做的事情很简单，就是把你调用方法、类、方法参数等信息传递到服务端。
-1. **网络传输**：网络传输就是你要把你调用的方法的信息比如说参数啊这些东西传输到服务端，然后服务端执行完之后再把返回结果通过网络传输给你传输回来。网络传输的实现方式有很多种比如最基本的 Socket 或者性能以及封装更加优秀的 Netty（推荐）。
-1. **服务端 Stub（桩）**：这个桩就不是代理类了。我觉得理解为桩实际不太好，大家注意一下就好。这里的服务端 Stub 实际指的就是接收到客户端执行方法的请求后，去执行对应的方法然后返回结果给客户端的类。
-1. **服务端（服务提供端）**：提供远程方法的一端。
+1. **客戶端（服務消費端）**：調用遠程方法的一端。
+1. **客戶端 Stub（樁）**：這其實就是一代理類。代理類主要做的事情很簡單，就是把你調用方法、類、方法參數等信息傳遞到服務端。
+1. **網絡傳輸**：網絡傳輸就是你要把你調用的方法的信息比如說參數啊這些東西傳輸到服務端，然後服務端執行完之後再把返回結果通過網絡傳輸給你傳輸回來。網絡傳輸的實現方式有很多種比如最基本的 Socket 或者性能以及封裝更加優秀的 Netty（推薦）。
+1. **服務端 Stub（樁）**：這個樁就不是代理類了。我覺得理解爲樁實際不太好，大家注意一下就好。這裏的服務端 Stub 實際指的就是接收到客戶端執行方法的請求後，去執行對應的方法然後返回結果給客戶端的類。
+1. **服務端（服務提供端）**：提供遠程方法的一端。
 
-具体原理图如下，后面我会串起来将整个 RPC 的过程给大家说一下。
+具體原理圖如下，後面我會串起來將整個 RPC 的過程給大家說一下。
 
-![RPC原理图](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/37345851.jpg)
+![RPC原理圖](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/37345851.jpg)
 
-1. 服务消费端（client）以本地调用的方式调用远程服务；
-1. 客户端 Stub（client stub） 接收到调用后负责将方法、参数等组装成能够进行网络传输的消息体（序列化）：`RpcRequest`；
-1. 客户端 Stub（client stub） 找到远程服务的地址，并将消息发送到服务提供端；
-1. 服务端 Stub（桩）收到消息将消息反序列化为 Java 对象: `RpcRequest`；
-1. 服务端 Stub（桩）根据`RpcRequest`中的类、方法、方法参数等信息调用本地的方法；
-1. 服务端 Stub（桩）得到方法执行结果并将组装成能够进行网络传输的消息体：`RpcResponse`（序列化）发送至消费方；
-1. 客户端 Stub（client stub）接收到消息并将消息反序列化为 Java 对象:`RpcResponse` ，这样也就得到了最终结果。over!
+1. 服務消費端（client）以本地調用的方式調用遠程服務；
+1. 客戶端 Stub（client stub） 接收到調用後負責將方法、參數等組裝成能夠進行網絡傳輸的消息體（序列化）：`RpcRequest`；
+1. 客戶端 Stub（client stub） 找到遠程服務的地址，並將消息發送到服務提供端；
+1. 服務端 Stub（樁）收到消息將消息反序列化爲 Java 對象: `RpcRequest`；
+1. 服務端 Stub（樁）根據`RpcRequest`中的類、方法、方法參數等信息調用本地的方法；
+1. 服務端 Stub（樁）得到方法執行結果並將組裝成能夠進行網絡傳輸的消息體：`RpcResponse`（序列化）發送至消費方；
+1. 客戶端 Stub（client stub）接收到消息並將消息反序列化爲 Java 對象:`RpcResponse` ，這樣也就得到了最終結果。over!
 
-相信小伙伴们看完上面的讲解之后，已经了解了 RPC 的原理。
+相信小夥伴們看完上面的講解之後，已經瞭解了 RPC 的原理。
 
-虽然篇幅不多，但是基本把 RPC 框架的核心原理讲清楚了！另外，对于上面的技术细节，我会在后面的章节介绍到。
+雖然篇幅不多，但是基本把 RPC 框架的核心原理講清楚了！另外，對於上面的技術細節，我會在後面的章節介紹到。
 
-**最后，对于 RPC 的原理，希望小伙伴不单单要理解，还要能够自己画出来并且能够给别人讲出来。因为，在面试中这个问题在面试官问到 RPC 相关内容的时候基本都会碰到。**
+**最後，對於 RPC 的原理，希望小夥伴不單單要理解，還要能夠自己畫出來並且能夠給別人講出來。因爲，在面試中這個問題在面試官問到 RPC 相關內容的時候基本都會碰到。**
 
-## 有哪些常见的 RPC 框架？
+## 有哪些常見的 RPC 框架？
 
-我们这里说的 RPC 框架指的是可以让客户端直接调用服务端方法，就像调用本地方法一样简单的框架，比如我下面介绍的 Dubbo、Motan、gRPC 这些。 如果需要和 HTTP 协议打交道，解析和封装 HTTP 请求和响应。这类框架并不能算是“RPC 框架”，比如 Feign。
+我們這裏說的 RPC 框架指的是可以讓客戶端直接調用服務端方法，就像調用本地方法一樣簡單的框架，比如我下面介紹的 Dubbo、Motan、gRPC 這些。 如果需要和 HTTP 協議打交道，解析和封裝 HTTP 請求和響應。這類框架並不能算是“RPC 框架”，比如 Feign。
 
 ### Dubbo
 
 ![](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/image-20220716111053081.png)
 
-Apache Dubbo 是一款微服务框架，为大规模微服务实践提供高性能 RPC 通信、流量治理、可观测性等解决方案，
-涵盖 Java、Golang 等多种语言 SDK 实现。
+Apache Dubbo 是一款微服務框架，爲大規模微服務實踐提供高性能 RPC 通信、流量治理、可觀測性等解決方案，
+涵蓋 Java、Golang 等多種語言 SDK 實現。
 
-Dubbo 提供了从服务定义、服务发现、服务通信到流量管控等几乎所有的服务治理能力，支持 Triple 协议（基于 HTTP/2 之上定义的下一代 RPC 通信协议）、应用级服务发现、Dubbo Mesh （Dubbo3 赋予了很多云原生友好的新特性）等特性。
+Dubbo 提供了從服務定義、服務發現、服務通信到流量管控等幾乎所有的服務治理能力，支持 Triple 協議（基於 HTTP/2 之上定義的下一代 RPC 通信協議）、應用級服務發現、Dubbo Mesh （Dubbo3 賦予了很多雲原生友好的新特性）等特性。
 
 ![](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/image-20220716111545343.png)
 
-Dubbo 是由阿里开源，后来加入了 Apache 。正是由于 Dubbo 的出现，才使得越来越多的公司开始使用以及接受分布式架构。
+Dubbo 是由阿里開源，後來加入了 Apache 。正是由於 Dubbo 的出現，才使得越來越多的公司開始使用以及接受分佈式架構。
 
-Dubbo 算的是比较优秀的国产开源项目了，它的源码也是非常值得学习和阅读的！
+Dubbo 算的是比較優秀的國產開源項目了，它的源碼也是非常值得學習和閱讀的！
 
 - GitHub：[https://github.com/apache/incubator-dubbo](https://github.com/apache/incubator-dubbo "https://github.com/apache/incubator-dubbo")
-- 官网：<https://dubbo.apache.org/zh/>
+- 官網：<https://dubbo.apache.org/zh/>
 
 ### Motan
 
-Motan 是新浪微博开源的一款 RPC 框架，据说在新浪微博正支撑着千亿次调用。不过笔者倒是很少看到有公司使用，而且网上的资料也比较少。
+Motan 是新浪微博開源的一款 RPC 框架，據說在新浪微博正支撐着千億次調用。不過筆者倒是很少看到有公司使用，而且網上的資料也比較少。
 
-很多人喜欢拿 Motan 和 Dubbo 作比较，毕竟都是国内大公司开源的。笔者在查阅了很多资料，以及简单查看了其源码之后发现：**Motan 更像是一个精简版的 Dubbo，可能是借鉴了 Dubbo 的思想，Motan 的设计更加精简，功能更加纯粹。**
+很多人喜歡拿 Motan 和 Dubbo 作比較，畢竟都是國內大公司開源的。筆者在查閱了很多資料，以及簡單查看了其源碼之後發現：**Motan 更像是一個精簡版的 Dubbo，可能是借鑑了 Dubbo 的思想，Motan 的設計更加精簡，功能更加純粹。**
 
-不过，我不推荐你在实际项目中使用 Motan。如果你要是公司实际使用的话，还是推荐 Dubbo ，其社区活跃度以及生态都要好很多。
+不過，我不推薦你在實際項目中使用 Motan。如果你要是公司實際使用的話，還是推薦 Dubbo ，其社區活躍度以及生態都要好很多。
 
-- 从 Motan 看 RPC 框架设计：[http://kriszhang.com/motan-rpc-impl/](http://kriszhang.com/motan-rpc-impl/ "http://kriszhang.com/motan-rpc-impl/")
-- Motan 中文文档：[https://github.com/weibocom/motan/wiki/zh_overview](https://github.com/weibocom/motan/wiki/zh_overview "https://github.com/weibocom/motan/wiki/zh_overview")
+- 從 Motan 看 RPC 框架設計：[http://kriszhang.com/motan-rpc-impl/](http://kriszhang.com/motan-rpc-impl/ "http://kriszhang.com/motan-rpc-impl/")
+- Motan 中文文檔：[https://github.com/weibocom/motan/wiki/zh_overview](https://github.com/weibocom/motan/wiki/zh_overview "https://github.com/weibocom/motan/wiki/zh_overview")
 
 ### gRPC
 
 ![](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/2843b10d-0c2f-4b7e-9c3e-ea4466792a8b.png)
 
-gRPC 是 Google 开源的一个高性能、通用的开源 RPC 框架。其由主要面向移动应用开发并基于 HTTP/2 协议标准而设计（支持双向流、消息头压缩等功能，更加节省带宽），基于 ProtoBuf 序列化协议开发，并且支持众多开发语言。
+gRPC 是 Google 開源的一個高性能、通用的開源 RPC 框架。其由主要面向移動應用開發並基於 HTTP/2 協議標準而設計（支持雙向流、消息頭壓縮等功能，更加節省帶寬），基於 ProtoBuf 序列化協議開發，並且支持衆多開發語言。
 
-**何谓 ProtoBuf？** [ProtoBuf（ Protocol Buffer）](https://github.com/protocolbuffers/protobuf) 是一种更加灵活、高效的数据格式，可用于通讯协议、数据存储等领域，基本支持所有主流编程语言且与平台无关。不过，通过 ProtoBuf 定义接口和数据类型还挺繁琐的，这是一个小问题。
+**何謂 ProtoBuf？** [ProtoBuf（ Protocol Buffer）](https://github.com/protocolbuffers/protobuf) 是一種更加靈活、高效的數據格式，可用於通訊協議、數據存儲等領域，基本支持所有主流編程語言且與平臺無關。不過，通過 ProtoBuf 定義接口和數據類型還挺繁瑣的，這是一個小問題。
 
 ![](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/image-20220716104304033.png)
 
-不得不说，gRPC 的通信层的设计还是非常优秀的，[Dubbo-go 3.0](https://dubbogo.github.io/) 的通信层改进主要借鉴了 gRPC。
+不得不說，gRPC 的通信層的設計還是非常優秀的，[Dubbo-go 3.0](https://dubbogo.github.io/) 的通信層改進主要借鑑了 gRPC。
 
-不过，gRPC 的设计导致其几乎没有服务治理能力。如果你想要解决这个问题的话，就需要依赖其他组件比如腾讯的 PolarisMesh（北极星）了。
+不過，gRPC 的設計導致其幾乎沒有服務治理能力。如果你想要解決這個問題的話，就需要依賴其他組件比如騰訊的 PolarisMesh（北極星）了。
 
 - GitHub：[https://github.com/grpc/grpc](https://github.com/grpc/grpc "https://github.com/grpc/grpc")
-- 官网：[https://grpc.io/](https://grpc.io/ "https://grpc.io/")
+- 官網：[https://grpc.io/](https://grpc.io/ "https://grpc.io/")
 
 ### Thrift
 
-Apache Thrift 是 Facebook 开源的跨语言的 RPC 通信框架，目前已经捐献给 Apache 基金会管理，由于其跨语言特性和出色的性能，在很多互联网公司得到应用，有能力的公司甚至会基于 thrift 研发一套分布式服务框架，增加诸如服务注册、服务发现等功能。
+Apache Thrift 是 Facebook 開源的跨語言的 RPC 通信框架，目前已經捐獻給 Apache 基金會管理，由於其跨語言特性和出色的性能，在很多互聯網公司得到應用，有能力的公司甚至會基於 thrift 研發一套分佈式服務框架，增加諸如服務註冊、服務發現等功能。
 
-`Thrift`支持多种不同的**编程语言**，包括`C++`、`Java`、`Python`、`PHP`、`Ruby`等（相比于 gRPC 支持的语言更多 ）。
+`Thrift`支持多種不同的**編程語言**，包括`C++`、`Java`、`Python`、`PHP`、`Ruby`等（相比於 gRPC 支持的語言更多 ）。
 
-- 官网：[https://thrift.apache.org/](https://thrift.apache.org/ "https://thrift.apache.org/")
-- Thrift 简单介绍：[https://www.jianshu.com/p/8f25d057a5a9](https://www.jianshu.com/p/8f25d057a5a9 "https://www.jianshu.com/p/8f25d057a5a9")
+- 官網：[https://thrift.apache.org/](https://thrift.apache.org/ "https://thrift.apache.org/")
+- Thrift 簡單介紹：[https://www.jianshu.com/p/8f25d057a5a9](https://www.jianshu.com/p/8f25d057a5a9 "https://www.jianshu.com/p/8f25d057a5a9")
 
-### 总结
+### 總結
 
-gRPC 和 Thrift 虽然支持跨语言的 RPC 调用，但是它们只提供了最基本的 RPC 框架功能，缺乏一系列配套的服务化组件和服务治理功能的支撑。
+gRPC 和 Thrift 雖然支持跨語言的 RPC 調用，但是它們只提供了最基本的 RPC 框架功能，缺乏一系列配套的服務化組件和服務治理功能的支撐。
 
-Dubbo 不论是从功能完善程度、生态系统还是社区活跃度来说都是最优秀的。而且，Dubbo 在国内有很多成功的案例比如当当网、滴滴等等，是一款经得起生产考验的成熟稳定的 RPC 框架。最重要的是你还能找到非常多的 Dubbo 参考资料，学习成本相对也较低。
+Dubbo 不論是從功能完善程度、生態系統還是社區活躍度來說都是最優秀的。而且，Dubbo 在國內有很多成功的案例比如噹噹網、滴滴等等，是一款經得起生產考驗的成熟穩定的 RPC 框架。最重要的是你還能找到非常多的 Dubbo 參考資料，學習成本相對也較低。
 
-下图展示了 Dubbo 的生态系统。
+下圖展示了 Dubbo 的生態系統。
 
 ![](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/eee98ff2-8e06-4628-a42b-d30ffcd2831e.png)
 
-Dubbo 也是 Spring Cloud Alibaba 里面的一个组件。
+Dubbo 也是 Spring Cloud Alibaba 裏面的一個組件。
 
 ![](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/0d195dae-72bc-4956-8451-3eaf6dd11cbd.png)
 
-但是，Dubbo 和 Motan 主要是给 Java 语言使用。虽然，Dubbo 和 Motan 目前也能兼容部分语言，但是不太推荐。如果需要跨多种语言调用的话，可以考虑使用 gRPC。
+但是，Dubbo 和 Motan 主要是給 Java 語言使用。雖然，Dubbo 和 Motan 目前也能兼容部分語言，但是不太推薦。如果需要跨多種語言調用的話，可以考慮使用 gRPC。
 
-综上，如果是 Java 后端技术栈，并且你在纠结选择哪一种 RPC 框架的话，我推荐你考虑一下 Dubbo。
+綜上，如果是 Java 後端技術棧，並且你在糾結選擇哪一種 RPC 框架的話，我推薦你考慮一下 Dubbo。
 
-## 如何设计并实现一个 RPC 框架？
+## 如何設計並實現一個 RPC 框架？
 
-**《手写 RPC 框架》** 是我的[知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)的一个内部小册，我写了 12 篇文章来讲解如何从零开始基于 Netty+Kyro+Zookeeper 实现一个简易的 RPC 框架。
+**《手寫 RPC 框架》** 是我的[知識星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)的一個內部小冊，我寫了 12 篇文章來講解如何從零開始基於 Netty+Kyro+Zookeeper 實現一個簡易的 RPC 框架。
 
-麻雀虽小五脏俱全，项目代码注释详细，结构清晰，并且集成了 Check Style 规范代码结构，非常适合阅读和学习。
+麻雀雖小五臟俱全，項目代碼註釋詳細，結構清晰，並且集成了 Check Style 規範代碼結構，非常適合閱讀和學習。
 
-**内容概览**：
+**內容概覽**：
 
 ![](https://oss.javaguide.cn/github/javaguide/image-20220308100605485.png)
 
-## 既然有了 HTTP 协议，为什么还要有 RPC ？
+## 既然有了 HTTP 協議，爲什麼還要有 RPC ？
 
-关于这个问题的详细答案，请看这篇文章：[有了 HTTP 协议，为什么还要有 RPC ？](http&rpc.md) 。
+關於這個問題的詳細答案，請看這篇文章：[有了 HTTP 協議，爲什麼還要有 RPC ？](http&rpc.md) 。
 
 <!-- @include: @article-footer.snippet.md -->

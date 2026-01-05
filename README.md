@@ -1,5 +1,5 @@
-- 推荐在线阅读（体验更好，速度更快）：[javaguide.cn](https://javaguide.cn/)
-- 面试突击版本（只保留重点，附带精美 PDF 下载）：[interview.javaguide.cn](https://interview.javaguide.cn/)
+- 推薦在線閱讀（體驗更好，速度更快）：[javaguide.cn](https://javaguide.cn/)
+- 面試突擊版本（只保留重點，附帶精美 PDF 下載）：[interview.javaguide.cn](https://interview.javaguide.cn/)
 
 <div align="center">
 
@@ -11,442 +11,442 @@
 
 </div>
 
-> - **面试专版**：准备 Java 面试的小伙伴可以考虑面试专版：**[《Java 面试指北 》](./docs/zhuanlan/java-mian-shi-zhi-bei.md)** (质量很高，专为面试打造，配合 JavaGuide 食用)。
-> - **知识星球**：专属面试小册/一对一交流/简历修改/专属求职指南，欢迎加入 **[JavaGuide 知识星球](./docs/about-the-author/zhishixingqiu-two-years.md)**（点击链接即可查看星球的详细介绍，一定确定自己真的需要再加入）。
-> - **使用建议** ：有水平的面试官都是顺着项目经历挖掘技术问题。一定不要死记硬背技术八股文！详细的学习建议请参考：[JavaGuide 使用建议](./docs/javaguide/use-suggestion.md)。
-> - **求个Star**：如果觉得 JavaGuide 的内容对你有帮助的话，还请点个免费的 Star，这是对我最大的鼓励，感谢各位一起同行，共勉！Github 地址：[https://github.com/Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) 。
-> - **转载须知**：以下所有文章如非文首说明为转载皆为 JavaGuide 原创，转载请在文首注明出处。如发现恶意抄袭/搬运，会动用法律武器维护自己的权益。让我们一起维护一个良好的技术创作环境！
+> - **面試專版**：準備 Java 面試的小夥伴可以考慮面試專版：**[《Java 面試指北 》](./docs/zhuanlan/java-mian-shi-zhi-bei.md)** (質量很高，專爲面試打造，配合 JavaGuide 食用)。
+> - **知識星球**：專屬面試小冊/一對一交流/簡歷修改/專屬求職指南，歡迎加入 **[JavaGuide 知識星球](./docs/about-the-author/zhishixingqiu-two-years.md)**（點擊鏈接即可查看星球的詳細介紹，一定確定自己真的需要再加入）。
+> - **使用建議** ：有水平的面試官都是順着項目經歷挖掘技術問題。一定不要死記硬背技術八股文！詳細的學習建議請參考：[JavaGuide 使用建議](./docs/javaguide/use-suggestion.md)。
+> - **求個Star**：如果覺得 JavaGuide 的內容對你有幫助的話，還請點個免費的 Star，這是對我最大的鼓勵，感謝各位一起同行，共勉！Github 地址：[https://github.com/Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) 。
+> - **轉載須知**：以下所有文章如非文首說明爲轉載皆爲 JavaGuide 原創，轉載請在文首註明出處。如發現惡意抄襲/搬運，會動用法律武器維護自己的權益。讓我們一起維護一個良好的技術創作環境！
 
 <!-- #region home -->
 
-## 面试突击版本
+## 面試突擊版本
 
-很多同学有“临时突击面试”的需求，所以我专门做了一个 [JavaGuide 面试突击版](https://interview.javaguide.cn/home.html)：在 [JavaGuide](https://javaguide.cn/home.html) 原有内容基础上做了大幅精简，只保留高频必考重点，并一直持续更新。
+很多同學有“臨時突擊面試”的需求，所以我專門做了一個 [JavaGuide 面試突擊版](https://interview.javaguide.cn/home.html)：在 [JavaGuide](https://javaguide.cn/home.html) 原有內容基礎上做了大幅精簡，只保留高頻必考重點，並一直持續更新。
 
-在这些“精简后的重点”里，我又额外用 ⭐️ 标出了**重点中的重点**，方便你优先浏览、快速记忆。
+在這些“精簡後的重點”裏，我又額外用 ⭐️ 標出了**重點中的重點**，方便你優先瀏覽、快速記憶。
 
-同时提供亮色（白天）和暗色（夜间）PDF，**需要打印的同学记得选亮色版本**，纸质阅读体验会更好。
+同時提供亮色（白天）和暗色（夜間）PDF，**需要打印的同學記得選亮色版本**，紙質閱讀體驗會更好。
 
-如果你**时间比较充裕**，更推荐直接在 [JavaGuide 官网](https://javaguide.cn/) 上**系统学习**：内容比突击版更全面、更深入，更适合打基础和长期提升。
+如果你**時間比較充裕**，更推薦直接在 [JavaGuide 官網](https://javaguide.cn/) 上**系統學習**：內容比突擊版更全面、更深入，更適合打基礎和長期提升。
 
-**突击版本网站入口**：[interview.javaguide.cn](https://interview.javaguide.cn/)
+**突擊版本網站入口**：[interview.javaguide.cn](https://interview.javaguide.cn/)
 
-对应的 PDF 版本，可以直接在公众号后台回复“**PDF**”获取：
+對應的 PDF 版本，可以直接在公衆號後臺回覆“**PDF**”獲取：
 
-<img src="https://oss.javaguide.cn/github/javaguide/gongzhonghao-javaguide.png" alt="JavaGuide 公众号"  style="zoom: 43%; display: block; margin: 0 auto;" />
+<img src="https://oss.javaguide.cn/github/javaguide/gongzhonghao-javaguide.png" alt="JavaGuide 公衆號"  style="zoom: 43%; display: block; margin: 0 auto;" />
 
 ## Java
 
-### 基础
+### 基礎
 
-**知识点/面试题总结** : (必看:+1: )：
+**知識點/面試題總結** : (必看:+1: )：
 
-- [Java 基础常见知识点&面试题总结(上)](./docs/java/basis/java-basic-questions-01.md)
-- [Java 基础常见知识点&面试题总结(中)](./docs/java/basis/java-basic-questions-02.md)
-- [Java 基础常见知识点&面试题总结(下)](./docs/java/basis/java-basic-questions-03.md)
+- [Java 基礎常見知識點&面試題總結(上)](./docs/java/basis/java-basic-questions-01.md)
+- [Java 基礎常見知識點&面試題總結(中)](./docs/java/basis/java-basic-questions-02.md)
+- [Java 基礎常見知識點&面試題總結(下)](./docs/java/basis/java-basic-questions-03.md)
 
-**重要知识点详解**：
+**重要知識點詳解**：
 
-- [为什么 Java 中只有值传递？](./docs/java/basis/why-there-only-value-passing-in-java.md)
-- [Java 序列化详解](./docs/java/basis/serialization.md)
-- [泛型&通配符详解](./docs/java/basis/generics-and-wildcards.md)
-- [Java 反射机制详解](./docs/java/basis/reflection.md)
-- [Java 代理模式详解](./docs/java/basis/proxy.md)
-- [BigDecimal 详解](./docs/java/basis/bigdecimal.md)
-- [Java 魔法类 Unsafe 详解](./docs/java/basis/unsafe.md)
-- [Java SPI 机制详解](./docs/java/basis/spi.md)
-- [Java 语法糖详解](./docs/java/basis/syntactic-sugar.md)
+- [爲什麼 Java 中只有值傳遞？](./docs/java/basis/why-there-only-value-passing-in-java.md)
+- [Java 序列化詳解](./docs/java/basis/serialization.md)
+- [泛型&通配符詳解](./docs/java/basis/generics-and-wildcards.md)
+- [Java 反射機制詳解](./docs/java/basis/reflection.md)
+- [Java 代理模式詳解](./docs/java/basis/proxy.md)
+- [BigDecimal 詳解](./docs/java/basis/bigdecimal.md)
+- [Java 魔法類 Unsafe 詳解](./docs/java/basis/unsafe.md)
+- [Java SPI 機制詳解](./docs/java/basis/spi.md)
+- [Java 語法糖詳解](./docs/java/basis/syntactic-sugar.md)
 
 ### 集合
 
-**知识点/面试题总结**：
+**知識點/面試題總結**：
 
-- [Java 集合常见知识点&面试题总结(上)](./docs/java/collection/java-collection-questions-01.md) (必看 :+1:)
-- [Java 集合常见知识点&面试题总结(下)](./docs/java/collection/java-collection-questions-02.md) (必看 :+1:)
-- [Java 容器使用注意事项总结](./docs/java/collection/java-collection-precautions-for-use.md)
+- [Java 集合常見知識點&面試題總結(上)](./docs/java/collection/java-collection-questions-01.md) (必看 :+1:)
+- [Java 集合常見知識點&面試題總結(下)](./docs/java/collection/java-collection-questions-02.md) (必看 :+1:)
+- [Java 容器使用注意事項總結](./docs/java/collection/java-collection-precautions-for-use.md)
 
-**源码分析**：
+**源碼分析**：
 
-- [ArrayList 核心源码+扩容机制分析](./docs/java/collection/arraylist-source-code.md)
-- [LinkedList 核心源码分析](./docs/java/collection/linkedlist-source-code.md)
-- [HashMap 核心源码+底层数据结构分析](./docs/java/collection/hashmap-source-code.md)
-- [ConcurrentHashMap 核心源码+底层数据结构分析](./docs/java/collection/concurrent-hash-map-source-code.md)
-- [LinkedHashMap 核心源码分析](./docs/java/collection/linkedhashmap-source-code.md)
-- [CopyOnWriteArrayList 核心源码分析](./docs/java/collection/copyonwritearraylist-source-code.md)
-- [ArrayBlockingQueue 核心源码分析](./docs/java/collection/arrayblockingqueue-source-code.md)
-- [PriorityQueue 核心源码分析](./docs/java/collection/priorityqueue-source-code.md)
-- [DelayQueue 核心源码分析](./docs/java/collection/delayqueue-source-code.md)
+- [ArrayList 核心源碼+擴容機制分析](./docs/java/collection/arraylist-source-code.md)
+- [LinkedList 核心源碼分析](./docs/java/collection/linkedlist-source-code.md)
+- [HashMap 核心源碼+底層數據結構分析](./docs/java/collection/hashmap-source-code.md)
+- [ConcurrentHashMap 核心源碼+底層數據結構分析](./docs/java/collection/concurrent-hash-map-source-code.md)
+- [LinkedHashMap 核心源碼分析](./docs/java/collection/linkedhashmap-source-code.md)
+- [CopyOnWriteArrayList 核心源碼分析](./docs/java/collection/copyonwritearraylist-source-code.md)
+- [ArrayBlockingQueue 核心源碼分析](./docs/java/collection/arrayblockingqueue-source-code.md)
+- [PriorityQueue 核心源碼分析](./docs/java/collection/priorityqueue-source-code.md)
+- [DelayQueue 核心源碼分析](./docs/java/collection/delayqueue-source-code.md)
 
 ### IO
 
-- [IO 基础知识总结](./docs/java/io/io-basis.md)
-- [IO 设计模式总结](./docs/java/io/io-design-patterns.md)
-- [IO 模型详解](./docs/java/io/io-model.md)
-- [NIO 核心知识总结](./docs/java/io/nio-basis.md)
+- [IO 基礎知識總結](./docs/java/io/io-basis.md)
+- [IO 設計模式總結](./docs/java/io/io-design-patterns.md)
+- [IO 模型詳解](./docs/java/io/io-model.md)
+- [NIO 核心知識總結](./docs/java/io/nio-basis.md)
 
-### 并发
+### 併發
 
-**知识点/面试题总结** : (必看 :+1:)
+**知識點/面試題總結** : (必看 :+1:)
 
-- [Java 并发常见知识点&面试题总结（上）](./docs/java/concurrent/java-concurrent-questions-01.md)
-- [Java 并发常见知识点&面试题总结（中）](./docs/java/concurrent/java-concurrent-questions-02.md)
-- [Java 并发常见知识点&面试题总结（下）](./docs/java/concurrent/java-concurrent-questions-03.md)
+- [Java 併發常見知識點&面試題總結（上）](./docs/java/concurrent/java-concurrent-questions-01.md)
+- [Java 併發常見知識點&面試題總結（中）](./docs/java/concurrent/java-concurrent-questions-02.md)
+- [Java 併發常見知識點&面試題總結（下）](./docs/java/concurrent/java-concurrent-questions-03.md)
 
-**重要知识点详解**：
+**重要知識點詳解**：
 
-- [乐观锁和悲观锁详解](./docs/java/concurrent/optimistic-lock-and-pessimistic-lock.md)
-- [CAS 详解](./docs/java/concurrent/cas.md)
-- [JMM（Java 内存模型）详解](./docs/java/concurrent/jmm.md)
-- **线程池**：[Java 线程池详解](./docs/java/concurrent/java-thread-pool-summary.md)、[Java 线程池最佳实践](./docs/java/concurrent/java-thread-pool-best-practices.md)
-- [ThreadLocal 详解](./docs/java/concurrent/threadlocal.md)
-- [Java 并发容器总结](./docs/java/concurrent/java-concurrent-collections.md)
-- [Atomic 原子类总结](./docs/java/concurrent/atomic-classes.md)
-- [AQS 详解](./docs/java/concurrent/aqs.md)
-- [CompletableFuture 详解](./docs/java/concurrent/completablefuture-intro.md)
+- [樂觀鎖和悲觀鎖詳解](./docs/java/concurrent/optimistic-lock-and-pessimistic-lock.md)
+- [CAS 詳解](./docs/java/concurrent/cas.md)
+- [JMM（Java 內存模型）詳解](./docs/java/concurrent/jmm.md)
+- **線程池**：[Java 線程池詳解](./docs/java/concurrent/java-thread-pool-summary.md)、[Java 線程池最佳實踐](./docs/java/concurrent/java-thread-pool-best-practices.md)
+- [ThreadLocal 詳解](./docs/java/concurrent/threadlocal.md)
+- [Java 併發容器總結](./docs/java/concurrent/java-concurrent-collections.md)
+- [Atomic 原子類總結](./docs/java/concurrent/atomic-classes.md)
+- [AQS 詳解](./docs/java/concurrent/aqs.md)
+- [CompletableFuture 詳解](./docs/java/concurrent/completablefuture-intro.md)
 
 ### JVM (必看 :+1:)
 
-JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.com/javase/specs/jvms/se8/html/index.html) 和周志明老师的[《深入理解 Java 虚拟机（第 3 版）》](https://book.douban.com/subject/34907497/) （强烈建议阅读多遍！）。
+JVM 這部分內容主要參考 [JVM 虛擬機規範-Java8](https://docs.oracle.com/javase/specs/jvms/se8/html/index.html) 和周志明老師的[《深入理解 Java 虛擬機（第 3 版）》](https://book.douban.com/subject/34907497/) （強烈建議閱讀多遍！）。
 
-- **[Java 内存区域](./docs/java/jvm/memory-area.md)**
+- **[Java 內存區域](./docs/java/jvm/memory-area.md)**
 - **[JVM 垃圾回收](./docs/java/jvm/jvm-garbage-collection.md)**
-- [类文件结构](./docs/java/jvm/class-file-structure.md)
-- **[类加载过程](./docs/java/jvm/class-loading-process.md)**
-- [类加载器](./docs/java/jvm/classloader.md)
-- [【待完成】最重要的 JVM 参数总结（翻译完善了一半）](./docs/java/jvm/jvm-parameters-intro.md)
-- [【加餐】大白话带你认识 JVM](./docs/java/jvm/jvm-intro.md)
-- [JDK 监控和故障处理工具](./docs/java/jvm/jdk-monitoring-and-troubleshooting-tools.md)
+- [類文件結構](./docs/java/jvm/class-file-structure.md)
+- **[類加載過程](./docs/java/jvm/class-loading-process.md)**
+- [類加載器](./docs/java/jvm/classloader.md)
+- [【待完成】最重要的 JVM 參數總結（翻譯完善了一半）](./docs/java/jvm/jvm-parameters-intro.md)
+- [【加餐】大白話帶你認識 JVM](./docs/java/jvm/jvm-intro.md)
+- [JDK 監控和故障處理工具](./docs/java/jvm/jdk-monitoring-and-troubleshooting-tools.md)
 
 ### 新特性
 
-- **Java 8**：[Java 8 新特性总结（翻译）](./docs/java/new-features/java8-tutorial-translate.md)、[Java8 常用新特性总结](./docs/java/new-features/java8-common-new-features.md)
-- [Java 9 新特性概览](./docs/java/new-features/java9.md)
-- [Java 10 新特性概览](./docs/java/new-features/java10.md)
-- [Java 11 新特性概览](./docs/java/new-features/java11.md)
-- [Java 12 & 13 新特性概览](./docs/java/new-features/java12-13.md)
-- [Java 14 & 15 新特性概览](./docs/java/new-features/java14-15.md)
-- [Java 16 新特性概览](./docs/java/new-features/java16.md)
-- [Java 17 新特性概览](./docs/java/new-features/java17.md)
-- [Java 18 新特性概览](./docs/java/new-features/java18.md)
-- [Java 19 新特性概览](./docs/java/new-features/java19.md)
-- [Java 20 新特性概览](./docs/java/new-features/java20.md)
-- [Java 21 新特性概览](./docs/java/new-features/java21.md)
-- [Java 22 & 23 新特性概览](./docs/java/new-features/java22-23.md)
-- [Java 24 新特性概览](./docs/java/new-features/java24.md)
-- [Java 25 新特性概览](./docs/java/new-features/java25.md)
+- **Java 8**：[Java 8 新特性總結（翻譯）](./docs/java/new-features/java8-tutorial-translate.md)、[Java8 常用新特性總結](./docs/java/new-features/java8-common-new-features.md)
+- [Java 9 新特性概覽](./docs/java/new-features/java9.md)
+- [Java 10 新特性概覽](./docs/java/new-features/java10.md)
+- [Java 11 新特性概覽](./docs/java/new-features/java11.md)
+- [Java 12 & 13 新特性概覽](./docs/java/new-features/java12-13.md)
+- [Java 14 & 15 新特性概覽](./docs/java/new-features/java14-15.md)
+- [Java 16 新特性概覽](./docs/java/new-features/java16.md)
+- [Java 17 新特性概覽](./docs/java/new-features/java17.md)
+- [Java 18 新特性概覽](./docs/java/new-features/java18.md)
+- [Java 19 新特性概覽](./docs/java/new-features/java19.md)
+- [Java 20 新特性概覽](./docs/java/new-features/java20.md)
+- [Java 21 新特性概覽](./docs/java/new-features/java21.md)
+- [Java 22 & 23 新特性概覽](./docs/java/new-features/java22-23.md)
+- [Java 24 新特性概覽](./docs/java/new-features/java24.md)
+- [Java 25 新特性概覽](./docs/java/new-features/java25.md)
 
-## 计算机基础
+## 計算機基礎
 
-### 操作系统
+### 操作系統
 
-- [操作系统常见知识点&面试题总结(上)](./docs/cs-basics/operating-system/operating-system-basic-questions-01.md)
-- [操作系统常见知识点&面试题总结(下)](./docs/cs-basics/operating-system/operating-system-basic-questions-02.md)
+- [操作系統常見知識點&面試題總結(上)](./docs/cs-basics/operating-system/operating-system-basic-questions-01.md)
+- [操作系統常見知識點&面試題總結(下)](./docs/cs-basics/operating-system/operating-system-basic-questions-02.md)
 - **Linux**：
-  - [后端程序员必备的 Linux 基础知识总结](./docs/cs-basics/operating-system/linux-intro.md)
-  - [Shell 编程基础知识总结](./docs/cs-basics/operating-system/shell-intro.md)
+  - [後端程序員必備的 Linux 基礎知識總結](./docs/cs-basics/operating-system/linux-intro.md)
+  - [Shell 編程基礎知識總結](./docs/cs-basics/operating-system/shell-intro.md)
 
-### 网络
+### 網絡
 
-**知识点/面试题总结**：
+**知識點/面試題總結**：
 
-- [计算机网络常见知识点&面试题总结(上)](./docs/cs-basics/network/other-network-questions.md)
-- [计算机网络常见知识点&面试题总结(下)](./docs/cs-basics/network/other-network-questions2.md)
-- [谢希仁老师的《计算机网络》内容总结（补充）](./docs/cs-basics/network/computer-network-xiexiren-summary.md)
+- [計算機網絡常見知識點&面試題總結(上)](./docs/cs-basics/network/other-network-questions.md)
+- [計算機網絡常見知識點&面試題總結(下)](./docs/cs-basics/network/other-network-questions2.md)
+- [謝希仁老師的《計算機網絡》內容總結（補充）](./docs/cs-basics/network/computer-network-xiexiren-summary.md)
 
-**重要知识点详解**：
+**重要知識點詳解**：
 
-- [OSI 和 TCP/IP 网络分层模型详解（基础）](./docs/cs-basics/network/osi-and-tcp-ip-model.md)
-- [应用层常见协议总结（应用层）](./docs/cs-basics/network/application-layer-protocol.md)
-- [HTTP vs HTTPS（应用层）](./docs/cs-basics/network/http-vs-https.md)
-- [HTTP 1.0 vs HTTP 1.1（应用层）](./docs/cs-basics/network/http1.0-vs-http1.1.md)
-- [HTTP 常见状态码（应用层）](./docs/cs-basics/network/http-status-codes.md)
-- [DNS 域名系统详解（应用层）](./docs/cs-basics/network/dns.md)
-- [TCP 三次握手和四次挥手（传输层）](./docs/cs-basics/network/tcp-connection-and-disconnection.md)
-- [TCP 传输可靠性保障（传输层）](./docs/cs-basics/network/tcp-reliability-guarantee.md)
-- [ARP 协议详解(网络层)](./docs/cs-basics/network/arp.md)
-- [NAT 协议详解(网络层)](./docs/cs-basics/network/nat.md)
-- [网络攻击常见手段总结（安全）](./docs/cs-basics/network/network-attack-means.md)
+- [OSI 和 TCP/IP 網絡分層模型詳解（基礎）](./docs/cs-basics/network/osi-and-tcp-ip-model.md)
+- [應用層常見協議總結（應用層）](./docs/cs-basics/network/application-layer-protocol.md)
+- [HTTP vs HTTPS（應用層）](./docs/cs-basics/network/http-vs-https.md)
+- [HTTP 1.0 vs HTTP 1.1（應用層）](./docs/cs-basics/network/http1.0-vs-http1.1.md)
+- [HTTP 常見狀態碼（應用層）](./docs/cs-basics/network/http-status-codes.md)
+- [DNS 域名系統詳解（應用層）](./docs/cs-basics/network/dns.md)
+- [TCP 三次握手和四次揮手（傳輸層）](./docs/cs-basics/network/tcp-connection-and-disconnection.md)
+- [TCP 傳輸可靠性保障（傳輸層）](./docs/cs-basics/network/tcp-reliability-guarantee.md)
+- [ARP 協議詳解(網絡層)](./docs/cs-basics/network/arp.md)
+- [NAT 協議詳解(網絡層)](./docs/cs-basics/network/nat.md)
+- [網絡攻擊常見手段總結（安全）](./docs/cs-basics/network/network-attack-means.md)
 
-### 数据结构
+### 數據結構
 
-**图解数据结构：**
+**圖解數據結構：**
 
-- [线性数据结构 :数组、链表、栈、队列](./docs/cs-basics/data-structure/linear-data-structure.md)
-- [图](./docs/cs-basics/data-structure/graph.md)
+- [線性數據結構 :數組、鏈表、棧、隊列](./docs/cs-basics/data-structure/linear-data-structure.md)
+- [圖](./docs/cs-basics/data-structure/graph.md)
 - [堆](./docs/cs-basics/data-structure/heap.md)
-- [树](./docs/cs-basics/data-structure/tree.md)：重点关注[红黑树](./docs/cs-basics/data-structure/red-black-tree.md)、B-，B+，B\*树、LSM 树
+- [樹](./docs/cs-basics/data-structure/tree.md)：重點關注[紅黑樹](./docs/cs-basics/data-structure/red-black-tree.md)、B-，B+，B\*樹、LSM 樹
 
-其他常用数据结构：
+其他常用數據結構：
 
-- [布隆过滤器](./docs/cs-basics/data-structure/bloom-filter.md)
+- [布隆過濾器](./docs/cs-basics/data-structure/bloom-filter.md)
 
 ### 算法
 
-算法这部分内容非常重要，如果你不知道如何学习算法的话，可以看下我写的：
+算法這部分內容非常重要，如果你不知道如何學習算法的話，可以看下我寫的：
 
-- [算法学习书籍+资源推荐](https://www.zhihu.com/question/323359308/answer/1545320858) 。
+- [算法學習書籍+資源推薦](https://www.zhihu.com/question/323359308/answer/1545320858) 。
 - [如何刷 Leetcode?](https://www.zhihu.com/question/31092580/answer/1534887374)
 
-**常见算法问题总结**：
+**常見算法問題總結**：
 
-- [几道常见的字符串算法题总结](./docs/cs-basics/algorithms/string-algorithm-problems.md)
-- [几道常见的链表算法题总结](./docs/cs-basics/algorithms/linkedlist-algorithm-problems.md)
-- [剑指 offer 部分编程题](./docs/cs-basics/algorithms/the-sword-refers-to-offer.md)
-- [十大经典排序算法](./docs/cs-basics/algorithms/10-classical-sorting-algorithms.md)
+- [幾道常見的字符串算法題總結](./docs/cs-basics/algorithms/string-algorithm-problems.md)
+- [幾道常見的鏈表算法題總結](./docs/cs-basics/algorithms/linkedlist-algorithm-problems.md)
+- [劍指 offer 部分編程題](./docs/cs-basics/algorithms/the-sword-refers-to-offer.md)
+- [十大經典排序算法](./docs/cs-basics/algorithms/10-classical-sorting-algorithms.md)
 
-另外，[GeeksforGeeks](https://www.geeksforgeeks.org/fundamentals-of-algorithms/) 这个网站总结了常见的算法 ，比较全面系统。
+另外，[GeeksforGeeks](https://www.geeksforgeeks.org/fundamentals-of-algorithms/) 這個網站總結了常見的算法 ，比較全面系統。
 
-## 数据库
+## 數據庫
 
-### 基础
+### 基礎
 
-- [数据库基础知识总结](./docs/database/basis.md)
-- [NoSQL 基础知识总结](./docs/database/nosql.md)
-- [字符集详解](./docs/database/character-set.md)
+- [數據庫基礎知識總結](./docs/database/basis.md)
+- [NoSQL 基礎知識總結](./docs/database/nosql.md)
+- [字符集詳解](./docs/database/character-set.md)
 - SQL :
-  - [SQL 语法基础知识总结](./docs/database/sql/sql-syntax-summary.md)
-  - [SQL 常见面试题总结](./docs/database/sql/sql-questions-01.md)
+  - [SQL 語法基礎知識總結](./docs/database/sql/sql-syntax-summary.md)
+  - [SQL 常見面試題總結](./docs/database/sql/sql-questions-01.md)
 
 ### MySQL
 
-**知识点/面试题总结：**
+**知識點/面試題總結：**
 
-- **[MySQL 常见知识点&面试题总结](./docs/database/mysql/mysql-questions-01.md)** (必看 :+1:)
-- [MySQL 高性能优化规范建议总结](./docs/database/mysql/mysql-high-performance-optimization-specification-recommendations.md)
+- **[MySQL 常見知識點&面試題總結](./docs/database/mysql/mysql-questions-01.md)** (必看 :+1:)
+- [MySQL 高性能優化規範建議總結](./docs/database/mysql/mysql-high-performance-optimization-specification-recommendations.md)
 
-**重要知识点：**
+**重要知識點：**
 
-- [MySQL 索引详解](./docs/database/mysql/mysql-index.md)
-- [MySQL 事务隔离级别图文详解)](./docs/database/mysql/transaction-isolation-level.md)
-- [MySQL 三大日志(binlog、redo log 和 undo log)详解](./docs/database/mysql/mysql-logs.md)
-- [InnoDB 存储引擎对 MVCC 的实现](./docs/database/mysql/innodb-implementation-of-mvcc.md)
-- [SQL 语句在 MySQL 中的执行过程](./docs/database/mysql/how-sql-executed-in-mysql.md)
-- [MySQL 查询缓存详解](./docs/database/mysql/mysql-query-cache.md)
-- [MySQL 执行计划分析](./docs/database/mysql/mysql-query-execution-plan.md)
-- [MySQL 自增主键一定是连续的吗](./docs/database/mysql/mysql-auto-increment-primary-key-continuous.md)
-- [MySQL 时间类型数据存储建议](./docs/database/mysql/some-thoughts-on-database-storage-time.md)
-- [MySQL 隐式转换造成索引失效](./docs/database/mysql/index-invalidation-caused-by-implicit-conversion.md)
+- [MySQL 索引詳解](./docs/database/mysql/mysql-index.md)
+- [MySQL 事務隔離級別圖文詳解)](./docs/database/mysql/transaction-isolation-level.md)
+- [MySQL 三大日誌(binlog、redo log 和 undo log)詳解](./docs/database/mysql/mysql-logs.md)
+- [InnoDB 存儲引擎對 MVCC 的實現](./docs/database/mysql/innodb-implementation-of-mvcc.md)
+- [SQL 語句在 MySQL 中的執行過程](./docs/database/mysql/how-sql-executed-in-mysql.md)
+- [MySQL 查詢緩存詳解](./docs/database/mysql/mysql-query-cache.md)
+- [MySQL 執行計劃分析](./docs/database/mysql/mysql-query-execution-plan.md)
+- [MySQL 自增主鍵一定是連續的嗎](./docs/database/mysql/mysql-auto-increment-primary-key-continuous.md)
+- [MySQL 時間類型數據存儲建議](./docs/database/mysql/some-thoughts-on-database-storage-time.md)
+- [MySQL 隱式轉換造成索引失效](./docs/database/mysql/index-invalidation-caused-by-implicit-conversion.md)
 
 ### Redis
 
-**知识点/面试题总结** : (必看:+1: )：
+**知識點/面試題總結** : (必看:+1: )：
 
-- [Redis 常见知识点&面试题总结(上)](./docs/database/redis/redis-questions-01.md)
-- [Redis 常见知识点&面试题总结(下)](./docs/database/redis/redis-questions-02.md)
+- [Redis 常見知識點&面試題總結(上)](./docs/database/redis/redis-questions-01.md)
+- [Redis 常見知識點&面試題總結(下)](./docs/database/redis/redis-questions-02.md)
 
-**重要知识点：**
+**重要知識點：**
 
-- [3 种常用的缓存读写策略详解](./docs/database/redis/3-commonly-used-cache-read-and-write-strategies.md)
-- [Redis 5 种基本数据结构详解](./docs/database/redis/redis-data-structures-01.md)
-- [Redis 3 种特殊数据结构详解](./docs/database/redis/redis-data-structures-02.md)
-- [Redis 持久化机制详解](./docs/database/redis/redis-persistence.md)
-- [Redis 内存碎片详解](./docs/database/redis/redis-memory-fragmentation.md)
-- [Redis 常见阻塞原因总结](./docs/database/redis/redis-common-blocking-problems-summary.md)
-- [Redis 集群详解](./docs/database/redis/redis-cluster.md)
+- [3 種常用的緩存讀寫策略詳解](./docs/database/redis/3-commonly-used-cache-read-and-write-strategies.md)
+- [Redis 5 種基本數據結構詳解](./docs/database/redis/redis-data-structures-01.md)
+- [Redis 3 種特殊數據結構詳解](./docs/database/redis/redis-data-structures-02.md)
+- [Redis 持久化機制詳解](./docs/database/redis/redis-persistence.md)
+- [Redis 內存碎片詳解](./docs/database/redis/redis-memory-fragmentation.md)
+- [Redis 常見阻塞原因總結](./docs/database/redis/redis-common-blocking-problems-summary.md)
+- [Redis 集羣詳解](./docs/database/redis/redis-cluster.md)
 
 ### MongoDB
 
-- [MongoDB 常见知识点&面试题总结(上)](./docs/database/mongodb/mongodb-questions-01.md)
-- [MongoDB 常见知识点&面试题总结(下)](./docs/database/mongodb/mongodb-questions-02.md)
+- [MongoDB 常見知識點&面試題總結(上)](./docs/database/mongodb/mongodb-questions-01.md)
+- [MongoDB 常見知識點&面試題總結(下)](./docs/database/mongodb/mongodb-questions-02.md)
 
 ## 搜索引擎
 
-[Elasticsearch 常见面试题总结(付费)](./docs/database/elasticsearch/elasticsearch-questions-01.md)
+[Elasticsearch 常見面試題總結(付費)](./docs/database/elasticsearch/elasticsearch-questions-01.md)
 
-![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
+![JavaGuide 官方公衆號](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
 
-## 开发工具
+## 開發工具
 
 ### Maven
 
-- [Maven 核心概念总结](./docs/tools/maven/maven-core-concepts.md)
-- [Maven 最佳实践](./docs/tools/maven/maven-best-practices.md)
+- [Maven 核心概念總結](./docs/tools/maven/maven-core-concepts.md)
+- [Maven 最佳實踐](./docs/tools/maven/maven-best-practices.md)
 
 ### Gradle
 
-[Gradle 核心概念总结](./docs/tools/gradle/gradle-core-concepts.md)（可选，目前国内还是使用 Maven 普遍一些）
+[Gradle 核心概念總結](./docs/tools/gradle/gradle-core-concepts.md)（可選，目前國內還是使用 Maven 普遍一些）
 
 ### Docker
 
-- [Docker 核心概念总结](./docs/tools/docker/docker-intro.md)
-- [Docker 实战](./docs/tools/docker/docker-in-action.md)
+- [Docker 核心概念總結](./docs/tools/docker/docker-intro.md)
+- [Docker 實戰](./docs/tools/docker/docker-in-action.md)
 
 ### Git
 
-- [Git 核心概念总结](./docs/tools/git/git-intro.md)
-- [GitHub 实用小技巧总结](./docs/tools/git/github-tips.md)
+- [Git 核心概念總結](./docs/tools/git/git-intro.md)
+- [GitHub 實用小技巧總結](./docs/tools/git/github-tips.md)
 
-## 系统设计
+## 系統設計
 
-- [系统设计常见面试题总结](./docs/system-design/system-design-questions.md)
-- [设计模式常见面试题总结](./docs/system-design/design-pattern.md)
+- [系統設計常見面試題總結](./docs/system-design/system-design-questions.md)
+- [設計模式常見面試題總結](./docs/system-design/design-pattern.md)
 
-### 基础
+### 基礎
 
-- [RestFul API 简明教程](./docs/system-design/basis/RESTfulAPI.md)
-- [软件工程简明教程](./docs/system-design/basis/software-engineering.md)
-- [代码命名指南](./docs/system-design/basis/naming.md)
-- [代码重构指南](./docs/system-design/basis/refactoring.md)
-- [单元测试指南](./docs/system-design/basis/unit-test.md)
+- [RestFul API 簡明教程](./docs/system-design/basis/RESTfulAPI.md)
+- [軟件工程簡明教程](./docs/system-design/basis/software-engineering.md)
+- [代碼命名指南](./docs/system-design/basis/naming.md)
+- [代碼重構指南](./docs/system-design/basis/refactoring.md)
+- [單元測試指南](./docs/system-design/basis/unit-test.md)
 
 ### 常用框架
 
 #### Spring/SpringBoot (必看 :+1:)
 
-**知识点/面试题总结** :
+**知識點/面試題總結** :
 
-- [Spring 常见知识点&面试题总结](./docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md)
-- [SpringBoot 常见知识点&面试题总结](./docs/system-design/framework/spring/springboot-knowledge-and-questions-summary.md)
-- [Spring/Spring Boot 常用注解总结](./docs/system-design/framework/spring/spring-common-annotations.md)
-- [SpringBoot 入门指南](https://github.com/Snailclimb/springboot-guide)
+- [Spring 常見知識點&面試題總結](./docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md)
+- [SpringBoot 常見知識點&面試題總結](./docs/system-design/framework/spring/springboot-knowledge-and-questions-summary.md)
+- [Spring/Spring Boot 常用註解總結](./docs/system-design/framework/spring/spring-common-annotations.md)
+- [SpringBoot 入門指南](https://github.com/Snailclimb/springboot-guide)
 
-**重要知识点详解**：
+**重要知識點詳解**：
 
-- [IoC & AOP详解（快速搞懂）](./docs/system-design/framework/spring/ioc-and-aop.md)
-- [Spring 事务详解](./docs/system-design/framework/spring/spring-transaction.md)
-- [Spring 中的设计模式详解](./docs/system-design/framework/spring/spring-design-patterns-summary.md)
-- [SpringBoot 自动装配原理详解](./docs/system-design/framework/spring/spring-boot-auto-assembly-principles.md)
+- [IoC & AOP詳解（快速搞懂）](./docs/system-design/framework/spring/ioc-and-aop.md)
+- [Spring 事務詳解](./docs/system-design/framework/spring/spring-transaction.md)
+- [Spring 中的設計模式詳解](./docs/system-design/framework/spring/spring-design-patterns-summary.md)
+- [SpringBoot 自動裝配原理詳解](./docs/system-design/framework/spring/spring-boot-auto-assembly-principles.md)
 
 #### MyBatis
 
-[MyBatis 常见面试题总结](./docs/system-design/framework/mybatis/mybatis-interview.md)
+[MyBatis 常見面試題總結](./docs/system-design/framework/mybatis/mybatis-interview.md)
 
 ### 安全
 
-#### 认证授权
+#### 認證授權
 
-- [认证授权基础概念详解](./docs/system-design/security/basis-of-authority-certification.md)
-- [JWT 基础概念详解](./docs/system-design/security/jwt-intro.md)
-- [JWT 优缺点分析以及常见问题解决方案](./docs/system-design/security/advantages-and-disadvantages-of-jwt.md)
-- [SSO 单点登录详解](./docs/system-design/security/sso-intro.md)
-- [权限系统设计详解](./docs/system-design/security/design-of-authority-system.md)
+- [認證授權基礎概念詳解](./docs/system-design/security/basis-of-authority-certification.md)
+- [JWT 基礎概念詳解](./docs/system-design/security/jwt-intro.md)
+- [JWT 優缺點分析以及常見問題解決方案](./docs/system-design/security/advantages-and-disadvantages-of-jwt.md)
+- [SSO 單點登錄詳解](./docs/system-design/security/sso-intro.md)
+- [權限系統設計詳解](./docs/system-design/security/design-of-authority-system.md)
 
-#### 数据安全
+#### 數據安全
 
-- [常见加密算法总结](./docs/system-design/security/encryption-algorithms.md)
-- [敏感词过滤方案总结](./docs/system-design/security/sentive-words-filter.md)
-- [数据脱敏方案总结](./docs/system-design/security/data-desensitization.md)
-- [为什么前后端都要做数据校验](./docs/system-design/security/data-validation.md)
+- [常見加密算法總結](./docs/system-design/security/encryption-algorithms.md)
+- [敏感詞過濾方案總結](./docs/system-design/security/sentive-words-filter.md)
+- [數據脫敏方案總結](./docs/system-design/security/data-desensitization.md)
+- [爲什麼前後端都要做數據校驗](./docs/system-design/security/data-validation.md)
 
-### 定时任务
+### 定時任務
 
-[Java 定时任务详解](./docs/system-design/schedule-task.md)
+[Java 定時任務詳解](./docs/system-design/schedule-task.md)
 
-### Web 实时消息推送
+### Web 實時消息推送
 
-[Web 实时消息推送详解](./docs/system-design/web-real-time-message-push.md)
+[Web 實時消息推送詳解](./docs/system-design/web-real-time-message-push.md)
 
-## 分布式
+## 分佈式
 
-### 理论&算法&协议
+### 理論&算法&協議
 
-- [CAP 理论和 BASE 理论解读](https://javaguide.cn/distributed-system/protocol/cap-and-base-theorem.html)
-- [Paxos 算法解读](https://javaguide.cn/distributed-system/protocol/paxos-algorithm.html)
-- [Raft 算法解读](https://javaguide.cn/distributed-system/protocol/raft-algorithm.html)
-- [Gossip 协议详解](https://javaguide.cn/distributed-system/protocol/gossip-protocl.html)
-- [一致性哈希算法详解](https://javaguide.cn/distributed-system/protocol/consistent-hashing.html)
+- [CAP 理論和 BASE 理論解讀](https://javaguide.cn/distributed-system/protocol/cap-and-base-theorem.html)
+- [Paxos 算法解讀](https://javaguide.cn/distributed-system/protocol/paxos-algorithm.html)
+- [Raft 算法解讀](https://javaguide.cn/distributed-system/protocol/raft-algorithm.html)
+- [Gossip 協議詳解](https://javaguide.cn/distributed-system/protocol/gossip-protocl.html)
+- [一致性哈希算法詳解](https://javaguide.cn/distributed-system/protocol/consistent-hashing.html)
 
 ### RPC
 
-- [RPC 基础知识总结](https://javaguide.cn/distributed-system/rpc/rpc-intro.html)
-- [Dubbo 常见知识点&面试题总结](https://javaguide.cn/distributed-system/rpc/dubbo.html)
+- [RPC 基礎知識總結](https://javaguide.cn/distributed-system/rpc/rpc-intro.html)
+- [Dubbo 常見知識點&面試題總結](https://javaguide.cn/distributed-system/rpc/dubbo.html)
 
 ### ZooKeeper
 
-> 这两篇文章可能有内容重合部分，推荐都看一遍。
+> 這兩篇文章可能有內容重合部分，推薦都看一遍。
 
-- [ZooKeeper 相关概念总结(入门)](https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-intro.html)
-- [ZooKeeper 相关概念总结(进阶)](https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-plus.html)
+- [ZooKeeper 相關概念總結(入門)](https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-intro.html)
+- [ZooKeeper 相關概念總結(進階)](https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-plus.html)
 
-### API 网关
+### API 網關
 
-- [API 网关基础知识总结](https://javaguide.cn/distributed-system/api-gateway.html)
-- [Spring Cloud Gateway 常见知识点&面试题总结](./docs/distributed-system/spring-cloud-gateway-questions.md)
+- [API 網關基礎知識總結](https://javaguide.cn/distributed-system/api-gateway.html)
+- [Spring Cloud Gateway 常見知識點&面試題總結](./docs/distributed-system/spring-cloud-gateway-questions.md)
 
-### 分布式 ID
+### 分佈式 ID
 
-- [分布式ID介绍&实现方案总结](https://javaguide.cn/distributed-system/distributed-id.html)
-- [分布式 ID 设计指南](https://javaguide.cn/distributed-system/distributed-id-design.html)
+- [分佈式ID介紹&實現方案總結](https://javaguide.cn/distributed-system/distributed-id.html)
+- [分佈式 ID 設計指南](https://javaguide.cn/distributed-system/distributed-id-design.html)
 
-### 分布式锁
+### 分佈式鎖
 
-- [分布式锁介绍](https://javaguide.cn/distributed-system/distributed-lock.html)
-- [分布式锁常见实现方案总结](https://javaguide.cn/distributed-system/distributed-lock-implementations.html)
+- [分佈式鎖介紹](https://javaguide.cn/distributed-system/distributed-lock.html)
+- [分佈式鎖常見實現方案總結](https://javaguide.cn/distributed-system/distributed-lock-implementations.html)
 
-### 分布式事务
+### 分佈式事務
 
-[分布式事务常见知识点&面试题总结](https://javaguide.cn/distributed-system/distributed-transaction.html)
+[分佈式事務常見知識點&面試題總結](https://javaguide.cn/distributed-system/distributed-transaction.html)
 
-### 分布式配置中心
+### 分佈式配置中心
 
-[分布式配置中心常见知识点&面试题总结](./docs/distributed-system/distributed-configuration-center.md)
+[分佈式配置中心常見知識點&面試題總結](./docs/distributed-system/distributed-configuration-center.md)
 
 ## 高性能
 
-### 数据库优化
+### 數據庫優化
 
-- [数据库读写分离和分库分表](./docs/high-performance/read-and-write-separation-and-library-subtable.md)
-- [数据冷热分离](./docs/high-performance/data-cold-hot-separation.md)
-- [常见 SQL 优化手段总结](./docs/high-performance/sql-optimization.md)
-- [深度分页介绍及优化建议](./docs/high-performance/deep-pagination-optimization.md)
+- [數據庫讀寫分離和分庫分表](./docs/high-performance/read-and-write-separation-and-library-subtable.md)
+- [數據冷熱分離](./docs/high-performance/data-cold-hot-separation.md)
+- [常見 SQL 優化手段總結](./docs/high-performance/sql-optimization.md)
+- [深度分頁介紹及優化建議](./docs/high-performance/deep-pagination-optimization.md)
 
-### 负载均衡
+### 負載均衡
 
-[负载均衡常见知识点&面试题总结](./docs/high-performance/load-balancing.md)
+[負載均衡常見知識點&面試題總結](./docs/high-performance/load-balancing.md)
 
 ### CDN
 
-[CDN（内容分发网络）常见知识点&面试题总结](./docs/high-performance/cdn.md)
+[CDN（內容分發網絡）常見知識點&面試題總結](./docs/high-performance/cdn.md)
 
-### 消息队列
+### 消息隊列
 
-- [消息队列基础知识总结](./docs/high-performance/message-queue/message-queue.md)
-- [Disruptor 常见知识点&面试题总结](./docs/high-performance/message-queue/disruptor-questions.md)
-- [RabbitMQ 常见知识点&面试题总结](./docs/high-performance/message-queue/rabbitmq-questions.md)
-- [RocketMQ 常见知识点&面试题总结](./docs/high-performance/message-queue/rocketmq-questions.md)
-- [Kafka 常见知识点&面试题总结](./docs/high-performance/message-queue/kafka-questions-01.md)
+- [消息隊列基礎知識總結](./docs/high-performance/message-queue/message-queue.md)
+- [Disruptor 常見知識點&面試題總結](./docs/high-performance/message-queue/disruptor-questions.md)
+- [RabbitMQ 常見知識點&面試題總結](./docs/high-performance/message-queue/rabbitmq-questions.md)
+- [RocketMQ 常見知識點&面試題總結](./docs/high-performance/message-queue/rocketmq-questions.md)
+- [Kafka 常見知識點&面試題總結](./docs/high-performance/message-queue/kafka-questions-01.md)
 
 ## 高可用
 
-[高可用系统设计指南](./docs/high-availability/high-availability-system-design.md)
+[高可用系統設計指南](./docs/high-availability/high-availability-system-design.md)
 
-### 冗余设计
+### 冗餘設計
 
-[冗余设计详解](./docs/high-availability/redundancy.md)
+[冗餘設計詳解](./docs/high-availability/redundancy.md)
 
 ### 限流
 
-[服务限流详解](./docs/high-availability/limit-request.md)
+[服務限流詳解](./docs/high-availability/limit-request.md)
 
-### 降级&熔断
+### 降級&熔斷
 
-[降级&熔断详解](./docs/high-availability/fallback-and-circuit-breaker.md)
+[降級&熔斷詳解](./docs/high-availability/fallback-and-circuit-breaker.md)
 
-### 超时&重试
+### 超時&重試
 
-[超时&重试详解](./docs/high-availability/timeout-and-retry.md)
+[超時&重試詳解](./docs/high-availability/timeout-and-retry.md)
 
-### 集群
+### 集羣
 
-相同的服务部署多份，避免单点故障。
+相同的服務部署多份，避免單點故障。
 
-### 灾备设计和异地多活
+### 災備設計和異地多活
 
-**灾备** = 容灾 + 备份。
+**災備** = 容災 + 備份。
 
-- **备份**：将系统所产生的所有重要数据多备份几份。
-- **容灾**：在异地建立两个完全相同的系统。当某个地方的系统突然挂掉，整个应用系统可以切换到另一个，这样系统就可以正常提供服务了。
+- **備份**：將系統所產生的所有重要數據多備份幾份。
+- **容災**：在異地建立兩個完全相同的系統。當某個地方的系統突然掛掉，整個應用系統可以切換到另一個，這樣系統就可以正常提供服務了。
 
-**异地多活** 描述的是将服务部署在异地并且服务同时对外提供服务。和传统的灾备设计的最主要区别在于“多活”，即所有站点都是同时在对外提供服务的。异地多活是为了应对突发状况比如火灾、地震等自然或者人为灾害。
+**異地多活** 描述的是將服務部署在異地並且服務同時對外提供服務。和傳統的災備設計的最主要區別在於“多活”，即所有站點都是同時在對外提供服務的。異地多活是爲了應對突發狀況比如火災、地震等自然或者人爲災害。
 
-## Star 趋势
+## Star 趨勢
 
 ![Stars](https://api.star-history.com/svg?repos=Snailclimb/JavaGuide&type=Date)
 
-## 公众号
+## 公衆號
 
-如果大家想要实时关注我更新的文章以及分享的干货的话，可以关注我的公众号。
+如果大家想要實時關注我更新的文章以及分享的乾貨的話，可以關注我的公衆號。
 
-<img src="https://oss.javaguide.cn/github/javaguide/gongzhonghao-javaguide.png" alt="JavaGuide 公众号"  style="zoom: 43%; display: block; margin: 0 auto;" />
+<img src="https://oss.javaguide.cn/github/javaguide/gongzhonghao-javaguide.png" alt="JavaGuide 公衆號"  style="zoom: 43%; display: block; margin: 0 auto;" />
 
 <!-- #endregion home -->

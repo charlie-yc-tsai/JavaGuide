@@ -1,247 +1,247 @@
 ---
-title: RabbitMQ常见问题总结
+title: RabbitMQ常見問題總結
 category: 高性能
 tag:
-  - 消息队列
+  - 消息隊列
 head:
   - - meta
     - name: keywords
-      content: RabbitMQ,AMQP,Broker,Exchange,优先级队列,延迟队列
+      content: RabbitMQ,AMQP,Broker,Exchange,優先級隊列,延遲隊列
   - - meta
     - name: description
-      content: RabbitMQ 是一个在 AMQP（Advanced Message Queuing Protocol ）基础上实现的，可复用的企业消息系统。它可以用于大型软件系统各个模块之间的高效通信，支持高并发，支持可扩展。它支持多种客户端如：Python、Ruby、.NET、Java、JMS、C、PHP、ActionScript、XMPP、STOMP等，支持AJAX，持久化，用于在分布式系统中存储转发消息，在易用性、扩展性、高可用性等方面表现不俗。
+      content: RabbitMQ 是一個在 AMQP（Advanced Message Queuing Protocol ）基礎上實現的，可複用的企業消息系統。它可以用於大型軟件系統各個模塊之間的高效通信，支持高併發，支持可擴展。它支持多種客戶端如：Python、Ruby、.NET、Java、JMS、C、PHP、ActionScript、XMPP、STOMP等，支持AJAX，持久化，用於在分佈式系統中存儲轉發消息，在易用性、擴展性、高可用性等方面表現不俗。
 ---
 
-> 本篇文章由 JavaGuide 收集自网络，原出处不明。
+> 本篇文章由 JavaGuide 收集自網絡，原出處不明。
 
-## RabbitMQ 是什么？
+## RabbitMQ 是什麼？
 
-RabbitMQ 是一个在 AMQP（Advanced Message Queuing Protocol ）基础上实现的，可复用的企业消息系统。它可以用于大型软件系统各个模块之间的高效通信，支持高并发，支持可扩展。它支持多种客户端如：Python、Ruby、.NET、Java、JMS、C、PHP、ActionScript、XMPP、STOMP 等，支持 AJAX，持久化，用于在分布式系统中存储转发消息，在易用性、扩展性、高可用性等方面表现不俗。
+RabbitMQ 是一個在 AMQP（Advanced Message Queuing Protocol ）基礎上實現的，可複用的企業消息系統。它可以用於大型軟件系統各個模塊之間的高效通信，支持高併發，支持可擴展。它支持多種客戶端如：Python、Ruby、.NET、Java、JMS、C、PHP、ActionScript、XMPP、STOMP 等，支持 AJAX，持久化，用於在分佈式系統中存儲轉發消息，在易用性、擴展性、高可用性等方面表現不俗。
 
-RabbitMQ 是使用 Erlang 编写的一个开源的消息队列，本身支持很多的协议：AMQP，XMPP, SMTP, STOMP，也正是如此，使的它变的非常重量级，更适合于企业级的开发。它同时实现了一个 Broker 构架，这意味着消息在发送给客户端时先在中心队列排队，对路由(Routing)、负载均衡(Load balance)或者数据持久化都有很好的支持。
+RabbitMQ 是使用 Erlang 編寫的一個開源的消息隊列，本身支持很多的協議：AMQP，XMPP, SMTP, STOMP，也正是如此，使的它變的非常重量級，更適合於企業級的開發。它同時實現了一個 Broker 構架，這意味着消息在發送給客戶端時先在中心隊列排隊，對路由(Routing)、負載均衡(Load balance)或者數據持久化都有很好的支持。
 
-PS:也可能直接问什么是消息队列？消息队列就是一个使用队列来通信的组件。
+PS:也可能直接問什麼是消息隊列？消息隊列就是一個使用隊列來通信的組件。
 
-## RabbitMQ 特点?
+## RabbitMQ 特點?
 
-- **可靠性**: RabbitMQ 使用一些机制来保证可靠性， 如持久化、传输确认及发布确认等。
-- **灵活的路由** : 在消息进入队列之前，通过交换器来路由消息。对于典型的路由功能， RabbitMQ 己经提供了一些内置的交换器来实现。针对更复杂的路由功能，可以将多个交换器绑定在一起， 也可以通过插件机制来实现自己的交换器。
-- **扩展性**: 多个 RabbitMQ 节点可以组成一个集群，也可以根据实际业务情况动态地扩展 集群中节点。
-- **高可用性** : 队列可以在集群中的机器上设置镜像，使得在部分节点出现问题的情况下队 列仍然可用。
-- **多种协议**: RabbitMQ 除了原生支持 AMQP 协议，还支持 STOMP， MQTT 等多种消息 中间件协议。
-- **多语言客户端** :RabbitMQ 几乎支持所有常用语言，比如 Java、 Python、 Ruby、 PHP、 C#、 JavaScript 等。
-- **管理界面** : RabbitMQ 提供了一个易用的用户界面，使得用户可以监控和管理消息、集 群中的节点等。
-- **插件机制** : RabbitMQ 提供了许多插件 ， 以实现从多方面进行扩展，当然也可以编写自 己的插件。
+- **可靠性**: RabbitMQ 使用一些機制來保證可靠性， 如持久化、傳輸確認及發佈確認等。
+- **靈活的路由** : 在消息進入隊列之前，通過交換器來路由消息。對於典型的路由功能， RabbitMQ 己經提供了一些內置的交換器來實現。針對更復雜的路由功能，可以將多個交換器綁定在一起， 也可以通過插件機制來實現自己的交換器。
+- **擴展性**: 多個 RabbitMQ 節點可以組成一個集羣，也可以根據實際業務情況動態地擴展 集羣中節點。
+- **高可用性** : 隊列可以在集羣中的機器上設置鏡像，使得在部分節點出現問題的情況下隊 列仍然可用。
+- **多種協議**: RabbitMQ 除了原生支持 AMQP 協議，還支持 STOMP， MQTT 等多種消息 中間件協議。
+- **多語言客戶端** :RabbitMQ 幾乎支持所有常用語言，比如 Java、 Python、 Ruby、 PHP、 C#、 JavaScript 等。
+- **管理界面** : RabbitMQ 提供了一個易用的用戶界面，使得用戶可以監控和管理消息、集 羣中的節點等。
+- **插件機制** : RabbitMQ 提供了許多插件 ， 以實現從多方面進行擴展，當然也可以編寫自 己的插件。
 
 ## RabbitMQ 核心概念？
 
-RabbitMQ 整体上是一个生产者与消费者模型，主要负责接收、存储和转发消息。可以把消息传递的过程想象成：当你将一个包裹送到邮局，邮局会暂存并最终将邮件通过邮递员送到收件人的手上，RabbitMQ 就好比由邮局、邮箱和邮递员组成的一个系统。从计算机术语层面来说，RabbitMQ 模型更像是一种交换机模型。
+RabbitMQ 整體上是一個生產者與消費者模型，主要負責接收、存儲和轉發消息。可以把消息傳遞的過程想象成：當你將一個包裹送到郵局，郵局會暫存並最終將郵件通過郵遞員送到收件人的手上，RabbitMQ 就好比由郵局、郵箱和郵遞員組成的一個系統。從計算機術語層面來說，RabbitMQ 模型更像是一種交換機模型。
 
-RabbitMQ 的整体模型架构如下：
+RabbitMQ 的整體模型架構如下：
 
-![图1-RabbitMQ 的整体模型架构](https://oss.javaguide.cn/github/javaguide/rabbitmq/96388546.jpg)
+![圖1-RabbitMQ 的整體模型架構](https://oss.javaguide.cn/github/javaguide/rabbitmq/96388546.jpg)
 
-下面我会一一介绍上图中的一些概念。
+下面我會一一介紹上圖中的一些概念。
 
-### Producer(生产者) 和 Consumer(消费者)
+### Producer(生產者) 和 Consumer(消費者)
 
-- **Producer(生产者)** :生产消息的一方（邮件投递者）
-- **Consumer(消费者)** :消费消息的一方（邮件收件人）
+- **Producer(生產者)** :生產消息的一方（郵件投遞者）
+- **Consumer(消費者)** :消費消息的一方（郵件收件人）
 
-消息一般由 2 部分组成：**消息头**（或者说是标签 Label）和 **消息体**。消息体也可以称为 payLoad ,消息体是不透明的，而消息头则由一系列的可选属性组成，这些属性包括 routing-key（路由键）、priority（相对于其他消息的优先权）、delivery-mode（指出该消息可能需要持久性存储）等。生产者把消息交由 RabbitMQ 后，RabbitMQ 会根据消息头把消息发送给感兴趣的 Consumer(消费者)。
+消息一般由 2 部分組成：**消息頭**（或者說是標籤 Label）和 **消息體**。消息體也可以稱爲 payLoad ,消息體是不透明的，而消息頭則由一系列的可選屬性組成，這些屬性包括 routing-key（路由鍵）、priority（相對於其他消息的優先權）、delivery-mode（指出該消息可能需要持久性存儲）等。生產者把消息交由 RabbitMQ 後，RabbitMQ 會根據消息頭把消息發送給感興趣的 Consumer(消費者)。
 
-### Exchange(交换器)
+### Exchange(交換器)
 
-在 RabbitMQ 中，消息并不是直接被投递到 **Queue(消息队列)** 中的，中间还必须经过 **Exchange(交换器)** 这一层，**Exchange(交换器)** 会把我们的消息分配到对应的 **Queue(消息队列)** 中。
+在 RabbitMQ 中，消息並不是直接被投遞到 **Queue(消息隊列)** 中的，中間還必須經過 **Exchange(交換器)** 這一層，**Exchange(交換器)** 會把我們的消息分配到對應的 **Queue(消息隊列)** 中。
 
-**Exchange(交换器)** 用来接收生产者发送的消息并将这些消息路由给服务器中的队列中，如果路由不到，或许会返回给 **Producer(生产者)** ，或许会被直接丢弃掉 。这里可以将 RabbitMQ 中的交换器看作一个简单的实体。
+**Exchange(交換器)** 用來接收生產者發送的消息並將這些消息路由給服務器中的隊列中，如果路由不到，或許會返回給 **Producer(生產者)** ，或許會被直接丟棄掉 。這裏可以將 RabbitMQ 中的交換器看作一個簡單的實體。
 
-**RabbitMQ 的 Exchange(交换器) 有 4 种类型，不同的类型对应着不同的路由策略**：**direct(默认)**，**fanout**, **topic**, 和 **headers**，不同类型的 Exchange 转发消息的策略有所区别。这个会在介绍 **Exchange Types(交换器类型)** 的时候介绍到。
+**RabbitMQ 的 Exchange(交換器) 有 4 種類型，不同的類型對應着不同的路由策略**：**direct(默認)**，**fanout**, **topic**, 和 **headers**，不同類型的 Exchange 轉發消息的策略有所區別。這個會在介紹 **Exchange Types(交換器類型)** 的時候介紹到。
 
-Exchange(交换器) 示意图如下：
+Exchange(交換器) 示意圖如下：
 
-![Exchange(交换器) 示意图](https://oss.javaguide.cn/github/javaguide/rabbitmq/24007899.jpg)
+![Exchange(交換器) 示意圖](https://oss.javaguide.cn/github/javaguide/rabbitmq/24007899.jpg)
 
-生产者将消息发给交换器的时候，一般会指定一个 **RoutingKey(路由键)**，用来指定这个消息的路由规则，而这个 **RoutingKey 需要与交换器类型和绑定键(BindingKey)联合使用才能最终生效**。
+生產者將消息發給交換器的時候，一般會指定一個 **RoutingKey(路由鍵)**，用來指定這個消息的路由規則，而這個 **RoutingKey 需要與交換器類型和綁定鍵(BindingKey)聯合使用才能最終生效**。
 
-RabbitMQ 中通过 **Binding(绑定)** 将 **Exchange(交换器)** 与 **Queue(消息队列)** 关联起来，在绑定的时候一般会指定一个 **BindingKey(绑定建)** ,这样 RabbitMQ 就知道如何正确将消息路由到队列了,如下图所示。一个绑定就是基于路由键将交换器和消息队列连接起来的路由规则，所以可以将交换器理解成一个由绑定构成的路由表。Exchange 和 Queue 的绑定可以是多对多的关系。
+RabbitMQ 中通過 **Binding(綁定)** 將 **Exchange(交換器)** 與 **Queue(消息隊列)** 關聯起來，在綁定的時候一般會指定一個 **BindingKey(綁定建)** ,這樣 RabbitMQ 就知道如何正確將消息路由到隊列了,如下圖所示。一個綁定就是基於路由鍵將交換器和消息隊列連接起來的路由規則，所以可以將交換器理解成一個由綁定構成的路由表。Exchange 和 Queue 的綁定可以是多對多的關係。
 
-Binding(绑定) 示意图：
+Binding(綁定) 示意圖：
 
-![Binding(绑定) 示意图](https://oss.javaguide.cn/github/javaguide/rabbitmq/70553134.jpg)
+![Binding(綁定) 示意圖](https://oss.javaguide.cn/github/javaguide/rabbitmq/70553134.jpg)
 
-生产者将消息发送给交换器时，需要一个 RoutingKey,当 BindingKey 和 RoutingKey 相匹配时，消息会被路由到对应的队列中。在绑定多个队列到同一个交换器的时候，这些绑定允许使用相同的 BindingKey。BindingKey 并不是在所有的情况下都生效，它依赖于交换器类型，比如 fanout 类型的交换器就会无视，而是将消息路由到所有绑定到该交换器的队列中。
+生產者將消息發送給交換器時，需要一個 RoutingKey,當 BindingKey 和 RoutingKey 相匹配時，消息會被路由到對應的隊列中。在綁定多個隊列到同一個交換器的時候，這些綁定允許使用相同的 BindingKey。BindingKey 並不是在所有的情況下都生效，它依賴於交換器類型，比如 fanout 類型的交換器就會無視，而是將消息路由到所有綁定到該交換器的隊列中。
 
-### Queue(消息队列)
+### Queue(消息隊列)
 
-**Queue(消息队列)** 用来保存消息直到发送给消费者。它是消息的容器，也是消息的终点。一个消息可投入一个或多个队列。消息一直在队列里面，等待消费者连接到这个队列将其取走。
+**Queue(消息隊列)** 用來保存消息直到發送給消費者。它是消息的容器，也是消息的終點。一個消息可投入一個或多個隊列。消息一直在隊列裏面，等待消費者連接到這個隊列將其取走。
 
-**RabbitMQ** 中消息只能存储在 **队列** 中，这一点和 **Kafka** 这种消息中间件相反。Kafka 将消息存储在 **topic（主题）** 这个逻辑层面，而相对应的队列逻辑只是 topic 实际存储文件中的位移标识。 RabbitMQ 的生产者生产消息并最终投递到队列中，消费者可以从队列中获取消息并消费。
+**RabbitMQ** 中消息只能存儲在 **隊列** 中，這一點和 **Kafka** 這種消息中間件相反。Kafka 將消息存儲在 **topic（主題）** 這個邏輯層面，而相對應的隊列邏輯只是 topic 實際存儲文件中的位移標識。 RabbitMQ 的生產者生產消息並最終投遞到隊列中，消費者可以從隊列中獲取消息並消費。
 
-**多个消费者可以订阅同一个队列**，这时队列中的消息会被平均分摊（Round-Robin，即轮询）给多个消费者进行处理，而不是每个消费者都收到所有的消息并处理，这样避免消息被重复消费。
+**多個消費者可以訂閱同一個隊列**，這時隊列中的消息會被平均分攤（Round-Robin，即輪詢）給多個消費者進行處理，而不是每個消費者都收到所有的消息並處理，這樣避免消息被重複消費。
 
-**RabbitMQ** 不支持队列层面的广播消费,如果有广播消费的需求，需要在其上进行二次开发,这样会很麻烦，不建议这样做。
+**RabbitMQ** 不支持隊列層面的廣播消費,如果有廣播消費的需求，需要在其上進行二次開發,這樣會很麻煩，不建議這樣做。
 
-### Broker（消息中间件的服务节点）
+### Broker（消息中間件的服務節點）
 
-对于 RabbitMQ 来说，一个 RabbitMQ Broker 可以简单地看作一个 RabbitMQ 服务节点，或者 RabbitMQ 服务实例。大多数情况下也可以将一个 RabbitMQ Broker 看作一台 RabbitMQ 服务器。
+對於 RabbitMQ 來說，一個 RabbitMQ Broker 可以簡單地看作一個 RabbitMQ 服務節點，或者 RabbitMQ 服務實例。大多數情況下也可以將一個 RabbitMQ Broker 看作一臺 RabbitMQ 服務器。
 
-下图展示了生产者将消息存入 RabbitMQ Broker,以及消费者从 Broker 中消费数据的整个流程。
+下圖展示了生產者將消息存入 RabbitMQ Broker,以及消費者從 Broker 中消費數據的整個流程。
 
-![消息队列的运转过程](https://oss.javaguide.cn/github/javaguide/rabbitmq/67952922.jpg)
+![消息隊列的運轉過程](https://oss.javaguide.cn/github/javaguide/rabbitmq/67952922.jpg)
 
-这样图 1 中的一些关于 RabbitMQ 的基本概念我们就介绍完毕了，下面再来介绍一下 **Exchange Types(交换器类型)** 。
+這樣圖 1 中的一些關於 RabbitMQ 的基本概念我們就介紹完畢了，下面再來介紹一下 **Exchange Types(交換器類型)** 。
 
-### Exchange Types(交换器类型)
+### Exchange Types(交換器類型)
 
-RabbitMQ 常用的 Exchange Type 有 **fanout**、**direct**、**topic**、**headers** 这四种（AMQP 规范里还提到两种 Exchange Type，分别为 system 与 自定义，这里不予以描述）。
+RabbitMQ 常用的 Exchange Type 有 **fanout**、**direct**、**topic**、**headers** 這四種（AMQP 規範裏還提到兩種 Exchange Type，分別爲 system 與 自定義，這裏不予以描述）。
 
 **1、fanout**
 
-fanout 类型的 Exchange 路由规则非常简单，它会把所有发送到该 Exchange 的消息路由到所有与它绑定的 Queue 中，不需要做任何判断操作，所以 fanout 类型是所有的交换机类型里面速度最快的。fanout 类型常用来广播消息。
+fanout 類型的 Exchange 路由規則非常簡單，它會把所有發送到該 Exchange 的消息路由到所有與它綁定的 Queue 中，不需要做任何判斷操作，所以 fanout 類型是所有的交換機類型裏面速度最快的。fanout 類型常用來廣播消息。
 
 **2、direct**
 
-direct 类型的 Exchange 路由规则也很简单，它会把消息路由到那些 Bindingkey 与 RoutingKey 完全匹配的 Queue 中。
+direct 類型的 Exchange 路由規則也很簡單，它會把消息路由到那些 Bindingkey 與 RoutingKey 完全匹配的 Queue 中。
 
-![direct 类型交换器](https://oss.javaguide.cn/github/javaguide/rabbitmq/37008021.jpg)
+![direct 類型交換器](https://oss.javaguide.cn/github/javaguide/rabbitmq/37008021.jpg)
 
-以上图为例，如果发送消息的时候设置路由键为“warning”,那么消息会路由到 Queue1 和 Queue2。如果在发送消息的时候设置路由键为"Info”或者"debug”，消息只会路由到 Queue2。如果以其他的路由键发送消息，则消息不会路由到这两个队列中。
+以上圖爲例，如果發送消息的時候設置路由鍵爲“warning”,那麼消息會路由到 Queue1 和 Queue2。如果在發送消息的時候設置路由鍵爲"Info”或者"debug”，消息只會路由到 Queue2。如果以其他的路由鍵發送消息，則消息不會路由到這兩個隊列中。
 
-direct 类型常用在处理有优先级的任务，根据任务的优先级把消息发送到对应的队列，这样可以指派更多的资源去处理高优先级的队列。
+direct 類型常用在處理有優先級的任務，根據任務的優先級把消息發送到對應的隊列，這樣可以指派更多的資源去處理高優先級的隊列。
 
 **3、topic**
 
-前面讲到 direct 类型的交换器路由规则是完全匹配 BindingKey 和 RoutingKey ，但是这种严格的匹配方式在很多情况下不能满足实际业务的需求。topic 类型的交换器在匹配规则上进行了扩展，它与 direct 类型的交换器相似，也是将消息路由到 BindingKey 和 RoutingKey 相匹配的队列中，但这里的匹配规则有些不同，它约定：
+前面講到 direct 類型的交換器路由規則是完全匹配 BindingKey 和 RoutingKey ，但是這種嚴格的匹配方式在很多情況下不能滿足實際業務的需求。topic 類型的交換器在匹配規則上進行了擴展，它與 direct 類型的交換器相似，也是將消息路由到 BindingKey 和 RoutingKey 相匹配的隊列中，但這裏的匹配規則有些不同，它約定：
 
-- RoutingKey 为一个点号“．”分隔的字符串（被点号“．”分隔开的每一段独立的字符串称为一个单词），如 “com.rabbitmq.client”、“java.util.concurrent”、“com.hidden.client”;
-- BindingKey 和 RoutingKey 一样也是点号“．”分隔的字符串；
-- BindingKey 中可以存在两种特殊字符串“\*”和“#”，用于做模糊匹配，其中“\*”用于匹配一个单词，“#”用于匹配多个单词(可以是零个)。
+- RoutingKey 爲一個點號“．”分隔的字符串（被點號“．”分隔開的每一段獨立的字符串稱爲一個單詞），如 “com.rabbitmq.client”、“java.util.concurrent”、“com.hidden.client”;
+- BindingKey 和 RoutingKey 一樣也是點號“．”分隔的字符串；
+- BindingKey 中可以存在兩種特殊字符串“\*”和“#”，用於做模糊匹配，其中“\*”用於匹配一個單詞，“#”用於匹配多個單詞(可以是零個)。
 
-![topic 类型交换器](https://oss.javaguide.cn/github/javaguide/rabbitmq/73843.jpg)
+![topic 類型交換器](https://oss.javaguide.cn/github/javaguide/rabbitmq/73843.jpg)
 
-以上图为例：
+以上圖爲例：
 
-- 路由键为 “com.rabbitmq.client” 的消息会同时路由到 Queue1 和 Queue2;
-- 路由键为 “com.hidden.client” 的消息只会路由到 Queue2 中；
-- 路由键为 “com.hidden.demo” 的消息只会路由到 Queue2 中；
-- 路由键为 “java.rabbitmq.demo” 的消息只会路由到 Queue1 中；
-- 路由键为 “java.util.concurrent” 的消息将会被丢弃或者返回给生产者（需要设置 mandatory 参数），因为它没有匹配任何路由键。
+- 路由鍵爲 “com.rabbitmq.client” 的消息會同時路由到 Queue1 和 Queue2;
+- 路由鍵爲 “com.hidden.client” 的消息只會路由到 Queue2 中；
+- 路由鍵爲 “com.hidden.demo” 的消息只會路由到 Queue2 中；
+- 路由鍵爲 “java.rabbitmq.demo” 的消息只會路由到 Queue1 中；
+- 路由鍵爲 “java.util.concurrent” 的消息將會被丟棄或者返回給生產者（需要設置 mandatory 參數），因爲它沒有匹配任何路由鍵。
 
-**4、headers(不推荐)**
+**4、headers(不推薦)**
 
-headers 类型的交换器不依赖于路由键的匹配规则来路由消息，而是根据发送的消息内容中的 headers 属性进行匹配。在绑定队列和交换器时指定一组键值对，当发送消息到交换器时，RabbitMQ 会获取到该消息的 headers（也是一个键值对的形式)，对比其中的键值对是否完全匹配队列和交换器绑定时指定的键值对，如果完全匹配则消息会路由到该队列，否则不会路由到该队列。headers 类型的交换器性能会很差，而且也不实用，基本上不会看到它的存在。
+headers 類型的交換器不依賴於路由鍵的匹配規則來路由消息，而是根據發送的消息內容中的 headers 屬性進行匹配。在綁定隊列和交換器時指定一組鍵值對，當發送消息到交換器時，RabbitMQ 會獲取到該消息的 headers（也是一個鍵值對的形式)，對比其中的鍵值對是否完全匹配隊列和交換器綁定時指定的鍵值對，如果完全匹配則消息會路由到該隊列，否則不會路由到該隊列。headers 類型的交換器性能會很差，而且也不實用，基本上不會看到它的存在。
 
-## AMQP 是什么?
+## AMQP 是什麼?
 
-RabbitMQ 就是 AMQP 协议的 `Erlang` 的实现(当然 RabbitMQ 还支持 `STOMP2`、 `MQTT3` 等协议 ) AMQP 的模型架构 和 RabbitMQ 的模型架构是一样的，生产者将消息发送给交换器，交换器和队列绑定 。
+RabbitMQ 就是 AMQP 協議的 `Erlang` 的實現(當然 RabbitMQ 還支持 `STOMP2`、 `MQTT3` 等協議 ) AMQP 的模型架構 和 RabbitMQ 的模型架構是一樣的，生產者將消息發送給交換器，交換器和隊列綁定 。
 
-RabbitMQ 中的交换器、交换器类型、队列、绑定、路由键等都是遵循的 AMQP 协议中相 应的概念。目前 RabbitMQ 最新版本默认支持的是 AMQP 0-9-1。
+RabbitMQ 中的交換器、交換器類型、隊列、綁定、路由鍵等都是遵循的 AMQP 協議中相 應的概念。目前 RabbitMQ 最新版本默認支持的是 AMQP 0-9-1。
 
-**AMQP 协议的三层**：
+**AMQP 協議的三層**：
 
-- **Module Layer**:协议最高层，主要定义了一些客户端调用的命令，客户端可以用这些命令实现自己的业务逻辑。
-- **Session Layer**:中间层，主要负责客户端命令发送给服务器，再将服务端应答返回客户端，提供可靠性同步机制和错误处理。
-- **TransportLayer**:最底层，主要传输二进制数据流，提供帧的处理、信道复用、错误检测和数据表示等。
+- **Module Layer**:協議最高層，主要定義了一些客戶端調用的命令，客戶端可以用這些命令實現自己的業務邏輯。
+- **Session Layer**:中間層，主要負責客戶端命令發送給服務器，再將服務端應答返回客戶端，提供可靠性同步機制和錯誤處理。
+- **TransportLayer**:最底層，主要傳輸二進制數據流，提供幀的處理、信道複用、錯誤檢測和數據表示等。
 
-**AMQP 模型的三大组件**：
+**AMQP 模型的三大組件**：
 
-- **交换器 (Exchange)**：消息代理服务器中用于把消息路由到队列的组件。
-- **队列 (Queue)**：用来存储消息的数据结构，位于硬盘或内存中。
-- **绑定 (Binding)**：一套规则，告知交换器消息应该将消息投递给哪个队列。
+- **交換器 (Exchange)**：消息代理服務器中用於把消息路由到隊列的組件。
+- **隊列 (Queue)**：用來存儲消息的數據結構，位於硬盤或內存中。
+- **綁定 (Binding)**：一套規則，告知交換器消息應該將消息投遞給哪個隊列。
 
-## **说说生产者 Producer 和消费者 Consumer?**
+## **說說生產者 Producer 和消費者 Consumer?**
 
-**生产者** :
+**生產者** :
 
-- 消息生产者，就是投递消息的一方。
-- 消息一般包含两个部分：消息体（`payload`)和标签(`Label`)。
+- 消息生產者，就是投遞消息的一方。
+- 消息一般包含兩個部分：消息體（`payload`)和標籤(`Label`)。
 
-**消费者**：
+**消費者**：
 
-- 消费消息，也就是接收消息的一方。
-- 消费者连接到 RabbitMQ 服务器，并订阅到队列上。消费消息时只消费消息体，丢弃标签。
+- 消費消息，也就是接收消息的一方。
+- 消費者連接到 RabbitMQ 服務器，並訂閱到隊列上。消費消息時只消費消息體，丟棄標籤。
 
-## 说说 Broker 服务节点、Queue 队列、Exchange 交换器？
+## 說說 Broker 服務節點、Queue 隊列、Exchange 交換器？
 
-- **Broker**：可以看做 RabbitMQ 的服务节点。一般情况下一个 Broker 可以看做一个 RabbitMQ 服务器。
-- **Queue**：RabbitMQ 的内部对象，用于存储消息。多个消费者可以订阅同一队列，这时队列中的消息会被平摊（轮询）给多个消费者进行处理。
-- **Exchange**：生产者将消息发送到交换器，由交换器将消息路由到一个或者多个队列中。当路由不到时，或返回给生产者或直接丢弃。
+- **Broker**：可以看做 RabbitMQ 的服務節點。一般情況下一個 Broker 可以看做一個 RabbitMQ 服務器。
+- **Queue**：RabbitMQ 的內部對象，用於存儲消息。多個消費者可以訂閱同一隊列，這時隊列中的消息會被平攤（輪詢）給多個消費者進行處理。
+- **Exchange**：生產者將消息發送到交換器，由交換器將消息路由到一個或者多個隊列中。當路由不到時，或返回給生產者或直接丟棄。
 
-## 什么是死信队列？如何导致的？
+## 什麼是死信隊列？如何導致的？
 
-DLX，全称为 `Dead-Letter-Exchange`，死信交换器，死信邮箱。当消息在一个队列中变成死信 (`dead message`) 之后，它能被重新发送到另一个交换器中，这个交换器就是 DLX，绑定 DLX 的队列就称之为死信队列。
+DLX，全稱爲 `Dead-Letter-Exchange`，死信交換器，死信郵箱。當消息在一個隊列中變成死信 (`dead message`) 之後，它能被重新發送到另一個交換器中，這個交換器就是 DLX，綁定 DLX 的隊列就稱之爲死信隊列。
 
-**导致的死信的几种原因**：
+**導致的死信的幾種原因**：
 
 - 消息被拒（`Basic.Reject /Basic.Nack`) 且 `requeue = false`。
-- 消息 TTL 过期。
-- 队列满了，无法再添加。
+- 消息 TTL 過期。
+- 隊列滿了，無法再添加。
 
-## 什么是延迟队列？RabbitMQ 怎么实现延迟队列？
+## 什麼是延遲隊列？RabbitMQ 怎麼實現延遲隊列？
 
-延迟队列指的是存储对应的延迟消息，消息被发送以后，并不想让消费者立刻拿到消息，而是等待特定时间后，消费者才能拿到这个消息进行消费。
+延遲隊列指的是存儲對應的延遲消息，消息被髮送以後，並不想讓消費者立刻拿到消息，而是等待特定時間後，消費者才能拿到這個消息進行消費。
 
-RabbitMQ 本身是没有延迟队列的，要实现延迟消息，一般有两种方式：
+RabbitMQ 本身是沒有延遲隊列的，要實現延遲消息，一般有兩種方式：
 
-1. 通过 RabbitMQ 本身队列的特性来实现，需要使用 RabbitMQ 的死信交换机（Exchange）和消息的存活时间 TTL（Time To Live）。
-2. 在 RabbitMQ 3.5.7 及以上的版本提供了一个插件（rabbitmq-delayed-message-exchange）来实现延迟队列功能。同时，插件依赖 Erlang/OPT 18.0 及以上。
+1. 通過 RabbitMQ 本身隊列的特性來實現，需要使用 RabbitMQ 的死信交換機（Exchange）和消息的存活時間 TTL（Time To Live）。
+2. 在 RabbitMQ 3.5.7 及以上的版本提供了一個插件（rabbitmq-delayed-message-exchange）來實現延遲隊列功能。同時，插件依賴 Erlang/OPT 18.0 及以上。
 
-也就是说，AMQP 协议以及 RabbitMQ 本身没有直接支持延迟队列的功能，但是可以通过 TTL 和 DLX 模拟出延迟队列的功能。
+也就是說，AMQP 協議以及 RabbitMQ 本身沒有直接支持延遲隊列的功能，但是可以通過 TTL 和 DLX 模擬出延遲隊列的功能。
 
-## 什么是优先级队列？
+## 什麼是優先級隊列？
 
-RabbitMQ 自 V3.5.0 有优先级队列实现，优先级高的队列会先被消费。
+RabbitMQ 自 V3.5.0 有優先級隊列實現，優先級高的隊列會先被消費。
 
-可以通过`x-max-priority`参数来实现优先级队列。不过，当消费速度大于生产速度且 Broker 没有堆积的情况下，优先级显得没有意义。
+可以通過`x-max-priority`參數來實現優先級隊列。不過，當消費速度大於生產速度且 Broker 沒有堆積的情況下，優先級顯得沒有意義。
 
 ## RabbitMQ 有哪些工作模式？
 
-- 简单模式
+- 簡單模式
 - work 工作模式
-- pub/sub 发布订阅模式
+- pub/sub 發佈訂閱模式
 - Routing 路由模式
-- Topic 主题模式
+- Topic 主題模式
 
-## RabbitMQ 消息怎么传输？
+## RabbitMQ 消息怎麼傳輸？
 
-由于 TCP 链接的创建和销毁开销较大，且并发数受系统资源限制，会造成性能瓶颈，所以 RabbitMQ 使用信道的方式来传输数据。信道（Channel）是生产者、消费者与 RabbitMQ 通信的渠道，信道是建立在 TCP 链接上的虚拟链接，且每条 TCP 链接上的信道数量没有限制。就是说 RabbitMQ 在一条 TCP 链接上建立成百上千个信道来达到多个线程处理，这个 TCP 被多个线程共享，每个信道在 RabbitMQ 都有唯一的 ID，保证了信道私有性，每个信道对应一个线程使用。
+由於 TCP 鏈接的創建和銷燬開銷較大，且併發數受系統資源限制，會造成性能瓶頸，所以 RabbitMQ 使用信道的方式來傳輸數據。信道（Channel）是生產者、消費者與 RabbitMQ 通信的渠道，信道是建立在 TCP 鏈接上的虛擬鏈接，且每條 TCP 鏈接上的信道數量沒有限制。就是說 RabbitMQ 在一條 TCP 鏈接上建立成百上千個信道來達到多個線程處理，這個 TCP 被多個線程共享，每個信道在 RabbitMQ 都有唯一的 ID，保證了信道私有性，每個信道對應一個線程使用。
 
-## **如何保证消息的可靠性？**
+## **如何保證消息的可靠性？**
 
-消息到 MQ 的过程中搞丢，MQ 自己搞丢，MQ 到消费过程中搞丢。
+消息到 MQ 的過程中搞丟，MQ 自己搞丟，MQ 到消費過程中搞丟。
 
-- 生产者到 RabbitMQ：事务机制和 Confirm 机制，注意：事务机制和 Confirm 机制是互斥的，两者不能共存，会导致 RabbitMQ 报错。
-- RabbitMQ 自身：持久化、集群、普通模式、镜像模式。
-- RabbitMQ 到消费者：basicAck 机制、死信队列、消息补偿机制。
+- 生產者到 RabbitMQ：事務機制和 Confirm 機制，注意：事務機制和 Confirm 機制是互斥的，兩者不能共存，會導致 RabbitMQ 報錯。
+- RabbitMQ 自身：持久化、集羣、普通模式、鏡像模式。
+- RabbitMQ 到消費者：basicAck 機制、死信隊列、消息補償機制。
 
-## 如何保证 RabbitMQ 消息的顺序性？
+## 如何保證 RabbitMQ 消息的順序性？
 
-- 拆分多个 queue(消息队列)，每个 queue(消息队列) 一个 consumer(消费者)，就是多一些 queue (消息队列)而已，确实是麻烦点；
-- 或者就一个 queue (消息队列)但是对应一个 consumer(消费者)，然后这个 consumer(消费者)内部用内存队列做排队，然后分发给底层不同的 worker 来处理。
+- 拆分多個 queue(消息隊列)，每個 queue(消息隊列) 一個 consumer(消費者)，就是多一些 queue (消息隊列)而已，確實是麻煩點；
+- 或者就一個 queue (消息隊列)但是對應一個 consumer(消費者)，然後這個 consumer(消費者)內部用內存隊列做排隊，然後分發給底層不同的 worker 來處理。
 
-## 如何保证 RabbitMQ 高可用的？
+## 如何保證 RabbitMQ 高可用的？
 
-RabbitMQ 是比较有代表性的，因为是基于主从（非分布式）做高可用性的，我们就以 RabbitMQ 为例子讲解第一种 MQ 的高可用性怎么实现。RabbitMQ 有三种模式：单机模式、普通集群模式、镜像集群模式。
+RabbitMQ 是比較有代表性的，因爲是基於主從（非分佈式）做高可用性的，我們就以 RabbitMQ 爲例子講解第一種 MQ 的高可用性怎麼實現。RabbitMQ 有三種模式：單機模式、普通集羣模式、鏡像集羣模式。
 
-**单机模式**
+**單機模式**
 
-Demo 级别的，一般就是你本地启动了玩玩儿的?，没人生产用单机模式。
+Demo 級別的，一般就是你本地啓動了玩玩兒的?，沒人生產用單機模式。
 
-**普通集群模式**
+**普通集羣模式**
 
-意思就是在多台机器上启动多个 RabbitMQ 实例，每个机器启动一个。你创建的 queue，只会放在一个 RabbitMQ 实例上，但是每个实例都同步 queue 的元数据（元数据可以认为是 queue 的一些配置信息，通过元数据，可以找到 queue 所在实例）。
+意思就是在多臺機器上啓動多個 RabbitMQ 實例，每個機器啓動一個。你創建的 queue，只會放在一個 RabbitMQ 實例上，但是每個實例都同步 queue 的元數據（元數據可以認爲是 queue 的一些配置信息，通過元數據，可以找到 queue 所在實例）。
 
-你消费的时候，实际上如果连接到了另外一个实例，那么那个实例会从 queue 所在实例上拉取数据过来。这方案主要是提高吞吐量的，就是说让集群中多个节点来服务某个 queue 的读写操作。
+你消費的時候，實際上如果連接到了另外一個實例，那麼那個實例會從 queue 所在實例上拉取數據過來。這方案主要是提高吞吐量的，就是說讓集羣中多個節點來服務某個 queue 的讀寫操作。
 
-**镜像集群模式**
+**鏡像集羣模式**
 
-这种模式，才是所谓的 RabbitMQ 的高可用模式。跟普通集群模式不一样的是，在镜像集群模式下，你创建的 queue，无论元数据还是 queue 里的消息都会存在于多个实例上，就是说，每个 RabbitMQ 节点都有这个 queue 的一个完整镜像，包含 queue 的全部数据的意思。然后每次你写消息到 queue 的时候，都会自动把消息同步到多个实例的 queue 上。RabbitMQ 有很好的管理控制台，就是在后台新增一个策略，这个策略是镜像集群模式的策略，指定的时候是可以要求数据同步到所有节点的，也可以要求同步到指定数量的节点，再次创建 queue 的时候，应用这个策略，就会自动将数据同步到其他的节点上去了。
+這種模式，纔是所謂的 RabbitMQ 的高可用模式。跟普通集羣模式不一樣的是，在鏡像集羣模式下，你創建的 queue，無論元數據還是 queue 裏的消息都會存在於多個實例上，就是說，每個 RabbitMQ 節點都有這個 queue 的一個完整鏡像，包含 queue 的全部數據的意思。然後每次你寫消息到 queue 的時候，都會自動把消息同步到多個實例的 queue 上。RabbitMQ 有很好的管理控制檯，就是在後臺新增一個策略，這個策略是鏡像集羣模式的策略，指定的時候是可以要求數據同步到所有節點的，也可以要求同步到指定數量的節點，再次創建 queue 的時候，應用這個策略，就會自動將數據同步到其他的節點上去了。
 
-这样的好处在于，你任何一个机器宕机了，没事儿，其它机器（节点）还包含了这个 queue 的完整数据，别的 consumer 都可以到其它节点上去消费数据。坏处在于，第一，这个性能开销也太大了吧，消息需要同步到所有机器上，导致网络带宽压力和消耗很重！RabbitMQ 一个 queue 的数据都是放在一个节点里的，镜像集群下，也是每个节点都放这个 queue 的完整数据。
+這樣的好處在於，你任何一個機器宕機了，沒事兒，其它機器（節點）還包含了這個 queue 的完整數據，別的 consumer 都可以到其它節點上去消費數據。壞處在於，第一，這個性能開銷也太大了吧，消息需要同步到所有機器上，導致網絡帶寬壓力和消耗很重！RabbitMQ 一個 queue 的數據都是放在一個節點裏的，鏡像集羣下，也是每個節點都放這個 queue 的完整數據。
 
-## 如何解决消息队列的延时以及过期失效问题？
+## 如何解決消息隊列的延時以及過期失效問題？
 
-RabbtiMQ 是可以设置过期时间的，也就是 TTL。如果消息在 queue 中积压超过一定的时间就会被 RabbitMQ 给清理掉，这个数据就没了。那这就是第二个坑了。这就不是说数据会大量积压在 mq 里，而是大量的数据会直接搞丢。我们可以采取一个方案，就是批量重导，这个我们之前线上也有类似的场景干过。就是大量积压的时候，我们当时就直接丢弃数据了，然后等过了高峰期以后，比如大家一起喝咖啡熬夜到晚上 12 点以后，用户都睡觉了。这个时候我们就开始写程序，将丢失的那批数据，写个临时程序，一点一点的查出来，然后重新灌入 mq 里面去，把白天丢的数据给他补回来。也只能是这样了。假设 1 万个订单积压在 mq 里面，没有处理，其中 1000 个订单都丢了，你只能手动写程序把那 1000 个订单给查出来，手动发到 mq 里去再补一次。
+RabbtiMQ 是可以設置過期時間的，也就是 TTL。如果消息在 queue 中積壓超過一定的時間就會被 RabbitMQ 給清理掉，這個數據就沒了。那這就是第二個坑了。這就不是說數據會大量積壓在 mq 裏，而是大量的數據會直接搞丟。我們可以採取一個方案，就是批量重導，這個我們之前線上也有類似的場景幹過。就是大量積壓的時候，我們當時就直接丟棄數據了，然後等過了高峯期以後，比如大家一起喝咖啡熬夜到晚上 12 點以後，用戶都睡覺了。這個時候我們就開始寫程序，將丟失的那批數據，寫個臨時程序，一點一點的查出來，然後重新灌入 mq 裏面去，把白天丟的數據給他補回來。也只能是這樣了。假設 1 萬個訂單積壓在 mq 裏面，沒有處理，其中 1000 個訂單都丟了，你只能手動寫程序把那 1000 個訂單給查出來，手動發到 mq 裏去再補一次。
 
 <!-- @include: @article-footer.snippet.md -->

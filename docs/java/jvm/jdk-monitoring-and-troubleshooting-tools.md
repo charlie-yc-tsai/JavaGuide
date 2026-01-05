@@ -1,33 +1,33 @@
 ---
-title: JDK监控和故障处理工具总结
+title: JDK監控和故障處理工具總結
 category: Java
 tag:
   - JVM
 head:
   - - meta
     - name: keywords
-      content: JDK 工具,jps,jstat,jmap,jstack,jvisualvm,诊断,监控
+      content: JDK 工具,jps,jstat,jmap,jstack,jvisualvm,診斷,監控
   - - meta
     - name: description
-      content: 汇总 JDK 常用监控与排错工具及使用示例，辅助定位与分析 JVM 问题。
+      content: 彙總 JDK 常用監控與排錯工具及使用示例，輔助定位與分析 JVM 問題。
 ---
 
 ## JDK 命令行工具
 
-这些命令在 JDK 安装目录下的 bin 目录下：
+這些命令在 JDK 安裝目錄下的 bin 目錄下：
 
-- **`jps`** (JVM Process Status）: 类似 UNIX 的 `ps` 命令。用于查看所有 Java 进程的启动类、传入参数和 Java 虚拟机参数等信息；
-- **`jstat`**（JVM Statistics Monitoring Tool）: 用于收集 HotSpot 虚拟机各方面的运行数据;
-- **`jinfo`** (Configuration Info for Java) : Configuration Info for Java,显示虚拟机配置信息;
-- **`jmap`** (Memory Map for Java) : 生成堆转储快照;
-- **`jhat`** (JVM Heap Dump Browser) : 用于分析 heapdump 文件，它会建立一个 HTTP/HTML 服务器，让用户可以在浏览器上查看分析结果。JDK9 移除了 jhat；
-- **`jstack`** (Stack Trace for Java) : 生成虚拟机当前时刻的线程快照，线程快照就是当前虚拟机内每一条线程正在执行的方法堆栈的集合。
+- **`jps`** (JVM Process Status）: 類似 UNIX 的 `ps` 命令。用於查看所有 Java 進程的啓動類、傳入參數和 Java 虛擬機參數等信息；
+- **`jstat`**（JVM Statistics Monitoring Tool）: 用於收集 HotSpot 虛擬機各方面的運行數據;
+- **`jinfo`** (Configuration Info for Java) : Configuration Info for Java,顯示虛擬機配置信息;
+- **`jmap`** (Memory Map for Java) : 生成堆轉儲快照;
+- **`jhat`** (JVM Heap Dump Browser) : 用於分析 heapdump 文件，它會建立一個 HTTP/HTML 服務器，讓用戶可以在瀏覽器上查看分析結果。JDK9 移除了 jhat；
+- **`jstack`** (Stack Trace for Java) : 生成虛擬機當前時刻的線程快照，線程快照就是當前虛擬機內每一條線程正在執行的方法堆棧的集合。
 
-### `jps`:查看所有 Java 进程
+### `jps`:查看所有 Java 進程
 
-`jps`(JVM Process Status) 命令类似 UNIX 的 `ps` 命令。
+`jps`(JVM Process Status) 命令類似 UNIX 的 `ps` 命令。
 
-`jps`：显示虚拟机执行主类名称以及这些进程的本地虚拟机唯一 ID（Local Virtual Machine Identifier,LVMID）。`jps -q`：只输出进程的本地虚拟机唯一 ID。
+`jps`：顯示虛擬機執行主類名稱以及這些進程的本地虛擬機唯一 ID（Local Virtual Machine Identifier,LVMID）。`jps -q`：只輸出進程的本地虛擬機唯一 ID。
 
 ```powershell
 C:\Users\SnailClimb>jps
@@ -38,7 +38,7 @@ C:\Users\SnailClimb>jps
 17340 NettyServer
 ```
 
-`jps -l`:输出主类的全名，如果进程执行的是 Jar 包，输出 Jar 路径。
+`jps -l`:輸出主類的全名，如果進程執行的是 Jar 包，輸出 Jar 路徑。
 
 ```powershell
 C:\Users\SnailClimb>jps -l
@@ -49,13 +49,13 @@ C:\Users\SnailClimb>jps -l
 17340 firstNettyDemo.NettyServer
 ```
 
-`jps -v`：输出虚拟机进程启动时 JVM 参数。
+`jps -v`：輸出虛擬機進程啓動時 JVM 參數。
 
-`jps -m`：输出传递给 Java 进程 main() 函数的参数。
+`jps -m`：輸出傳遞給 Java 進程 main() 函數的參數。
 
-### `jstat`: 监视虚拟机各种运行状态信息
+### `jstat`: 監視虛擬機各種運行狀態信息
 
-jstat（JVM Statistics Monitoring Tool） 使用于监视虚拟机各种运行状态信息的命令行工具。 它可以显示本地或者远程（需要远程主机提供 RMI 支持）虚拟机进程中的类信息、内存、垃圾收集、JIT 编译等运行数据，在没有 GUI，只提供了纯文本控制台环境的服务器上，它将是运行期间定位虚拟机性能问题的首选工具。
+jstat（JVM Statistics Monitoring Tool） 使用於監視虛擬機各種運行狀態信息的命令行工具。 它可以顯示本地或者遠程（需要遠程主機提供 RMI 支持）虛擬機進程中的類信息、內存、垃圾收集、JIT 編譯等運行數據，在沒有 GUI，只提供了純文本控制檯環境的服務器上，它將是運行期間定位虛擬機性能問題的首選工具。
 
 **`jstat` 命令使用格式：**
 
@@ -63,28 +63,28 @@ jstat（JVM Statistics Monitoring Tool） 使用于监视虚拟机各种运行�
 jstat -<option> [-t] [-h<lines>] <vmid> [<interval> [<count>]]
 ```
 
-比如 `jstat -gc -h3 31736 1000 10`表示分析进程 id 为 31736 的 gc 情况，每隔 1000ms 打印一次记录，打印 10 次停止，每 3 行后打印指标头部。
+比如 `jstat -gc -h3 31736 1000 10`表示分析進程 id 爲 31736 的 gc 情況，每隔 1000ms 打印一次記錄，打印 10 次停止，每 3 行後打印指標頭部。
 
-**常见的 option 如下：**
+**常見的 option 如下：**
 
-- `jstat -class vmid`：显示 ClassLoader 的相关信息；
-- `jstat -compiler vmid`：显示 JIT 编译的相关信息；
-- `jstat -gc vmid`：显示与 GC 相关的堆信息；
-- `jstat -gccapacity vmid`：显示各个代的容量及使用情况；
-- `jstat -gcnew vmid`：显示新生代信息；
-- `jstat -gcnewcapcacity vmid`：显示新生代大小与使用情况；
-- `jstat -gcold vmid`：显示老年代和永久代的行为统计，从 jdk1.8 开始,该选项仅表示老年代，因为永久代被移除了；
-- `jstat -gcoldcapacity vmid`：显示老年代的大小；
-- `jstat -gcpermcapacity vmid`：显示永久代大小，从 jdk1.8 开始,该选项不存在了，因为永久代被移除了；
-- `jstat -gcutil vmid`：显示垃圾收集信息；
+- `jstat -class vmid`：顯示 ClassLoader 的相關信息；
+- `jstat -compiler vmid`：顯示 JIT 編譯的相關信息；
+- `jstat -gc vmid`：顯示與 GC 相關的堆信息；
+- `jstat -gccapacity vmid`：顯示各個代的容量及使用情況；
+- `jstat -gcnew vmid`：顯示新生代信息；
+- `jstat -gcnewcapcacity vmid`：顯示新生代大小與使用情況；
+- `jstat -gcold vmid`：顯示老年代和永久代的行爲統計，從 jdk1.8 開始,該選項僅表示老年代，因爲永久代被移除了；
+- `jstat -gcoldcapacity vmid`：顯示老年代的大小；
+- `jstat -gcpermcapacity vmid`：顯示永久代大小，從 jdk1.8 開始,該選項不存在了，因爲永久代被移除了；
+- `jstat -gcutil vmid`：顯示垃圾收集信息；
 
-另外，加上 `-t`参数可以在输出信息上加一个 Timestamp 列，显示程序的运行时间。
+另外，加上 `-t`參數可以在輸出信息上加一個 Timestamp 列，顯示程序的運行時間。
 
-### `jinfo`: 实时地查看和调整虚拟机各项参数
+### `jinfo`: 實時地查看和調整虛擬機各項參數
 
-`jinfo vmid` :输出当前 jvm 进程的全部参数和系统属性 (第一部分是系统的属性，第二部分是 JVM 的参数)。
+`jinfo vmid` :輸出當前 jvm 進程的全部參數和系統屬性 (第一部分是系統的屬性，第二部分是 JVM 的參數)。
 
-`jinfo -flag name vmid` :输出对应名称的参数的具体值。比如输出 MaxHeapSize、查看当前 jvm 进程是否开启打印 GC 日志 ( `-XX:PrintGCDetails` :详细 GC 日志模式，这两个都是默认关闭的)。
+`jinfo -flag name vmid` :輸出對應名稱的參數的具體值。比如輸出 MaxHeapSize、查看當前 jvm 進程是否開啓打印 GC 日誌 ( `-XX:PrintGCDetails` :詳細 GC 日誌模式，這兩個都是默認關閉的)。
 
 ```powershell
 C:\Users\SnailClimb>jinfo  -flag MaxHeapSize 17340
@@ -93,9 +93,9 @@ C:\Users\SnailClimb>jinfo  -flag PrintGC 17340
 -XX:-PrintGC
 ```
 
-使用 jinfo 可以在不重启虚拟机的情况下，可以动态的修改 jvm 的参数。尤其在线上的环境特别有用,请看下面的例子：
+使用 jinfo 可以在不重啓虛擬機的情況下，可以動態的修改 jvm 的參數。尤其在線上的環境特別有用,請看下面的例子：
 
-`jinfo -flag [+|-]name vmid` 开启或者关闭对应名称的参数。
+`jinfo -flag [+|-]name vmid` 開啓或者關閉對應名稱的參數。
 
 ```powershell
 C:\Users\SnailClimb>jinfo  -flag  PrintGC 17340
@@ -107,13 +107,13 @@ C:\Users\SnailClimb>jinfo  -flag  PrintGC 17340
 -XX:+PrintGC
 ```
 
-### `jmap`:生成堆转储快照
+### `jmap`:生成堆轉儲快照
 
-`jmap`（Memory Map for Java）命令用于生成堆转储快照。 如果不使用 `jmap` 命令，要想获取 Java 堆转储，可以使用 `“-XX:+HeapDumpOnOutOfMemoryError”` 参数，可以让虚拟机在 OOM 异常出现之后自动生成 dump 文件，Linux 命令下可以通过 `kill -3` 发送进程退出信号也能拿到 dump 文件。
+`jmap`（Memory Map for Java）命令用於生成堆轉儲快照。 如果不使用 `jmap` 命令，要想獲取 Java 堆轉儲，可以使用 `“-XX:+HeapDumpOnOutOfMemoryError”` 參數，可以讓虛擬機在 OOM 異常出現之後自動生成 dump 文件，Linux 命令下可以通過 `kill -3` 發送進程退出信號也能拿到 dump 文件。
 
-`jmap` 的作用并不仅仅是为了获取 dump 文件，它还可以查询 finalizer 执行队列、Java 堆和永久代的详细信息，如空间使用率、当前使用的是哪种收集器等。和`jinfo`一样，`jmap`有不少功能在 Windows 平台下也是受限制的。
+`jmap` 的作用並不僅僅是爲了獲取 dump 文件，它還可以查詢 finalizer 執行隊列、Java 堆和永久代的詳細信息，如空間使用率、當前使用的是哪種收集器等。和`jinfo`一樣，`jmap`有不少功能在 Windows 平臺下也是受限制的。
 
-示例：将指定应用程序的堆快照输出到桌面。后面，可以通过 jhat、Visual VM 等工具分析该堆文件。
+示例：將指定應用程序的堆快照輸出到桌面。後面，可以通過 jhat、Visual VM 等工具分析該堆文件。
 
 ```powershell
 C:\Users\SnailClimb>jmap -dump:format=b,file=C:\Users\SnailClimb\Desktop\heap.hprof 17340
@@ -123,7 +123,7 @@ Heap dump file created
 
 ### **`jhat`**: 分析 heapdump 文件
 
-**`jhat`** 用于分析 heapdump 文件，它会建立一个 HTTP/HTML 服务器，让用户可以在浏览器上查看分析结果。
+**`jhat`** 用於分析 heapdump 文件，它會建立一個 HTTP/HTML 服務器，讓用戶可以在瀏覽器上查看分析結果。
 
 ```powershell
 C:\Users\SnailClimb>jhat C:\Users\SnailClimb\Desktop\heap.hprof
@@ -138,22 +138,22 @@ Started HTTP server on port 7000
 Server is ready.
 ```
 
-访问 <http://localhost:7000/>
+訪問 <http://localhost:7000/>
 
-注意⚠️：JDK9 移除了 jhat（[JEP 241: Remove the jhat Tool](https://openjdk.org/jeps/241)），你可以使用其替代品 Eclipse Memory Analyzer Tool (MAT) 和 VisualVM，这也是官方所推荐的。
+注意⚠️：JDK9 移除了 jhat（[JEP 241: Remove the jhat Tool](https://openjdk.org/jeps/241)），你可以使用其替代品 Eclipse Memory Analyzer Tool (MAT) 和 VisualVM，這也是官方所推薦的。
 
-### **`jstack`** :生成虚拟机当前时刻的线程快照
+### **`jstack`** :生成虛擬機當前時刻的線程快照
 
-`jstack`（Stack Trace for Java）命令用于生成虚拟机当前时刻的线程快照。线程快照就是当前虚拟机内每一条线程正在执行的方法堆栈的集合.
+`jstack`（Stack Trace for Java）命令用於生成虛擬機當前時刻的線程快照。線程快照就是當前虛擬機內每一條線程正在執行的方法堆棧的集合.
 
-生成线程快照的目的主要是定位线程长时间出现停顿的原因，如线程间死锁、死循环、请求外部资源导致的长时间等待等都是导致线程长时间停顿的原因。线程出现停顿的时候通过`jstack`来查看各个线程的调用堆栈，就可以知道没有响应的线程到底在后台做些什么事情，或者在等待些什么资源。
+生成線程快照的目的主要是定位線程長時間出現停頓的原因，如線程間死鎖、死循環、請求外部資源導致的長時間等待等都是導致線程長時間停頓的原因。線程出現停頓的時候通過`jstack`來查看各個線程的調用堆棧，就可以知道沒有響應的線程到底在後臺做些什麼事情，或者在等待些什麼資源。
 
-**下面是一个线程死锁的代码。我们下面会通过 `jstack` 命令进行死锁检查，输出死锁信息，找到发生死锁的线程。**
+**下面是一個線程死鎖的代碼。我們下面會通過 `jstack` 命令進行死鎖檢查，輸出死鎖信息，找到發生死鎖的線程。**
 
 ```java
 public class DeadLockDemo {
-    private static Object resource1 = new Object();//资源 1
-    private static Object resource2 = new Object();//资源 2
+    private static Object resource1 = new Object();//資源 1
+    private static Object resource2 = new Object();//資源 2
 
     public static void main(String[] args) {
         new Thread(() -> {
@@ -169,7 +169,7 @@ public class DeadLockDemo {
                     System.out.println(Thread.currentThread() + "get resource2");
                 }
             }
-        }, "线程 1").start();
+        }, "線程 1").start();
 
         new Thread(() -> {
             synchronized (resource2) {
@@ -184,7 +184,7 @@ public class DeadLockDemo {
                     System.out.println(Thread.currentThread() + "get resource1");
                 }
             }
-        }, "线程 2").start();
+        }, "線程 2").start();
     }
 }
 ```
@@ -192,15 +192,15 @@ public class DeadLockDemo {
 Output
 
 ```plain
-Thread[线程 1,5,main]get resource1
-Thread[线程 2,5,main]get resource2
-Thread[线程 1,5,main]waiting get resource2
-Thread[线程 2,5,main]waiting get resource1
+Thread[線程 1,5,main]get resource1
+Thread[線程 2,5,main]get resource2
+Thread[線程 1,5,main]waiting get resource2
+Thread[線程 2,5,main]waiting get resource1
 ```
 
-线程 A 通过 synchronized (resource1) 获得 resource1 的监视器锁，然后通过`Thread.sleep(1000);`让线程 A 休眠 1s 为的是让线程 B 得到执行然后获取到 resource2 的监视器锁。线程 A 和线程 B 休眠结束了都开始企图请求获取对方的资源，然后这两个线程就会陷入互相等待的状态，这也就产生了死锁。
+線程 A 通過 synchronized (resource1) 獲得 resource1 的監視器鎖，然後通過`Thread.sleep(1000);`讓線程 A 休眠 1s 爲的是讓線程 B 得到執行然後獲取到 resource2 的監視器鎖。線程 A 和線程 B 休眠結束了都開始企圖請求獲取對方的資源，然後這兩個線程就會陷入互相等待的狀態，這也就產生了死鎖。
 
-**通过 `jstack` 命令分析：**
+**通過 `jstack` 命令分析：**
 
 ```powershell
 C:\Users\SnailClimb>jps
@@ -216,27 +216,27 @@ C:\Users\SnailClimb>jps
 C:\Users\SnailClimb>jstack 9256
 ```
 
-输出的部分内容如下：
+輸出的部分內容如下：
 
 ```powershell
 Found one Java-level deadlock:
 =============================
-"线程 2":
+"線程 2":
   waiting to lock monitor 0x000000000333e668 (object 0x00000000d5efe1c0, a java.lang.Object),
-  which is held by "线程 1"
-"线程 1":
+  which is held by "線程 1"
+"線程 1":
   waiting to lock monitor 0x000000000333be88 (object 0x00000000d5efe1d0, a java.lang.Object),
-  which is held by "线程 2"
+  which is held by "線程 2"
 
 Java stack information for the threads listed above:
 ===================================================
-"线程 2":
+"線程 2":
         at DeadLockDemo.lambda$main$1(DeadLockDemo.java:31)
         - waiting to lock <0x00000000d5efe1c0> (a java.lang.Object)
         - locked <0x00000000d5efe1d0> (a java.lang.Object)
         at DeadLockDemo$$Lambda$2/1078694789.run(Unknown Source)
         at java.lang.Thread.run(Thread.java:748)
-"线程 1":
+"線程 1":
         at DeadLockDemo.lambda$main$0(DeadLockDemo.java:16)
         - waiting to lock <0x00000000d5efe1d0> (a java.lang.Object)
         - locked <0x00000000d5efe1c0> (a java.lang.Object)
@@ -246,87 +246,87 @@ Java stack information for the threads listed above:
 Found 1 deadlock.
 ```
 
-可以看到 `jstack` 命令已经帮我们找到发生死锁的线程的具体信息。
+可以看到 `jstack` 命令已經幫我們找到發生死鎖的線程的具體信息。
 
-## JDK 可视化分析工具
+## JDK 可視化分析工具
 
-### JConsole:Java 监视与管理控制台
+### JConsole:Java 監視與管理控制檯
 
-JConsole 是基于 JMX 的可视化监视、管理工具。可以很方便的监视本地及远程服务器的 java 进程的内存使用情况。你可以在控制台输入`jconsole`命令启动或者在 JDK 目录下的 bin 目录找到`jconsole.exe`然后双击启动。
+JConsole 是基於 JMX 的可視化監視、管理工具。可以很方便的監視本地及遠程服務器的 java 進程的內存使用情況。你可以在控制檯輸入`jconsole`命令啓動或者在 JDK 目錄下的 bin 目錄找到`jconsole.exe`然後雙擊啓動。
 
-#### 连接 Jconsole
+#### 連接 Jconsole
 
-![连接 Jconsole](./pictures/jdk监控和故障处理工具总结/1JConsole连接.png)
+![連接 Jconsole](./pictures/jdk監控和故障處理工具總結/1JConsole連接.png)
 
-如果需要使用 JConsole 连接远程进程，可以在远程 Java 程序启动时加上下面这些参数:
+如果需要使用 JConsole 連接遠程進程，可以在遠程 Java 程序啓動時加上下面這些參數:
 
 ```properties
--Djava.rmi.server.hostname=外网访问 ip 地址
--Dcom.sun.management.jmxremote.port=60001   //监控的端口号
--Dcom.sun.management.jmxremote.authenticate=false   //关闭认证
+-Djava.rmi.server.hostname=外網訪問 ip 地址
+-Dcom.sun.management.jmxremote.port=60001   //監控的端口號
+-Dcom.sun.management.jmxremote.authenticate=false   //關閉認證
 -Dcom.sun.management.jmxremote.ssl=false
 ```
 
-在使用 JConsole 连接时，远程进程地址如下：
+在使用 JConsole 連接時，遠程進程地址如下：
 
 ```plain
-外网访问 ip 地址:60001
+外網訪問 ip 地址:60001
 ```
 
-#### 查看 Java 程序概况
+#### 查看 Java 程序概況
 
-![查看 Java 程序概况 ](./pictures/jdk监控和故障处理工具总结/2查看Java程序概况.png)
+![查看 Java 程序概況 ](./pictures/jdk監控和故障處理工具總結/2查看Java程序概況.png)
 
-#### 内存监控
+#### 內存監控
 
-JConsole 可以显示当前内存的详细信息。不仅包括堆内存/非堆内存的整体信息，还可以细化到 eden 区、survivor 区等的使用情况，如下图所示。
+JConsole 可以顯示當前內存的詳細信息。不僅包括堆內存/非堆內存的整體信息，還可以細化到 eden 區、survivor 區等的使用情況，如下圖所示。
 
-点击右边的“执行 GC(G)”按钮可以强制应用程序执行一个 Full GC。
+點擊右邊的“執行 GC(G)”按鈕可以強制應用程序執行一個 Full GC。
 
-> - **新生代 GC（Minor GC）**:指发生新生代的垃圾收集动作，Minor GC 非常频繁，回收速度一般也比较快。
-> - **老年代 GC（Major GC/Full GC）**:指发生在老年代的 GC，出现了 Major GC 经常会伴随至少一次的 Minor GC（并非绝对），Major GC 的速度一般会比 Minor GC 的慢 10 倍以上。
+> - **新生代 GC（Minor GC）**:指發生新生代的垃圾收集動作，Minor GC 非常頻繁，回收速度一般也比較快。
+> - **老年代 GC（Major GC/Full GC）**:指發生在老年代的 GC，出現了 Major GC 經常會伴隨至少一次的 Minor GC（並非絕對），Major GC 的速度一般會比 Minor GC 的慢 10 倍以上。
 
-![内存监控 ](./pictures/jdk监控和故障处理工具总结/3内存监控.png)
+![內存監控 ](./pictures/jdk監控和故障處理工具總結/3內存監控.png)
 
-#### 线程监控
+#### 線程監控
 
-类似我们前面讲的 `jstack` 命令，不过这个是可视化的。
+類似我們前面講的 `jstack` 命令，不過這個是可視化的。
 
-最下面有一个"检测死锁 (D)"按钮，点击这个按钮可以自动为你找到发生死锁的线程以及它们的详细信息 。
+最下面有一個"檢測死鎖 (D)"按鈕，點擊這個按鈕可以自動爲你找到發生死鎖的線程以及它們的詳細信息 。
 
-![线程监控 ](./pictures/jdk监控和故障处理工具总结/4线程监控.png)
+![線程監控 ](./pictures/jdk監控和故障處理工具總結/4線程監控.png)
 
-### Visual VM:多合一故障处理工具
+### Visual VM:多合一故障處理工具
 
-VisualVM 提供在 Java 虚拟机 (Java Virtual Machine, JVM) 上运行的 Java 应用程序的详细信息。在 VisualVM 的图形用户界面中，您可以方便、快捷地查看多个 Java 应用程序的相关信息。Visual VM 官网：<https://visualvm.github.io/> 。Visual VM 中文文档:<https://visualvm.github.io/documentation.html>。
+VisualVM 提供在 Java 虛擬機 (Java Virtual Machine, JVM) 上運行的 Java 應用程序的詳細信息。在 VisualVM 的圖形用戶界面中，您可以方便、快捷地查看多個 Java 應用程序的相關信息。Visual VM 官網：<https://visualvm.github.io/> 。Visual VM 中文文檔:<https://visualvm.github.io/documentation.html>。
 
-下面这段话摘自《深入理解 Java 虚拟机》。
+下面這段話摘自《深入理解 Java 虛擬機》。
 
-> VisualVM（All-in-One Java Troubleshooting Tool）是到目前为止随 JDK 发布的功能最强大的运行监视和故障处理程序，官方在 VisualVM 的软件说明中写上了“All-in-One”的描述字样，预示着他除了运行监视、故障处理外，还提供了很多其他方面的功能，如性能分析（Profiling）。VisualVM 的性能分析功能甚至比起 JProfiler、YourKit 等专业且收费的 Profiling 工具都不会逊色多少，而且 VisualVM 还有一个很大的优点：不需要被监视的程序基于特殊 Agent 运行，因此他对应用程序的实际性能的影响很小，使得他可以直接应用在生产环境中。这个优点是 JProfiler、YourKit 等工具无法与之媲美的。
+> VisualVM（All-in-One Java Troubleshooting Tool）是到目前爲止隨 JDK 發佈的功能最強大的運行監視和故障處理程序，官方在 VisualVM 的軟件說明中寫上了“All-in-One”的描述字樣，預示着他除了運行監視、故障處理外，還提供了很多其他方面的功能，如性能分析（Profiling）。VisualVM 的性能分析功能甚至比起 JProfiler、YourKit 等專業且收費的 Profiling 工具都不會遜色多少，而且 VisualVM 還有一個很大的優點：不需要被監視的程序基於特殊 Agent 運行，因此他對應用程序的實際性能的影響很小，使得他可以直接應用在生產環境中。這個優點是 JProfiler、YourKit 等工具無法與之媲美的。
 
-VisualVM 基于 NetBeans 平台开发，因此他一开始就具备了插件扩展功能的特性，通过插件扩展支持，VisualVM 可以做到：
+VisualVM 基於 NetBeans 平臺開發，因此他一開始就具備了插件擴展功能的特性，通過插件擴展支持，VisualVM 可以做到：
 
-- 显示虚拟机进程以及进程的配置、环境信息（jps、jinfo）。
-- 监视应用程序的 CPU、GC、堆、方法区以及线程的信息（jstat、jstack）。
-- dump 以及分析堆转储快照（jmap、jhat）。
-- 方法级的程序运行性能分析，找到被调用最多、运行时间最长的方法。
-- 离线程序快照：收集程序的运行时配置、线程 dump、内存 dump 等信息建立一个快照，可以将快照发送开发者处进行 Bug 反馈。
-- 其他 plugins 的无限的可能性……
+- 顯示虛擬機進程以及進程的配置、環境信息（jps、jinfo）。
+- 監視應用程序的 CPU、GC、堆、方法區以及線程的信息（jstat、jstack）。
+- dump 以及分析堆轉儲快照（jmap、jhat）。
+- 方法級的程序運行性能分析，找到被調用最多、運行時間最長的方法。
+- 離線程序快照：收集程序的運行時配置、線程 dump、內存 dump 等信息建立一個快照，可以將快照發送開發者處進行 Bug 反饋。
+- 其他 plugins 的無限的可能性……
 
-这里就不具体介绍 VisualVM 的使用，如果想了解的话可以看:
+這裏就不具體介紹 VisualVM 的使用，如果想了解的話可以看:
 
 - <https://visualvm.github.io/documentation.html>
 - <https://www.ibm.com/developerworks/cn/java/j-lo-visualvm/index.html>
 
-### MAT：内存分析器工具
+### MAT：內存分析器工具
 
-MAT（Memory Analyzer Tool）是一款快速便捷且功能强大丰富的 JVM 堆内存离线分析工具。其通过展现 JVM 异常时所记录的运行时堆转储快照（Heap dump）状态（正常运行时也可以做堆转储分析），帮助定位内存泄漏问题或优化大内存消耗逻辑。
+MAT（Memory Analyzer Tool）是一款快速便捷且功能強大豐富的 JVM 堆內存離線分析工具。其通過展現 JVM 異常時所記錄的運行時堆轉儲快照（Heap dump）狀態（正常運行時也可以做堆轉儲分析），幫助定位內存泄漏問題或優化大內存消耗邏輯。
 
-在遇到 OOM 和 GC 问题的时候，我一般会首选使用 MAT 分析 dump 文件在，这也是该工具应用最多的一个场景。
+在遇到 OOM 和 GC 問題的時候，我一般會首選使用 MAT 分析 dump 文件在，這也是該工具應用最多的一個場景。
 
-关于 MAT 的详细介绍推荐下面这两篇文章，写的很不错：
+關於 MAT 的詳細介紹推薦下面這兩篇文章，寫的很不錯：
 
-- [JVM 内存分析工具 MAT 的深度讲解与实践—入门篇](https://juejin.cn/post/6908665391136899079)
-- [JVM 内存分析工具 MAT 的深度讲解与实践—进阶篇](https://juejin.cn/post/6911624328472133646)
+- [JVM 內存分析工具 MAT 的深度講解與實踐—入門篇](https://juejin.cn/post/6908665391136899079)
+- [JVM 內存分析工具 MAT 的深度講解與實踐—進階篇](https://juejin.cn/post/6911624328472133646)
 
 <!-- @include: @article-footer.snippet.md -->

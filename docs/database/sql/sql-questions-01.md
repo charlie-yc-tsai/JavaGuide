@@ -1,27 +1,27 @@
 ---
-title: SQL常见面试题总结（1）
-category: 数据库
+title: SQL常見面試題總結（1）
+category: 數據庫
 tag:
-  - 数据库基础
+  - 數據庫基礎
   - SQL
 head:
   - - meta
     - name: keywords
-      content: SQL 面试题,查询,分组,排序,连接,子查询,聚合
+      content: SQL 面試題,查詢,分組,排序,連接,子查詢,聚合
   - - meta
     - name: description
-      content: 收录 SQL 基础高频题与解法，涵盖查询/分组/排序/连接等典型场景，强调可读性与性能的兼顾。
+      content: 收錄 SQL 基礎高頻題與解法，涵蓋查詢/分組/排序/連接等典型場景，強調可讀性與性能的兼顧。
 ---
 
-> 题目来源于：[牛客题霸 - SQL 必知必会](https://www.nowcoder.com/exam/oj?page=1&tab=SQL%E7%AF%87&topicId=298)
+> 題目來源於：[牛客題霸 - SQL 必知必會](https://www.nowcoder.com/exam/oj?page=1&tab=SQL%E7%AF%87&topicId=298)
 
-## 检索数据
+## 檢索數據
 
-`SELECT` 用于从数据库中查询数据。
+`SELECT` 用於從數據庫中查詢數據。
 
-### 从 Customers 表中检索所有的 ID
+### 從 Customers 表中檢索所有的 ID
 
-现有表 `Customers` 如下：
+現有表 `Customers` 如下：
 
 | cust_id |
 | ------- |
@@ -29,7 +29,7 @@ head:
 | B       |
 | C       |
 
-编写 SQL 语句，从 `Customers` 表中检索所有的 `cust_id`。
+編寫 SQL 語句，從 `Customers` 表中檢索所有的 `cust_id`。
 
 答案：
 
@@ -38,9 +38,9 @@ SELECT cust_id
 FROM Customers
 ```
 
-### 检索并列出已订购产品的清单
+### 檢索並列出已訂購產品的清單
 
-表 `OrderItems` 含有非空的列 `prod_id` 代表商品 id，包含了所有已订购的商品（有些已被订购多次）。
+表 `OrderItems` 含有非空的列 `prod_id` 代表商品 id，包含了所有已訂購的商品（有些已被訂購多次）。
 
 | prod_id |
 | ------- |
@@ -52,7 +52,7 @@ FROM Customers
 | a6      |
 | a7      |
 
-编写 SQL 语句，检索并列出所有已订购商品（`prod_id`）的去重后的清单。
+編寫 SQL 語句，檢索並列出所有已訂購商品（`prod_id`）的去重後的清單。
 
 答案：
 
@@ -61,11 +61,11 @@ SELECT DISTINCT prod_id
 FROM OrderItems
 ```
 
-知识点：`DISTINCT` 用于返回列中的唯一不同值。
+知識點：`DISTINCT` 用於返回列中的唯一不同值。
 
-### 检索所有列
+### 檢索所有列
 
-现在有 `Customers` 表（表中含有列 `cust_id` 代表客户 id，`cust_name` 代表客户姓名）
+現在有 `Customers` 表（表中含有列 `cust_id` 代表客戶 id，`cust_name` 代表客戶姓名）
 
 | cust_id | cust_name |
 | ------- | --------- |
@@ -77,7 +77,7 @@ FROM OrderItems
 | a6      | lee       |
 | a7      | hex       |
 
-需要编写 SQL 语句，检索所有列。
+需要編寫 SQL 語句，檢索所有列。
 
 答案：
 
@@ -86,13 +86,13 @@ SELECT cust_id, cust_name
 FROM Customers
 ```
 
-## 排序检索数据
+## 排序檢索數據
 
-`ORDER BY` 用于对结果集按照一个列或者多个列进行排序。默认按照升序对记录进行排序，如果需要按照降序对记录进行排序，可以使用 `DESC` 关键字。
+`ORDER BY` 用於對結果集按照一個列或者多個列進行排序。默認按照升序對記錄進行排序，如果需要按照降序對記錄進行排序，可以使用 `DESC` 關鍵字。
 
-### 检索顾客名称并且排序
+### 檢索顧客名稱並且排序
 
-有表 `Customers`，`cust_id` 代表客户 id，`cust_name` 代表客户姓名。
+有表 `Customers`，`cust_id` 代表客戶 id，`cust_name` 代表客戶姓名。
 
 | cust_id | cust_name |
 | ------- | --------- |
@@ -104,7 +104,7 @@ FROM Customers
 | a6      | lee       |
 | a7      | hex       |
 
-从 `Customers` 中检索所有的顾客名称（`cust_name`），并按从 Z 到 A 的顺序显示结果。
+從 `Customers` 中檢索所有的顧客名稱（`cust_name`），並按從 Z 到 A 的順序顯示結果。
 
 答案：
 
@@ -114,7 +114,7 @@ FROM Customers
 ORDER BY cust_name DESC
 ```
 
-### 对顾客 ID 和日期排序
+### 對顧客 ID 和日期排序
 
 有 `Orders` 表：
 
@@ -125,23 +125,23 @@ ORDER BY cust_name DESC
 | bob     | cccc      | 2021-01-10 12:00:00 |
 | dick    | dddd      | 2021-01-11 00:00:00 |
 
-编写 SQL 语句，从 `Orders` 表中检索顾客 ID（`cust_id`）和订单号（`order_num`），并先按顾客 ID 对结果进行排序，再按订单日期倒序排列。
+編寫 SQL 語句，從 `Orders` 表中檢索顧客 ID（`cust_id`）和訂單號（`order_num`），並先按顧客 ID 對結果進行排序，再按訂單日期倒序排列。
 
 答案：
 
 ```sql
-# 根据列名排序
+# 根據列名排序
 # 注意：是 order_date 降序，而不是 order_num
 SELECT cust_id, order_num
 FROM Orders
 ORDER BY cust_id,order_date DESC
 ```
 
-知识点：`order by` 对多列排序的时候，先排序的列放前面，后排序的列放后面。并且，不同的列可以有不同的排序规则。
+知識點：`order by` 對多列排序的時候，先排序的列放前面，後排序的列放後面。並且，不同的列可以有不同的排序規則。
 
-### 按照数量和价格排序
+### 按照數量和價格排序
 
-假设有一个 `OrderItems` 表：
+假設有一個 `OrderItems` 表：
 
 | quantity | item_price |
 | -------- | ---------- |
@@ -149,7 +149,7 @@ ORDER BY cust_id,order_date DESC
 | 10       | 1003       |
 | 2        | 500        |
 
-编写 SQL 语句，显示 `OrderItems` 表中的数量（`quantity`）和价格（`item_price`），并按数量由多到少、价格由高到低排序。
+編寫 SQL 語句，顯示 `OrderItems` 表中的數量（`quantity`）和價格（`item_price`），並按數量由多到少、價格由高到低排序。
 
 答案：
 
@@ -159,17 +159,17 @@ FROM OrderItems
 ORDER BY quantity DESC,item_price DESC
 ```
 
-### 检查 SQL 语句
+### 檢查 SQL 語句
 
 有 `Vendors` 表：
 
 | vend_name |
 | --------- |
-| 海底捞    |
-| 小龙坎    |
-| 大龙燚    |
+| 海底撈    |
+| 小龍坎    |
+| 大龍燚    |
 
-下面的 SQL 语句有问题吗？尝试将它改正确，使之能够正确运行，并且返回结果根据`vend_name` 逆序排列。
+下面的 SQL 語句有問題嗎？嘗試將它改正確，使之能夠正確運行，並且返回結果根據`vend_name` 逆序排列。
 
 ```sql
 SELECT vend_name,
@@ -177,7 +177,7 @@ FROM Vendors
 ORDER vend_name DESC
 ```
 
-改正后：
+改正後：
 
 ```sql
 SELECT vend_name
@@ -185,30 +185,30 @@ FROM Vendors
 ORDER BY vend_name DESC
 ```
 
-知识点：
+知識點：
 
-- 逗号作用是用来隔开列与列之间的。
-- ORDER BY 是有 BY 的，需要撰写完整，且位置正确。
+- 逗號作用是用來隔開列與列之間的。
+- ORDER BY 是有 BY 的，需要撰寫完整，且位置正確。
 
-## 过滤数据
+## 過濾數據
 
-`WHERE` 可以过滤返回的数据。
+`WHERE` 可以過濾返回的數據。
 
-下面的运算符可以在 `WHERE` 子句中使用：
+下面的運算符可以在 `WHERE` 子句中使用：
 
-| 运算符  | 描述                                                         |
+| 運算符  | 描述                                                         |
 | :------ | :----------------------------------------------------------- |
-| =       | 等于                                                         |
-| <>      | 不等于。 **注释：** 在 SQL 的一些版本中，该操作符可被写成 != |
-| >       | 大于                                                         |
-| <       | 小于                                                         |
-| >=      | 大于等于                                                     |
-| <=      | 小于等于                                                     |
-| BETWEEN | 在某个范围内                                                 |
-| LIKE    | 搜索某种模式                                                 |
-| IN      | 指定针对某个列的多个可能值                                   |
+| =       | 等於                                                         |
+| <>      | 不等於。 **註釋：** 在 SQL 的一些版本中，該操作符可被寫成 != |
+| >       | 大於                                                         |
+| <       | 小於                                                         |
+| >=      | 大於等於                                                     |
+| <=      | 小於等於                                                     |
+| BETWEEN | 在某個範圍內                                                 |
+| LIKE    | 搜索某種模式                                                 |
+| IN      | 指定針對某個列的多個可能值                                   |
 
-### 返回固定价格的产品
+### 返回固定價格的產品
 
 有表 `Products`：
 
@@ -218,7 +218,7 @@ ORDER BY vend_name DESC
 | a0019   | iphone13       | 600        |
 | b0018   | gucci t-shirts | 1000       |
 
-【问题】从 `Products` 表中检索产品 ID（`prod_id`）和产品名称（`prod_name`），只返回价格为 9.49 美元的产品。
+【問題】從 `Products` 表中檢索產品 ID（`prod_id`）和產品名稱（`prod_name`），只返回價格爲 9.49 美元的產品。
 
 答案：
 
@@ -228,7 +228,7 @@ FROM Products
 WHERE prod_price = 9.49
 ```
 
-### 返回更高价格的产品
+### 返回更高價格的產品
 
 有表 `Products`：
 
@@ -238,7 +238,7 @@ WHERE prod_price = 9.49
 | a0019   | iphone13       | 600        |
 | b0019   | gucci t-shirts | 1000       |
 
-【问题】编写 SQL 语句，从 `Products` 表中检索产品 ID（`prod_id`）和产品名称（`prod_name`），只返回价格为 9 美元或更高的产品。
+【問題】編寫 SQL 語句，從 `Products` 表中檢索產品 ID（`prod_id`）和產品名稱（`prod_name`），只返回價格爲 9 美元或更高的產品。
 
 答案：
 
@@ -248,7 +248,7 @@ FROM Products
 WHERE prod_price >= 9
 ```
 
-### 返回产品并且按照价格排序
+### 返回產品並且按照價格排序
 
 有表 `Products`：
 
@@ -258,7 +258,7 @@ WHERE prod_price >= 9
 | a0019   | sockets   | 4          |
 | b0019   | coffee    | 15         |
 
-【问题】编写 SQL 语句，返回 `Products` 表中所有价格在 3 美元到 6 美元之间的产品的名称（`prod_name`）和价格（`prod_price`），然后按价格对结果进行排序。
+【問題】編寫 SQL 語句，返回 `Products` 表中所有價格在 3 美元到 6 美元之間的產品的名稱（`prod_name`）和價格（`prod_price`），然後按價格對結果進行排序。
 
 答案：
 
@@ -275,9 +275,9 @@ WHERE prod_price >= 3 AND prod_price <= 6
 ORDER BY prod_price
 ```
 
-### 返回更多的产品
+### 返回更多的產品
 
-`OrderItems` 表含有：订单号 `order_num`，`quantity`产品数量
+`OrderItems` 表含有：訂單號 `order_num`，`quantity`產品數量
 
 | order_num | quantity |
 | --------- | -------- |
@@ -289,7 +289,7 @@ ORDER BY prod_price
 | a2        | 19       |
 | a7        | 5        |
 
-【问题】从 `OrderItems` 表中检索出所有不同且不重复的订单号（`order_num`），其中每个订单都要包含 100 个或更多的产品。
+【問題】從 `OrderItems` 表中檢索出所有不同且不重複的訂單號（`order_num`），其中每個訂單都要包含 100 個或更多的產品。
 
 答案：
 
@@ -300,13 +300,13 @@ GROUP BY order_num
 HAVING SUM(quantity) >= 100
 ```
 
-## 高级数据过滤
+## 高級數據過濾
 
-`AND` 和 `OR` 运算符用于基于一个以上的条件对记录进行过滤，两者可以结合使用。`AND` 必须 2 个条件都成立，`OR`只要 2 个条件中的一个成立即可。
+`AND` 和 `OR` 運算符用於基於一個以上的條件對記錄進行過濾，兩者可以結合使用。`AND` 必須 2 個條件都成立，`OR`只要 2 個條件中的一個成立即可。
 
-### 检索供应商名称
+### 檢索供應商名稱
 
-`Vendors` 表有字段供应商名称（`vend_name`）、供应商国家（`vend_country`）、供应商州（`vend_state`）
+`Vendors` 表有字段供應商名稱（`vend_name`）、供應商國家（`vend_country`）、供應商州（`vend_state`）
 
 | vend_name | vend_country | vend_state |
 | --------- | ------------ | ---------- |
@@ -314,7 +314,7 @@ HAVING SUM(quantity) >= 100
 | vivo      | CNA          | shenzhen   |
 | huawei    | CNA          | xian       |
 
-【问题】编写 SQL 语句，从 `Vendors` 表中检索供应商名称（`vend_name`），仅返回加利福尼亚州的供应商（这需要按国家[USA]和州[CA]进行过滤，没准其他国家也存在一个 CA）
+【問題】編寫 SQL 語句，從 `Vendors` 表中檢索供應商名稱（`vend_name`），僅返回加利福尼亞州的供應商（這需要按國家[USA]和州[CA]進行過濾，沒準其他國家也存在一個 CA）
 
 答案：
 
@@ -324,9 +324,9 @@ FROM Vendors
 WHERE vend_country = 'USA' AND vend_state = 'CA'
 ```
 
-### 检索并列出已订购产品的清单
+### 檢索並列出已訂購產品的清單
 
-`OrderItems` 表包含了所有已订购的产品（有些已被订购多次）。
+`OrderItems` 表包含了所有已訂購的產品（有些已被訂購多次）。
 
 | prod_id | order_num | quantity |
 | ------- | --------- | -------- |
@@ -338,7 +338,7 @@ WHERE vend_country = 'USA' AND vend_state = 'CA'
 | BR02    | a2        | 19       |
 | BR017   | a7        | 5        |
 
-【问题】编写 SQL 语句，查找所有订购了数量至少 100 个的 `BR01`、`BR02` 或 `BR03` 的订单。你需要返回 `OrderItems` 表的订单号（`order_num`）、产品 ID（`prod_id`）和数量（`quantity`），并按产品 ID 和数量进行过滤。
+【問題】編寫 SQL 語句，查找所有訂購了數量至少 100 個的 `BR01`、`BR02` 或 `BR03` 的訂單。你需要返回 `OrderItems` 表的訂單號（`order_num`）、產品 ID（`prod_id`）和數量（`quantity`），並按產品 ID 和數量進行過濾。
 
 答案：
 
@@ -348,7 +348,7 @@ FROM OrderItems
 WHERE prod_id IN ('BR01', 'BR02', 'BR03') AND quantity >= 100
 ```
 
-### 返回所有价格在 3 美元到 6 美元之间的产品的名称和价格
+### 返回所有價格在 3 美元到 6 美元之間的產品的名稱和價格
 
 有表 `Products`：
 
@@ -358,7 +358,7 @@ WHERE prod_id IN ('BR01', 'BR02', 'BR03') AND quantity >= 100
 | a0019   | sockets   | 4          |
 | b0019   | coffee    | 15         |
 
-【问题】编写 SQL 语句，返回所有价格在 3 美元到 6 美元之间的产品的名称（`prod_name`）和价格（`prod_price`），使用 AND 操作符，然后按价格对结果进行升序排序。
+【問題】編寫 SQL 語句，返回所有價格在 3 美元到 6 美元之間的產品的名稱（`prod_name`）和價格（`prod_price`），使用 AND 操作符，然後按價格對結果進行升序排序。
 
 答案：
 
@@ -369,9 +369,9 @@ WHERE prod_price >= 3 and prod_price <= 6
 ORDER BY prod_price
 ```
 
-### 检查 SQL 语句
+### 檢查 SQL 語句
 
-供应商表 `Vendors` 有字段供应商名称 `vend_name`、供应商国家 `vend_country`、供应商省份 `vend_state`
+供應商表 `Vendors` 有字段供應商名稱 `vend_name`、供應商國家 `vend_country`、供應商省份 `vend_state`
 
 | vend_name | vend_country | vend_state |
 | --------- | ------------ | ---------- |
@@ -379,7 +379,7 @@ ORDER BY prod_price
 | vivo      | CNA          | shenzhen   |
 | huawei    | CNA          | xian       |
 
-【问题】修改正确下面 sql，使之正确返回。
+【問題】修改正確下面 sql，使之正確返回。
 
 ```sql
 SELECT vend_name
@@ -388,7 +388,7 @@ ORDER BY vend_name
 WHERE vend_country = 'USA' AND vend_state = 'CA';
 ```
 
-修改后：
+修改後：
 
 ```sql
 SELECT vend_name
@@ -397,22 +397,22 @@ WHERE vend_country = 'USA' AND vend_state = 'CA'
 ORDER BY vend_name
 ```
 
-`ORDER BY` 语句必须放在 `WHERE` 之后。
+`ORDER BY` 語句必須放在 `WHERE` 之後。
 
-## 用通配符进行过滤
+## 用通配符進行過濾
 
-SQL 通配符必须与 `LIKE` 运算符一起使用
+SQL 通配符必須與 `LIKE` 運算符一起使用
 
 在 SQL 中，可使用以下通配符：
 
 | 通配符                           | 描述                       |
 | :------------------------------- | :------------------------- |
-| `%`                              | 代表零个或多个字符         |
-| `_`                              | 仅替代一个字符             |
-| `[charlist]`                     | 字符列中的任何单一字符     |
-| `[^charlist]` 或者 `[!charlist]` | 不在字符列中的任何单一字符 |
+| `%`                              | 代表零個或多個字符         |
+| `_`                              | 僅替代一個字符             |
+| `[charlist]`                     | 字符列中的任何單一字符     |
+| `[^charlist]` 或者 `[!charlist]` | 不在字符列中的任何單一字符 |
 
-### 检索产品名称和描述（一）
+### 檢索產品名稱和描述（一）
 
 `Products` 表如下：
 
@@ -424,7 +424,7 @@ SQL 通配符必须与 `LIKE` 运算符一起使用
 | c0019     | gucci toy      |
 | d0019     | lego toy       |
 
-【问题】编写 SQL 语句，从 `Products` 表中检索产品名称（`prod_name`）和描述（`prod_desc`），仅返回描述中包含 `toy` 一词的产品名称。
+【問題】編寫 SQL 語句，從 `Products` 表中檢索產品名稱（`prod_name`）和描述（`prod_desc`），僅返回描述中包含 `toy` 一詞的產品名稱。
 
 答案：
 
@@ -434,7 +434,7 @@ FROM Products
 WHERE prod_desc LIKE '%toy%'
 ```
 
-### 检索产品名称和描述（二）
+### 檢索產品名稱和描述（二）
 
 `Products` 表如下：
 
@@ -446,7 +446,7 @@ WHERE prod_desc LIKE '%toy%'
 | c0019     | gucci toy      |
 | d0019     | lego toy       |
 
-【问题】编写 SQL 语句，从 `Products` 表中检索产品名称（`prod_name`）和描述（`prod_desc`），仅返回描述中未出现 `toy` 一词的产品，最后按”产品名称“对结果进行排序。
+【問題】編寫 SQL 語句，從 `Products` 表中檢索產品名稱（`prod_name`）和描述（`prod_desc`），僅返回描述中未出現 `toy` 一詞的產品，最後按”產品名稱“對結果進行排序。
 
 答案：
 
@@ -457,7 +457,7 @@ WHERE prod_desc NOT LIKE '%toy%'
 ORDER BY prod_name
 ```
 
-### 检索产品名称和描述（三）
+### 檢索產品名稱和描述（三）
 
 `Products` 表如下：
 
@@ -469,7 +469,7 @@ ORDER BY prod_name
 | c0019     | gucci toy        |
 | d0019     | lego carrots toy |
 
-【问题】编写 SQL 语句，从 `Products` 表中检索产品名称（`prod_name`）和描述（`prod_desc`），仅返回描述中同时出现 `toy` 和 `carrots` 的产品。有好几种方法可以执行此操作，但对于这个挑战题，请使用 `AND` 和两个 `LIKE` 比较。
+【問題】編寫 SQL 語句，從 `Products` 表中檢索產品名稱（`prod_name`）和描述（`prod_desc`），僅返回描述中同時出現 `toy` 和 `carrots` 的產品。有好幾種方法可以執行此操作，但對於這個挑戰題，請使用 `AND` 和兩個 `LIKE` 比較。
 
 答案：
 
@@ -479,7 +479,7 @@ FROM Products
 WHERE prod_desc LIKE '%toy%' AND prod_desc LIKE "%carrots%"
 ```
 
-### 检索产品名称和描述（四）
+### 檢索產品名稱和描述（四）
 
 `Products` 表如下：
 
@@ -491,7 +491,7 @@ WHERE prod_desc LIKE '%toy%' AND prod_desc LIKE "%carrots%"
 | c0019     | gucci toy        |
 | d0019     | lego toy carrots |
 
-【问题】编写 SQL 语句，从 Products 表中检索产品名称（prod_name）和描述（prod_desc），仅返回在描述中以**先后顺序**同时出现 toy 和 carrots 的产品。提示：只需要用带有三个 `%` 符号的 `LIKE` 即可。
+【問題】編寫 SQL 語句，從 Products 表中檢索產品名稱（prod_name）和描述（prod_desc），僅返回在描述中以**先後順序**同時出現 toy 和 carrots 的產品。提示：只需要用帶有三個 `%` 符號的 `LIKE` 即可。
 
 答案：
 
@@ -501,11 +501,11 @@ FROM Products
 WHERE prod_desc LIKE '%toy%carrots%'
 ```
 
-## 创建计算字段
+## 創建計算字段
 
-### 别名
+### 別名
 
-别名的常见用法是在检索出的结果中重命名表的列字段（为了符合特定的报表要求或客户需求）。有表 `Vendors` 代表供应商信息，`vend_id` 供应商 id、`vend_name` 供应商名称、`vend_address` 供应商地址、`vend_city` 供应商城市。
+別名的常見用法是在檢索出的結果中重命名錶的列字段（爲了符合特定的報表要求或客戶需求）。有表 `Vendors` 代表供應商信息，`vend_id` 供應商 id、`vend_name` 供應商名稱、`vend_address` 供應商地址、`vend_city` 供應商城市。
 
 | vend_id | vend_name     | vend_address | vend_city |
 | ------- | ------------- | ------------ | --------- |
@@ -514,7 +514,7 @@ WHERE prod_desc LIKE '%toy%carrots%'
 | a003    | aliyun cloud  | address3     | hangzhou  |
 | a003    | netease cloud | address4     | guangzhou |
 
-【问题】编写 SQL 语句，从 `Vendors` 表中检索 `vend_id`、`vend_name`、`vend_address` 和 `vend_city`，将 `vend_name` 重命名为 `vname`，将 `vend_city` 重命名为 `vcity`，将 `vend_address` 重命名为 `vaddress`，按供应商名称对结果进行升序排序。
+【問題】編寫 SQL 語句，從 `Vendors` 表中檢索 `vend_id`、`vend_name`、`vend_address` 和 `vend_city`，將 `vend_name` 重命名爲 `vname`，將 `vend_city` 重命名爲 `vcity`，將 `vend_address` 重命名爲 `vaddress`，按供應商名稱對結果進行升序排序。
 
 答案：
 
@@ -530,9 +530,9 @@ ORDER BY vname
 
 ### 打折
 
-我们的示例商店正在进行打折促销，所有产品均降价 10%。`Products` 表包含 `prod_id` 产品 id、`prod_price` 产品价格。
+我們的示例商店正在進行打折促銷，所有產品均降價 10%。`Products` 表包含 `prod_id` 產品 id、`prod_price` 產品價格。
 
-【问题】编写 SQL 语句，从 `Products` 表中返回 `prod_id`、`prod_price` 和 `sale_price`。`sale_price` 是一个包含促销价格的计算字段。提示：可以乘以 0.9，得到原价的 90%（即 10%的折扣）。
+【問題】編寫 SQL 語句，從 `Products` 表中返回 `prod_id`、`prod_price` 和 `sale_price`。`sale_price` 是一個包含促銷價格的計算字段。提示：可以乘以 0.9，得到原價的 90%（即 10%的折扣）。
 
 答案：
 
@@ -541,15 +541,15 @@ SELECT prod_id, prod_price, prod_price * 0.9 AS sale_price
 FROM Products
 ```
 
-注意：`sale_price` 是对计算结果的命名，而不是原有的列名。
+注意：`sale_price` 是對計算結果的命名，而不是原有的列名。
 
-## 使用函数处理数据
+## 使用函數處理數據
 
-### 顾客登录名
+### 顧客登錄名
 
-我们的商店已经上线了，正在创建顾客账户。所有用户都需要登录名，默认登录名是其名称和所在城市的组合。
+我們的商店已經上線了，正在創建顧客賬戶。所有用戶都需要登錄名，默認登錄名是其名稱和所在城市的組合。
 
-给出 `Customers` 表 如下：
+給出 `Customers` 表 如下：
 
 | cust_id | cust_name | cust_contact | cust_city |
 | ------- | --------- | ------------ | --------- |
@@ -561,7 +561,7 @@ FROM Products
 | a6      | Lee Chen  | Lee Chen     | Oak Park  |
 | a7      | Hex Liu   | Hex Liu      | Oak Park  |
 
-【问题】编写 SQL 语句，返回顾客 ID（`cust_id`）、顾客名称（`cust_name`）和登录名（`user_login`），其中登录名全部为大写字母，并由顾客联系人的前两个字符（`cust_contact`）和其所在城市的前三个字符（`cust_city`）组成。提示：需要使用函数、拼接和别名。
+【問題】編寫 SQL 語句，返回顧客 ID（`cust_id`）、顧客名稱（`cust_name`）和登錄名（`user_login`），其中登錄名全部爲大寫字母，並由顧客聯繫人的前兩個字符（`cust_contact`）和其所在城市的前三個字符（`cust_city`）組成。提示：需要使用函數、拼接和別名。
 
 答案：
 
@@ -570,16 +570,16 @@ SELECT cust_id, cust_name, UPPER(CONCAT(SUBSTRING(cust_contact, 1, 2), SUBSTRING
 FROM Customers
 ```
 
-知识点：
+知識點：
 
-- 截取函数`SUBSTRING()`：截取字符串，`substring(str ,n ,m)`（n 表示起始截取位置，m 表示要截取的字符个数）表示返回字符串 str 从第 n 个字符开始截取 m 个字符；
-- 拼接函数`CONCAT()`：将两个或多个字符串连接成一个字符串，select concat(A,B)：连接字符串 A 和 B。
+- 截取函數`SUBSTRING()`：截取字符串，`substring(str ,n ,m)`（n 表示起始截取位置，m 表示要截取的字符個數）表示返回字符串 str 從第 n 個字符開始截取 m 個字符；
+- 拼接函數`CONCAT()`：將兩個或多個字符串連接成一個字符串，select concat(A,B)：連接字符串 A 和 B。
 
-- 大写函数 `UPPER()`：将指定字符串转换为大写。
+- 大寫函數 `UPPER()`：將指定字符串轉換爲大寫。
 
-### 返回 2020 年 1 月的所有订单的订单号和订单日期
+### 返回 2020 年 1 月的所有訂單的訂單號和訂單日期
 
-`Orders` 订单表如下：
+`Orders` 訂單表如下：
 
 | order_num | order_date          |
 | --------- | ------------------- |
@@ -589,7 +589,7 @@ FROM Customers
 | a0004     | 2020-02-01 00:00:00 |
 | a0005     | 2020-03-01 00:00:00 |
 
-【问题】编写 SQL 语句，返回 2020 年 1 月的所有订单的订单号（`order_num`）和订单日期（`order_date`），并按订单日期升序排序
+【問題】編寫 SQL 語句，返回 2020 年 1 月的所有訂單的訂單號（`order_num`）和訂單日期（`order_date`），並按訂單日期升序排序
 
 答案：
 
@@ -600,7 +600,7 @@ WHERE month(order_date) = '01' AND YEAR(order_date) = '2020'
 ORDER BY order_date
 ```
 
-也可以用通配符来做：
+也可以用通配符來做：
 
 ```sql
 SELECT order_num, order_date
@@ -609,47 +609,47 @@ WHERE order_date LIKE '2020-01%'
 ORDER BY order_date
 ```
 
-知识点：
+知識點：
 
 - 日期格式：`YYYY-MM-DD`
-- 时间格式：`HH:MM:SS`
+- 時間格式：`HH:MM:SS`
 
-日期和时间处理相关的常用函数：
+日期和時間處理相關的常用函數：
 
-| 函 数           | 说 明                          |
+| 函 數           | 說 明                          |
 | --------------- | ------------------------------ |
-| `ADDDATE()`     | 增加一个日期（天、周等）       |
-| `ADDTIME()`     | 增加一个时间（时、分等）       |
-| `CURDATE()`     | 返回当前日期                   |
-| `CURTIME()`     | 返回当前时间                   |
-| `DATE()`        | 返回日期时间的日期部分         |
-| `DATEDIFF`      | 计算两个日期之差               |
-| `DATE_FORMAT()` | 返回一个格式化的日期或时间串   |
-| `DAY()`         | 返回一个日期的天数部分         |
-| `DAYOFWEEK()`   | 对于一个日期，返回对应的星期几 |
-| `HOUR()`        | 返回一个时间的小时部分         |
-| `MINUTE()`      | 返回一个时间的分钟部分         |
-| `MONTH()`       | 返回一个日期的月份部分         |
-| `NOW()`         | 返回当前日期和时间             |
-| `SECOND()`      | 返回一个时间的秒部分           |
-| `TIME()`        | 返回一个日期时间的时间部分     |
-| `YEAR()`        | 返回一个日期的年份部分         |
+| `ADDDATE()`     | 增加一個日期（天、周等）       |
+| `ADDTIME()`     | 增加一個時間（時、分等）       |
+| `CURDATE()`     | 返回當前日期                   |
+| `CURTIME()`     | 返回當前時間                   |
+| `DATE()`        | 返回日期時間的日期部分         |
+| `DATEDIFF`      | 計算兩個日期之差               |
+| `DATE_FORMAT()` | 返回一個格式化的日期或時間串   |
+| `DAY()`         | 返回一個日期的天數部分         |
+| `DAYOFWEEK()`   | 對於一個日期，返回對應的星期幾 |
+| `HOUR()`        | 返回一個時間的小時部分         |
+| `MINUTE()`      | 返回一個時間的分鐘部分         |
+| `MONTH()`       | 返回一個日期的月份部分         |
+| `NOW()`         | 返回當前日期和時間             |
+| `SECOND()`      | 返回一個時間的秒部分           |
+| `TIME()`        | 返回一個日期時間的時間部分     |
+| `YEAR()`        | 返回一個日期的年份部分         |
 
-## 汇总数据
+## 彙總數據
 
-汇总数据相关的函数：
+彙總數據相關的函數：
 
-| 函 数     | 说 明            |
+| 函 數     | 說 明            |
 | --------- | ---------------- |
 | `AVG()`   | 返回某列的平均值 |
-| `COUNT()` | 返回某列的行数   |
+| `COUNT()` | 返回某列的行數   |
 | `MAX()`   | 返回某列的最大值 |
 | `MIN()`   | 返回某列的最小值 |
 | `SUM()`   | 返回某列值之和   |
 
-### 确定已售出产品的总数
+### 確定已售出產品的總數
 
-`OrderItems` 表代表售出的产品，`quantity` 代表售出商品数量。
+`OrderItems` 表代表售出的產品，`quantity` 代表售出商品數量。
 
 | quantity |
 | -------- |
@@ -660,7 +660,7 @@ ORDER BY order_date
 | 2        |
 | 15       |
 
-【问题】编写 SQL 语句，确定已售出产品的总数。
+【問題】編寫 SQL 語句，確定已售出產品的總數。
 
 答案：
 
@@ -669,9 +669,9 @@ SELECT Sum(quantity) AS items_ordered
 FROM OrderItems
 ```
 
-### 确定已售出产品项 BR01 的总数
+### 確定已售出產品項 BR01 的總數
 
-`OrderItems` 表代表售出的产品，`quantity` 代表售出商品数量，产品项为 `prod_id`。
+`OrderItems` 表代表售出的產品，`quantity` 代表售出商品數量，產品項爲 `prod_id`。
 
 | quantity | prod_id |
 | -------- | ------- |
@@ -680,7 +680,7 @@ FROM OrderItems
 | 1000     | BR01    |
 | 10001    | BR010   |
 
-【问题】修改创建的语句，确定已售出产品项（`prod_id`）为"BR01"的总数。
+【問題】修改創建的語句，確定已售出產品項（`prod_id`）爲"BR01"的總數。
 
 答案：
 
@@ -690,9 +690,9 @@ FROM OrderItems
 WHERE prod_id = 'BR01'
 ```
 
-### 确定 Products 表中价格不超过 10 美元的最贵产品的价格
+### 確定 Products 表中價格不超過 10 美元的最貴產品的價格
 
-`Products` 表如下，`prod_price` 代表商品的价格。
+`Products` 表如下，`prod_price` 代表商品的價格。
 
 | prod_price |
 | ---------- |
@@ -700,7 +700,7 @@ WHERE prod_id = 'BR01'
 | 600        |
 | 1000       |
 
-【问题】编写 SQL 语句，确定 `Products` 表中价格不超过 10 美元的最贵产品的价格（`prod_price`）。将计算所得的字段命名为 `max_price`。
+【問題】編寫 SQL 語句，確定 `Products` 表中價格不超過 10 美元的最貴產品的價格（`prod_price`）。將計算所得的字段命名爲 `max_price`。
 
 答案：
 
@@ -710,30 +710,30 @@ FROM Products
 WHERE prod_price <= 10
 ```
 
-## 分组数据
+## 分組數據
 
 `GROUP BY`：
 
-- `GROUP BY` 子句将记录分组到汇总行中。
-- `GROUP BY` 为每个组返回一个记录。
-- `GROUP BY` 通常还涉及聚合`COUNT`，`MAX`，`SUM`，`AVG` 等。
-- `GROUP BY` 可以按一列或多列进行分组。
-- `GROUP BY` 按分组字段进行排序后，`ORDER BY` 可以以汇总字段来进行排序。
+- `GROUP BY` 子句將記錄分組到彙總行中。
+- `GROUP BY` 爲每個組返回一個記錄。
+- `GROUP BY` 通常還涉及聚合`COUNT`，`MAX`，`SUM`，`AVG` 等。
+- `GROUP BY` 可以按一列或多列進行分組。
+- `GROUP BY` 按分組字段進行排序後，`ORDER BY` 可以以彙總字段來進行排序。
 
 `HAVING`：
 
-- `HAVING` 用于对汇总的 `GROUP BY` 结果进行过滤。
-- `HAVING` 必须要与 `GROUP BY` 连用。
-- `WHERE` 和 `HAVING` 可以在相同的查询中。
+- `HAVING` 用於對彙總的 `GROUP BY` 結果進行過濾。
+- `HAVING` 必須要與 `GROUP BY` 連用。
+- `WHERE` 和 `HAVING` 可以在相同的查詢中。
 
 `HAVING` vs `WHERE`：
 
-- `WHERE`：过滤指定的行，后面不能加聚合函数（分组函数）。
-- `HAVING`：过滤分组，必须要与 `GROUP BY` 连用，不能单独使用。
+- `WHERE`：過濾指定的行，後面不能加聚合函數（分組函數）。
+- `HAVING`：過濾分組，必須要與 `GROUP BY` 連用，不能單獨使用。
 
-### 返回每个订单号各有多少行数
+### 返回每個訂單號各有多少行數
 
-`OrderItems` 表包含每个订单的每个产品
+`OrderItems` 表包含每個訂單的每個產品
 
 | order_num |
 | --------- |
@@ -743,7 +743,7 @@ WHERE prod_price <= 10
 | a004      |
 | a007      |
 
-【问题】编写 SQL 语句，返回每个订单号（`order_num`）各有多少行数（`order_lines`），并按 `order_lines` 对结果进行升序排序。
+【問題】編寫 SQL 語句，返回每個訂單號（`order_num`）各有多少行數（`order_lines`），並按 `order_lines` 對結果進行升序排序。
 
 答案：
 
@@ -754,15 +754,15 @@ GROUP BY order_num
 ORDER BY order_lines
 ```
 
-知识点：
+知識點：
 
-1. `count(*)`,`count(列名)`都可以，区别在于，`count(列名)`是统计非 NULL 的行数；
-2. `order by` 最后执行，所以可以使用列别名；
-3. 分组聚合一定不要忘记加上 `group by` ,不然只会有一行结果。
+1. `count(*)`,`count(列名)`都可以，區別在於，`count(列名)`是統計非 NULL 的行數；
+2. `order by` 最後執行，所以可以使用列別名；
+3. 分組聚合一定不要忘記加上 `group by` ,不然只會有一行結果。
 
-### 每个供应商成本最低的产品
+### 每個供應商成本最低的產品
 
-有 `Products` 表，含有字段 `prod_price` 代表产品价格，`vend_id` 代表供应商 id
+有 `Products` 表，含有字段 `prod_price` 代表產品價格，`vend_id` 代表供應商 id
 
 | vend_id | prod_price |
 | ------- | ---------- |
@@ -772,7 +772,7 @@ ORDER BY order_lines
 | b0019   | 6980       |
 | b0019   | 20         |
 
-【问题】编写 SQL 语句，返回名为 `cheapest_item` 的字段，该字段包含每个供应商成本最低的产品（使用 `Products` 表中的 `prod_price`），然后从最低成本到最高成本对结果进行升序排序。
+【問題】編寫 SQL 語句，返回名爲 `cheapest_item` 的字段，該字段包含每個供應商成本最低的產品（使用 `Products` 表中的 `prod_price`），然後從最低成本到最高成本對結果進行升序排序。
 
 答案：
 
@@ -783,9 +783,9 @@ GROUP BY vend_id
 ORDER BY cheapest_item
 ```
 
-### 返回订单数量总和不小于 100 的所有订单的订单号
+### 返回訂單數量總和不小於 100 的所有訂單的訂單號
 
-`OrderItems` 代表订单商品表，包括：订单号 `order_num` 和订单数量 `quantity`。
+`OrderItems` 代表訂單商品表，包括：訂單號 `order_num` 和訂單數量 `quantity`。
 
 | order_num | quantity |
 | --------- | -------- |
@@ -797,7 +797,7 @@ ORDER BY cheapest_item
 | a2        | 19       |
 | a7        | 5        |
 
-【问题】请编写 SQL 语句，返回订单数量总和不小于 100 的所有订单号，最后结果按照订单号升序排序。
+【問題】請編寫 SQL 語句，返回訂單數量總和不小於 100 的所有訂單號，最後結果按照訂單號升序排序。
 
 答案：
 
@@ -809,7 +809,7 @@ GROUP BY order_num
 HAVING Sum(quantity) >= 100
 ORDER BY order_num
 
-# 子查询
+# 子查詢
 SELECT a.order_num
 FROM (SELECT order_num, Sum(quantity) AS sum_num
     FROM OrderItems
@@ -818,14 +818,14 @@ FROM (SELECT order_num, Sum(quantity) AS sum_num
 ORDER BY a.order_num
 ```
 
-知识点：
+知識點：
 
-- `where`：过滤过滤指定的行，后面不能加聚合函数（分组函数）。
-- `having`：过滤分组，与 `group by` 连用，不能单独使用。
+- `where`：過濾過濾指定的行，後面不能加聚合函數（分組函數）。
+- `having`：過濾分組，與 `group by` 連用，不能單獨使用。
 
-### 计算总和
+### 計算總和
 
-`OrderItems` 表代表订单信息，包括字段：订单号 `order_num` 和 `item_price` 商品售出价格、`quantity` 商品数量。
+`OrderItems` 表代表訂單信息，包括字段：訂單號 `order_num` 和 `item_price` 商品售出價格、`quantity` 商品數量。
 
 | order_num | item_price | quantity |
 | --------- | ---------- | -------- |
@@ -837,9 +837,9 @@ ORDER BY a.order_num
 | a2        | 1          | 19       |
 | a7        | 7          | 5        |
 
-【问题】编写 SQL 语句，根据订单号聚合，返回订单总价不小于 1000 的所有订单号，最后的结果按订单号进行升序排序。
+【問題】編寫 SQL 語句，根據訂單號聚合，返回訂單總價不小於 1000 的所有訂單號，最後的結果按訂單號進行升序排序。
 
-提示：总价 = item_price 乘以 quantity
+提示：總價 = item_price 乘以 quantity
 
 答案：
 
@@ -851,9 +851,9 @@ HAVING total_price >= 1000
 ORDER BY order_num
 ```
 
-### 检查 SQL 语句
+### 檢查 SQL 語句
 
-`OrderItems` 表含有 `order_num` 订单号
+`OrderItems` 表含有 `order_num` 訂單號
 
 | order_num |
 | --------- |
@@ -863,7 +863,7 @@ ORDER BY order_num
 | a004      |
 | a007      |
 
-【问题】将下面代码修改正确后执行
+【問題】將下面代碼修改正確後執行
 
 ```sql
 SELECT order_num, COUNT(*) AS items
@@ -873,7 +873,7 @@ HAVING COUNT(*) >= 3
 ORDER BY items, order_num;
 ```
 
-修改后：
+修改後：
 
 ```sql
 SELECT order_num, COUNT(*) AS items
@@ -883,20 +883,20 @@ HAVING items >= 3
 ORDER BY items, order_num;
 ```
 
-## 使用子查询
+## 使用子查詢
 
-子查询是嵌套在较大查询中的 SQL 查询，也称内部查询或内部选择，包含子查询的语句也称为外部查询或外部选择。简单来说，子查询就是指将一个 `SELECT` 查询（子查询）的结果作为另一个 SQL 语句（主查询）的数据来源或者判断条件。
+子查詢是嵌套在較大查詢中的 SQL 查詢，也稱內部查詢或內部選擇，包含子查詢的語句也稱爲外部查詢或外部選擇。簡單來說，子查詢就是指將一個 `SELECT` 查詢（子查詢）的結果作爲另一個 SQL 語句（主查詢）的數據來源或者判斷條件。
 
-子查询可以嵌入 `SELECT`、`INSERT`、`UPDATE` 和 `DELETE` 语句中，也可以和 `=`、`<`、`>`、`IN`、`BETWEEN`、`EXISTS` 等运算符一起使用。
+子查詢可以嵌入 `SELECT`、`INSERT`、`UPDATE` 和 `DELETE` 語句中，也可以和 `=`、`<`、`>`、`IN`、`BETWEEN`、`EXISTS` 等運算符一起使用。
 
-子查询常用在 `WHERE` 子句和 `FROM` 子句后边：
+子查詢常用在 `WHERE` 子句和 `FROM` 子句後邊：
 
-- 当用于 `WHERE` 子句时，根据不同的运算符，子查询可以返回单行单列、多行单列、单行多列数据。子查询就是要返回能够作为 WHERE 子句查询条件的值。
-- 当用于 `FROM` 子句时，一般返回多行多列数据，相当于返回一张临时表，这样才符合 `FROM` 后面是表的规则。这种做法能够实现多表联合查询。
+- 當用於 `WHERE` 子句時，根據不同的運算符，子查詢可以返回單行單列、多行單列、單行多列數據。子查詢就是要返回能夠作爲 WHERE 子句查詢條件的值。
+- 當用於 `FROM` 子句時，一般返回多行多列數據，相當於返回一張臨時表，這樣才符合 `FROM` 後面是表的規則。這種做法能夠實現多表聯合查詢。
 
-> 注意：MySQL 数据库从 4.1 版本才开始支持子查询，早期版本是不支持的。
+> 注意：MySQL 數據庫從 4.1 版本纔開始支持子查詢，早期版本是不支持的。
 
-用于 `WHERE` 子句的子查询的基本语法如下：
+用於 `WHERE` 子句的子查詢的基本語法如下：
 
 ```sql
 SELECT column_name [, column_name ]
@@ -907,10 +907,10 @@ FROM table1 [, table2 ]
 [WHERE])
 ```
 
-- 子查询需要放在括号`( )`内。
-- `operator` 表示用于 `WHERE` 子句的运算符，可以是比较运算符（如 `=`, `<`, `>`, `<>` 等）或逻辑运算符（如 `IN`, `NOT IN`, `EXISTS`, `NOT EXISTS` 等），具体根据需求来确定。
+- 子查詢需要放在括號`( )`內。
+- `operator` 表示用於 `WHERE` 子句的運算符，可以是比較運算符（如 `=`, `<`, `>`, `<>` 等）或邏輯運算符（如 `IN`, `NOT IN`, `EXISTS`, `NOT EXISTS` 等），具體根據需求來確定。
 
-用于 `FROM` 子句的子查询的基本语法如下：
+用於 `FROM` 子句的子查詢的基本語法如下：
 
 ```sql
 SELECT column_name [, column_name ]
@@ -921,13 +921,13 @@ FROM (SELECT column_name [, column_name ]
 WHERE condition;
 ```
 
-- 用于 `FROM` 的子查询返回的结果相当于一张临时表，所以需要使用 AS 关键字为该临时表起一个名字。
-- 子查询需要放在括号 `( )` 内。
-- 可以指定多个临时表名，并使用 `JOIN` 语句连接这些表。
+- 用於 `FROM` 的子查詢返回的結果相當於一張臨時表，所以需要使用 AS 關鍵字爲該臨時表起一個名字。
+- 子查詢需要放在括號 `( )` 內。
+- 可以指定多個臨時表名，並使用 `JOIN` 語句連接這些表。
 
-### 返回购买价格为 10 美元或以上产品的顾客列表
+### 返回購買價格爲 10 美元或以上產品的顧客列表
 
-`OrderItems` 表示订单商品表，含有字段订单号：`order_num`、订单价格：`item_price`；`Orders` 表代表订单信息表，含有顾客 `id：cust_id` 和订单号：`order_num`
+`OrderItems` 表示訂單商品表，含有字段訂單號：`order_num`、訂單價格：`item_price`；`Orders` 表代表訂單信息表，含有顧客 `id：cust_id` 和訂單號：`order_num`
 
 `OrderItems` 表:
 
@@ -953,7 +953,7 @@ WHERE condition;
 | a2        | cust1   |
 | a7        | cust7   |
 
-【问题】使用子查询，返回购买价格为 10 美元或以上产品的顾客列表，结果无需排序。
+【問題】使用子查詢，返回購買價格爲 10 美元或以上產品的顧客列表，結果無需排序。
 
 答案：
 
@@ -965,9 +965,9 @@ WHERE order_num IN (SELECT DISTINCT order_num
     where item_price >= 10)
 ```
 
-### 确定哪些订单购买了 prod_id 为 BR01 的产品（一）
+### 確定哪些訂單購買了 prod_id 爲 BR01 的產品（一）
 
-表 `OrderItems` 代表订单商品信息表，`prod_id` 为产品 id；`Orders` 表代表订单表有 `cust_id` 代表顾客 id 和订单日期 `order_date`
+表 `OrderItems` 代表訂單商品信息表，`prod_id` 爲產品 id；`Orders` 表代表訂單表有 `cust_id` 代表顧客 id 和訂單日期 `order_date`
 
 `OrderItems` 表：
 
@@ -987,14 +987,14 @@ WHERE order_num IN (SELECT DISTINCT order_num
 | a0003     | cust1   | 2022-01-02 00:00:00 |
 | a0013     | cust2   | 2022-01-01 00:20:00 |
 
-【问题】
+【問題】
 
-编写 SQL 语句，使用子查询来确定哪些订单（在 `OrderItems` 中）购买了 `prod_id` 为 "BR01" 的产品，然后从 `Orders` 表中返回每个产品对应的顾客 ID（`cust_id`）和订单日期（`order_date`），按订购日期对结果进行升序排序。
+編寫 SQL 語句，使用子查詢來確定哪些訂單（在 `OrderItems` 中）購買了 `prod_id` 爲 "BR01" 的產品，然後從 `Orders` 表中返回每個產品對應的顧客 ID（`cust_id`）和訂單日期（`order_date`），按訂購日期對結果進行升序排序。
 
 答案：
 
 ```sql
-# 写法 1：子查询
+# 寫法 1：子查詢
 SELECT cust_id,order_date
 FROM Orders
 WHERE order_num IN
@@ -1003,16 +1003,16 @@ WHERE order_num IN
      WHERE prod_id = 'BR01' )
 ORDER BY order_date;
 
-# 写法 2: 连接表
+# 寫法 2: 連接表
 SELECT b.cust_id, b.order_date
 FROM OrderItems a,Orders b
 WHERE a.order_num = b.order_num AND a.prod_id = 'BR01'
 ORDER BY order_date
 ```
 
-### 返回购买 prod_id 为 BR01 的产品的所有顾客的电子邮件（一）
+### 返回購買 prod_id 爲 BR01 的產品的所有顧客的電子郵件（一）
 
-你想知道订购 BR01 产品的日期，有表 `OrderItems` 代表订单商品信息表，`prod_id` 为产品 id；`Orders` 表代表订单表有 `cust_id` 代表顾客 id 和订单日期 `order_date`；`Customers` 表含有 `cust_email` 顾客邮件和 `cust_id` 顾客 id
+你想知道訂購 BR01 產品的日期，有表 `OrderItems` 代表訂單商品信息表，`prod_id` 爲產品 id；`Orders` 表代表訂單表有 `cust_id` 代表顧客 id 和訂單日期 `order_date`；`Customers` 表含有 `cust_email` 顧客郵件和 `cust_id` 顧客 id
 
 `OrderItems` 表：
 
@@ -1032,7 +1032,7 @@ ORDER BY order_date
 | a0003     | cust1   | 2022-01-02 00:00:00 |
 | a0013     | cust2   | 2022-01-01 00:20:00 |
 
-`Customers` 表代表顾客信息，`cust_id` 为顾客 id，`cust_email` 为顾客 email
+`Customers` 表代表顧客信息，`cust_id` 爲顧客 id，`cust_email` 爲顧客 email
 
 | cust_id | cust_email        |
 | ------- | ----------------- |
@@ -1040,14 +1040,14 @@ ORDER BY order_date
 | cust1   | <cust1@cust.com>  |
 | cust2   | <cust2@cust.com>  |
 
-【问题】返回购买 `prod_id` 为 `BR01` 的产品的所有顾客的电子邮件（`Customers` 表中的 `cust_email`），结果无需排序。
+【問題】返回購買 `prod_id` 爲 `BR01` 的產品的所有顧客的電子郵件（`Customers` 表中的 `cust_email`），結果無需排序。
 
-提示：这涉及 `SELECT` 语句，最内层的从 `OrderItems` 表返回 `order_num`，中间的从 `Customers` 表返回 `cust_id`。
+提示：這涉及 `SELECT` 語句，最內層的從 `OrderItems` 表返回 `order_num`，中間的從 `Customers` 表返回 `cust_id`。
 
 答案：
 
 ```sql
-# 写法 1：子查询
+# 寫法 1：子查詢
 SELECT cust_email
 FROM Customers
 WHERE cust_id IN (SELECT cust_id
@@ -1056,12 +1056,12 @@ WHERE cust_id IN (SELECT cust_id
         FROM OrderItems
         WHERE prod_id = 'BR01'))
 
-# 写法 2: 连接表（inner join）
+# 寫法 2: 連接表（inner join）
 SELECT c.cust_email
 FROM OrderItems a,Orders b,Customers c
 WHERE a.order_num = b.order_num AND b.cust_id = c.cust_id AND a.prod_id = 'BR01'
 
-# 写法 3：连接表（left join）
+# 寫法 3：連接表（left join）
 SELECT c.cust_email
 FROM Orders a LEFT JOIN
   OrderItems b ON a.order_num = b.order_num LEFT JOIN
@@ -1069,11 +1069,11 @@ FROM Orders a LEFT JOIN
 WHERE b.prod_id = 'BR01'
 ```
 
-### 返回每个顾客不同订单的总金额
+### 返回每個顧客不同訂單的總金額
 
-我们需要一个顾客 ID 列表，其中包含他们已订购的总金额。
+我們需要一個顧客 ID 列表，其中包含他們已訂購的總金額。
 
-`OrderItems` 表代表订单信息，`OrderItems` 表有订单号：`order_num` 和商品售出价格：`item_price`、商品数量：`quantity`。
+`OrderItems` 表代表訂單信息，`OrderItems` 表有訂單號：`order_num` 和商品售出價格：`item_price`、商品數量：`quantity`。
 
 | order_num | item_price | quantity |
 | --------- | ---------- | -------- |
@@ -1085,7 +1085,7 @@ WHERE b.prod_id = 'BR01'
 | a0003     | 1          | 19       |
 | a0003     | 7          | 5        |
 
-`Orders` 表订单号：`order_num`、顾客 id：`cust_id`
+`Orders` 表訂單號：`order_num`、顧客 id：`cust_id`
 
 | order_num | cust_id |
 | --------- | ------- |
@@ -1094,14 +1094,14 @@ WHERE b.prod_id = 'BR01'
 | a0003     | cust1   |
 | a0013     | cust2   |
 
-【问题】
+【問題】
 
-编写 SQL 语句，返回顾客 ID（`Orders` 表中的 `cust_id`），并使用子查询返回 `total_ordered` 以便返回每个顾客的订单总数，将结果按金额从大到小排序。
+編寫 SQL 語句，返回顧客 ID（`Orders` 表中的 `cust_id`），並使用子查詢返回 `total_ordered` 以便返回每個顧客的訂單總數，將結果按金額從大到小排序。
 
 答案：
 
 ```sql
-# 写法 1：子查询
+# 寫法 1：子查詢
 SELECT o.cust_id, SUM(tb.total_ordered) AS `total_ordered`
 FROM (SELECT order_num, SUM(item_price * quantity) AS total_ordered
     FROM OrderItems
@@ -1111,7 +1111,7 @@ WHERE tb.order_num = o.order_num
 GROUP BY o.cust_id
 ORDER BY total_ordered DESC;
 
-# 写法 2：连接表
+# 寫法 2：連接表
 SELECT b.cust_id, Sum(a.quantity * a.item_price) AS total_ordered
 FROM OrderItems a,Orders b
 WHERE a.order_num = b.order_num
@@ -1119,11 +1119,11 @@ GROUP BY cust_id
 ORDER BY total_ordered DESC
 ```
 
-关于写法一详细介绍可以参考： [issue#2402：写法 1 存在的错误以及修改方法](https://github.com/Snailclimb/JavaGuide/issues/2402)。
+關於寫法一詳細介紹可以參考： [issue#2402：寫法 1 存在的錯誤以及修改方法](https://github.com/Snailclimb/JavaGuide/issues/2402)。
 
-### 从 Products 表中检索所有的产品名称以及对应的销售总数
+### 從 Products 表中檢索所有的產品名稱以及對應的銷售總數
 
-`Products` 表中检索所有的产品名称：`prod_name`、产品 id：`prod_id`
+`Products` 表中檢索所有的產品名稱：`prod_name`、產品 id：`prod_id`
 
 | prod_id | prod_name |
 | ------- | --------- |
@@ -1132,7 +1132,7 @@ ORDER BY total_ordered DESC
 | a0013   | coffee    |
 | a0003   | cola      |
 
-`OrderItems` 代表订单商品表，订单产品：`prod_id`、售出数量：`quantity`
+`OrderItems` 代表訂單商品表，訂單產品：`prod_id`、售出數量：`quantity`
 
 | prod_id | quantity |
 | ------- | -------- |
@@ -1144,14 +1144,14 @@ ORDER BY total_ordered DESC
 | a0003   | 19       |
 | a0003   | 5        |
 
-【问题】
+【問題】
 
-编写 SQL 语句，从 `Products` 表中检索所有的产品名称（`prod_name`），以及名为 `quant_sold` 的计算列，其中包含所售产品的总数（在 `OrderItems` 表上使用子查询和 `SUM(quantity)` 检索）。
+編寫 SQL 語句，從 `Products` 表中檢索所有的產品名稱（`prod_name`），以及名爲 `quant_sold` 的計算列，其中包含所售產品的總數（在 `OrderItems` 表上使用子查詢和 `SUM(quantity)` 檢索）。
 
 答案：
 
 ```sql
-# 写法 1：子查询
+# 寫法 1：子查詢
 SELECT p.prod_name, tb.quant_sold
 FROM (SELECT prod_id, Sum(quantity) AS quant_sold
     FROM OrderItems
@@ -1159,21 +1159,21 @@ FROM (SELECT prod_id, Sum(quantity) AS quant_sold
   Products p
 WHERE tb.prod_id = p.prod_id
 
-# 写法 2：连接表
+# 寫法 2：連接表
 SELECT p.prod_name, Sum(o.quantity) AS quant_sold
 FROM Products p,
   OrderItems o
 WHERE p.prod_id = o.prod_id
-GROUP BY p.prod_name（这里不能用 p.prod_id，会报错）
+GROUP BY p.prod_name（這裏不能用 p.prod_id，會報錯）
 ```
 
-## 连接表
+## 連接表
 
-JOIN 是“连接”的意思，顾名思义，SQL JOIN 子句用于将两个或者多个表联合起来进行查询。
+JOIN 是“連接”的意思，顧名思義，SQL JOIN 子句用於將兩個或者多個表聯合起來進行查詢。
 
-连接表时需要在每个表中选择一个字段，并对这些字段的值进行比较，值相同的两条记录将合并为一条。**连接表的本质就是将不同表的记录合并起来，形成一张新表。当然，这张新表只是临时的，它仅存在于本次查询期间**。
+連接表時需要在每個表中選擇一個字段，並對這些字段的值進行比較，值相同的兩條記錄將合併爲一條。**連接表的本質就是將不同表的記錄合併起來，形成一張新表。當然，這張新表只是臨時的，它僅存在於本次查詢期間**。
 
-使用 `JOIN` 连接两个表的基本语法如下：
+使用 `JOIN` 連接兩個表的基本語法如下：
 
 ```sql
 SELECT table1.column1, table2.column2...
@@ -1182,11 +1182,11 @@ JOIN table2
 ON table1.common_column1 = table2.common_column2;
 ```
 
-`table1.common_column1 = table2.common_column2` 是连接条件，只有满足此条件的记录才会合并为一行。您可以使用多个运算符来连接表，例如 =、>、<、<>、<=、>=、!=、`between`、`like` 或者 `not`，但是最常见的是使用 =。
+`table1.common_column1 = table2.common_column2` 是連接條件，只有滿足此條件的記錄纔會合併爲一行。您可以使用多個運算符來連接表，例如 =、>、<、<>、<=、>=、!=、`between`、`like` 或者 `not`，但是最常見的是使用 =。
 
-当两个表中有同名的字段时，为了帮助数据库引擎区分是哪个表的字段，在书写同名字段名时需要加上表名。当然，如果书写的字段名在两个表中是唯一的，也可以不使用以上格式，只写字段名即可。
+當兩個表中有同名的字段時，爲了幫助數據庫引擎區分是哪個表的字段，在書寫同名字段名時需要加上表名。當然，如果書寫的字段名在兩個表中是唯一的，也可以不使用以上格式，只寫字段名即可。
 
-另外，如果两张表的关联字段名相同，也可以使用 `USING`子句来代替 `ON`，举个例子：
+另外，如果兩張表的關聯字段名相同，也可以使用 `USING`子句來代替 `ON`，舉個例子：
 
 ```sql
 # join....on
@@ -1196,7 +1196,7 @@ INNER JOIN Orders o
 ON c.cust_id = o.cust_id
 ORDER BY c.cust_name
 
-# 如果两张表的关联字段名相同，也可以使用USING子句：JOIN....USING()
+# 如果兩張表的關聯字段名相同，也可以使用USING子句：JOIN....USING()
 SELECT c.cust_name, o.order_num
 FROM Customers c
 INNER JOIN Orders o
@@ -1204,40 +1204,40 @@ USING(cust_id)
 ORDER BY c.cust_name
 ```
 
-**`ON` 和 `WHERE` 的区别**：
+**`ON` 和 `WHERE` 的區別**：
 
-- 连接表时，SQL 会根据连接条件生成一张新的临时表。`ON` 就是连接条件，它决定临时表的生成。
-- `WHERE` 是在临时表生成以后，再对临时表中的数据进行过滤，生成最终的结果集，这个时候已经没有 JOIN-ON 了。
+- 連接表時，SQL 會根據連接條件生成一張新的臨時表。`ON` 就是連接條件，它決定臨時表的生成。
+- `WHERE` 是在臨時表生成以後，再對臨時表中的數據進行過濾，生成最終的結果集，這個時候已經沒有 JOIN-ON 了。
 
-所以总结来说就是：**SQL 先根据 ON 生成一张临时表，然后再根据 WHERE 对临时表进行筛选**。
+所以總結來說就是：**SQL 先根據 ON 生成一張臨時表，然後再根據 WHERE 對臨時表進行篩選**。
 
-SQL 允许在 `JOIN` 左边加上一些修饰性的关键词，从而形成不同类型的连接，如下表所示：
+SQL 允許在 `JOIN` 左邊加上一些修飾性的關鍵詞，從而形成不同類型的連接，如下表所示：
 
-| 连接类型                                 | 说明                                                                                          |
+| 連接類型                                 | 說明                                                                                          |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------- |
-| INNER JOIN 内连接                        | （默认连接方式）只有当两个表都存在满足条件的记录时才会返回行。                                |
-| LEFT JOIN / LEFT OUTER JOIN 左(外)连接   | 返回左表中的所有行，即使右表中没有满足条件的行也是如此。                                      |
-| RIGHT JOIN / RIGHT OUTER JOIN 右(外)连接 | 返回右表中的所有行，即使左表中没有满足条件的行也是如此。                                      |
-| FULL JOIN / FULL OUTER JOIN 全(外)连接   | 只要其中有一个表存在满足条件的记录，就返回行。                                                |
-| SELF JOIN                                | 将一个表连接到自身，就像该表是两个表一样。为了区分两个表，在 SQL 语句中需要至少重命名一个表。 |
-| CROSS JOIN                               | 交叉连接，从两个或者多个连接表中返回记录集的笛卡尔积。                                        |
+| INNER JOIN 內連接                        | （默認連接方式）只有當兩個表都存在滿足條件的記錄時纔會返回行。                                |
+| LEFT JOIN / LEFT OUTER JOIN 左(外)連接   | 返回左表中的所有行，即使右表中沒有滿足條件的行也是如此。                                      |
+| RIGHT JOIN / RIGHT OUTER JOIN 右(外)連接 | 返回右表中的所有行，即使左表中沒有滿足條件的行也是如此。                                      |
+| FULL JOIN / FULL OUTER JOIN 全(外)連接   | 只要其中有一個表存在滿足條件的記錄，就返回行。                                                |
+| SELF JOIN                                | 將一個表連接到自身，就像該表是兩個表一樣。爲了區分兩個表，在 SQL 語句中需要至少重命名一個表。 |
+| CROSS JOIN                               | 交叉連接，從兩個或者多個連接表中返回記錄集的笛卡爾積。                                        |
 
-下图展示了 LEFT JOIN、RIGHT JOIN、INNER JOIN、OUTER JOIN 相关的 7 种用法。
+下圖展示了 LEFT JOIN、RIGHT JOIN、INNER JOIN、OUTER JOIN 相關的 7 種用法。
 
 ![](https://oss.javaguide.cn/github/javaguide/csdn/d1794312b448516831369f869814ab39.png)
 
-如果不加任何修饰词，只写 `JOIN`，那么默认为 `INNER JOIN`
+如果不加任何修飾詞，只寫 `JOIN`，那麼默認爲 `INNER JOIN`
 
-对于 `INNER JOIN` 来说，还有一种隐式的写法，称为 “**隐式内连接**”，也就是没有 `INNER JOIN` 关键字，使用 `WHERE` 语句实现内连接的功能
+對於 `INNER JOIN` 來說，還有一種隱式的寫法，稱爲 “**隱式內連接**”，也就是沒有 `INNER JOIN` 關鍵字，使用 `WHERE` 語句實現內連接的功能
 
 ```sql
-# 隐式内连接
+# 隱式內連接
 SELECT c.cust_name, o.order_num
 FROM Customers c,Orders o
 WHERE c.cust_id = o.cust_id
 ORDER BY c.cust_name
 
-# 显式内连接
+# 顯式內連接
 SELECT c.cust_name, o.order_num
 FROM Customers c
 INNER JOIN Orders o
@@ -1245,9 +1245,9 @@ USING(cust_id)
 ORDER BY c.cust_name;
 ```
 
-### 返回顾客名称和相关订单号
+### 返回顧客名稱和相關訂單號
 
-`Customers` 表有字段顾客名称 `cust_name`、顾客 id `cust_id`
+`Customers` 表有字段顧客名稱 `cust_name`、顧客 id `cust_id`
 
 | cust_id  | cust_name |
 | -------- | --------- |
@@ -1258,7 +1258,7 @@ ORDER BY c.cust_name;
 | cust221  | an        |
 | cust2217 | hex       |
 
-`Orders` 订单信息表，含有字段 `order_num` 订单号、`cust_id` 顾客 id
+`Orders` 訂單信息表，含有字段 `order_num` 訂單號、`cust_id` 顧客 id
 
 | order_num | cust_id  |
 | --------- | -------- |
@@ -1269,18 +1269,18 @@ ORDER BY c.cust_name;
 | a5        | cust221  |
 | a7        | cust2217 |
 
-【问题】编写 SQL 语句，返回 `Customers` 表中的顾客名称（`cust_name`）和 `Orders` 表中的相关订单号（`order_num`），并按顾客名称再按订单号对结果进行升序排序。你可以尝试用两个不同的写法，一个使用简单的等连接语法，另外一个使用 INNER JOIN。
+【問題】編寫 SQL 語句，返回 `Customers` 表中的顧客名稱（`cust_name`）和 `Orders` 表中的相關訂單號（`order_num`），並按顧客名稱再按訂單號對結果進行升序排序。你可以嘗試用兩個不同的寫法，一個使用簡單的等連接語法，另外一個使用 INNER JOIN。
 
 答案：
 
 ```sql
-# 隐式内连接
+# 隱式內連接
 SELECT c.cust_name, o.order_num
 FROM Customers c,Orders o
 WHERE c.cust_id = o.cust_id
 ORDER BY c.cust_name,o.order_num
 
-# 显式内连接
+# 顯式內連接
 SELECT c.cust_name, o.order_num
 FROM Customers c
 INNER JOIN Orders o
@@ -1288,9 +1288,9 @@ USING(cust_id)
 ORDER BY c.cust_name,o.order_num;
 ```
 
-### 返回顾客名称和相关订单号以及每个订单的总价
+### 返回顧客名稱和相關訂單號以及每個訂單的總價
 
-`Customers` 表有字段，顾客名称：`cust_name`、顾客 id：`cust_id`
+`Customers` 表有字段，顧客名稱：`cust_name`、顧客 id：`cust_id`
 
 | cust_id  | cust_name |
 | -------- | --------- |
@@ -1301,7 +1301,7 @@ ORDER BY c.cust_name,o.order_num;
 | cust221  | an        |
 | cust2217 | hex       |
 
-`Orders` 订单信息表，含有字段，订单号：`order_num`、顾客 id：`cust_id`
+`Orders` 訂單信息表，含有字段，訂單號：`order_num`、顧客 id：`cust_id`
 
 | order_num | cust_id  |
 | --------- | -------- |
@@ -1312,7 +1312,7 @@ ORDER BY c.cust_name,o.order_num;
 | a5        | cust221  |
 | a7        | cust2217 |
 
-`OrderItems` 表有字段，商品订单号：`order_num`、商品数量：`quantity`、商品价格：`item_price`
+`OrderItems` 表有字段，商品訂單號：`order_num`、商品數量：`quantity`、商品價格：`item_price`
 
 | order_num | quantity | item_price |
 | --------- | -------- | ---------- |
@@ -1323,10 +1323,10 @@ ORDER BY c.cust_name,o.order_num;
 | a5        | 15       | 25         |
 | a7        | 7        | 7          |
 
-【问题】除了返回顾客名称和订单号，返回 `Customers` 表中的顾客名称（`cust_name`）和 `Orders` 表中的相关订单号（`order_num`），添加第三列 `OrderTotal`，其中包含每个订单的总价，并按顾客名称再按订单号对结果进行升序排序。
+【問題】除了返回顧客名稱和訂單號，返回 `Customers` 表中的顧客名稱（`cust_name`）和 `Orders` 表中的相關訂單號（`order_num`），添加第三列 `OrderTotal`，其中包含每個訂單的總價，並按顧客名稱再按訂單號對結果進行升序排序。
 
 ```sql
-# 简单的等连接语法
+# 簡單的等連接語法
 SELECT c.cust_name, o.order_num, SUM(quantity * item_price) AS OrderTotal
 FROM Customers c,Orders o,OrderItems oi
 WHERE c.cust_id = o.cust_id AND o.order_num = oi.order_num
@@ -1334,7 +1334,7 @@ GROUP BY c.cust_name, o.order_num
 ORDER BY c.cust_name, o.order_num
 ```
 
-注意，可能有小伙伴会这样写：
+注意，可能有小夥伴會這樣寫：
 
 ```sql
 SELECT c.cust_name, o.order_num, SUM(quantity * item_price) AS OrderTotal
@@ -1344,15 +1344,15 @@ GROUP BY c.cust_name
 ORDER BY c.cust_name,o.order_num
 ```
 
-这是错误的！只对 `cust_name` 进行聚类确实符合题意，但是不符合 `GROUP BY` 的语法。
+這是錯誤的！只對 `cust_name` 進行聚類確實符合題意，但是不符合 `GROUP BY` 的語法。
 
-select 语句中，如果没有 `GROUP BY` 语句，那么 `cust_name`、`order_num` 会返回若干个值，而 `sum(quantity * item_price)` 只返回一个值，通过 `group by` `cust_name` 可以让 `cust_name` 和 `sum(quantity * item_price)` 一一对应起来，或者说**聚类**，所以同样的，也要对 `order_num` 进行聚类。
+select 語句中，如果沒有 `GROUP BY` 語句，那麼 `cust_name`、`order_num` 會返回若干個值，而 `sum(quantity * item_price)` 只返回一個值，通過 `group by` `cust_name` 可以讓 `cust_name` 和 `sum(quantity * item_price)` 一一對應起來，或者說**聚類**，所以同樣的，也要對 `order_num` 進行聚類。
 
-> **一句话，select 中的字段要么都聚类，要么都不聚类**
+> **一句話，select 中的字段要麼都聚類，要麼都不聚類**
 
-### 确定哪些订单购买了 prod_id 为 BR01 的产品（二）
+### 確定哪些訂單購買了 prod_id 爲 BR01 的產品（二）
 
-表 `OrderItems` 代表订单商品信息表，`prod_id` 为产品 id；`Orders` 表代表订单表有 `cust_id` 代表顾客 id 和订单日期 `order_date`
+表 `OrderItems` 代表訂單商品信息表，`prod_id` 爲產品 id；`Orders` 表代表訂單表有 `cust_id` 代表顧客 id 和訂單日期 `order_date`
 
 `OrderItems` 表：
 
@@ -1372,14 +1372,14 @@ select 语句中，如果没有 `GROUP BY` 语句，那么 `cust_name`、`order_
 | a0003     | cust1   | 2022-01-02 00:00:00 |
 | a0013     | cust2   | 2022-01-01 00:20:00 |
 
-【问题】
+【問題】
 
-编写 SQL 语句，使用子查询来确定哪些订单（在 `OrderItems` 中）购买了 `prod_id` 为 "BR01" 的产品，然后从 `Orders` 表中返回每个产品对应的顾客 ID（`cust_id`）和订单日期（`order_date`），按订购日期对结果进行升序排序。
+編寫 SQL 語句，使用子查詢來確定哪些訂單（在 `OrderItems` 中）購買了 `prod_id` 爲 "BR01" 的產品，然後從 `Orders` 表中返回每個產品對應的顧客 ID（`cust_id`）和訂單日期（`order_date`），按訂購日期對結果進行升序排序。
 
-提示：这一次使用连接和简单的等连接语法。
+提示：這一次使用連接和簡單的等連接語法。
 
 ```sql
-# 写法 1：子查询
+# 寫法 1：子查詢
 SELECT cust_id, order_date
 FROM Orders
 WHERE order_num IN (SELECT order_num
@@ -1387,7 +1387,7 @@ WHERE order_num IN (SELECT order_num
     WHERE prod_id = 'BR01')
 ORDER BY order_date
 
-# 写法 2：连接表 inner join
+# 寫法 2：連接表 inner join
 SELECT cust_id, order_date
 FROM Orders o INNER JOIN
   (SELECT order_num
@@ -1395,7 +1395,7 @@ FROM Orders o INNER JOIN
     WHERE prod_id = 'BR01') tb ON o.order_num = tb.order_num
 ORDER BY order_date
 
-# 写法 3：写法 2 的简化版
+# 寫法 3：寫法 2 的簡化版
 SELECT cust_id, order_date
 FROM Orders
 INNER JOIN OrderItems USING(order_num)
@@ -1403,9 +1403,9 @@ WHERE OrderItems.prod_id = 'BR01'
 ORDER BY order_date
 ```
 
-### 返回购买 prod_id 为 BR01 的产品的所有顾客的电子邮件（二）
+### 返回購買 prod_id 爲 BR01 的產品的所有顧客的電子郵件（二）
 
-有表 `OrderItems` 代表订单商品信息表，`prod_id` 为产品 id；`Orders` 表代表订单表有 `cust_id` 代表顾客 id 和订单日期 `order_date`；`Customers` 表含有 `cust_email` 顾客邮件和 cust_id 顾客 id
+有表 `OrderItems` 代表訂單商品信息表，`prod_id` 爲產品 id；`Orders` 表代表訂單表有 `cust_id` 代表顧客 id 和訂單日期 `order_date`；`Customers` 表含有 `cust_email` 顧客郵件和 cust_id 顧客 id
 
 `OrderItems` 表：
 
@@ -1425,7 +1425,7 @@ ORDER BY order_date
 | a0003     | cust1   | 2022-01-02 00:00:00 |
 | a0013     | cust2   | 2022-01-01 00:20:00 |
 
-`Customers` 表代表顾客信息，`cust_id` 为顾客 id，`cust_email` 为顾客 email
+`Customers` 表代表顧客信息，`cust_id` 爲顧客 id，`cust_email` 爲顧客 email
 
 | cust_id | cust_email        |
 | ------- | ----------------- |
@@ -1433,9 +1433,9 @@ ORDER BY order_date
 | cust1   | <cust1@cust.com>  |
 | cust2   | <cust2@cust.com>  |
 
-【问题】返回购买 `prod_id` 为 BR01 的产品的所有顾客的电子邮件（`Customers` 表中的 `cust_email`），结果无需排序。
+【問題】返回購買 `prod_id` 爲 BR01 的產品的所有顧客的電子郵件（`Customers` 表中的 `cust_email`），結果無需排序。
 
-提示：涉及到 `SELECT` 语句，最内层的从 `OrderItems` 表返回 `order_num`，中间的从 `Customers` 表返回 `cust_id`，但是必须使用 INNER JOIN 语法。
+提示：涉及到 `SELECT` 語句，最內層的從 `OrderItems` 表返回 `order_num`，中間的從 `Customers` 表返回 `cust_id`，但是必須使用 INNER JOIN 語法。
 
 ```sql
 SELECT cust_email
@@ -1445,9 +1445,9 @@ INNER JOIN OrderItems using(order_num)
 WHERE OrderItems.prod_id = 'BR01'
 ```
 
-### 确定最佳顾客的另一种方式（二）
+### 確定最佳顧客的另一種方式（二）
 
-`OrderItems` 表代表订单信息，确定最佳顾客的另一种方式是看他们花了多少钱，`OrderItems` 表有订单号 `order_num` 和 `item_price` 商品售出价格、`quantity` 商品数量
+`OrderItems` 表代表訂單信息，確定最佳顧客的另一種方式是看他們花了多少錢，`OrderItems` 表有訂單號 `order_num` 和 `item_price` 商品售出價格、`quantity` 商品數量
 
 | order_num | item_price | quantity |
 | --------- | ---------- | -------- |
@@ -1459,7 +1459,7 @@ WHERE OrderItems.prod_id = 'BR01'
 | a2        | 1          | 19       |
 | a7        | 7          | 5        |
 
-`Orders` 表含有字段 `order_num` 订单号、`cust_id` 顾客 id
+`Orders` 表含有字段 `order_num` 訂單號、`cust_id` 顧客 id
 
 | order_num | cust_id  |
 | --------- | -------- |
@@ -1470,7 +1470,7 @@ WHERE OrderItems.prod_id = 'BR01'
 | a5        | cust221  |
 | a7        | cust2217 |
 
-顾客表 `Customers` 有字段 `cust_id` 客户 id、`cust_name` 客户姓名
+顧客表 `Customers` 有字段 `cust_id` 客戶 id、`cust_name` 客戶姓名
 
 | cust_id  | cust_name |
 | -------- | --------- |
@@ -1481,9 +1481,9 @@ WHERE OrderItems.prod_id = 'BR01'
 | cust221  | an        |
 | cust2217 | hex       |
 
-【问题】编写 SQL 语句，返回订单总价不小于 1000 的客户名称和总额（`OrderItems` 表中的 `order_num`）。
+【問題】編寫 SQL 語句，返回訂單總價不小於 1000 的客戶名稱和總額（`OrderItems` 表中的 `order_num`）。
 
-提示：需要计算总和（`item_price` 乘以 `quantity`）。按总额对结果进行排序，请使用 `INNER JOIN`语法。
+提示：需要計算總和（`item_price` 乘以 `quantity`）。按總額對結果進行排序，請使用 `INNER JOIN`語法。
 
 ```sql
 SELECT cust_name, SUM(item_price * quantity) AS total_price
@@ -1495,11 +1495,11 @@ HAVING total_price >= 1000
 ORDER BY total_price
 ```
 
-## 创建高级连接
+## 創建高級連接
 
-### 检索每个顾客的名称和所有的订单号（一）
+### 檢索每個顧客的名稱和所有的訂單號（一）
 
-`Customers` 表代表顾客信息含有顾客 id `cust_id` 和 顾客名称 `cust_name`
+`Customers` 表代表顧客信息含有顧客 id `cust_id` 和 顧客名稱 `cust_name`
 
 | cust_id  | cust_name |
 | -------- | --------- |
@@ -1510,7 +1510,7 @@ ORDER BY total_price
 | cust221  | an        |
 | cust2217 | hex       |
 
-`Orders` 表代表订单信息含有订单号 `order_num` 和顾客 id `cust_id`
+`Orders` 表代表訂單信息含有訂單號 `order_num` 和顧客 id `cust_id`
 
 | order_num | cust_id  |
 | --------- | -------- |
@@ -1521,7 +1521,7 @@ ORDER BY total_price
 | a5        | cust221  |
 | a7        | cust2217 |
 
-【问题】使用 INNER JOIN 编写 SQL 语句，检索每个顾客的名称（`Customers` 表中的 `cust_name`）和所有的订单号（`Orders` 表中的 `order_num`），最后根据顾客姓名 `cust_name` 升序返回。
+【問題】使用 INNER JOIN 編寫 SQL 語句，檢索每個顧客的名稱（`Customers` 表中的 `cust_name`）和所有的訂單號（`Orders` 表中的 `order_num`），最後根據顧客姓名 `cust_name` 升序返回。
 
 ```sql
 SELECT cust_name, order_num
@@ -1531,9 +1531,9 @@ USING(cust_id)
 ORDER BY cust_name
 ```
 
-### 检索每个顾客的名称和所有的订单号（二）
+### 檢索每個顧客的名稱和所有的訂單號（二）
 
-`Orders` 表代表订单信息含有订单号 `order_num` 和顾客 id `cust_id`
+`Orders` 表代表訂單信息含有訂單號 `order_num` 和顧客 id `cust_id`
 
 | order_num | cust_id  |
 | --------- | -------- |
@@ -1544,7 +1544,7 @@ ORDER BY cust_name
 | a5        | cust221  |
 | a7        | cust2217 |
 
-`Customers` 表代表顾客信息含有顾客 id `cust_id` 和 顾客名称 `cust_name`
+`Customers` 表代表顧客信息含有顧客 id `cust_id` 和 顧客名稱 `cust_name`
 
 | cust_id  | cust_name |
 | -------- | --------- |
@@ -1556,7 +1556,7 @@ ORDER BY cust_name
 | cust2217 | hex       |
 | cust40   | ace       |
 
-【问题】检索每个顾客的名称（`Customers` 表中的 `cust_name`）和所有的订单号（Orders 表中的 `order_num`），列出所有的顾客，即使他们没有下过订单。最后根据顾客姓名 `cust_name` 升序返回。
+【問題】檢索每個顧客的名稱（`Customers` 表中的 `cust_name`）和所有的訂單號（Orders 表中的 `order_num`），列出所有的顧客，即使他們沒有下過訂單。最後根據顧客姓名 `cust_name` 升序返回。
 
 ```sql
 SELECT cust_name, order_num
@@ -1566,9 +1566,9 @@ USING(cust_id)
 ORDER BY cust_name
 ```
 
-### 返回产品名称和与之相关的订单号
+### 返回產品名稱和與之相關的訂單號
 
-`Products` 表为产品信息表含有字段 `prod_id` 产品 id、`prod_name` 产品名称
+`Products` 表爲產品信息表含有字段 `prod_id` 產品 id、`prod_name` 產品名稱
 
 | prod_id | prod_name |
 | ------- | --------- |
@@ -1578,7 +1578,7 @@ ORDER BY cust_name
 | a0003   | cola      |
 | a0023   | soda      |
 
-`OrderItems` 表为订单信息表含有字段 `order_num` 订单号和产品 id `prod_id`
+`OrderItems` 表爲訂單信息表含有字段 `order_num` 訂單號和產品 id `prod_id`
 
 | prod_id | order_num |
 | ------- | --------- |
@@ -1590,7 +1590,7 @@ ORDER BY cust_name
 | a0003   | a19       |
 | a0003   | a5        |
 
-【问题】使用外连接（left join、 right join、full join）联结 `Products` 表和 `OrderItems` 表，返回产品名称（`prod_name`）和与之相关的订单号（`order_num`）的列表，并按照产品名称升序排序。
+【問題】使用外連接（left join、 right join、full join）聯結 `Products` 表和 `OrderItems` 表，返回產品名稱（`prod_name`）和與之相關的訂單號（`order_num`）的列表，並按照產品名稱升序排序。
 
 ```sql
 SELECT prod_name, order_num
@@ -1600,9 +1600,9 @@ USING(prod_id)
 ORDER BY prod_name
 ```
 
-### 返回产品名称和每一项产品的总订单数
+### 返回產品名稱和每一項產品的總訂單數
 
-`Products` 表为产品信息表含有字段 `prod_id` 产品 id、`prod_name` 产品名称
+`Products` 表爲產品信息表含有字段 `prod_id` 產品 id、`prod_name` 產品名稱
 
 | prod_id | prod_name |
 | ------- | --------- |
@@ -1612,7 +1612,7 @@ ORDER BY prod_name
 | a0003   | cola      |
 | a0023   | soda      |
 
-`OrderItems` 表为订单信息表含有字段 `order_num` 订单号和产品 id `prod_id`
+`OrderItems` 表爲訂單信息表含有字段 `order_num` 訂單號和產品 id `prod_id`
 
 | prod_id | order_num |
 | ------- | --------- |
@@ -1624,9 +1624,9 @@ ORDER BY prod_name
 | a0003   | a19       |
 | a0003   | a5        |
 
-【问题】
+【問題】
 
-使用 OUTER JOIN 联结 `Products` 表和 `OrderItems` 表，返回产品名称（`prod_name`）和每一项产品的总订单数（不是订单号），并按产品名称升序排序。
+使用 OUTER JOIN 聯結 `Products` 表和 `OrderItems` 表，返回產品名稱（`prod_name`）和每一項產品的總訂單數（不是訂單號），並按產品名稱升序排序。
 
 ```sql
 SELECT prod_name, COUNT(order_num) AS orders
@@ -1637,9 +1637,9 @@ GROUP BY prod_name
 ORDER BY prod_name
 ```
 
-### 列出供应商及其可供产品的数量
+### 列出供應商及其可供產品的數量
 
-有 `Vendors` 表含有 `vend_id` （供应商 id）
+有 `Vendors` 表含有 `vend_id` （供應商 id）
 
 | vend_id |
 | ------- |
@@ -1648,7 +1648,7 @@ ORDER BY prod_name
 | a0003   |
 | a0010   |
 
-有 `Products` 表含有 `vend_id`（供应商 id）和 prod_id（供应产品 id）
+有 `Products` 表含有 `vend_id`（供應商 id）和 prod_id（供應產品 id）
 
 | vend_id | prod_id              |
 | ------- | -------------------- |
@@ -1658,9 +1658,9 @@ ORDER BY prod_name
 | a0003   | prod_id_vivo phone   |
 | a0010   | prod_id_huawei phone |
 
-【问题】列出供应商（`Vendors` 表中的 `vend_id`）及其可供产品的数量，包括没有产品的供应商。你需要使用 OUTER JOIN 和 COUNT()聚合函数来计算 `Products` 表中每种产品的数量，最后根据 vend_id 升序排序。
+【問題】列出供應商（`Vendors` 表中的 `vend_id`）及其可供產品的數量，包括沒有產品的供應商。你需要使用 OUTER JOIN 和 COUNT()聚合函數來計算 `Products` 表中每種產品的數量，最後根據 vend_id 升序排序。
 
-注意：`vend_id` 列会显示在多个表中，因此在每次引用它时都需要完全限定它。
+注意：`vend_id` 列會顯示在多個表中，因此在每次引用它時都需要完全限定它。
 
 ```sql
 SELECT v.vend_id, COUNT(prod_id) AS prod_id
@@ -1671,17 +1671,17 @@ GROUP BY v.vend_id
 ORDER BY v.vend_id
 ```
 
-## 组合查询
+## 組合查詢
 
-`UNION` 运算符将两个或更多查询的结果组合起来，并生成一个结果集，其中包含来自 `UNION` 中参与查询的提取行。
+`UNION` 運算符將兩個或更多查詢的結果組合起來，並生成一個結果集，其中包含來自 `UNION` 中參與查詢的提取行。
 
-`UNION` 基本规则：
+`UNION` 基本規則：
 
-- 所有查询的列数和列顺序必须相同。
-- 每个查询中涉及表的列的数据类型必须相同或兼容。
-- 通常返回的列名取自第一个查询。
+- 所有查詢的列數和列順序必須相同。
+- 每個查詢中涉及表的列的數據類型必須相同或兼容。
+- 通常返回的列名取自第一個查詢。
 
-默认地，`UNION` 操作符选取不同的值。如果允许重复的值，请使用 `UNION ALL`。
+默認地，`UNION` 操作符選取不同的值。如果允許重複的值，請使用 `UNION ALL`。
 
 ```sql
 SELECT column_name(s) FROM table1
@@ -1689,16 +1689,16 @@ UNION ALL
 SELECT column_name(s) FROM table2;
 ```
 
-`UNION` 结果集中的列名总是等于 `UNION` 中第一个 `SELECT` 语句中的列名。
+`UNION` 結果集中的列名總是等於 `UNION` 中第一個 `SELECT` 語句中的列名。
 
 `JOIN` vs `UNION`：
 
-- `JOIN` 中连接表的列可能不同，但在 `UNION` 中，所有查询的列数和列顺序必须相同。
-- `UNION` 将查询之后的行放在一起（垂直放置），但 `JOIN` 将查询之后的列放在一起（水平放置），即它构成一个笛卡尔积。
+- `JOIN` 中連接表的列可能不同，但在 `UNION` 中，所有查詢的列數和列順序必須相同。
+- `UNION` 將查詢之後的行放在一起（垂直放置），但 `JOIN` 將查詢之後的列放在一起（水平放置），即它構成一個笛卡爾積。
 
-### 将两个 SELECT 语句结合起来（一）
+### 將兩個 SELECT 語句結合起來（一）
 
-表 `OrderItems` 包含订单产品信息，字段 `prod_id` 代表产品 id、`quantity` 代表产品数量
+表 `OrderItems` 包含訂單產品信息，字段 `prod_id` 代表產品 id、`quantity` 代表產品數量
 
 | prod_id | quantity |
 | ------- | -------- |
@@ -1711,7 +1711,7 @@ SELECT column_name(s) FROM table2;
 | a0003   | 5        |
 | BNBG    | 10002    |
 
-【问题】将两个 `SELECT` 语句结合起来，以便从 `OrderItems` 表中检索产品 id（`prod_id`）和 `quantity`。其中，一个 `SELECT` 语句过滤数量为 100 的行，另一个 `SELECT` 语句过滤 id 以 BNBG 开头的产品，最后按产品 id 对结果进行升序排序。
+【問題】將兩個 `SELECT` 語句結合起來，以便從 `OrderItems` 表中檢索產品 id（`prod_id`）和 `quantity`。其中，一個 `SELECT` 語句過濾數量爲 100 的行，另一個 `SELECT` 語句過濾 id 以 BNBG 開頭的產品，最後按產品 id 對結果進行升序排序。
 
 ```sql
 SELECT prod_id, quantity
@@ -1723,9 +1723,9 @@ FROM OrderItems
 WHERE prod_id LIKE 'BNBG%'
 ```
 
-### 将两个 SELECT 语句结合起来（二）
+### 將兩個 SELECT 語句結合起來（二）
 
-表 `OrderItems` 包含订单产品信息，字段 `prod_id` 代表产品 id、`quantity` 代表产品数量。
+表 `OrderItems` 包含訂單產品信息，字段 `prod_id` 代表產品 id、`quantity` 代表產品數量。
 
 | prod_id | quantity |
 | ------- | -------- |
@@ -1738,11 +1738,11 @@ WHERE prod_id LIKE 'BNBG%'
 | a0003   | 5        |
 | BNBG    | 10002    |
 
-【问题】将两个 `SELECT` 语句结合起来，以便从 `OrderItems` 表中检索产品 id（`prod_id`）和 `quantity`。其中，一个 `SELECT` 语句过滤数量为 100 的行，另一个 `SELECT` 语句过滤 id 以 BNBG 开头的产品，最后按产品 id 对结果进行升序排序。 注意：**这次仅使用单个 SELECT 语句。**
+【問題】將兩個 `SELECT` 語句結合起來，以便從 `OrderItems` 表中檢索產品 id（`prod_id`）和 `quantity`。其中，一個 `SELECT` 語句過濾數量爲 100 的行，另一個 `SELECT` 語句過濾 id 以 BNBG 開頭的產品，最後按產品 id 對結果進行升序排序。 注意：**這次僅使用單個 SELECT 語句。**
 
 答案：
 
-要求只用一条 select 语句，那就用 `or` 不用 `union` 了。
+要求只用一條 select 語句，那就用 `or` 不用 `union` 了。
 
 ```sql
 SELECT prod_id, quantity
@@ -1750,9 +1750,9 @@ FROM OrderItems
 WHERE quantity = 100 OR prod_id LIKE 'BNBG%'
 ```
 
-### 组合 Products 表中的产品名称和 Customers 表中的顾客名称
+### 組合 Products 表中的產品名稱和 Customers 表中的顧客名稱
 
-`Products` 表含有字段 `prod_name` 代表产品名称
+`Products` 表含有字段 `prod_name` 代表產品名稱
 
 | prod_name |
 | --------- |
@@ -1761,7 +1761,7 @@ WHERE quantity = 100 OR prod_id LIKE 'BNBG%'
 | ring      |
 | umbrella  |
 
-Customers 表代表顾客信息，cust_name 代表顾客名称
+Customers 表代表顧客信息，cust_name 代表顧客名稱
 
 | cust_name |
 | --------- |
@@ -1773,10 +1773,10 @@ Customers 表代表顾客信息，cust_name 代表顾客名称
 | lee       |
 | hex       |
 
-【问题】编写 SQL 语句，组合 `Products` 表中的产品名称（`prod_name`）和 `Customers` 表中的顾客名称（`cust_name`）并返回，然后按产品名称对结果进行升序排序。
+【問題】編寫 SQL 語句，組合 `Products` 表中的產品名稱（`prod_name`）和 `Customers` 表中的顧客名稱（`cust_name`）並返回，然後按產品名稱對結果進行升序排序。
 
 ```sql
-# UNION 结果集中的列名总是等于 UNION 中第一个 SELECT 语句中的列名。
+# UNION 結果集中的列名總是等於 UNION 中第一個 SELECT 語句中的列名。
 SELECT prod_name
 FROM Products
 UNION
@@ -1785,9 +1785,9 @@ FROM Customers
 ORDER BY prod_name
 ```
 
-### 检查 SQL 语句
+### 檢查 SQL 語句
 
-表 `Customers` 含有字段 `cust_name` 顾客名、`cust_contact` 顾客联系方式、`cust_state` 顾客州、`cust_email` 顾客 `email`
+表 `Customers` 含有字段 `cust_name` 顧客名、`cust_contact` 顧客聯繫方式、`cust_state` 顧客州、`cust_email` 顧客 `email`
 
 | cust_name | cust_contact | cust_state | cust_email        |
 | --------- | ------------ | ---------- | ----------------- |
@@ -1795,7 +1795,7 @@ ORDER BY prod_name
 | cust1     | 8695193      | MI         | <cust1@cust.com>  |
 | cust2     | 8695194      | IL         | <cust2@cust.com>  |
 
-【问题】修正下面错误的 SQL
+【問題】修正下面錯誤的 SQL
 
 ```sql
 SELECT cust_name, cust_contact, cust_email
@@ -1808,7 +1808,7 @@ FROM Customers
 WHERE cust_state = 'IL'ORDER BY cust_name;
 ```
 
-修正后：
+修正後：
 
 ```sql
 SELECT cust_name, cust_contact, cust_email
@@ -1821,9 +1821,9 @@ WHERE cust_state = 'IL'
 ORDER BY cust_name;
 ```
 
-使用 `union` 组合查询时，只能使用一条 `order by` 字句，他必须位于最后一条 `select` 语句之后
+使用 `union` 組合查詢時，只能使用一條 `order by` 字句，他必須位於最後一條 `select` 語句之後
 
-或者直接用 `or` 来做：
+或者直接用 `or` 來做：
 
 ```sql
 SELECT cust_name, cust_contact, cust_email

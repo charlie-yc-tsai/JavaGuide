@@ -1,209 +1,209 @@
 ---
-title: AQS 详解
+title: AQS 詳解
 category: Java
 tag:
-  - Java并发
+  - Java併發
 head:
   - - meta
     - name: keywords
-      content: AQS,AbstractQueuedSynchronizer,同步器,独占锁,共享锁,CLH 队列,acquire,release,阻塞与唤醒,条件队列
+      content: AQS,AbstractQueuedSynchronizer,同步器,獨佔鎖,共享鎖,CLH 隊列,acquire,release,阻塞與喚醒,條件隊列
   - - meta
     - name: description
-      content: 全面解析 AQS 的队列同步器原理与模板方法，理解其在 ReentrantLock、Semaphore 等同步器中的应用与线程阻塞唤醒机制。
+      content: 全面解析 AQS 的隊列同步器原理與模板方法，理解其在 ReentrantLock、Semaphore 等同步器中的應用與線程阻塞喚醒機制。
 ---
 
 <!-- markdownlint-disable MD024 -->
 
-## AQS 介绍
+## AQS 介紹
 
-AQS 的全称为 `AbstractQueuedSynchronizer` ，翻译过来的意思就是抽象队列同步器。这个类在 `java.util.concurrent.locks` 包下面。
+AQS 的全稱爲 `AbstractQueuedSynchronizer` ，翻譯過來的意思就是抽象隊列同步器。這個類在 `java.util.concurrent.locks` 包下面。
 
 ![](https://oss.javaguide.cn/github/javaguide/AQS.png)
 
-AQS 就是一个抽象类，主要用来构建锁和同步器。
+AQS 就是一個抽象類，主要用來構建鎖和同步器。
 
 ```java
 public abstract class AbstractQueuedSynchronizer extends AbstractOwnableSynchronizer implements java.io.Serializable {
 }
 ```
 
-AQS 为构建锁和同步器提供了一些通用功能的实现。因此，使用 AQS 能简单且高效地构造出应用广泛的大量的同步器，比如我们提到的 `ReentrantLock`，`Semaphore`，其他的诸如 `ReentrantReadWriteLock`，`SynchronousQueue`等等皆是基于 AQS 的。
+AQS 爲構建鎖和同步器提供了一些通用功能的實現。因此，使用 AQS 能簡單且高效地構造出應用廣泛的大量的同步器，比如我們提到的 `ReentrantLock`，`Semaphore`，其他的諸如 `ReentrantReadWriteLock`，`SynchronousQueue`等等皆是基於 AQS 的。
 
 ## AQS 原理
 
-在面试中被问到并发知识的时候，大多都会被问到“请你说一下自己对于 AQS 原理的理解”。下面给大家一个示例供大家参考，面试不是背题，大家一定要加入自己的思想，即使加入不了自己的思想也要保证自己能够通俗的讲出来而不是背出来。
+在面試中被問到併發知識的時候，大多都會被問到“請你說一下自己對於 AQS 原理的理解”。下面給大家一個示例供大家參考，面試不是背題，大家一定要加入自己的思想，即使加入不了自己的思想也要保證自己能夠通俗的講出來而不是背出來。
 
-### AQS 快速了解
+### AQS 快速瞭解
 
-在真正讲解 AQS 源码之前，需要对 AQS 有一个整体层面的认识。这里会先通过几个问题，从整体层面上认识 AQS，了解 AQS 在整个 Java 并发中所位于的层面，之后在学习 AQS 源码的过程中，才能更加了解同步器和 AQS 之间的关系。
+在真正講解 AQS 源碼之前，需要對 AQS 有一個整體層面的認識。這裏會先通過幾個問題，從整體層面上認識 AQS，瞭解 AQS 在整個 Java 併發中所位於的層面，之後在學習 AQS 源碼的過程中，才能更加了解同步器和 AQS 之間的關係。
 
-#### AQS 的作用是什么？
+#### AQS 的作用是什麼？
 
-AQS 解决了开发者在实现同步器时的复杂性问题。它提供了一个通用框架，用于实现各种同步器，例如 **可重入锁**（`ReentrantLock`）、**信号量**（`Semaphore`）和 **倒计时器**（`CountDownLatch`）。通过封装底层的线程同步机制，AQS 将复杂的线程管理逻辑隐藏起来，使开发者只需专注于具体的同步逻辑。
+AQS 解決了開發者在實現同步器時的複雜性問題。它提供了一個通用框架，用於實現各種同步器，例如 **可重入鎖**（`ReentrantLock`）、**信號量**（`Semaphore`）和 **倒計時器**（`CountDownLatch`）。通過封裝底層的線程同步機制，AQS 將複雜的線程管理邏輯隱藏起來，使開發者只需專注於具體的同步邏輯。
 
-简单来说，AQS 是一个抽象类，为同步器提供了通用的 **执行框架**。它定义了 **资源获取和释放的通用流程**，而具体的资源获取逻辑则由具体同步器通过重写模板方法来实现。 因此，可以将 AQS 看作是同步器的 **基础“底座”**，而同步器则是基于 AQS 实现的 **具体“应用”**。
+簡單來說，AQS 是一個抽象類，爲同步器提供了通用的 **執行框架**。它定義了 **資源獲取和釋放的通用流程**，而具體的資源獲取邏輯則由具體同步器通過重寫模板方法來實現。 因此，可以將 AQS 看作是同步器的 **基礎“底座”**，而同步器則是基於 AQS 實現的 **具體“應用”**。
 
-#### AQS 为什么使用 CLH 锁队列的变体？
+#### AQS 爲什麼使用 CLH 鎖隊列的變體？
 
-CLH 锁是一种基于 **自旋锁** 的优化实现。
+CLH 鎖是一種基於 **自旋鎖** 的優化實現。
 
-先说一下自旋锁存在的问题：自旋锁通过线程不断对一个原子变量执行 `compareAndSet`（简称 `CAS`）操作来尝试获取锁。在高并发场景下，多个线程会同时竞争同一个原子变量，容易造成某个线程的 `CAS` 操作长时间失败，从而导致 **“饥饿”问题**（某些线程可能永远无法获取锁）。
+先說一下自旋鎖存在的問題：自旋鎖通過線程不斷對一個原子變量執行 `compareAndSet`（簡稱 `CAS`）操作來嘗試獲取鎖。在高併發場景下，多個線程會同時競爭同一個原子變量，容易造成某個線程的 `CAS` 操作長時間失敗，從而導致 **“飢餓”問題**（某些線程可能永遠無法獲取鎖）。
 
-CLH 锁通过引入一个队列来组织并发竞争的线程，对自旋锁进行了改进：
+CLH 鎖通過引入一個隊列來組織併發競爭的線程，對自旋鎖進行了改進：
 
-- 每个线程会作为一个节点加入到队列中，并通过自旋监控前一个线程节点的状态，而不是直接竞争共享变量。
-- 线程按顺序排队，确保公平性，从而避免了 “饥饿” 问题。
+- 每個線程會作爲一個節點加入到隊列中，並通過自旋監控前一個線程節點的狀態，而不是直接競爭共享變量。
+- 線程按順序排隊，確保公平性，從而避免了 “飢餓” 問題。
 
-AQS（AbstractQueuedSynchronizer）在 CLH 锁的基础上进一步优化，形成了其内部的 **CLH 队列变体**。主要改进点有以下两方面：
+AQS（AbstractQueuedSynchronizer）在 CLH 鎖的基礎上進一步優化，形成了其內部的 **CLH 隊列變體**。主要改進點有以下兩方面：
 
-1. **自旋 + 阻塞**： CLH 锁使用纯自旋方式等待锁的释放，但大量的自旋操作会占用过多的 CPU 资源。AQS 引入了 **自旋 + 阻塞** 的混合机制：
-   - 如果线程获取锁失败，会先短暂自旋尝试获取锁；
-   - 如果仍然失败，则线程会进入阻塞状态，等待被唤醒，从而减少 CPU 的浪费。
-2. **单向队列改为双向队列**：CLH 锁使用单向队列，节点只知道前驱节点的状态，而当某个节点释放锁时，需要通过队列唤醒后续节点。AQS 将队列改为 **双向队列**，新增了 `next` 指针，使得节点不仅知道前驱节点，也可以直接唤醒后继节点，从而简化了队列操作，提高了唤醒效率。
+1. **自旋 + 阻塞**： CLH 鎖使用純自旋方式等待鎖的釋放，但大量的自旋操作會佔用過多的 CPU 資源。AQS 引入了 **自旋 + 阻塞** 的混合機制：
+   - 如果線程獲取鎖失敗，會先短暫自旋嘗試獲取鎖；
+   - 如果仍然失敗，則線程會進入阻塞狀態，等待被喚醒，從而減少 CPU 的浪費。
+2. **單向隊列改爲雙向隊列**：CLH 鎖使用單向隊列，節點只知道前驅節點的狀態，而當某個節點釋放鎖時，需要通過隊列喚醒後續節點。AQS 將隊列改爲 **雙向隊列**，新增了 `next` 指針，使得節點不僅知道前驅節點，也可以直接喚醒後繼節點，從而簡化了隊列操作，提高了喚醒效率。
 
-#### AQS 的性能比较好，原因是什么？
+#### AQS 的性能比較好，原因是什麼？
 
-因为 AQS 内部大量使用了 `CAS` 操作。
+因爲 AQS 內部大量使用了 `CAS` 操作。
 
-AQS 内部通过队列来存储等待的线程节点。由于队列是共享资源，在多线程场景下，需要保证队列的同步访问。
+AQS 內部通過隊列來存儲等待的線程節點。由於隊列是共享資源，在多線程場景下，需要保證隊列的同步訪問。
 
-AQS 内部通过 `CAS` 操作来控制队列的同步访问，`CAS` 操作主要用于控制 `队列初始化` 、 `线程节点入队` 两个操作的并发安全。虽然利用 `CAS` 控制并发安全可以保证比较好的性能，但同时会带来比较高的 **编码复杂度** 。
+AQS 內部通過 `CAS` 操作來控制隊列的同步訪問，`CAS` 操作主要用於控制 `隊列初始化` 、 `線程節點入隊` 兩個操作的併發安全。雖然利用 `CAS` 控制併發安全可以保證比較好的性能，但同時會帶來比較高的 **編碼複雜度** 。
 
-#### AQS 中为什么 Node 节点需要不同的状态？
+#### AQS 中爲什麼 Node 節點需要不同的狀態？
 
-AQS 中的 `waitStatus` 状态类似于 **状态机** ，通过不同状态来表明 Node 节点的不同含义，并且根据不同操作，来控制状态之间的流转。
+AQS 中的 `waitStatus` 狀態類似於 **狀態機** ，通過不同狀態來表明 Node 節點的不同含義，並且根據不同操作，來控制狀態之間的流轉。
 
-- 状态 `0` ：新节点加入队列之后，初始状态为 `0` 。
+- 狀態 `0` ：新節點加入隊列之後，初始狀態爲 `0` 。
 
-- 状态 `SIGNAL` ：当有新的节点加入队列，此时新节点的前继节点状态就会由 `0` 更新为 `SIGNAL` ，表示前继节点释放锁之后，需要对新节点进行唤醒操作。如果唤醒 `SIGNAL` 状态节点的后续节点，就会将 `SIGNAL` 状态更新为 `0` 。即通过清除 `SIGNAL` 状态，表示已经执行了唤醒操作。
+- 狀態 `SIGNAL` ：當有新的節點加入隊列，此時新節點的前繼節點狀態就會由 `0` 更新爲 `SIGNAL` ，表示前繼節點釋放鎖之後，需要對新節點進行喚醒操作。如果喚醒 `SIGNAL` 狀態節點的後續節點，就會將 `SIGNAL` 狀態更新爲 `0` 。即通過清除 `SIGNAL` 狀態，表示已經執行了喚醒操作。
 
-- 状态 `CANCELLED` ：如果一个节点在队列中等待获取锁锁时，因为某种原因失败了，该节点的状态就会变为 `CANCELLED` ，表明取消获取锁，这种状态的节点是异常的，无法被唤醒，也无法唤醒后继节点。
+- 狀態 `CANCELLED` ：如果一個節點在隊列中等待獲取鎖鎖時，因爲某種原因失敗了，該節點的狀態就會變爲 `CANCELLED` ，表明取消獲取鎖，這種狀態的節點是異常的，無法被喚醒，也無法喚醒後繼節點。
 
 ### AQS 核心思想
 
-AQS 核心思想是，如果被请求的共享资源空闲，则将当前请求资源的线程设置为有效的工作线程，并且将共享资源设置为锁定状态。如果被请求的共享资源被占用，那么就需要一套线程阻塞等待以及被唤醒时锁分配的机制，这个机制 AQS 是基于 **CLH 锁** （Craig, Landin, and Hagersten locks） 进一步优化实现的。
+AQS 核心思想是，如果被請求的共享資源空閒，則將當前請求資源的線程設置爲有效的工作線程，並且將共享資源設置爲鎖定狀態。如果被請求的共享資源被佔用，那麼就需要一套線程阻塞等待以及被喚醒時鎖分配的機制，這個機制 AQS 是基於 **CLH 鎖** （Craig, Landin, and Hagersten locks） 進一步優化實現的。
 
-**CLH 锁** 对自旋锁进行了改进，是基于单链表的自旋锁。在多线程场景下，会将请求获取锁的线程组织成一个单向队列，每个等待的线程会通过自旋访问前一个线程节点的状态，前一个节点释放锁之后，当前节点才可以获取锁。**CLH 锁** 的队列结构如下图所示。
+**CLH 鎖** 對自旋鎖進行了改進，是基於單鏈表的自旋鎖。在多線程場景下，會將請求獲取鎖的線程組織成一個單向隊列，每個等待的線程會通過自旋訪問前一個線程節點的狀態，前一個節點釋放鎖之後，當前節點纔可以獲取鎖。**CLH 鎖** 的隊列結構如下圖所示。
 
-![CLH 锁的队列结构](https://oss.javaguide.cn/github/javaguide/open-source-project/clh-lock-queue-structure.png)
+![CLH 鎖的隊列結構](https://oss.javaguide.cn/github/javaguide/open-source-project/clh-lock-queue-structure.png)
 
-AQS 中使用的 **等待队列** 是 CLH 锁队列的变体（接下来简称为 CLH 变体队列）。
+AQS 中使用的 **等待隊列** 是 CLH 鎖隊列的變體（接下來簡稱爲 CLH 變體隊列）。
 
-AQS 的 CLH 变体队列是一个双向队列，会暂时获取不到锁的线程将被加入到该队列中，CLH 变体队列和原本的 CLH 锁队列的区别主要有两点：
+AQS 的 CLH 變體隊列是一個雙向隊列，會暫時獲取不到鎖的線程將被加入到該隊列中，CLH 變體隊列和原本的 CLH 鎖隊列的區別主要有兩點：
 
-- 由 **自旋** 优化为 **自旋 + 阻塞** ：自旋操作的性能很高，但大量的自旋操作比较占用 CPU 资源，因此在 CLH 变体队列中会先通过自旋尝试获取锁，如果失败再进行阻塞等待。
-- 由 **单向队列** 优化为 **双向队列** ：在 CLH 变体队列中，会对等待的线程进行阻塞操作，当队列前边的线程释放锁之后，需要对后边的线程进行唤醒，因此增加了 `next` 指针，成为了双向队列。
+- 由 **自旋** 優化爲 **自旋 + 阻塞** ：自旋操作的性能很高，但大量的自旋操作比較佔用 CPU 資源，因此在 CLH 變體隊列中會先通過自旋嘗試獲取鎖，如果失敗再進行阻塞等待。
+- 由 **單向隊列** 優化爲 **雙向隊列** ：在 CLH 變體隊列中，會對等待的線程進行阻塞操作，當隊列前邊的線程釋放鎖之後，需要對後邊的線程進行喚醒，因此增加了 `next` 指針，成爲了雙向隊列。
 
-AQS 将每条请求共享资源的线程封装成一个 CLH 变体队列的一个结点（Node）来实现锁的分配。在 CLH 变体队列中，一个节点表示一个线程，它保存着线程的引用（thread）、 当前节点在队列中的状态（waitStatus）、前驱节点（prev）、后继节点（next）。
+AQS 將每條請求共享資源的線程封裝成一個 CLH 變體隊列的一個結點（Node）來實現鎖的分配。在 CLH 變體隊列中，一個節點表示一個線程，它保存着線程的引用（thread）、 當前節點在隊列中的狀態（waitStatus）、前驅節點（prev）、後繼節點（next）。
 
-AQS 中的 CLH 变体队列结构如下图所示：
+AQS 中的 CLH 變體隊列結構如下圖所示：
 
-![CLH 变体队列结构](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-structure-bianti.png)
+![CLH 變體隊列結構](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-structure-bianti.png)
 
-关于 AQS 核心数据结构-CLH 锁的详细解读，强烈推荐阅读 [Java AQS 核心数据结构-CLH 锁 - Qunar 技术沙龙](https://mp.weixin.qq.com/s/jEx-4XhNGOFdCo4Nou5tqg) 这篇文章。
+關於 AQS 核心數據結構-CLH 鎖的詳細解讀，強烈推薦閱讀 [Java AQS 核心數據結構-CLH 鎖 - Qunar 技術沙龍](https://mp.weixin.qq.com/s/jEx-4XhNGOFdCo4Nou5tqg) 這篇文章。
 
-AQS(`AbstractQueuedSynchronizer`)的核心原理图：
+AQS(`AbstractQueuedSynchronizer`)的核心原理圖：
 
-![CLH 变体队列](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-state.png)
+![CLH 變體隊列](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-state.png)
 
-AQS 使用 **int 成员变量 `state` 表示同步状态**，通过内置的 **FIFO 线程等待/等待队列** 来完成获取资源线程的排队工作。
+AQS 使用 **int 成員變量 `state` 表示同步狀態**，通過內置的 **FIFO 線程等待/等待隊列** 來完成獲取資源線程的排隊工作。
 
-`state` 变量由 `volatile` 修饰，用于展示当前临界资源的获取情况。
+`state` 變量由 `volatile` 修飾，用於展示當前臨界資源的獲取情況。
 
 ```java
-// 共享变量，使用volatile修饰保证线程可见性
+// 共享變量，使用volatile修飾保證線程可見性
 private volatile int state;
 ```
 
-另外，状态信息 `state` 可以通过 `protected` 类型的`getState()`、`setState()`和`compareAndSetState()` 进行操作。并且，这几个方法都是 `final` 修饰的，在子类中无法被重写。
+另外，狀態信息 `state` 可以通過 `protected` 類型的`getState()`、`setState()`和`compareAndSetState()` 進行操作。並且，這幾個方法都是 `final` 修飾的，在子類中無法被重寫。
 
 ```java
-//返回同步状态的当前值
+//返回同步狀態的當前值
 protected final int getState() {
      return state;
 }
- // 设置同步状态的值
+ // 設置同步狀態的值
 protected final void setState(int newState) {
      state = newState;
 }
-//原子地（CAS操作）将同步状态值设置为给定值update如果当前同步状态的值等于expect（期望值）
+//原子地（CAS操作）將同步狀態值設置爲給定值update如果當前同步狀態的值等於expect（期望值）
 protected final boolean compareAndSetState(int expect, int update) {
       return unsafe.compareAndSwapInt(this, stateOffset, expect, update);
 }
 ```
 
-以可重入的互斥锁 `ReentrantLock` 为例，它的内部维护了一个 `state` 变量，用来表示锁的占用状态。`state` 的初始值为 0，表示锁处于未锁定状态。当线程 A 调用 `lock()` 方法时，会尝试通过 `tryAcquire()` 方法独占该锁，并让 `state` 的值加 1。如果成功了，那么线程 A 就获取到了锁。如果失败了，那么线程 A 就会被加入到一个等待队列（CLH 变体队列）中，直到其他线程释放该锁。假设线程 A 获取锁成功了，释放锁之前，A 线程自己是可以重复获取此锁的（`state` 会累加）。这就是可重入性的体现：一个线程可以多次获取同一个锁而不会被阻塞。但是，这也意味着，一个线程必须释放与获取的次数相同的锁，才能让 `state` 的值回到 0，也就是让锁恢复到未锁定状态。只有这样，其他等待的线程才能有机会获取该锁。
+以可重入的互斥鎖 `ReentrantLock` 爲例，它的內部維護了一個 `state` 變量，用來表示鎖的佔用狀態。`state` 的初始值爲 0，表示鎖處於未鎖定狀態。當線程 A 調用 `lock()` 方法時，會嘗試通過 `tryAcquire()` 方法獨佔該鎖，並讓 `state` 的值加 1。如果成功了，那麼線程 A 就獲取到了鎖。如果失敗了，那麼線程 A 就會被加入到一個等待隊列（CLH 變體隊列）中，直到其他線程釋放該鎖。假設線程 A 獲取鎖成功了，釋放鎖之前，A 線程自己是可以重複獲取此鎖的（`state` 會累加）。這就是可重入性的體現：一個線程可以多次獲取同一個鎖而不會被阻塞。但是，這也意味着，一個線程必須釋放與獲取的次數相同的鎖，才能讓 `state` 的值回到 0，也就是讓鎖恢復到未鎖定狀態。只有這樣，其他等待的線程纔能有機會獲取該鎖。
 
-线程 A 尝试获取锁的过程如下图所示（图源[从 ReentrantLock 的实现看 AQS 的原理及应用 - 美团技术团队](./reentrantlock.md)）：
+線程 A 嘗試獲取鎖的過程如下圖所示（圖源[從 ReentrantLock 的實現看 AQS 的原理及應用 - 美團技術團隊](./reentrantlock.md)）：
 
-![AQS 独占模式获取锁](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-exclusive-mode-acquire-lock.png)
+![AQS 獨佔模式獲取鎖](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-exclusive-mode-acquire-lock.png)
 
-再以倒计时器 `CountDownLatch` 以例，任务分为 N 个子线程去执行，`state` 也初始化为 N（注意 N 要与线程个数一致）。这 N 个子线程开始执行任务，每执行完一个子线程，就调用一次 `countDown()` 方法。该方法会尝试使用 CAS(Compare and Swap) 操作，让 `state` 的值减少 1。当所有的子线程都执行完毕后（即 `state` 的值变为 0），`CountDownLatch` 会调用 `unpark()` 方法，唤醒主线程。这时，主线程就可以从 `await()` 方法（`CountDownLatch` 中的`await()` 方法而非 AQS 中的）返回，继续执行后续的操作。
+再以倒計時器 `CountDownLatch` 以例，任務分爲 N 個子線程去執行，`state` 也初始化爲 N（注意 N 要與線程個數一致）。這 N 個子線程開始執行任務，每執行完一個子線程，就調用一次 `countDown()` 方法。該方法會嘗試使用 CAS(Compare and Swap) 操作，讓 `state` 的值減少 1。當所有的子線程都執行完畢後（即 `state` 的值變爲 0），`CountDownLatch` 會調用 `unpark()` 方法，喚醒主線程。這時，主線程就可以從 `await()` 方法（`CountDownLatch` 中的`await()` 方法而非 AQS 中的）返回，繼續執行後續的操作。
 
-### Node 节点 waitStatus 状态含义
+### Node 節點 waitStatus 狀態含義
 
-AQS 中的 `waitStatus` 状态类似于 **状态机** ，通过不同状态来表明 Node 节点的不同含义，并且根据不同操作，来控制状态之间的流转。
+AQS 中的 `waitStatus` 狀態類似於 **狀態機** ，通過不同狀態來表明 Node 節點的不同含義，並且根據不同操作，來控制狀態之間的流轉。
 
-| Node 节点状态 | 值  | 含义                                                                                                                      |
+| Node 節點狀態 | 值  | 含義                                                                                                                      |
 | ------------- | --- | ------------------------------------------------------------------------------------------------------------------------- |
-| `CANCELLED`   | 1   | 表示线程已经取消获取锁。线程在等待获取资源时被中断、等待资源超时会更新为该状态。                                          |
-| `SIGNAL`      | -1  | 表示后继节点需要当前节点唤醒。在当前线程节点释放锁之后，需要对后继节点进行唤醒。                                          |
-| `CONDITION`   | -2  | 表示节点在等待 Condition。当其他线程调用了 Condition 的 `signal()` 方法后，节点会从等待队列转移到同步队列中等待获取资源。 |
-| `PROPAGATE`   | -3  | 用于共享模式。在共享模式下，可能会出现线程在队列中无法被唤醒的情况，因此引入了 `PROPAGATE` 状态来解决这个问题。           |
-|               | 0   | 加入队列的新节点的初始状态。                                                                                              |
+| `CANCELLED`   | 1   | 表示線程已經取消獲取鎖。線程在等待獲取資源時被中斷、等待資源超時會更新爲該狀態。                                          |
+| `SIGNAL`      | -1  | 表示後繼節點需要當前節點喚醒。在當前線程節點釋放鎖之後，需要對後繼節點進行喚醒。                                          |
+| `CONDITION`   | -2  | 表示節點在等待 Condition。當其他線程調用了 Condition 的 `signal()` 方法後，節點會從等待隊列轉移到同步隊列中等待獲取資源。 |
+| `PROPAGATE`   | -3  | 用於共享模式。在共享模式下，可能會出現線程在隊列中無法被喚醒的情況，因此引入了 `PROPAGATE` 狀態來解決這個問題。           |
+|               | 0   | 加入隊列的新節點的初始狀態。                                                                                              |
 
-在 AQS 的源码中，经常使用 `> 0` 、 `< 0` 来对 `waitStatus` 进行判断。
+在 AQS 的源碼中，經常使用 `> 0` 、 `< 0` 來對 `waitStatus` 進行判斷。
 
-如果 `waitStatus > 0` ，表明节点的状态已经取消等待获取资源。
+如果 `waitStatus > 0` ，表明節點的狀態已經取消等待獲取資源。
 
-如果 `waitStatus < 0` ，表明节点的状态处于正常的状态，即没有取消等待。
+如果 `waitStatus < 0` ，表明節點的狀態處於正常的狀態，即沒有取消等待。
 
-其中 `SIGNAL` 状态是最重要的，节点状态流转以及对应操作如下：
+其中 `SIGNAL` 狀態是最重要的，節點狀態流轉以及對應操作如下：
 
-| 状态流转         | 对应操作                                                                                                                                                  |
+| 狀態流轉         | 對應操作                                                                                                                                                  |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`              | 新节点入队时，初始状态为 `0` 。                                                                                                                           |
-| `0 -> SIGNAL`    | 新节点入队时，它的前继节点状态会由 `0` 更新为 `SIGNAL` 。`SIGNAL` 状态表明该节点的后续节点需要被唤醒。                                                    |
-| `SIGNAL -> 0`    | 在唤醒后继节点时，需要清除当前节点的状态。通常发生在 `head` 节点，比如 `head` 节点的状态由 `SIGNAL` 更新为 `0` ，表示已经对 `head` 节点的后继节点唤醒了。 |
-| `0 -> PROPAGATE` | AQS 内部引入了 `PROPAGATE` 状态，为了解决并发场景下，可能造成的线程节点无法唤醒的情况。（在 AQS 共享模式获取资源的源码分析会讲到）                        |
+| `0`              | 新節點入隊時，初始狀態爲 `0` 。                                                                                                                           |
+| `0 -> SIGNAL`    | 新節點入隊時，它的前繼節點狀態會由 `0` 更新爲 `SIGNAL` 。`SIGNAL` 狀態表明該節點的後續節點需要被喚醒。                                                    |
+| `SIGNAL -> 0`    | 在喚醒後繼節點時，需要清除當前節點的狀態。通常發生在 `head` 節點，比如 `head` 節點的狀態由 `SIGNAL` 更新爲 `0` ，表示已經對 `head` 節點的後繼節點喚醒了。 |
+| `0 -> PROPAGATE` | AQS 內部引入了 `PROPAGATE` 狀態，爲了解決併發場景下，可能造成的線程節點無法喚醒的情況。（在 AQS 共享模式獲取資源的源碼分析會講到）                        |
 
-### 自定义同步器
+### 自定義同步器
 
-基于 AQS 可以实现自定义的同步器， AQS 提供了 5 个模板方法（模板方法模式）。如果需要自定义同步器一般的方式是这样（模板方法模式很经典的一个应用）：
+基於 AQS 可以實現自定義的同步器， AQS 提供了 5 個模板方法（模板方法模式）。如果需要自定義同步器一般的方式是這樣（模板方法模式很經典的一個應用）：
 
-1. 自定义的同步器继承 `AbstractQueuedSynchronizer` 。
-2. 重写 AQS 暴露的模板方法。
+1. 自定義的同步器繼承 `AbstractQueuedSynchronizer` 。
+2. 重寫 AQS 暴露的模板方法。
 
-**AQS 使用了模板方法模式，自定义同步器时需要重写下面几个 AQS 提供的钩子方法：**
+**AQS 使用了模板方法模式，自定義同步器時需要重寫下面幾個 AQS 提供的鉤子方法：**
 
 ```java
-//独占方式。尝试获取资源，成功则返回true，失败则返回false。
+//獨佔方式。嘗試獲取資源，成功則返回true，失敗則返回false。
 protected boolean tryAcquire(int)
-//独占方式。尝试释放资源，成功则返回true，失败则返回false。
+//獨佔方式。嘗試釋放資源，成功則返回true，失敗則返回false。
 protected boolean tryRelease(int)
-//共享方式。尝试获取资源。负数表示失败；0表示成功，但没有剩余可用资源；正数表示成功，且有剩余资源。
+//共享方式。嘗試獲取資源。負數表示失敗；0表示成功，但沒有剩餘可用資源；正數表示成功，且有剩餘資源。
 protected int tryAcquireShared(int)
-//共享方式。尝试释放资源，成功则返回true，失败则返回false。
+//共享方式。嘗試釋放資源，成功則返回true，失敗則返回false。
 protected boolean tryReleaseShared(int)
-//该线程是否正在独占资源。只有用到condition才需要去实现它。
+//該線程是否正在獨佔資源。只有用到condition才需要去實現它。
 protected boolean isHeldExclusively()
 ```
 
-**什么是钩子方法呢？** 钩子方法是一种被声明在抽象类中的方法，一般使用 `protected` 关键字修饰，它可以是空方法（由子类实现），也可以是默认实现的方法。模板设计模式通过钩子方法控制固定步骤的实现。
+**什麼是鉤子方法呢？** 鉤子方法是一種被聲明在抽象類中的方法，一般使用 `protected` 關鍵字修飾，它可以是空方法（由子類實現），也可以是默認實現的方法。模板設計模式通過鉤子方法控制固定步驟的實現。
 
-篇幅问题，这里就不详细介绍模板方法模式了，不太了解的小伙伴可以看看这篇文章：[用 Java8 改造后的模板方法模式真的是 yyds!](https://mp.weixin.qq.com/s/zpScSCktFpnSWHWIQem2jg)。
+篇幅問題，這裏就不詳細介紹模板方法模式了，不太瞭解的小夥伴可以看看這篇文章：[用 Java8 改造後的模板方法模式真的是 yyds!](https://mp.weixin.qq.com/s/zpScSCktFpnSWHWIQem2jg)。
 
-除了上面提到的钩子方法之外，AQS 类中的其他方法都是 `final` ，所以无法被其他类重写。
+除了上面提到的鉤子方法之外，AQS 類中的其他方法都是 `final` ，所以無法被其他類重寫。
 
-### AQS 资源共享方式
+### AQS 資源共享方式
 
-AQS 定义两种资源共享方式：`Exclusive`（独占，只有一个线程能执行，如`ReentrantLock`）和`Share`（共享，多个线程可同时执行，如`Semaphore`/`CountDownLatch`）。
+AQS 定義兩種資源共享方式：`Exclusive`（獨佔，只有一個線程能執行，如`ReentrantLock`）和`Share`（共享，多個線程可同時執行，如`Semaphore`/`CountDownLatch`）。
 
-一般来说，自定义同步器的共享方式要么是独占，要么是共享，他们也只需实现`tryAcquire-tryRelease`、`tryAcquireShared-tryReleaseShared`中的一种即可。但 AQS 也支持自定义同步器同时实现独占和共享两种方式，如`ReentrantReadWriteLock`。
+一般來說，自定義同步器的共享方式要麼是獨佔，要麼是共享，他們也只需實現`tryAcquire-tryRelease`、`tryAcquireShared-tryReleaseShared`中的一種即可。但 AQS 也支持自定義同步器同時實現獨佔和共享兩種方式，如`ReentrantReadWriteLock`。
 
-### AQS 资源获取源码分析（独占模式）
+### AQS 資源獲取源碼分析（獨佔模式）
 
-AQS 中以独占模式获取资源的入口方法是 `acquire()` ，如下：
+AQS 中以獨佔模式獲取資源的入口方法是 `acquire()` ，如下：
 
 ```JAVA
 // AQS
@@ -214,15 +214,15 @@ public final void acquire(int arg) {
 }
 ```
 
-在 `acquire()` 中，线程会先尝试获取共享资源；如果获取失败，会将线程封装为 Node 节点加入到 AQS 的等待队列中；加入队列之后，会让等待队列中的线程尝试获取资源，并且会对线程进行阻塞操作。分别对应以下三个方法：
+在 `acquire()` 中，線程會先嚐試獲取共享資源；如果獲取失敗，會將線程封裝爲 Node 節點加入到 AQS 的等待隊列中；加入隊列之後，會讓等待隊列中的線程嘗試獲取資源，並且會對線程進行阻塞操作。分別對應以下三個方法：
 
-- `tryAcquire()` ：尝试获取锁（模板方法），`AQS` 不提供具体实现，由子类实现。
-- `addWaiter()` ：如果获取锁失败，会将当前线程封装为 Node 节点加入到 AQS 的 CLH 变体队列中等待获取锁。
-- `acquireQueued()` ：对线程进行阻塞，并调用 `tryAcquire()` 方法让队列中的线程尝试获取锁。
+- `tryAcquire()` ：嘗試獲取鎖（模板方法），`AQS` 不提供具體實現，由子類實現。
+- `addWaiter()` ：如果獲取鎖失敗，會將當前線程封裝爲 Node 節點加入到 AQS 的 CLH 變體隊列中等待獲取鎖。
+- `acquireQueued()` ：對線程進行阻塞，並調用 `tryAcquire()` 方法讓隊列中的線程嘗試獲取鎖。
 
 #### `tryAcquire()` 分析
 
-AQS 中对应的 `tryAcquire()` 模板方法如下：
+AQS 中對應的 `tryAcquire()` 模板方法如下：
 
 ```JAVA
 // AQS
@@ -231,80 +231,80 @@ protected boolean tryAcquire(int arg) {
 }
 ```
 
-`tryAcquire()` 方法是 AQS 提供的模板方法，不提供默认实现。
+`tryAcquire()` 方法是 AQS 提供的模板方法，不提供默認實現。
 
-因此，这里分析 `tryAcquire()` 方法时，以 `ReentrantLock` 的非公平锁（独占锁）为例进行分析，`ReentrantLock` 内部实现的 `tryAcquire()` 会调用到下边的 `nonfairTryAcquire()` ：
+因此，這裏分析 `tryAcquire()` 方法時，以 `ReentrantLock` 的非公平鎖（獨佔鎖）爲例進行分析，`ReentrantLock` 內部實現的 `tryAcquire()` 會調用到下邊的 `nonfairTryAcquire()` ：
 
 ```JAVA
 // ReentrantLock
 final boolean nonfairTryAcquire(int acquires) {
     final Thread current = Thread.currentThread();
-    // 1、获取 AQS 中的 state 状态
+    // 1、獲取 AQS 中的 state 狀態
     int c = getState();
-    // 2、如果 state 为 0，证明锁没有被其他线程占用
+    // 2、如果 state 爲 0，證明鎖沒有被其他線程佔用
     if (c == 0) {
-        // 2.1、通过 CAS 对 state 进行更新
+        // 2.1、通過 CAS 對 state 進行更新
         if (compareAndSetState(0, acquires)) {
-            // 2.2、如果 CAS 更新成功，就将锁的持有者设置为当前线程
+            // 2.2、如果 CAS 更新成功，就將鎖的持有者設置爲當前線程
             setExclusiveOwnerThread(current);
             return true;
         }
     }
-    // 3、如果当前线程和锁的持有线程相同，说明发生了「锁的重入」
+    // 3、如果當前線程和鎖的持有線程相同，說明發生了「鎖的重入」
     else if (current == getExclusiveOwnerThread()) {
         int nextc = c + acquires;
         if (nextc < 0) // overflow
             throw new Error("Maximum lock count exceeded");
-        // 3.1、将锁的重入次数加 1
+        // 3.1、將鎖的重入次數加 1
         setState(nextc);
         return true;
     }
-    // 4、如果锁被其他线程占用，就返回 false，表示获取锁失败
+    // 4、如果鎖被其他線程佔用，就返回 false，表示獲取鎖失敗
     return false;
 }
 ```
 
-在 `nonfairTryAcquire()` 方法内部，主要通过两个核心操作去完成资源的获取：
+在 `nonfairTryAcquire()` 方法內部，主要通過兩個核心操作去完成資源的獲取：
 
-- 通过 `CAS` 更新 `state` 变量。`state == 0` 表示资源没有被占用。`state > 0` 表示资源被占用，此时 `state` 表示重入次数。
-- 通过 `setExclusiveOwnerThread()` 设置持有资源的线程。
+- 通過 `CAS` 更新 `state` 變量。`state == 0` 表示資源沒有被佔用。`state > 0` 表示資源被佔用，此時 `state` 表示重入次數。
+- 通過 `setExclusiveOwnerThread()` 設置持有資源的線程。
 
-如果线程更新 `state` 变量成功，就表明获取到了资源， 因此将持有资源的线程设置为当前线程即可。
+如果線程更新 `state` 變量成功，就表明獲取到了資源， 因此將持有資源的線程設置爲當前線程即可。
 
 #### `addWaiter()` 分析
 
-在通过 `tryAcquire()` 方法尝试获取资源失败之后，会调用 `addWaiter()` 方法将当前线程封装为 Node 节点加入 `AQS` 内部的队列中。`addWaite()` 代码如下：
+在通過 `tryAcquire()` 方法嘗試獲取資源失敗之後，會調用 `addWaiter()` 方法將當前線程封裝爲 Node 節點加入 `AQS` 內部的隊列中。`addWaite()` 代碼如下：
 
 ```JAVA
 // AQS
 private Node addWaiter(Node mode) {
-    // 1、将当前线程封装为 Node 节点。
+    // 1、將當前線程封裝爲 Node 節點。
     Node node = new Node(Thread.currentThread(), mode);
     Node pred = tail;
-    // 2、如果 pred ！= null，则证明 tail 节点已经被初始化，直接将 Node 节点加入队列即可。
+    // 2、如果 pred ！= null，則證明 tail 節點已經被初始化，直接將 Node 節點加入隊列即可。
     if (pred != null) {
         node.prev = pred;
-        // 2.1、通过 CAS 控制并发安全。
+        // 2.1、通過 CAS 控制併發安全。
         if (compareAndSetTail(pred, node)) {
             pred.next = node;
             return node;
         }
     }
-    // 3、初始化队列，并将新创建的 Node 节点加入队列。
+    // 3、初始化隊列，並將新創建的 Node 節點加入隊列。
     enq(node);
     return node;
 }
 ```
 
-**节点入队的并发安全：**
+**節點入隊的併發安全：**
 
-在 `addWaiter()` 方法中，需要执行 Node 节点 **入队** 的操作。由于是在多线程环境下，因此需要通过 `CAS` 操作保证并发安全。
+在 `addWaiter()` 方法中，需要執行 Node 節點 **入隊** 的操作。由於是在多線程環境下，因此需要通過 `CAS` 操作保證併發安全。
 
-通过 `CAS` 操作去更新 `tail` 指针指向新入队的 Node 节点，`CAS` 可以保证只有一个线程会成功修改 `tail` 指针，以此来保证 Node 节点入队时的并发安全。
+通過 `CAS` 操作去更新 `tail` 指針指向新入隊的 Node 節點，`CAS` 可以保證只有一個線程會成功修改 `tail` 指針，以此來保證 Node 節點入隊時的併發安全。
 
-**AQS 内部队列的初始化：**
+**AQS 內部隊列的初始化：**
 
-在执行 `addWaiter()` 时，如果发现 `pred == null` ，即 `tail` 指针为 null，则证明队列没有初始化，需要调用 `enq()` 方法初始化队列，并将 `Node` 节点加入到初始化后的队列中，代码如下：
+在執行 `addWaiter()` 時，如果發現 `pred == null` ，即 `tail` 指針爲 null，則證明隊列沒有初始化，需要調用 `enq()` 方法初始化隊列，並將 `Node` 節點加入到初始化後的隊列中，代碼如下：
 
 ```JAVA
 // AQS
@@ -312,11 +312,11 @@ private Node enq(final Node node) {
     for (;;) {
         Node t = tail;
         if (t == null) {
-            // 1、通过 CAS 操作保证队列初始化的并发安全
+            // 1、通過 CAS 操作保證隊列初始化的併發安全
             if (compareAndSetHead(new Node()))
                 tail = head;
         } else {
-            // 2、与 addWaiter() 方法中节点入队的操作相同
+            // 2、與 addWaiter() 方法中節點入隊的操作相同
             node.prev = t;
             if (compareAndSetTail(t, node)) {
                 t.next = node;
@@ -327,17 +327,17 @@ private Node enq(final Node node) {
 }
 ```
 
-在 `enq()` 方法中初始化队列，在初始化过程中，也需要通过 `CAS` 来保证并发安全。
+在 `enq()` 方法中初始化隊列，在初始化過程中，也需要通過 `CAS` 來保證併發安全。
 
-初始化队列总共包含两个步骤：初始化 `head` 节点、`tail` 指向 `head` 节点。
+初始化隊列總共包含兩個步驟：初始化 `head` 節點、`tail` 指向 `head` 節點。
 
-**初始化后的队列如下图所示：**
+**初始化後的隊列如下圖所示：**
 
 ![](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-structure-init.png)
 
 #### `acquireQueued()` 分析
 
-为了方便阅读，这里再贴一下 `AQS` 中 `acquire()` 获取资源的代码：
+爲了方便閱讀，這裏再貼一下 `AQS` 中 `acquire()` 獲取資源的代碼：
 
 ```JAVA
 // AQS
@@ -348,16 +348,16 @@ public final void acquire(int arg) {
 }
 ```
 
-在 `acquire()` 方法中，通过 `addWaiter()` 方法将 `Node` 节点加入队列之后，就会调用 `acquireQueued()` 方法。代码如下：
+在 `acquire()` 方法中，通過 `addWaiter()` 方法將 `Node` 節點加入隊列之後，就會調用 `acquireQueued()` 方法。代碼如下：
 
 ```JAVA
-// AQS：令队列中的节点尝试获取锁，并且对线程进行阻塞。
+// AQS：令隊列中的節點嘗試獲取鎖，並且對線程進行阻塞。
 final boolean acquireQueued(final Node node, int arg) {
     boolean failed = true;
     try {
         boolean interrupted = false;
         for (;;) {
-            // 1、尝试获取锁。
+            // 1、嘗試獲取鎖。
             final Node p = node.predecessor();
             if (p == head && tryAcquire(arg)) {
                 setHead(node);
@@ -365,99 +365,99 @@ final boolean acquireQueued(final Node node, int arg) {
                 failed = false;
                 return interrupted;
             }
-            // 2、判断线程是否可以阻塞，如果可以，则阻塞当前线程。
+            // 2、判斷線程是否可以阻塞，如果可以，則阻塞當前線程。
             if (shouldParkAfterFailedAcquire(p, node) &&
                 parkAndCheckInterrupt())
                 interrupted = true;
         }
     } finally {
-        // 3、如果获取锁失败，就会取消获取锁，将节点状态更新为 CANCELLED。
+        // 3、如果獲取鎖失敗，就會取消獲取鎖，將節點狀態更新爲 CANCELLED。
         if (failed)
             cancelAcquire(node);
     }
 }
 ```
 
-在 `acquireQueued()` 方法中，主要做两件事情：
+在 `acquireQueued()` 方法中，主要做兩件事情：
 
-- **尝试获取资源：** 当前线程加入队列之后，如果发现前继节点是 `head` 节点，说明当前线程是队列中第一个等待的节点，于是调用 `tryAcquire()` 尝试获取资源。
+- **嘗試獲取資源：** 當前線程加入隊列之後，如果發現前繼節點是 `head` 節點，說明當前線程是隊列中第一個等待的節點，於是調用 `tryAcquire()` 嘗試獲取資源。
 
-- **阻塞当前线程** ：如果尝试获取资源失败，就需要阻塞当前线程，等待被唤醒之后获取资源。
+- **阻塞當前線程** ：如果嘗試獲取資源失敗，就需要阻塞當前線程，等待被喚醒之後獲取資源。
 
-**1、尝试获取资源**
+**1、嘗試獲取資源**
 
-在 `acquireQueued()` 方法中，尝试获取资源总共有 2 个步骤：
+在 `acquireQueued()` 方法中，嘗試獲取資源總共有 2 個步驟：
 
-- `p == head` ：表明当前节点的前继节点为 `head` 节点。此时当前节点为 AQS 队列中的第一个等待节点。
-- `tryAcquire(arg) == true` ：表明当前线程尝试获取资源成功。
+- `p == head` ：表明當前節點的前繼節點爲 `head` 節點。此時當前節點爲 AQS 隊列中的第一個等待節點。
+- `tryAcquire(arg) == true` ：表明當前線程嘗試獲取資源成功。
 
-在成功获取资源之后，就需要将当前线程的节点 **从等待队列中移除** 。移除操作为：将当前等待的线程节点设置为 `head` 节点（`head` 节点是虚拟节点，并不参与排队获取资源）。
+在成功獲取資源之後，就需要將當前線程的節點 **從等待隊列中移除** 。移除操作爲：將當前等待的線程節點設置爲 `head` 節點（`head` 節點是虛擬節點，並不參與排隊獲取資源）。
 
-**2、阻塞当前线程**
+**2、阻塞當前線程**
 
-在 `AQS` 中，当前节点的唤醒需要依赖于上一个节点。如果上一个节点取消获取锁，它的状态就会变为 `CANCELLED` ，`CANCELLED` 状态的节点没有获取到锁，也就无法执行解锁操作对当前节点进行唤醒。因此在阻塞当前线程之前，需要跳过 `CANCELLED` 状态的节点。
+在 `AQS` 中，當前節點的喚醒需要依賴於上一個節點。如果上一個節點取消獲取鎖，它的狀態就會變爲 `CANCELLED` ，`CANCELLED` 狀態的節點沒有獲取到鎖，也就無法執行解鎖操作對當前節點進行喚醒。因此在阻塞當前線程之前，需要跳過 `CANCELLED` 狀態的節點。
 
-通过 `shouldParkAfterFailedAcquire()` 方法来判断当前线程节点是否可以阻塞，如下：
+通過 `shouldParkAfterFailedAcquire()` 方法來判斷當前線程節點是否可以阻塞，如下：
 
 ```JAVA
-// AQS：判断当前线程节点是否可以阻塞。
+// AQS：判斷當前線程節點是否可以阻塞。
 private static boolean shouldParkAfterFailedAcquire(Node pred, Node node) {
     int ws = pred.waitStatus;
-    // 1、前继节点状态正常，直接返回 true 即可。
+    // 1、前繼節點狀態正常，直接返回 true 即可。
     if (ws == Node.SIGNAL)
         return true;
-    // 2、ws > 0 表示前继节点的状态异常，即为 CANCELLED 状态，需要跳过异常状态的节点。
+    // 2、ws > 0 表示前繼節點的狀態異常，即爲 CANCELLED 狀態，需要跳過異常狀態的節點。
     if (ws > 0) {
         do {
             node.prev = pred = pred.prev;
         } while (pred.waitStatus > 0);
         pred.next = node;
     } else {
-        // 3、如果前继节点的状态不是 SIGNAL，也不是 CANCELLED，就将状态设置为 SIGNAL。
+        // 3、如果前繼節點的狀態不是 SIGNAL，也不是 CANCELLED，就將狀態設置爲 SIGNAL。
         compareAndSetWaitStatus(pred, ws, Node.SIGNAL);
     }
     return false;
 }
 ```
 
-`shouldParkAfterFailedAcquire()` 方法中的判断逻辑：
+`shouldParkAfterFailedAcquire()` 方法中的判斷邏輯：
 
-- 如果发现前继节点的状态是 `SIGNAL` ，则可以阻塞当前线程。
-- 如果发现前继节点的状态是 `CANCELLED` ，则需要跳过 `CANCELLED` 状态的节点。
-- 如果发现前继节点的状态不是 `SIGNAL` 和 `CANCELLED` ，表明前继节点的状态处于正常等待资源的状态，因此将前继节点的状态设置为 `SIGNAL` ，表明该前继节点需要对后续节点进行唤醒。
+- 如果發現前繼節點的狀態是 `SIGNAL` ，則可以阻塞當前線程。
+- 如果發現前繼節點的狀態是 `CANCELLED` ，則需要跳過 `CANCELLED` 狀態的節點。
+- 如果發現前繼節點的狀態不是 `SIGNAL` 和 `CANCELLED` ，表明前繼節點的狀態處於正常等待資源的狀態，因此將前繼節點的狀態設置爲 `SIGNAL` ，表明該前繼節點需要對後續節點進行喚醒。
 
-当判断当前线程可以阻塞之后，通过调用 `parkAndCheckInterrupt()` 方法来阻塞当前线程。内部使用了 `LockSupport` 来实现阻塞。`LockSupoprt` 底层是基于 `Unsafe` 类来阻塞线程，代码如下：
-
-```JAVA
-// AQS
-private final boolean parkAndCheckInterrupt() {
-    // 1、线程阻塞到这里
-    LockSupport.park(this);
-    // 2、线程被唤醒之后，返回线程中断状态
-    return Thread.interrupted();
-}
-```
-
-**为什么在线程被唤醒之后，要返回线程的中断状态呢？**
-
-在 `parkAndCheckInterrupt()` 方法中，当执行完 `LockSupport.park(this)` ，线程会被阻塞，代码如下：
+當判斷當前線程可以阻塞之後，通過調用 `parkAndCheckInterrupt()` 方法來阻塞當前線程。內部使用了 `LockSupport` 來實現阻塞。`LockSupoprt` 底層是基於 `Unsafe` 類來阻塞線程，代碼如下：
 
 ```JAVA
 // AQS
 private final boolean parkAndCheckInterrupt() {
+    // 1、線程阻塞到這裏
     LockSupport.park(this);
-    // 线程被唤醒之后，需要返回线程中断状态
+    // 2、線程被喚醒之後，返回線程中斷狀態
     return Thread.interrupted();
 }
 ```
 
-当线程被唤醒之后，需要执行 `Thread.interrupted()` 来返回线程的中断状态，这是为什么呢？
+**爲什麼在線程被喚醒之後，要返回線程的中斷狀態呢？**
 
-这个和线程的中断协作机制有关系，线程被唤醒之后，并不确定是被中断唤醒，还是被 `LockSupport.unpark()` 唤醒，因此需要通过线程的中断状态来判断。
+在 `parkAndCheckInterrupt()` 方法中，當執行完 `LockSupport.park(this)` ，線程會被阻塞，代碼如下：
 
-**在 `acquire()` 方法中，为什么需要调用 `selfInterrupt()` ？**
+```JAVA
+// AQS
+private final boolean parkAndCheckInterrupt() {
+    LockSupport.park(this);
+    // 線程被喚醒之後，需要返回線程中斷狀態
+    return Thread.interrupted();
+}
+```
 
-`acquire()` 方法代码如下：
+當線程被喚醒之後，需要執行 `Thread.interrupted()` 來返回線程的中斷狀態，這是爲什麼呢？
+
+這個和線程的中斷協作機制有關係，線程被喚醒之後，並不確定是被中斷喚醒，還是被 `LockSupport.unpark()` 喚醒，因此需要通過線程的中斷狀態來判斷。
+
+**在 `acquire()` 方法中，爲什麼需要調用 `selfInterrupt()` ？**
+
+`acquire()` 方法代碼如下：
 
 ```JAVA
 // AQS
@@ -468,25 +468,25 @@ public final void acquire(int arg) {
 }
 ```
 
-在 `acquire()` 方法中，当 `if` 语句的条件返回 `true` 后，就会调用 `selfInterrupt()` ，该方法会中断当前线程，为什么需要中断当前线程呢？
+在 `acquire()` 方法中，當 `if` 語句的條件返回 `true` 後，就會調用 `selfInterrupt()` ，該方法會中斷當前線程，爲什麼需要中斷當前線程呢？
 
-当 `if` 判断为 `true` 时，需要 `tryAcquire()` 返回 `false` ，并且 `acquireQueued()` 返回 `true` 。
+當 `if` 判斷爲 `true` 時，需要 `tryAcquire()` 返回 `false` ，並且 `acquireQueued()` 返回 `true` 。
 
-其中 `acquireQueued()` 方法返回的是线程被唤醒之后的 **中断状态** ，通过执行 `Thread.interrupted()` 来返回。该方法在返回中断状态的同时，会清除线程的中断状态。
+其中 `acquireQueued()` 方法返回的是線程被喚醒之後的 **中斷狀態** ，通過執行 `Thread.interrupted()` 來返回。該方法在返回中斷狀態的同時，會清除線程的中斷狀態。
 
-因此如果 `if` 判断为 `true` ，表明线程的中断状态为 `true` ，但是调用 `Thread.interrupted()` 之后，线程的中断状态被清除为 `false` ，因此需要重新执行 `selfInterrupt()` 来重新设置线程的中断状态。
+因此如果 `if` 判斷爲 `true` ，表明線程的中斷狀態爲 `true` ，但是調用 `Thread.interrupted()` 之後，線程的中斷狀態被清除爲 `false` ，因此需要重新執行 `selfInterrupt()` 來重新設置線程的中斷狀態。
 
-### AQS 资源释放源码分析（独占模式）
+### AQS 資源釋放源碼分析（獨佔模式）
 
-AQS 中以独占模式释放资源的入口方法是 `release()` ，代码如下：
+AQS 中以獨佔模式釋放資源的入口方法是 `release()` ，代碼如下：
 
 ```JAVA
 // AQS
 public final boolean release(int arg) {
-    // 1、尝试释放锁
+    // 1、嘗試釋放鎖
     if (tryRelease(arg)) {
         Node h = head;
-        // 2、唤醒后继节点
+        // 2、喚醒後繼節點
         if (h != null && h.waitStatus != 0)
             unparkSuccessor(h);
         return true;
@@ -495,26 +495,26 @@ public final boolean release(int arg) {
 }
 ```
 
-在 `release()` 方法中，主要做两件事：尝试释放锁和唤醒后继节点。对应方法如下：
+在 `release()` 方法中，主要做兩件事：嘗試釋放鎖和喚醒後繼節點。對應方法如下：
 
-**1、尝试释放锁**
+**1、嘗試釋放鎖**
 
-通过 `tryRelease()` 方法尝试释放锁，该方法为模板方法，由自定义同步器实现，因此这里仍然以 `ReentrantLock` 为例来讲解。
+通過 `tryRelease()` 方法嘗試釋放鎖，該方法爲模板方法，由自定義同步器實現，因此這裏仍然以 `ReentrantLock` 爲例來講解。
 
-`ReentrantLock` 中实现的 `tryRelease()` 方法如下：
+`ReentrantLock` 中實現的 `tryRelease()` 方法如下：
 
 ```JAVA
 // ReentrantLock
 protected final boolean tryRelease(int releases) {
     int c = getState() - releases;
-    // 1、判断持有锁的线程是否为当前线程
+    // 1、判斷持有鎖的線程是否爲當前線程
     if (Thread.currentThread() != getExclusiveOwnerThread())
         throw new IllegalMonitorStateException();
     boolean free = false;
-    // 2、如果 state 为 0，则表明当前线程已经没有重入次数。因此将 free 更新为 true，表明该线程会释放锁。
+    // 2、如果 state 爲 0，則表明當前線程已經沒有重入次數。因此將 free 更新爲 true，表明該線程會釋放鎖。
     if (c == 0) {
         free = true;
-        // 3、更新持有资源的线程为 null
+        // 3、更新持有資源的線程爲 null
         setExclusiveOwnerThread(null);
     }
     // 4、更新 state 值
@@ -523,35 +523,35 @@ protected final boolean tryRelease(int releases) {
 }
 ```
 
-在 `tryRelease()` 方法中，会先计算释放锁之后的 `state` 值，判断 `state` 值是否为 0。
+在 `tryRelease()` 方法中，會先計算釋放鎖之後的 `state` 值，判斷 `state` 值是否爲 0。
 
-- 如果 `state == 0` ，表明该线程没有重入次数了，更新 `free = true` ，并修改持有资源的线程为 null，表明该线程完全释放这把锁。
-- 如果 `state != 0` ，表明该线程还存在重入次数，因此不更新 `free` 值，`free` 值为 `false` 表明该线程没有完全释放这把锁。
+- 如果 `state == 0` ，表明該線程沒有重入次數了，更新 `free = true` ，並修改持有資源的線程爲 null，表明該線程完全釋放這把鎖。
+- 如果 `state != 0` ，表明該線程還存在重入次數，因此不更新 `free` 值，`free` 值爲 `false` 表明該線程沒有完全釋放這把鎖。
 
-之后更新 `state` 值，并返回 `free` 值，`free` 值表明线程是否完全释放锁。
+之後更新 `state` 值，並返回 `free` 值，`free` 值表明線程是否完全釋放鎖。
 
-**2、唤醒后继节点**
+**2、喚醒後繼節點**
 
-如果 `tryRelease()` 返回 `true` ，表明线程已经没有重入次数了，锁已经被完全释放，因此需要唤醒后继节点。
+如果 `tryRelease()` 返回 `true` ，表明線程已經沒有重入次數了，鎖已經被完全釋放，因此需要喚醒後繼節點。
 
-在唤醒后继节点之前，需要判断是否可以唤醒后继节点，判断条件为： `h != null && h.waitStatus != 0` 。这里解释一下为什么要这样判断：
+在喚醒後繼節點之前，需要判斷是否可以喚醒後繼節點，判斷條件爲： `h != null && h.waitStatus != 0` 。這裏解釋一下爲什麼要這樣判斷：
 
-- `h == null` ：表明 `head` 节点还没有被初始化，也就是 AQS 中的队列没有被初始化，因此无法唤醒队列中的线程节点。
-- `h != null && h.waitStatus == 0` ：表明头节点刚刚初始化完毕（节点的初始化状态为 0），后继节点线程还没有成功入队，因此不需要对后续节点进行唤醒。（当后继节点入队之后，会将前继节点的状态修改为 `SIGNAL` ，表明需要对后继节点进行唤醒）
-- `h != null && h.waitStatus != 0` ：其中 `waitStatus` 有可能大于 0，也有可能小于 0。其中 `> 0` 表明节点已经取消等待获取资源，`< 0` 表明节点处于正常等待状态。
+- `h == null` ：表明 `head` 節點還沒有被初始化，也就是 AQS 中的隊列沒有被初始化，因此無法喚醒隊列中的線程節點。
+- `h != null && h.waitStatus == 0` ：表明頭節點剛剛初始化完畢（節點的初始化狀態爲 0），後繼節點線程還沒有成功入隊，因此不需要對後續節點進行喚醒。（當後繼節點入隊之後，會將前繼節點的狀態修改爲 `SIGNAL` ，表明需要對後繼節點進行喚醒）
+- `h != null && h.waitStatus != 0` ：其中 `waitStatus` 有可能大於 0，也有可能小於 0。其中 `> 0` 表明節點已經取消等待獲取資源，`< 0` 表明節點處於正常等待狀態。
 
-接下来进入 `unparkSuccessor()` 方法查看如何唤醒后继节点：
+接下來進入 `unparkSuccessor()` 方法查看如何喚醒後繼節點：
 
 ```JAVA
-// AQS：这里的入参 node 为队列的头节点（虚拟头节点）
+// AQS：這裏的入參 node 爲隊列的頭節點（虛擬頭節點）
 private void unparkSuccessor(Node node) {
     int ws = node.waitStatus;
-    // 1、将头节点的状态进行清除，为后续的唤醒做准备。
+    // 1、將頭節點的狀態進行清除，爲後續的喚醒做準備。
     if (ws < 0)
         compareAndSetWaitStatus(node, ws, 0);
 
     Node s = node.next;
-    // 2、如果后继节点异常，则需要从 tail 向前遍历，找到正常状态的节点进行唤醒。
+    // 2、如果後繼節點異常，則需要從 tail 向前遍歷，找到正常狀態的節點進行喚醒。
     if (s == null || s.waitStatus > 0) {
         s = null;
         for (Node t = tail; t != null && t != node; t = t.prev)
@@ -559,31 +559,31 @@ private void unparkSuccessor(Node node) {
                 s = t;
     }
     if (s != null)
-        // 3、唤醒后继节点
+        // 3、喚醒後繼節點
         LockSupport.unpark(s.thread);
 }
 ```
 
-在 `unparkSuccessor()` 中，如果头节点的状态 `< 0` （在正常情况下，只要有后继节点，头节点的状态应该为 `SIGNAL` ，即 -1），表示需要对后继节点进行唤醒，因此这里提前清除头节点的状态标识，将状态修改为 0，表示已经执行了对后续节点唤醒的操作。
+在 `unparkSuccessor()` 中，如果頭節點的狀態 `< 0` （在正常情況下，只要有後繼節點，頭節點的狀態應該爲 `SIGNAL` ，即 -1），表示需要對後繼節點進行喚醒，因此這裏提前清除頭節點的狀態標識，將狀態修改爲 0，表示已經執行了對後續節點喚醒的操作。
 
-如果 `s == null` 或者 `s.waitStatus > 0` ，表明后继节点异常，此时不能唤醒异常节点，而是要找到正常状态的节点进行唤醒。
+如果 `s == null` 或者 `s.waitStatus > 0` ，表明後繼節點異常，此時不能喚醒異常節點，而是要找到正常狀態的節點進行喚醒。
 
-因此需要从 `tail` 指针向前遍历，来找到第一个状态正常（`waitStatus <= 0`）的节点进行唤醒。
+因此需要從 `tail` 指針向前遍歷，來找到第一個狀態正常（`waitStatus <= 0`）的節點進行喚醒。
 
-**为什么要从 `tail` 指针向前遍历，而不是从 `head` 指针向后遍历，寻找正常状态的节点呢？**
+**爲什麼要從 `tail` 指針向前遍歷，而不是從 `head` 指針向後遍歷，尋找正常狀態的節點呢？**
 
-遍历的方向和 **节点的入队操作** 有关。入队方法如下：
+遍歷的方向和 **節點的入隊操作** 有關。入隊方法如下：
 
 ```JAVA
-// AQS：节点入队方法
+// AQS：節點入隊方法
 private Node addWaiter(Node mode) {
     Node node = new Node(Thread.currentThread(), mode);
     Node pred = tail;
     if (pred != null) {
-        // 1、先修改 prev 指针。
+        // 1、先修改 prev 指針。
         node.prev = pred;
         if (compareAndSetTail(pred, node)) {
-            // 2、再修改 next 指针。
+            // 2、再修改 next 指針。
             pred.next = node;
             return node;
         }
@@ -593,47 +593,47 @@ private Node addWaiter(Node mode) {
 }
 ```
 
-在 `addWaiter()` 方法中，`node` 节点入队需要修改 `node.prev` 和 `pred.next` 两个指针，但是这两个操作并不是 **原子操作** ，先修改了 `node.prev` 指针，之后才修改 `pred.next` 指针。
+在 `addWaiter()` 方法中，`node` 節點入隊需要修改 `node.prev` 和 `pred.next` 兩個指針，但是這兩個操作並不是 **原子操作** ，先修改了 `node.prev` 指針，之後才修改 `pred.next` 指針。
 
-在极端情况下，可能会出现 `head` 节点的下一个节点状态为 `CANCELLED` ，此时新入队的节点仅更新了 `node.prev` 指针，还未更新 `pred.next` 指针，如下图：
+在極端情況下，可能會出現 `head` 節點的下一個節點狀態爲 `CANCELLED` ，此時新入隊的節點僅更新了 `node.prev` 指針，還未更新 `pred.next` 指針，如下圖：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-addWaiter.png)
 
-这样如果从 `head` 指针向后遍历，无法找到新入队的节点，因此需要从 `tail` 指针向前遍历找到新入队的节点。
+這樣如果從 `head` 指針向後遍歷，無法找到新入隊的節點，因此需要從 `tail` 指針向前遍歷找到新入隊的節點。
 
-### 图解 AQS 工作原理（独占模式）
+### 圖解 AQS 工作原理（獨佔模式）
 
-至此，AQS 中以独占模式获取资源、释放资源的源码就讲完了。为了对 AQS 的工作原理、节点状态变化有一个更加清晰的认识，接下来会通过画图的方式来了解整个 AQS 的工作原理。
+至此，AQS 中以獨佔模式獲取資源、釋放資源的源碼就講完了。爲了對 AQS 的工作原理、節點狀態變化有一個更加清晰的認識，接下來會通過畫圖的方式來了解整個 AQS 的工作原理。
 
-由于 AQS 是底层同步工具，获取和释放资源的方法并没有提供具体实现，因此这里基于 `ReentrantLock` 来画图进行讲解。
+由於 AQS 是底層同步工具，獲取和釋放資源的方法並沒有提供具體實現，因此這裏基於 `ReentrantLock` 來畫圖進行講解。
 
-假设总共有 3 个线程尝试获取锁，线程分别为 `T1` 、 `T2` 和 `T3` 。
+假設總共有 3 個線程嘗試獲取鎖，線程分別爲 `T1` 、 `T2` 和 `T3` 。
 
-此时，假设线程 `T1` 先获取到锁，线程 `T2` 排队等待获取锁。在线程 `T2` 进入队列之前，需要对 AQS 内部队列进行初始化。`head` 节点在初始化后状态为 `0` 。AQS 内部初始化后的队列如下图：
+此時，假設線程 `T1` 先獲取到鎖，線程 `T2` 排隊等待獲取鎖。在線程 `T2` 進入隊列之前，需要對 AQS 內部隊列進行初始化。`head` 節點在初始化後狀態爲 `0` 。AQS 內部初始化後的隊列如下圖：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-acquire-and-release-process.png)
 
-此时，线程 `T2` 尝试获取锁。由于线程 `T1` 持有锁，因此线程 `T2` 会进入队列中等待获取锁。同时会将前继节点（ `head` 节点）的状态由 `0` 更新为 `SIGNAL` ，表示需要对 `head` 节点的后继节点进行唤醒。此时，AQS 内部队列如下图所示：
+此時，線程 `T2` 嘗試獲取鎖。由於線程 `T1` 持有鎖，因此線程 `T2` 會進入隊列中等待獲取鎖。同時會將前繼節點（ `head` 節點）的狀態由 `0` 更新爲 `SIGNAL` ，表示需要對 `head` 節點的後繼節點進行喚醒。此時，AQS 內部隊列如下圖所示：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-acquire-and-release-process-2.png)
 
-此时，线程 `T3` 尝试获取锁。由于线程 `T1` 持有锁，因此线程 `T3` 会进入队列中等待获取锁。同时会将前继节点（线程 `T2` 节点）的状态由 `0` 更新为 `SIGNAL` ，表示线程 `T2` 节点需要对后继节点进行唤醒。此时，AQS 内部队列如下图所示：
+此時，線程 `T3` 嘗試獲取鎖。由於線程 `T1` 持有鎖，因此線程 `T3` 會進入隊列中等待獲取鎖。同時會將前繼節點（線程 `T2` 節點）的狀態由 `0` 更新爲 `SIGNAL` ，表示線程 `T2` 節點需要對後繼節點進行喚醒。此時，AQS 內部隊列如下圖所示：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-acquire-and-release-process-3.png)
 
-此时，假设线程 `T1` 释放锁，会唤醒后继节点 `T2` 。线程 `T2` 被唤醒后获取到锁，并且会从等待队列中退出。
+此時，假設線程 `T1` 釋放鎖，會喚醒後繼節點 `T2` 。線程 `T2` 被喚醒後獲取到鎖，並且會從等待隊列中退出。
 
-这里线程 `T2` 节点退出等待队列并不是直接从队列移除，而是令线程 `T2` 节点成为新的 `head` 节点，以此来退出资源获取的等待。此时 AQS 内部队列如下所示：
+這裏線程 `T2` 節點退出等待隊列並不是直接從隊列移除，而是令線程 `T2` 節點成爲新的 `head` 節點，以此來退出資源獲取的等待。此時 AQS 內部隊列如下所示：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-acquire-and-release-process-4.png)
 
-此时，假设线程 `T2` 释放锁，会唤醒后继节点 `T3` 。线程 `T3` 获取到锁之后，同样也退出等待队列，即将线程 `T3` 节点变为 `head` 节点来退出资源获取的等待。此时 AQS 内部队列如下所示：
+此時，假設線程 `T2` 釋放鎖，會喚醒後繼節點 `T3` 。線程 `T3` 獲取到鎖之後，同樣也退出等待隊列，即將線程 `T3` 節點變爲 `head` 節點來退出資源獲取的等待。此時 AQS 內部隊列如下所示：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-acquire-and-release-process-5.png)
 
-### AQS 资源获取源码分析（共享模式）
+### AQS 資源獲取源碼分析（共享模式）
 
-AQS 中以共享模式获取资源的入口方法是 `acquireShared()` ，如下：
+AQS 中以共享模式獲取資源的入口方法是 `acquireShared()` ，如下：
 
 ```JAVA
 // AQS
@@ -643,18 +643,18 @@ public final void acquireShared(int arg) {
 }
 ```
 
-在 `acquireShared()` 方法中，会先尝试获取共享锁，如果获取失败，则将当前线程加入到队列中阻塞，等待唤醒后尝试获取共享锁，分别对应一下两个方法：`tryAcquireShared()` 和 `doAcquireShared()` 。
+在 `acquireShared()` 方法中，會先嚐試獲取共享鎖，如果獲取失敗，則將當前線程加入到隊列中阻塞，等待喚醒後嘗試獲取共享鎖，分別對應一下兩個方法：`tryAcquireShared()` 和 `doAcquireShared()` 。
 
-其中 `tryAcquireShared()` 方法是 AQS 提供的模板方法，由同步器来实现具体逻辑。因此这里以 `Semaphore` 为例，来分析共享模式下，如何获取资源。
+其中 `tryAcquireShared()` 方法是 AQS 提供的模板方法，由同步器來實現具體邏輯。因此這裏以 `Semaphore` 爲例，來分析共享模式下，如何獲取資源。
 
 #### `tryAcquireShared()` 分析
 
-`Semaphore` 中实现了公平锁和非公平锁，接下来以非公平锁为例来分析 `tryAcquireShared()` 源码。
+`Semaphore` 中實現了公平鎖和非公平鎖，接下來以非公平鎖爲例來分析 `tryAcquireShared()` 源碼。
 
-`Semaphore` 中重写的 `tryAcquireShared()` 方法会调用下边的 `nonfairTryAcquireShared()` 方法：
+`Semaphore` 中重寫的 `tryAcquireShared()` 方法會調用下邊的 `nonfairTryAcquireShared()` 方法：
 
 ```JAVA
-// Semaphore 重写 AQS 的模板方法
+// Semaphore 重寫 AQS 的模板方法
 protected int tryAcquireShared(int acquires) {
     return nonfairTryAcquireShared(acquires);
 }
@@ -662,11 +662,11 @@ protected int tryAcquireShared(int acquires) {
 // Semaphore
 final int nonfairTryAcquireShared(int acquires) {
     for (;;) {
-        // 1、获取可用资源数量。
+        // 1、獲取可用資源數量。
         int available = getState();
-        // 2、计算剩余资源数量。
+        // 2、計算剩餘資源數量。
         int remaining = available - acquires;
-        // 3、如果剩余资源数量 < 0，则说明资源不足，直接返回；如果 CAS 更新 state 成功，则说明当前线程获取到了共享资源，直接返回。
+        // 3、如果剩餘資源數量 < 0，則說明資源不足，直接返回；如果 CAS 更新 state 成功，則說明當前線程獲取到了共享資源，直接返回。
         if (remaining < 0 ||
             compareAndSetState(available, remaining))
             return remaining;
@@ -674,17 +674,17 @@ final int nonfairTryAcquireShared(int acquires) {
 }
 ```
 
-在共享模式下，AQS 中的 `state` 值表示共享资源的数量。
+在共享模式下，AQS 中的 `state` 值表示共享資源的數量。
 
-在 `nonfairTryAcquireShared()` 方法中，会在死循环中不断尝试获取资源，如果 「剩余资源数不足」 或者 「当前线程成功获取资源」 ，就退出死循环。方法返回 **剩余的资源数量** ，根据返回值的不同，分为 3 种情况：
+在 `nonfairTryAcquireShared()` 方法中，會在死循環中不斷嘗試獲取資源，如果 「剩餘資源數不足」 或者 「當前線程成功獲取資源」 ，就退出死循環。方法返回 **剩餘的資源數量** ，根據返回值的不同，分爲 3 種情況：
 
-- **剩余资源数量 > 0** ：表示成功获取资源，并且后续的线程也可以成功获取资源。
-- **剩余资源数量 = 0** ：表示成功获取资源，但是后续的线程无法成功获取资源。
-- **剩余资源数量 < 0** ：表示获取资源失败。
+- **剩餘資源數量 > 0** ：表示成功獲取資源，並且後續的線程也可以成功獲取資源。
+- **剩餘資源數量 = 0** ：表示成功獲取資源，但是後續的線程無法成功獲取資源。
+- **剩餘資源數量 < 0** ：表示獲取資源失敗。
 
 #### `doAcquireShared()` 分析
 
-为了方便阅读，这里再贴一下获取资源的入口方法 `acquireShared()` ：
+爲了方便閱讀，這裏再貼一下獲取資源的入口方法 `acquireShared()` ：
 
 ```JAVA
 // AQS
@@ -694,14 +694,14 @@ public final void acquireShared(int arg) {
 }
 ```
 
-在 `acquireShared()` 方法中，会先通过 `tryAcquireShared()` 尝试获取资源。
+在 `acquireShared()` 方法中，會先通過 `tryAcquireShared()` 嘗試獲取資源。
 
-如果发现方法的返回值 `< 0` ，即剩余的资源数小于 0，则表明当前线程获取资源失败。因此会进入 `doAcquireShared()` 方法，将当前线程加入到 AQS 队列进行等待。如下：
+如果發現方法的返回值 `< 0` ，即剩餘的資源數小於 0，則表明當前線程獲取資源失敗。因此會進入 `doAcquireShared()` 方法，將當前線程加入到 AQS 隊列進行等待。如下：
 
 ```JAVA
 // AQS
 private void doAcquireShared(int arg) {
-    // 1、将当前线程加入到队列中等待。
+    // 1、將當前線程加入到隊列中等待。
     final Node node = addWaiter(Node.SHARED);
     boolean failed = true;
     try {
@@ -709,10 +709,10 @@ private void doAcquireShared(int arg) {
         for (;;) {
             final Node p = node.predecessor();
             if (p == head) {
-                // 2、如果当前线程是等待队列的第一个节点，则尝试获取资源。
+                // 2、如果當前線程是等待隊列的第一個節點，則嘗試獲取資源。
                 int r = tryAcquireShared(arg);
                 if (r >= 0) {
-					// 3、将当前线程节点移出等待队列，并唤醒后续线程节点。
+					// 3、將當前線程節點移出等待隊列，並喚醒後續線程節點。
                     setHeadAndPropagate(node, r);
                     p.next = null; // help GC
                     if (interrupted)
@@ -726,26 +726,26 @@ private void doAcquireShared(int arg) {
                 interrupted = true;
         }
     } finally {
-        // 3、如果获取资源失败，就会取消获取资源，将节点状态更新为 CANCELLED。
+        // 3、如果獲取資源失敗，就會取消獲取資源，將節點狀態更新爲 CANCELLED。
         if (failed)
             cancelAcquire(node);
     }
 }
 ```
 
-由于当前线程已经尝试获取资源失败了，因此在 `doAcquireShared()` 方法中，需要将当前线程封装为 Node 节点，加入到队列中进行等待。
+由於當前線程已經嘗試獲取資源失敗了，因此在 `doAcquireShared()` 方法中，需要將當前線程封裝爲 Node 節點，加入到隊列中進行等待。
 
-以 **共享模式** 获取资源和 **独占模式** 获取资源最大的不同之处在于：共享模式下，资源的数量可能会大于 1，即可以多个线程同时持有资源。
+以 **共享模式** 獲取資源和 **獨佔模式** 獲取資源最大的不同之處在於：共享模式下，資源的數量可能會大於 1，即可以多個線程同時持有資源。
 
-因此在共享模式下，当线程线程被唤醒之后，获取到了资源，如果发现还存在剩余资源，就会尝试唤醒后边的线程去尝试获取资源。对应的 `setHeadAndPropagate()` 方法如下：
+因此在共享模式下，當線程線程被喚醒之後，獲取到了資源，如果發現還存在剩餘資源，就會嘗試喚醒後邊的線程去嘗試獲取資源。對應的 `setHeadAndPropagate()` 方法如下：
 
 ```JAVA
 // AQS
 private void setHeadAndPropagate(Node node, int propagate) {
     Node h = head;
-    // 1、将当前线程节点移出等待队列。
+    // 1、將當前線程節點移出等待隊列。
     setHead(node);
-	// 2、唤醒后续等待节点。
+	// 2、喚醒後續等待節點。
     if (propagate > 0 || h == null || h.waitStatus < 0 ||
         (h = head) == null || h.waitStatus < 0) {
         Node s = node.next;
@@ -755,44 +755,44 @@ private void setHeadAndPropagate(Node node, int propagate) {
 }
 ```
 
-在 `setHeadAndPropagate()` 方法中，唤醒后续节点需要满足一定的条件，主要需要满足 2 个条件：
+在 `setHeadAndPropagate()` 方法中，喚醒後續節點需要滿足一定的條件，主要需要滿足 2 個條件：
 
-- `propagate > 0` ：`propagate` 代表获取资源之后剩余的资源数量，如果 `> 0` ，则可以唤醒后续线程去获取资源。
-- `h.waitStatus < 0` ：这里的 `h` 节点是执行 `setHead()` 之前的 `head` 节点。判断 `head.waitStatus` 时使用 `< 0` ，主要为了确定 `head` 节点的状态为 `SIGNAL` 或 `PROPAGATE` 。如果 `head` 节点为 `SIGNAL` ，则可以唤醒后续节点；如果 `head` 节点状态为 `PROPAGATE` ，也可以唤醒后续节点（这是为了解决并发场景下出现的问题，后续会细讲）。
+- `propagate > 0` ：`propagate` 代表獲取資源之後剩餘的資源數量，如果 `> 0` ，則可以喚醒後續線程去獲取資源。
+- `h.waitStatus < 0` ：這裏的 `h` 節點是執行 `setHead()` 之前的 `head` 節點。判斷 `head.waitStatus` 時使用 `< 0` ，主要爲了確定 `head` 節點的狀態爲 `SIGNAL` 或 `PROPAGATE` 。如果 `head` 節點爲 `SIGNAL` ，則可以喚醒後續節點；如果 `head` 節點狀態爲 `PROPAGATE` ，也可以喚醒後續節點（這是爲了解決併發場景下出現的問題，後續會細講）。
 
-代码中关于 **唤醒后续等待节点** 的 `if` 判断稍微复杂一些，这里来讲一下为什么这样写：
+代碼中關於 **喚醒後續等待節點** 的 `if` 判斷稍微複雜一些，這裏來講一下爲什麼這樣寫：
 
 ```JAVA
 if (propagate > 0 || h == null || h.waitStatus < 0 ||
     (h = head) == null || h.waitStatus < 0)
 ```
 
-- `h == null || h.waitStatus < 0` ： `h == null` 用于防止空指针异常。正常情况下 h 不会为 `null` ，因为执行到这里之前，当前节点已经加入到队列中了，队列不可能还没有初始化。
+- `h == null || h.waitStatus < 0` ： `h == null` 用於防止空指針異常。正常情況下 h 不會爲 `null` ，因爲執行到這裏之前，當前節點已經加入到隊列中了，隊列不可能還沒有初始化。
 
-  `h.waitStatus < 0` 主要判断 `head` 节点的状态是否为 `SIGNAL` 或者 `PROPAGATE` ，直接使用 `< 0` 来判断比较方便。
+  `h.waitStatus < 0` 主要判斷 `head` 節點的狀態是否爲 `SIGNAL` 或者 `PROPAGATE` ，直接使用 `< 0` 來判斷比較方便。
 
-- `(h = head) == null || h.waitStatus < 0` ：如果到这里说明之前判断的 `h.waitStatus < 0` ，说明存在并发。
+- `(h = head) == null || h.waitStatus < 0` ：如果到這裏說明之前判斷的 `h.waitStatus < 0` ，說明存在併發。
 
-  同时存在其他线程在唤醒后续节点，已经将 `head` 节点的值由 `SIGNAL` 修改为 `0` 了。因此，这里重新获取新的 `head` 节点，这次获取的 `head` 节点为通过 `setHead()` 设置的当前线程节点，之后再次判断 `waitStatus` 状态。
+  同時存在其他線程在喚醒後續節點，已經將 `head` 節點的值由 `SIGNAL` 修改爲 `0` 了。因此，這裏重新獲取新的 `head` 節點，這次獲取的 `head` 節點爲通過 `setHead()` 設置的當前線程節點，之後再次判斷 `waitStatus` 狀態。
 
-如果 `if` 条件判断通过，就会走到 `doReleaseShared()` 方法唤醒后续等待节点，如下：
+如果 `if` 條件判斷通過，就會走到 `doReleaseShared()` 方法喚醒後續等待節點，如下：
 
 ```JAVA
 private void doReleaseShared() {
     for (;;) {
         Node h = head;
-        // 1、队列中至少需要一个等待的线程节点。
+        // 1、隊列中至少需要一個等待的線程節點。
         if (h != null && h != tail) {
             int ws = h.waitStatus;
-            // 2、如果 head 节点的状态为 SIGNAL，则可以唤醒后继节点。
+            // 2、如果 head 節點的狀態爲 SIGNAL，則可以喚醒後繼節點。
             if (ws == Node.SIGNAL) {
-                // 2.1 清除 head 节点的 SIGNAL 状态，更新为 0。表示已经唤醒该节点的后继节点了。
+                // 2.1 清除 head 節點的 SIGNAL 狀態，更新爲 0。表示已經喚醒該節點的後繼節點了。
                 if (!compareAndSetWaitStatus(h, Node.SIGNAL, 0))
                     continue;
-                // 2.2 唤醒后继节点
+                // 2.2 喚醒後繼節點
                 unparkSuccessor(h);
             }
-            // 3、如果 head 节点的状态为 0，则更新为 PROPAGATE。这是为了解决并发场景下存在的问题，接下来会细讲。
+            // 3、如果 head 節點的狀態爲 0，則更新爲 PROPAGATE。這是爲了解決併發場景下存在的問題，接下來會細講。
             else if (ws == 0 &&
                      !compareAndSetWaitStatus(h, 0, Node.PROPAGATE))
                 continue;
@@ -803,100 +803,100 @@ private void doReleaseShared() {
 }
 ```
 
-在 `doReleaseShared()` 方法中，会判断 `head` 节点的 `waitStatus` 状态来决定接下来的操作，有两种情况：
+在 `doReleaseShared()` 方法中，會判斷 `head` 節點的 `waitStatus` 狀態來決定接下來的操作，有兩種情況：
 
-- `head` 节点的状态为 `SIGNAL` ：表明 `head` 节点存在后继节点需要唤醒，因此通过 `CAS` 操作将 `head` 节点的 `SIGNAL` 状态更新为 `0` 。通过清除 `SIGNAL` 状态来表示已经对 `head` 节点的后继节点进行唤醒操作了。
-- `head` 节点的状态为 `0` ：表明存在并发情况，需要将 `0` 修改为 `PROPAGATE` 来保证在并发场景下可以正常唤醒线程。
+- `head` 節點的狀態爲 `SIGNAL` ：表明 `head` 節點存在後繼節點需要喚醒，因此通過 `CAS` 操作將 `head` 節點的 `SIGNAL` 狀態更新爲 `0` 。通過清除 `SIGNAL` 狀態來表示已經對 `head` 節點的後繼節點進行喚醒操作了。
+- `head` 節點的狀態爲 `0` ：表明存在併發情況，需要將 `0` 修改爲 `PROPAGATE` 來保證在併發場景下可以正常喚醒線程。
 
-#### 为什么需要 `PROPAGATE` 状态？
+#### 爲什麼需要 `PROPAGATE` 狀態？
 
-在 `doReleaseShared()` 释放资源时，第 3 步不太容易理解，即如果发现 `head` 节点的状态是 `0` ，就将 `head` 节点的状态由 `0` 更新为 `PROPAGATE` 。
+在 `doReleaseShared()` 釋放資源時，第 3 步不太容易理解，即如果發現 `head` 節點的狀態是 `0` ，就將 `head` 節點的狀態由 `0` 更新爲 `PROPAGATE` 。
 
-AQS 中，Node 节点的 `PROPAGATE` 就是为了处理并发场景下可能出现的无法唤醒线程节点的问题。`PROPAGATE` 只在 `doReleaseShared()` 方法中用到一次。
+AQS 中，Node 節點的 `PROPAGATE` 就是爲了處理併發場景下可能出現的無法喚醒線程節點的問題。`PROPAGATE` 只在 `doReleaseShared()` 方法中用到一次。
 
-**接下来通过案例分析，为什么需要 `PROPAGATE` 状态？**
+**接下來通過案例分析，爲什麼需要 `PROPAGATE` 狀態？**
 
-在共享模式下，线程获取和释放资源的方法调用链如下：
+在共享模式下，線程獲取和釋放資源的方法調用鏈如下：
 
-- 线程获取资源的方法调用链为： `acquireShared() -> tryAcquireShared() -> 线程阻塞等待唤醒 -> tryAcquireShared() -> setHeadAndPropagate() -> if (剩余资源数 > 0) || (head.waitStatus < 0) 则唤醒后续节点` 。
+- 線程獲取資源的方法調用鏈爲： `acquireShared() -> tryAcquireShared() -> 線程阻塞等待喚醒 -> tryAcquireShared() -> setHeadAndPropagate() -> if (剩餘資源數 > 0) || (head.waitStatus < 0) 則喚醒後續節點` 。
 
-- 线程释放资源的方法调用链为： `releaseShared() -> tryReleaseShared() -> doReleaseShared()` 。
+- 線程釋放資源的方法調用鏈爲： `releaseShared() -> tryReleaseShared() -> doReleaseShared()` 。
 
-**如果在释放资源时，没有将 `head` 节点的状态由 `0` 改为 `PROPAGATE` ：**
+**如果在釋放資源時，沒有將 `head` 節點的狀態由 `0` 改爲 `PROPAGATE` ：**
 
-假设总共有 4 个线程尝试以共享模式获取资源，总共有 2 个资源。初始 `T3` 和 `T4` 线程获取到了资源，`T1` 和 `T2` 线程没有获取到，因此在队列中排队等候。
+假設總共有 4 個線程嘗試以共享模式獲取資源，總共有 2 個資源。初始 `T3` 和 `T4` 線程獲取到了資源，`T1` 和 `T2` 線程沒有獲取到，因此在隊列中排隊等候。
 
-- 在时刻 1 时，线程 `T1` 和 `T2` 在等待队列中，`T3` 和 `T4` 持有资源。此时等待队列内节点以及对应状态为（括号内为节点的 `waitStatus` 状态）：
+- 在時刻 1 時，線程 `T1` 和 `T2` 在等待隊列中，`T3` 和 `T4` 持有資源。此時等待隊列內節點以及對應狀態爲（括號內爲節點的 `waitStatus` 狀態）：
 
   `head(-1) -> T1(-1) -> T2(0)` 。
 
-- 在时刻 2 时，线程 `T3` 释放资源，通过 `doReleaseShared()` 方法将 `head` 节点的状态由 `SIGNAL` 更新为 `0` ，并唤醒线程 `T1` ，之后线程 `T3` 退出。
+- 在時刻 2 時，線程 `T3` 釋放資源，通過 `doReleaseShared()` 方法將 `head` 節點的狀態由 `SIGNAL` 更新爲 `0` ，並喚醒線程 `T1` ，之後線程 `T3` 退出。
 
-  线程 `T1` 被唤醒之后，通过 `tryAcquireShared()` 获取到资源，但是此时还未来得及执行 `setHeadAndPropagate()` 将自己设置为 `head` 节点。此时等待队列内节点状态为：
+  線程 `T1` 被喚醒之後，通過 `tryAcquireShared()` 獲取到資源，但是此時還未來得及執行 `setHeadAndPropagate()` 將自己設置爲 `head` 節點。此時等待隊列內節點狀態爲：
 
   `head(0) -> T1(-1) -> T2(0)` 。
 
-- 在时刻 3 时，线程 `T4` 释放资源， 由于此时 `head` 节点的状态为 `0` ，因此在 `doReleaseShared()` 方法中无法唤醒 `head` 的后继节点， 之后线程 `T4` 退出。
+- 在時刻 3 時，線程 `T4` 釋放資源， 由於此時 `head` 節點的狀態爲 `0` ，因此在 `doReleaseShared()` 方法中無法喚醒 `head` 的後繼節點， 之後線程 `T4` 退出。
 
-- 在时刻 4 时，线程 `T1` 继续执行 `setHeadAndPropagate()` 方法将自己设置为 `head` 节点。
+- 在時刻 4 時，線程 `T1` 繼續執行 `setHeadAndPropagate()` 方法將自己設置爲 `head` 節點。
 
-  但是此时由于线程 `T1` 执行 `tryAcquireShared()` 方法返回的剩余资源数为 `0` ，并且 `head` 节点的状态为 `0` ，因此线程 `T1` 并不会在 `setHeadAndPropagate()` 方法中唤醒后续节点。此时等待队列内节点状态为：
+  但是此時由於線程 `T1` 執行 `tryAcquireShared()` 方法返回的剩餘資源數爲 `0` ，並且 `head` 節點的狀態爲 `0` ，因此線程 `T1` 並不會在 `setHeadAndPropagate()` 方法中喚醒後續節點。此時等待隊列內節點狀態爲：
 
-  `head(-1，线程 T1 节点) -> T2(0)` 。
+  `head(-1，線程 T1 節點) -> T2(0)` 。
 
-此时，就导致线程 `T2` 节点在等待队列中，无法被唤醒。对应时刻表如下：
+此時，就導致線程 `T2` 節點在等待隊列中，無法被喚醒。對應時刻表如下：
 
-| 时刻   | 线程 T1                                                        | 线程 T2  | 线程 T3          | 线程 T4                                                       | 等待队列                          |
+| 時刻   | 線程 T1                                                        | 線程 T2  | 線程 T3          | 線程 T4                                                       | 等待隊列                          |
 | ------ | -------------------------------------------------------------- | -------- | ---------------- | ------------------------------------------------------------- | --------------------------------- |
-| 时刻 1 | 等待队列                                                       | 等待队列 | 持有资源         | 持有资源                                                      | `head(-1) -> T1(-1) -> T2(0)`     |
-| 时刻 2 | （执行）被唤醒后，获取资源，但未来得及将自己设置为 `head` 节点 | 等待队列 | （执行）释放资源 | 持有资源                                                      | `head(0) -> T1(-1) -> T2(0)`      |
-| 时刻 3 |                                                                | 等待队列 | 已退出           | （执行）释放资源。但 `head` 节点状态为 `0` ，无法唤醒后继节点 | `head(0) -> T1(-1) -> T2(0)`      |
-| 时刻 4 | （执行）将自己设置为 `head` 节点                               | 等待队列 | 已退出           | 已退出                                                        | `head(-1，线程 T1 节点) -> T2(0)` |
+| 時刻 1 | 等待隊列                                                       | 等待隊列 | 持有資源         | 持有資源                                                      | `head(-1) -> T1(-1) -> T2(0)`     |
+| 時刻 2 | （執行）被喚醒後，獲取資源，但未來得及將自己設置爲 `head` 節點 | 等待隊列 | （執行）釋放資源 | 持有資源                                                      | `head(0) -> T1(-1) -> T2(0)`      |
+| 時刻 3 |                                                                | 等待隊列 | 已退出           | （執行）釋放資源。但 `head` 節點狀態爲 `0` ，無法喚醒後繼節點 | `head(0) -> T1(-1) -> T2(0)`      |
+| 時刻 4 | （執行）將自己設置爲 `head` 節點                               | 等待隊列 | 已退出           | 已退出                                                        | `head(-1，線程 T1 節點) -> T2(0)` |
 
-**如果在线程释放资源时，将 `head` 节点的状态由 `0` 改为 `PROPAGATE` ，则可以解决上边出现的并发问题，如下：**
+**如果在線程釋放資源時，將 `head` 節點的狀態由 `0` 改爲 `PROPAGATE` ，則可以解決上邊出現的併發問題，如下：**
 
-- 在时刻 1 时，线程 `T1` 和 `T2` 在等待队列中，`T3` 和 `T4` 持有资源。此时等待队列内节点以及对应状态为：
+- 在時刻 1 時，線程 `T1` 和 `T2` 在等待隊列中，`T3` 和 `T4` 持有資源。此時等待隊列內節點以及對應狀態爲：
 
   `head(-1) -> T1(-1) -> T2(0)` 。
 
-- 在时刻 2 时，线程 `T3` 释放资源，通过 `doReleaseShared()` 方法将 `head` 节点的状态由 `SIGNAL` 更新为 `0` ，并唤醒线程 `T1` ，之后线程 `T3` 退出。
+- 在時刻 2 時，線程 `T3` 釋放資源，通過 `doReleaseShared()` 方法將 `head` 節點的狀態由 `SIGNAL` 更新爲 `0` ，並喚醒線程 `T1` ，之後線程 `T3` 退出。
 
-  线程 `T1` 被唤醒之后，通过 `tryAcquireShared()` 获取到资源，但是此时还未来得及执行 `setHeadAndPropagate()` 将自己设置为 `head` 节点。此时等待队列内节点状态为：
+  線程 `T1` 被喚醒之後，通過 `tryAcquireShared()` 獲取到資源，但是此時還未來得及執行 `setHeadAndPropagate()` 將自己設置爲 `head` 節點。此時等待隊列內節點狀態爲：
 
   `head(0) -> T1(-1) -> T2(0)` 。
 
-- 在时刻 3 时，线程 `T4` 释放资源， 由于此时 `head` 节点的状态为 `0` ，因此在 `doReleaseShared()` 方法中会将 `head` 节点的状态由 `0` 更新为 `PROPAGATE` ， 之后线程 `T4` 退出。此时等待队列内节点状态为：
+- 在時刻 3 時，線程 `T4` 釋放資源， 由於此時 `head` 節點的狀態爲 `0` ，因此在 `doReleaseShared()` 方法中會將 `head` 節點的狀態由 `0` 更新爲 `PROPAGATE` ， 之後線程 `T4` 退出。此時等待隊列內節點狀態爲：
 
   `head(PROPAGATE) -> T1(-1) -> T2(0)` 。
 
-- 在时刻 4 时，线程 `T1` 继续执行 `setHeadAndPropagate()` 方法将自己设置为 `head` 节点。此时等待队列内节点状态为：
+- 在時刻 4 時，線程 `T1` 繼續執行 `setHeadAndPropagate()` 方法將自己設置爲 `head` 節點。此時等待隊列內節點狀態爲：
 
-  `head(-1，线程 T1 节点) -> T2(0)` 。
+  `head(-1，線程 T1 節點) -> T2(0)` 。
 
-- 在时刻 5 时，虽然此时由于线程 `T1` 执行 `tryAcquireShared()` 方法返回的剩余资源数为 `0` ，但是 `head` 节点状态为 `PROPAGATE < 0` （这里的 `head` 节点是老的 `head` 节点，而不是刚成为 `head` 节点的线程 `T1` 节点）。
+- 在時刻 5 時，雖然此時由於線程 `T1` 執行 `tryAcquireShared()` 方法返回的剩餘資源數爲 `0` ，但是 `head` 節點狀態爲 `PROPAGATE < 0` （這裏的 `head` 節點是老的 `head` 節點，而不是剛成爲 `head` 節點的線程 `T1` 節點）。
 
-  因此线程 `T1` 会在 `setHeadAndPropagate()` 方法中唤醒后续 `T2` 节点，并将 `head` 节点的状态由 `SIGNAL` 更新为 `0`。此时等待队列内节点状态为：
+  因此線程 `T1` 會在 `setHeadAndPropagate()` 方法中喚醒後續 `T2` 節點，並將 `head` 節點的狀態由 `SIGNAL` 更新爲 `0`。此時等待隊列內節點狀態爲：
 
-  `head(0，线程 T1 节点) -> T2(0)` 。
+  `head(0，線程 T1 節點) -> T2(0)` 。
 
-- 在时刻 6 时，线程 `T2` 被唤醒后，获取到资源，并将自己设置为 `head` 节点。此时等待队列内节点状态为：
+- 在時刻 6 時，線程 `T2` 被喚醒後，獲取到資源，並將自己設置爲 `head` 節點。此時等待隊列內節點狀態爲：
 
-  `head(0，线程 T2 节点)` 。
+  `head(0，線程 T2 節點)` 。
 
-有了 `PROPAGATE` 状态，就可以避免线程 `T2` 无法被唤醒的情况。对应时刻表如下：
+有了 `PROPAGATE` 狀態，就可以避免線程 `T2` 無法被喚醒的情況。對應時刻表如下：
 
-| 时刻   | 线程 T1                                                                                                                                                                    | 线程 T2                                                            | 线程 T3          | 线程 T4                                                             | 等待队列                             |
+| 時刻   | 線程 T1                                                                                                                                                                    | 線程 T2                                                            | 線程 T3          | 線程 T4                                                             | 等待隊列                             |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------- | ------------------------------------------------------------------- | ------------------------------------ |
-| 时刻 1 | 等待队列                                                                                                                                                                   | 等待队列                                                           | 持有资源         | 持有资源                                                            | `head(-1) -> T1(-1) -> T2(0)`        |
-| 时刻 2 | （执行）被唤醒后，获取资源，但未来得及将自己设置为 `head` 节点                                                                                                             | 等待队列                                                           | （执行）释放资源 | 持有资源                                                            | `head(0) -> T1(-1) -> T2(0)`         |
-| 时刻 3 | 未继续向下执行                                                                                                                                                             | 等待队列                                                           | 已退出           | （执行）释放资源。此时会将 `head` 节点状态由 `0` 更新为 `PROPAGATE` | `head(PROPAGATE) -> T1(-1) -> T2(0)` |
-| 时刻 4 | （执行）将自己设置为 `head` 节点                                                                                                                                           | 等待队列                                                           | 已退出           | 已退出                                                              | `head(-1，线程 T1 节点) -> T2(0)`    |
-| 时刻 5 | （执行）由于 `head` 节点状态为 `PROPAGATE < 0` ，因此会在 `setHeadAndPropagate()` 方法中唤醒后续节点，此时将新的 `head` 节点的状态由 `SIGNAL` 更新为 `0` ，并唤醒线程 `T2` | 等待队列                                                           | 已退出           | 已退出                                                              | `head(0，线程 T1 节点) -> T2(0)`     |
-| 时刻 6 | 已退出                                                                                                                                                                     | （执行）线程 `T2` 被唤醒后，获取到资源，并将自己设置为 `head` 节点 | 已退出           | 已退出                                                              | `head(0，线程 T2 节点)`              |
+| 時刻 1 | 等待隊列                                                                                                                                                                   | 等待隊列                                                           | 持有資源         | 持有資源                                                            | `head(-1) -> T1(-1) -> T2(0)`        |
+| 時刻 2 | （執行）被喚醒後，獲取資源，但未來得及將自己設置爲 `head` 節點                                                                                                             | 等待隊列                                                           | （執行）釋放資源 | 持有資源                                                            | `head(0) -> T1(-1) -> T2(0)`         |
+| 時刻 3 | 未繼續向下執行                                                                                                                                                             | 等待隊列                                                           | 已退出           | （執行）釋放資源。此時會將 `head` 節點狀態由 `0` 更新爲 `PROPAGATE` | `head(PROPAGATE) -> T1(-1) -> T2(0)` |
+| 時刻 4 | （執行）將自己設置爲 `head` 節點                                                                                                                                           | 等待隊列                                                           | 已退出           | 已退出                                                              | `head(-1，線程 T1 節點) -> T2(0)`    |
+| 時刻 5 | （執行）由於 `head` 節點狀態爲 `PROPAGATE < 0` ，因此會在 `setHeadAndPropagate()` 方法中喚醒後續節點，此時將新的 `head` 節點的狀態由 `SIGNAL` 更新爲 `0` ，並喚醒線程 `T2` | 等待隊列                                                           | 已退出           | 已退出                                                              | `head(0，線程 T1 節點) -> T2(0)`     |
+| 時刻 6 | 已退出                                                                                                                                                                     | （執行）線程 `T2` 被喚醒後，獲取到資源，並將自己設置爲 `head` 節點 | 已退出           | 已退出                                                              | `head(0，線程 T2 節點)`              |
 
-### AQS 资源释放源码分析（共享模式）
+### AQS 資源釋放源碼分析（共享模式）
 
-AQS 中以共享模式释放资源的入口方法是 `releaseShared()` ，代码如下：
+AQS 中以共享模式釋放資源的入口方法是 `releaseShared()` ，代碼如下：
 
 ```JAVA
 // AQS
@@ -909,7 +909,7 @@ public final boolean releaseShared(int arg) {
 }
 ```
 
-其中 `tryReleaseShared()` 方法是 AQS 提供的模板方法，这里同样以 `Semaphore` 来讲解，如下：
+其中 `tryReleaseShared()` 方法是 AQS 提供的模板方法，這裏同樣以 `Semaphore` 來講解，如下：
 
 ```JAVA
 // Semaphore
@@ -925,41 +925,41 @@ protected final boolean tryReleaseShared(int releases) {
 }
 ```
 
-在 `Semaphore` 实现的 `tryReleaseShared()` 方法中，会在死循环内不断尝试释放资源，即通过 `CAS` 操作来更新 `state` 值。
+在 `Semaphore` 實現的 `tryReleaseShared()` 方法中，會在死循環內不斷嘗試釋放資源，即通過 `CAS` 操作來更新 `state` 值。
 
-如果更新成功，则证明资源释放成功，会进入到 `doReleaseShared()` 方法。
+如果更新成功，則證明資源釋放成功，會進入到 `doReleaseShared()` 方法。
 
-`doReleaseShared()` 方法在前文获取资源（共享模式）的部分已进行了详细的源码分析，此处不再重复。
+`doReleaseShared()` 方法在前文獲取資源（共享模式）的部分已進行了詳細的源碼分析，此處不再重複。
 
-## 常见同步工具类
+## 常見同步工具類
 
-下面介绍几个基于 AQS 的常见同步工具类。
+下面介紹幾個基於 AQS 的常見同步工具類。
 
-### Semaphore(信号量)
+### Semaphore(信號量)
 
-#### 介绍
+#### 介紹
 
-`synchronized` 和 `ReentrantLock` 都是一次只允许一个线程访问某个资源，而`Semaphore`(信号量)可以用来控制同时访问特定资源的线程数量。
+`synchronized` 和 `ReentrantLock` 都是一次只允許一個線程訪問某個資源，而`Semaphore`(信號量)可以用來控制同時訪問特定資源的線程數量。
 
-`Semaphore` 的使用简单，我们这里假设有 `N(N>5)` 个线程来获取 `Semaphore` 中的共享资源，下面的代码表示同一时刻 N 个线程中只有 5 个线程能获取到共享资源，其他线程都会阻塞，只有获取到共享资源的线程才能执行。等到有线程释放了共享资源，其他阻塞的线程才能获取到。
+`Semaphore` 的使用簡單，我們這裏假設有 `N(N>5)` 個線程來獲取 `Semaphore` 中的共享資源，下面的代碼表示同一時刻 N 個線程中只有 5 個線程能獲取到共享資源，其他線程都會阻塞，只有獲取到共享資源的線程才能執行。等到有線程釋放了共享資源，其他阻塞的線程才能獲取到。
 
 ```java
-// 初始共享资源数量
+// 初始共享資源數量
 final Semaphore semaphore = new Semaphore(5);
-// 获取1个许可
+// 獲取1個許可
 semaphore.acquire();
-// 释放1个许可
+// 釋放1個許可
 semaphore.release();
 ```
 
-当初始的资源个数为 1 的时候，`Semaphore` 退化为排他锁。
+當初始的資源個數爲 1 的時候，`Semaphore` 退化爲排他鎖。
 
-`Semaphore` 有两种模式：。
+`Semaphore` 有兩種模式：。
 
-- **公平模式：** 调用 `acquire()` 方法的顺序就是获取许可证的顺序，遵循 FIFO；
-- **非公平模式：** 抢占式的。
+- **公平模式：** 調用 `acquire()` 方法的順序就是獲取許可證的順序，遵循 FIFO；
+- **非公平模式：** 搶佔式的。
 
-`Semaphore` 对应的两个构造方法如下：
+`Semaphore` 對應的兩個構造方法如下：
 
 ```java
 public Semaphore(int permits) {
@@ -971,61 +971,61 @@ public Semaphore(int permits, boolean fair) {
 }
 ```
 
-**这两个构造方法，都必须提供许可的数量，第二个构造方法可以指定是公平模式还是非公平模式，默认非公平模式。**
+**這兩個構造方法，都必須提供許可的數量，第二個構造方法可以指定是公平模式還是非公平模式，默認非公平模式。**
 
-`Semaphore` 通常用于那些资源有明确访问数量限制的场景比如限流（仅限于单机模式，实际项目中推荐使用 Redis +Lua 来做限流）。
+`Semaphore` 通常用於那些資源有明確訪問數量限制的場景比如限流（僅限於單機模式，實際項目中推薦使用 Redis +Lua 來做限流）。
 
 #### 原理
 
-`Semaphore` 是共享锁的一种实现，它默认构造 AQS 的 `state` 值为 `permits`，你可以将 `permits` 的值理解为许可证的数量，只有拿到许可证的线程才能执行。
+`Semaphore` 是共享鎖的一種實現，它默認構造 AQS 的 `state` 值爲 `permits`，你可以將 `permits` 的值理解爲許可證的數量，只有拿到許可證的線程才能執行。
 
-以无参 `acquire` 方法为例，调用`semaphore.acquire()` ，线程尝试获取许可证，如果 `state > 0` 的话，则表示可以获取成功，如果 `state <= 0` 的话，则表示许可证数量不足，获取失败。
+以無參 `acquire` 方法爲例，調用`semaphore.acquire()` ，線程嘗試獲取許可證，如果 `state > 0` 的話，則表示可以獲取成功，如果 `state <= 0` 的話，則表示許可證數量不足，獲取失敗。
 
-如果可以获取成功的话(`state > 0` )，会尝试使用 CAS 操作去修改 `state` 的值 `state=state-1`。如果获取失败则会创建一个 Node 节点加入等待队列，挂起当前线程。
+如果可以獲取成功的話(`state > 0` )，會嘗試使用 CAS 操作去修改 `state` 的值 `state=state-1`。如果獲取失敗則會創建一個 Node 節點加入等待隊列，掛起當前線程。
 
 ```java
-// 获取1个许可证
+// 獲取1個許可證
 public void acquire() throws InterruptedException {
     sync.acquireSharedInterruptibly(1);
 }
 
-// 获取一个或者多个许可证
+// 獲取一個或者多個許可證
 public void acquire(int permits) throws InterruptedException {
     if (permits < 0) throw new IllegalArgumentException();
     sync.acquireSharedInterruptibly(permits);
 }
 ```
 
-`acquireSharedInterruptibly`方法是 `AbstractQueuedSynchronizer` 中的默认实现。
+`acquireSharedInterruptibly`方法是 `AbstractQueuedSynchronizer` 中的默認實現。
 
 ```java
-// 共享模式下获取许可证，获取成功则返回，失败则加入等待队列，挂起线程
+// 共享模式下獲取許可證，獲取成功則返回，失敗則加入等待隊列，掛起線程
 public final void acquireSharedInterruptibly(int arg)
     throws InterruptedException {
     if (Thread.interrupted())
       throw new InterruptedException();
-        // 尝试获取许可证，arg为获取许可证个数，当获取失败时,则创建一个节点加入等待队列，挂起当前线程。
+        // 嘗試獲取許可證，arg爲獲取許可證個數，當獲取失敗時,則創建一個節點加入等待隊列，掛起當前線程。
     if (tryAcquireShared(arg) < 0)
       doAcquireSharedInterruptibly(arg);
 }
 ```
 
-这里再以非公平模式（`NonfairSync`）的为例，看看 `tryAcquireShared` 方法的实现。
+這裏再以非公平模式（`NonfairSync`）的爲例，看看 `tryAcquireShared` 方法的實現。
 
 ```java
-// 共享模式下尝试获取资源(在Semaphore中的资源即许可证):
+// 共享模式下嘗試獲取資源(在Semaphore中的資源即許可證):
 protected int tryAcquireShared(int acquires) {
     return nonfairTryAcquireShared(acquires);
 }
 
-// 非公平的共享模式获取许可证
+// 非公平的共享模式獲取許可證
 final int nonfairTryAcquireShared(int acquires) {
     for (;;) {
-        // 当前可用许可证数量
+        // 當前可用許可證數量
         int available = getState();
         /*
-         * 尝试获取许可证，当前可用许可证数量小于等于0时，返回负值，表示获取失败，
-         * 当前可用许可证大于0时才可能获取成功，CAS失败了会循环重新获取最新的值尝试获取
+         * 嘗試獲取許可證，當前可用許可證數量小於等於0時，返回負值，表示獲取失敗，
+         * 當前可用許可證大於0時纔可能獲取成功，CAS失敗了會循環重新獲取最新的值嘗試獲取
          */
         int remaining = available - acquires;
         if (remaining < 0 ||
@@ -1035,30 +1035,30 @@ final int nonfairTryAcquireShared(int acquires) {
 }
 ```
 
-以无参 `release` 方法为例，调用`semaphore.release();` ，线程尝试释放许可证，并使用 CAS 操作去修改 `state` 的值 `state=state+1`。释放许可证成功之后，同时会唤醒等待队列中的一个线程。被唤醒的线程会重新尝试去修改 `state` 的值 `state=state-1` ，如果 `state > 0` 则获取令牌成功，否则重新进入等待队列，挂起线程。
+以無參 `release` 方法爲例，調用`semaphore.release();` ，線程嘗試釋放許可證，並使用 CAS 操作去修改 `state` 的值 `state=state+1`。釋放許可證成功之後，同時會喚醒等待隊列中的一個線程。被喚醒的線程會重新嘗試去修改 `state` 的值 `state=state-1` ，如果 `state > 0` 則獲取令牌成功，否則重新進入等待隊列，掛起線程。
 
 ```java
-// 释放一个许可证
+// 釋放一個許可證
 public void release() {
     sync.releaseShared(1);
 }
 
-// 释放一个或者多个许可证
+// 釋放一個或者多個許可證
 public void release(int permits) {
     if (permits < 0) throw new IllegalArgumentException();
     sync.releaseShared(permits);
 }
 ```
 
-`releaseShared`方法是 `AbstractQueuedSynchronizer` 中的默认实现。
+`releaseShared`方法是 `AbstractQueuedSynchronizer` 中的默認實現。
 
 ```java
-// 释放共享锁
-// 如果 tryReleaseShared 返回 true，就唤醒等待队列中的一个或多个线程。
+// 釋放共享鎖
+// 如果 tryReleaseShared 返回 true，就喚醒等待隊列中的一個或多個線程。
 public final boolean releaseShared(int arg) {
-    //释放共享锁
+    //釋放共享鎖
     if (tryReleaseShared(arg)) {
-      //释放当前节点的后置等待节点
+      //釋放當前節點的後置等待節點
       doReleaseShared();
       return true;
     }
@@ -1066,15 +1066,15 @@ public final boolean releaseShared(int arg) {
 }
 ```
 
-`tryReleaseShared` 方法是`Semaphore` 的内部类 `Sync` 重写的一个方法， `AbstractQueuedSynchronizer`中的默认实现仅仅抛出 `UnsupportedOperationException` 异常。
+`tryReleaseShared` 方法是`Semaphore` 的內部類 `Sync` 重寫的一個方法， `AbstractQueuedSynchronizer`中的默認實現僅僅拋出 `UnsupportedOperationException` 異常。
 
 ```java
-// 内部类 Sync 中重写的一个方法
-// 尝试释放资源
+// 內部類 Sync 中重寫的一個方法
+// 嘗試釋放資源
 protected final boolean tryReleaseShared(int releases) {
     for (;;) {
         int current = getState();
-        // 可用许可证+1
+        // 可用許可證+1
         int next = current + releases;
         if (next < current) // overflow
             throw new Error("Maximum permit count exceeded");
@@ -1085,7 +1085,7 @@ protected final boolean tryReleaseShared(int releases) {
 }
 ```
 
-可以看到，上面提到的几个方法底层基本都是通过同步器 `sync` 实现的。`Sync` 是 `CountDownLatch` 的内部类 , 继承了 `AbstractQueuedSynchronizer` ，重写了其中的某些方法。并且，Sync 对应的还有两个子类 `NonfairSync`（对应非公平模式） 和 `FairSync`（对应公平模式）。
+可以看到，上面提到的幾個方法底層基本都是通過同步器 `sync` 實現的。`Sync` 是 `CountDownLatch` 的內部類 , 繼承了 `AbstractQueuedSynchronizer` ，重寫了其中的某些方法。並且，Sync 對應的還有兩個子類 `NonfairSync`（對應非公平模式） 和 `FairSync`（對應公平模式）。
 
 ```java
 private static final class Sync extends AbstractQueuedSynchronizer {
@@ -1099,26 +1099,26 @@ static final class FairSync extends Sync {
 }
 ```
 
-#### 实战
+#### 實戰
 
 ```java
 public class SemaphoreExample {
-  // 请求的数量
+  // 請求的數量
   private static final int threadCount = 550;
 
   public static void main(String[] args) throws InterruptedException {
-    // 创建一个具有固定线程数量的线程池对象（如果这里线程池的线程数量给太少的话你会发现执行的很慢）
+    // 創建一個具有固定線程數量的線程池對象（如果這裏線程池的線程數量給太少的話你會發現執行的很慢）
     ExecutorService threadPool = Executors.newFixedThreadPool(300);
-    // 初始许可证数量
+    // 初始許可證數量
     final Semaphore semaphore = new Semaphore(20);
 
     for (int i = 0; i < threadCount; i++) {
       final int threadnum = i;
-      threadPool.execute(() -> {// Lambda 表达式的运用
+      threadPool.execute(() -> {// Lambda 表達式的運用
         try {
-          semaphore.acquire();// 获取一个许可，所以可运行线程数量为20/1=20
+          semaphore.acquire();// 獲取一個許可，所以可運行線程數量爲20/1=20
           test(threadnum);
-          semaphore.release();// 释放一个许可
+          semaphore.release();// 釋放一個許可
         } catch (InterruptedException e) {
           // TODO Auto-generated catch block
           e.printStackTrace();
@@ -1131,40 +1131,40 @@ public class SemaphoreExample {
   }
 
   public static void test(int threadnum) throws InterruptedException {
-    Thread.sleep(1000);// 模拟请求的耗时操作
+    Thread.sleep(1000);// 模擬請求的耗時操作
     System.out.println("threadnum:" + threadnum);
-    Thread.sleep(1000);// 模拟请求的耗时操作
+    Thread.sleep(1000);// 模擬請求的耗時操作
   }
 }
 ```
 
-执行 `acquire()` 方法阻塞，直到有一个许可证可以获得然后拿走一个许可证；每个 `release` 方法增加一个许可证，这可能会释放一个阻塞的 `acquire()` 方法。然而，其实并没有实际的许可证这个对象，`Semaphore` 只是维持了一个可获得许可证的数量。 `Semaphore` 经常用于限制获取某种资源的线程数量。
+執行 `acquire()` 方法阻塞，直到有一個許可證可以獲得然後拿走一個許可證；每個 `release` 方法增加一個許可證，這可能會釋放一個阻塞的 `acquire()` 方法。然而，其實並沒有實際的許可證這個對象，`Semaphore` 只是維持了一個可獲得許可證的數量。 `Semaphore` 經常用於限制獲取某種資源的線程數量。
 
-当然一次也可以一次拿取和释放多个许可，不过一般没有必要这样做：
+當然一次也可以一次拿取和釋放多個許可，不過一般沒有必要這樣做：
 
 ```java
-semaphore.acquire(5);// 获取5个许可，所以可运行线程数量为20/5=4
+semaphore.acquire(5);// 獲取5個許可，所以可運行線程數量爲20/5=4
 test(threadnum);
-semaphore.release(5);// 释放5个许可
+semaphore.release(5);// 釋放5個許可
 ```
 
-除了 `acquire()` 方法之外，另一个比较常用的与之对应的方法是 `tryAcquire()` 方法，该方法如果获取不到许可就立即返回 false。
+除了 `acquire()` 方法之外，另一個比較常用的與之對應的方法是 `tryAcquire()` 方法，該方法如果獲取不到許可就立即返回 false。
 
-[issue645 补充内容](https://github.com/Snailclimb/JavaGuide/issues/645)：
+[issue645 補充內容](https://github.com/Snailclimb/JavaGuide/issues/645)：
 
-> `Semaphore` 基于 AQS 实现，用于控制并发访问的线程数量，但它与共享锁的概念有所不同。`Semaphore` 的构造函数使用 `permits` 参数初始化 AQS 的 `state` 变量，该变量表示可用的许可数量。当线程调用 `acquire()` 方法尝试获取许可时，`state` 会原子性地减 1。如果 `state` 减 1 后大于等于 0，则 `acquire()` 成功返回，线程可以继续执行。如果 `state` 减 1 后小于 0，表示当前并发访问的线程数量已达到 `permits` 的限制，该线程会被放入 AQS 的等待队列并阻塞，**而不是自旋等待**。当其他线程完成任务并调用 `release()` 方法时，`state` 会原子性地加 1。`release()` 操作会唤醒 AQS 等待队列中的一个或多个阻塞线程。这些被唤醒的线程将再次尝试 `acquire()` 操作，竞争获取可用的许可。因此，`Semaphore` 通过控制许可数量来限制并发访问的线程数量，而不是通过自旋和共享锁机制。
+> `Semaphore` 基於 AQS 實現，用於控制併發訪問的線程數量，但它與共享鎖的概念有所不同。`Semaphore` 的構造函數使用 `permits` 參數初始化 AQS 的 `state` 變量，該變量表示可用的許可數量。當線程調用 `acquire()` 方法嘗試獲取許可時，`state` 會原子性地減 1。如果 `state` 減 1 後大於等於 0，則 `acquire()` 成功返回，線程可以繼續執行。如果 `state` 減 1 後小於 0，表示當前併發訪問的線程數量已達到 `permits` 的限制，該線程會被放入 AQS 的等待隊列並阻塞，**而不是自旋等待**。當其他線程完成任務並調用 `release()` 方法時，`state` 會原子性地加 1。`release()` 操作會喚醒 AQS 等待隊列中的一個或多個阻塞線程。這些被喚醒的線程將再次嘗試 `acquire()` 操作，競爭獲取可用的許可。因此，`Semaphore` 通過控制許可數量來限制併發訪問的線程數量，而不是通過自旋和共享鎖機制。
 
-### CountDownLatch （倒计时器）
+### CountDownLatch （倒計時器）
 
-#### 介绍
+#### 介紹
 
-`CountDownLatch` 允许 `count` 个线程阻塞在一个地方，直至所有线程的任务都执行完毕。
+`CountDownLatch` 允許 `count` 個線程阻塞在一個地方，直至所有線程的任務都執行完畢。
 
-`CountDownLatch` 是一次性的，计数器的值只能在构造方法中初始化一次，之后没有任何机制再次对其设置值，当 `CountDownLatch` 使用完毕后，它不能再次被使用。
+`CountDownLatch` 是一次性的，計數器的值只能在構造方法中初始化一次，之後沒有任何機制再次對其設置值，當 `CountDownLatch` 使用完畢後，它不能再次被使用。
 
 #### 原理
 
-`CountDownLatch` 是共享锁的一种实现，它默认构造 AQS 的 `state` 值为 `count`。这个我们通过 `CountDownLatch` 的构造方法即可看出。
+`CountDownLatch` 是共享鎖的一種實現，它默認構造 AQS 的 `state` 值爲 `count`。這個我們通過 `CountDownLatch` 的構造方法即可看出。
 
 ```java
 public CountDownLatch(int count) {
@@ -1180,24 +1180,24 @@ private static final class Sync extends AbstractQueuedSynchronizer {
 }
 ```
 
-当线程调用 `countDown()` 时，其实使用了`tryReleaseShared`方法以 CAS 的操作来减少 `state`，直至 `state` 为 0 。当 `state` 为 0 时，表示所有的线程都调用了 `countDown` 方法，那么在 `CountDownLatch` 上等待的线程就会被唤醒并继续执行。
+當線程調用 `countDown()` 時，其實使用了`tryReleaseShared`方法以 CAS 的操作來減少 `state`，直至 `state` 爲 0 。當 `state` 爲 0 時，表示所有的線程都調用了 `countDown` 方法，那麼在 `CountDownLatch` 上等待的線程就會被喚醒並繼續執行。
 
 ```java
 public void countDown() {
-    // Sync 是 CountDownLatch 的内部类 , 继承了 AbstractQueuedSynchronizer
+    // Sync 是 CountDownLatch 的內部類 , 繼承了 AbstractQueuedSynchronizer
     sync.releaseShared(1);
 }
 ```
 
-`releaseShared`方法是 `AbstractQueuedSynchronizer` 中的默认实现。
+`releaseShared`方法是 `AbstractQueuedSynchronizer` 中的默認實現。
 
 ```java
-// 释放共享锁
-// 如果 tryReleaseShared 返回 true，就唤醒等待队列中的一个或多个线程。
+// 釋放共享鎖
+// 如果 tryReleaseShared 返回 true，就喚醒等待隊列中的一個或多個線程。
 public final boolean releaseShared(int arg) {
-    //释放共享锁
+    //釋放共享鎖
     if (tryReleaseShared(arg)) {
-      //释放当前节点的后置等待节点
+      //釋放當前節點的後置等待節點
       doReleaseShared();
       return true;
     }
@@ -1205,19 +1205,19 @@ public final boolean releaseShared(int arg) {
 }
 ```
 
-`tryReleaseShared` 方法是`CountDownLatch` 的内部类 `Sync` 重写的一个方法， `AbstractQueuedSynchronizer`中的默认实现仅仅抛出 `UnsupportedOperationException` 异常。
+`tryReleaseShared` 方法是`CountDownLatch` 的內部類 `Sync` 重寫的一個方法， `AbstractQueuedSynchronizer`中的默認實現僅僅拋出 `UnsupportedOperationException` 異常。
 
 ```java
-// 对 state 进行递减，直到 state 变成 0；
-// 只有 count 递减到 0 时，countDown 才会返回 true
+// 對 state 進行遞減，直到 state 變成 0；
+// 只有 count 遞減到 0 時，countDown 纔會返回 true
 protected boolean tryReleaseShared(int releases) {
-    // 自选检查 state 是否为 0
+    // 自選檢查 state 是否爲 0
     for (;;) {
         int c = getState();
-        // 如果 state 已经是 0 了，直接返回 false
+        // 如果 state 已經是 0 了，直接返回 false
         if (c == 0)
             return false;
-        // 对 state 进行递减
+        // 對 state 進行遞減
         int nextc = c-1;
         // CAS 操作更新 state 的值
         if (compareAndSetState(c, nextc))
@@ -1226,36 +1226,36 @@ protected boolean tryReleaseShared(int releases) {
 }
 ```
 
-以无参 `await`方法为例，当调用 `await()` 的时候，如果 `state` 不为 0，那就证明任务还没有执行完毕，`await()` 就会一直阻塞，也就是说 `await()` 之后的语句不会被执行（`main` 线程被加入到等待队列也就是 变体 CLH 队列中了）。然后，`CountDownLatch` 会自旋 CAS 判断 `state == 0`，如果 `state == 0` 的话，就会释放所有等待的线程，`await()` 方法之后的语句得到执行。
+以無參 `await`方法爲例，當調用 `await()` 的時候，如果 `state` 不爲 0，那就證明任務還沒有執行完畢，`await()` 就會一直阻塞，也就是說 `await()` 之後的語句不會被執行（`main` 線程被加入到等待隊列也就是 變體 CLH 隊列中了）。然後，`CountDownLatch` 會自旋 CAS 判斷 `state == 0`，如果 `state == 0` 的話，就會釋放所有等待的線程，`await()` 方法之後的語句得到執行。
 
 ```java
-// 等待（也可以叫做加锁）
+// 等待（也可以叫做加鎖）
 public void await() throws InterruptedException {
     sync.acquireSharedInterruptibly(1);
 }
-// 带有超时时间的等待
+// 帶有超時時間的等待
 public boolean await(long timeout, TimeUnit unit)
     throws InterruptedException {
     return sync.tryAcquireSharedNanos(1, unit.toNanos(timeout));
 }
 ```
 
-`acquireSharedInterruptibly`方法是 `AbstractQueuedSynchronizer` 中的默认实现。
+`acquireSharedInterruptibly`方法是 `AbstractQueuedSynchronizer` 中的默認實現。
 
 ```java
-// 尝试获取锁，获取成功则返回，失败则加入等待队列，挂起线程
+// 嘗試獲取鎖，獲取成功則返回，失敗則加入等待隊列，掛起線程
 public final void acquireSharedInterruptibly(int arg)
     throws InterruptedException {
     if (Thread.interrupted())
       throw new InterruptedException();
-        // 尝试获得锁，获取成功则返回
+        // 嘗試獲得鎖，獲取成功則返回
     if (tryAcquireShared(arg) < 0)
-      // 获取失败加入等待队列，挂起线程
+      // 獲取失敗加入等待隊列，掛起線程
       doAcquireSharedInterruptibly(arg);
 }
 ```
 
-`tryAcquireShared` 方法是`CountDownLatch` 的内部类 `Sync` 重写的一个方法，其作用就是判断 `state` 的值是否为 0，是的话就返回 1，否则返回 -1。
+`tryAcquireShared` 方法是`CountDownLatch` 的內部類 `Sync` 重寫的一個方法，其作用就是判斷 `state` 的值是否爲 0，是的話就返回 1，否則返回 -1。
 
 ```java
 protected int tryAcquireShared(int acquires) {
@@ -1263,23 +1263,23 @@ protected int tryAcquireShared(int acquires) {
 }
 ```
 
-#### 实战
+#### 實戰
 
-**CountDownLatch 的两种典型用法**：
+**CountDownLatch 的兩種典型用法**：
 
-1. 某一线程在开始运行前等待 n 个线程执行完毕 : 将 `CountDownLatch` 的计数器初始化为 n （`new CountDownLatch(n)`），每当一个任务线程执行完毕，就将计数器减 1 （`countdownlatch.countDown()`），当计数器的值变为 0 时，在 `CountDownLatch 上 await()` 的线程就会被唤醒。一个典型应用场景就是启动一个服务时，主线程需要等待多个组件加载完毕，之后再继续执行。
-2. 实现多个线程开始执行任务的最大并行性：注意是并行性，不是并发，强调的是多个线程在某一时刻同时开始执行。类似于赛跑，将多个线程放到起点，等待发令枪响，然后同时开跑。做法是初始化一个共享的 `CountDownLatch` 对象，将其计数器初始化为 1 （`new CountDownLatch(1)`），多个线程在开始执行任务前首先 `coundownlatch.await()`，当主线程调用 `countDown()` 时，计数器变为 0，多个线程同时被唤醒。
+1. 某一線程在開始運行前等待 n 個線程執行完畢 : 將 `CountDownLatch` 的計數器初始化爲 n （`new CountDownLatch(n)`），每當一個任務線程執行完畢，就將計數器減 1 （`countdownlatch.countDown()`），當計數器的值變爲 0 時，在 `CountDownLatch 上 await()` 的線程就會被喚醒。一個典型應用場景就是啓動一個服務時，主線程需要等待多個組件加載完畢，之後再繼續執行。
+2. 實現多個線程開始執行任務的最大並行性：注意是並行性，不是併發，強調的是多個線程在某一時刻同時開始執行。類似於賽跑，將多個線程放到起點，等待發令槍響，然後同時開跑。做法是初始化一個共享的 `CountDownLatch` 對象，將其計數器初始化爲 1 （`new CountDownLatch(1)`），多個線程在開始執行任務前首先 `coundownlatch.await()`，當主線程調用 `countDown()` 時，計數器變爲 0，多個線程同時被喚醒。
 
-**CountDownLatch 代码示例**：
+**CountDownLatch 代碼示例**：
 
 ```java
 public class CountDownLatchExample {
-  // 请求的数量
+  // 請求的數量
   private static final int THREAD_COUNT = 550;
 
   public static void main(String[] args) throws InterruptedException {
-    // 创建一个具有固定线程数量的线程池对象（如果这里线程池的线程数量给太少的话你会发现执行的很慢）
-    // 只是测试使用，实际场景请手动赋值线程池参数
+    // 創建一個具有固定線程數量的線程池對象（如果這裏線程池的線程數量給太少的話你會發現執行的很慢）
+    // 只是測試使用，實際場景請手動賦值線程池參數
     ExecutorService threadPool = Executors.newFixedThreadPool(300);
     final CountDownLatch countDownLatch = new CountDownLatch(THREAD_COUNT);
     for (int i = 0; i < THREAD_COUNT; i++) {
@@ -1290,7 +1290,7 @@ public class CountDownLatchExample {
         } catch (InterruptedException e) {
           e.printStackTrace();
         } finally {
-          // 表示一个请求已经被完成
+          // 表示一個請求已經被完成
           countDownLatch.countDown();
         }
 
@@ -1309,13 +1309,13 @@ public class CountDownLatchExample {
 }
 ```
 
-上面的代码中，我们定义了请求的数量为 550，当这 550 个请求被处理完成之后，才会执行`System.out.println("finish");`。
+上面的代碼中，我們定義了請求的數量爲 550，當這 550 個請求被處理完成之後，纔會執行`System.out.println("finish");`。
 
-与 `CountDownLatch` 的第一次交互是主线程等待其他线程。主线程必须在启动其他线程后立即调用 `CountDownLatch.await()` 方法。这样主线程的操作就会在这个方法上阻塞，直到其他线程完成各自的任务。
+與 `CountDownLatch` 的第一次交互是主線程等待其他線程。主線程必須在啓動其他線程後立即調用 `CountDownLatch.await()` 方法。這樣主線程的操作就會在這個方法上阻塞，直到其他線程完成各自的任務。
 
-其他 N 个线程必须引用闭锁对象，因为他们需要通知 `CountDownLatch` 对象，他们已经完成了各自的任务。这种通知机制是通过 `CountDownLatch.countDown()`方法来完成的；每调用一次这个方法，在构造函数中初始化的 count 值就减 1。所以当 N 个线程都调 用了这个方法，count 的值等于 0，然后主线程就能通过 `await()`方法，恢复执行自己的任务。
+其他 N 個線程必須引用閉鎖對象，因爲他們需要通知 `CountDownLatch` 對象，他們已經完成了各自的任務。這種通知機制是通過 `CountDownLatch.countDown()`方法來完成的；每調用一次這個方法，在構造函數中初始化的 count 值就減 1。所以當 N 個線程都調 用了這個方法，count 的值等於 0，然後主線程就能通過 `await()`方法，恢復執行自己的任務。
 
-再插一嘴：`CountDownLatch` 的 `await()` 方法使用不当很容易产生死锁，比如我们上面代码中的 for 循环改为：
+再插一嘴：`CountDownLatch` 的 `await()` 方法使用不當很容易產生死鎖，比如我們上面代碼中的 for 循環改爲：
 
 ```java
 for (int i = 0; i < threadCount-1; i++) {
@@ -1323,32 +1323,32 @@ for (int i = 0; i < threadCount-1; i++) {
 }
 ```
 
-这样就导致 `count` 的值没办法等于 0，然后就会导致一直等待。
+這樣就導致 `count` 的值沒辦法等於 0，然後就會導致一直等待。
 
-### CyclicBarrier(循环栅栏)
+### CyclicBarrier(循環柵欄)
 
-#### 介绍
+#### 介紹
 
-`CyclicBarrier` 和 `CountDownLatch` 非常类似，它也可以实现线程间的技术等待，但是它的功能比 `CountDownLatch` 更加复杂和强大。主要应用场景和 `CountDownLatch` 类似。
+`CyclicBarrier` 和 `CountDownLatch` 非常類似，它也可以實現線程間的技術等待，但是它的功能比 `CountDownLatch` 更加複雜和強大。主要應用場景和 `CountDownLatch` 類似。
 
-> `CountDownLatch` 的实现是基于 AQS 的，而 `CyclicBarrier` 是基于 `ReentrantLock`(`ReentrantLock` 也属于 AQS 同步器)和 `Condition` 的。
+> `CountDownLatch` 的實現是基於 AQS 的，而 `CyclicBarrier` 是基於 `ReentrantLock`(`ReentrantLock` 也屬於 AQS 同步器)和 `Condition` 的。
 
-`CyclicBarrier` 的字面意思是可循环使用（Cyclic）的屏障（Barrier）。它要做的事情是：让一组线程到达一个屏障（也可以叫同步点）时被阻塞，直到最后一个线程到达屏障时，屏障才会开门，所有被屏障拦截的线程才会继续干活。
+`CyclicBarrier` 的字面意思是可循環使用（Cyclic）的屏障（Barrier）。它要做的事情是：讓一組線程到達一個屏障（也可以叫同步點）時被阻塞，直到最後一個線程到達屏障時，屏障纔會開門，所有被屏障攔截的線程纔會繼續幹活。
 
 #### 原理
 
-`CyclicBarrier` 内部通过一个 `count` 变量作为计数器，`count` 的初始值为 `parties` 属性的初始化值，每当一个线程到了栅栏这里了，那么就将计数器减 1。如果 count 值为 0 了，表示这是这一代最后一个线程到达栅栏，就尝试执行我们构造方法中输入的任务。
+`CyclicBarrier` 內部通過一個 `count` 變量作爲計數器，`count` 的初始值爲 `parties` 屬性的初始化值，每當一個線程到了柵欄這裏了，那麼就將計數器減 1。如果 count 值爲 0 了，表示這是這一代最後一個線程到達柵欄，就嘗試執行我們構造方法中輸入的任務。
 
 ```java
-//每次拦截的线程数
+//每次攔截的線程數
 private final int parties;
-//计数器
+//計數器
 private int count;
 ```
 
-下面我们结合源码来简单看看。
+下面我們結合源碼來簡單看看。
 
-1、`CyclicBarrier` 默认的构造方法是 `CyclicBarrier(int parties)`，其参数表示屏障拦截的线程数量，每个线程调用 `await()` 方法告诉 `CyclicBarrier` 我已经到达了屏障，然后当前线程被阻塞。
+1、`CyclicBarrier` 默認的構造方法是 `CyclicBarrier(int parties)`，其參數表示屏障攔截的線程數量，每個線程調用 `await()` 方法告訴 `CyclicBarrier` 我已經到達了屏障，然後當前線程被阻塞。
 
 ```java
 public CyclicBarrier(int parties) {
@@ -1363,9 +1363,9 @@ public CyclicBarrier(int parties, Runnable barrierAction) {
 }
 ```
 
-其中，`parties` 就代表了有拦截的线程的数量，当拦截的线程数量达到这个值的时候就打开栅栏，让所有线程通过。
+其中，`parties` 就代表了有攔截的線程的數量，當攔截的線程數量達到這個值的時候就打開柵欄，讓所有線程通過。
 
-2、当调用 `CyclicBarrier` 对象调用 `await()` 方法时，实际上调用的是 `dowait(false, 0L)`方法。 `await()` 方法就像树立起一个栅栏的行为一样，将线程挡住了，当拦住的线程数量达到 `parties` 的值时，栅栏才会打开，线程才得以通过执行。
+2、當調用 `CyclicBarrier` 對象調用 `await()` 方法時，實際上調用的是 `dowait(false, 0L)`方法。 `await()` 方法就像樹立起一個柵欄的行爲一樣，將線程擋住了，當攔住的線程數量達到 `parties` 的值時，柵欄纔會打開，線程才得以通過執行。
 
 ```java
 public int await() throws InterruptedException, BrokenBarrierException {
@@ -1377,10 +1377,10 @@ public int await() throws InterruptedException, BrokenBarrierException {
 }
 ```
 
-`dowait(false, 0L)`方法源码分析如下：
+`dowait(false, 0L)`方法源碼分析如下：
 
 ```java
-    // 当线程数量或者请求数量达到 count 时 await 之后的方法才会被执行。上面的示例中 count 的值就为 5。
+    // 當線程數量或者請求數量達到 count 時 await 之後的方法纔會被執行。上面的示例中 count 的值就爲 5。
     private int count;
     /**
      * Main barrier code, covering the various policies.
@@ -1389,7 +1389,7 @@ public int await() throws InterruptedException, BrokenBarrierException {
         throws InterruptedException, BrokenBarrierException,
                TimeoutException {
         final ReentrantLock lock = this.lock;
-        // 锁住
+        // 鎖住
         lock.lock();
         try {
             final Generation g = generation;
@@ -1397,14 +1397,14 @@ public int await() throws InterruptedException, BrokenBarrierException {
             if (g.broken)
                 throw new BrokenBarrierException();
 
-            // 如果线程中断了，抛出异常
+            // 如果線程中斷了，拋出異常
             if (Thread.interrupted()) {
                 breakBarrier();
                 throw new InterruptedException();
             }
-            // count 减1
+            // count 減1
             int index = --count;
-            // 当 count 数量减为 0 之后说明最后一个线程已经到达栅栏了，也就是达到了可以执行await 方法之后的条件
+            // 當 count 數量減爲 0 之後說明最後一個線程已經到達柵欄了，也就是達到了可以執行await 方法之後的條件
             if (index == 0) {  // tripped
                 boolean ranAction = false;
                 try {
@@ -1412,9 +1412,9 @@ public int await() throws InterruptedException, BrokenBarrierException {
                     if (command != null)
                         command.run();
                     ranAction = true;
-                    // 将 count 重置为 parties 属性的初始化值
-                    // 唤醒之前等待的线程
-                    // 下一波执行开始
+                    // 將 count 重置爲 parties 屬性的初始化值
+                    // 喚醒之前等待的線程
+                    // 下一波執行開始
                     nextGeneration();
                     return 0;
                 } finally {
@@ -1459,19 +1459,19 @@ public int await() throws InterruptedException, BrokenBarrierException {
     }
 ```
 
-#### 实战
+#### 實戰
 
 示例 1：
 
 ```java
 public class CyclicBarrierExample1 {
-  // 请求的数量
+  // 請求的數量
   private static final int threadCount = 550;
-  // 需要同步的线程数量
+  // 需要同步的線程數量
   private static final CyclicBarrier cyclicBarrier = new CyclicBarrier(5);
 
   public static void main(String[] args) throws InterruptedException {
-    // 创建线程池
+    // 創建線程池
     ExecutorService threadPool = Executors.newFixedThreadPool(10);
 
     for (int i = 0; i < threadCount; i++) {
@@ -1495,7 +1495,7 @@ public class CyclicBarrierExample1 {
   public static void test(int threadnum) throws InterruptedException, BrokenBarrierException {
     System.out.println("threadnum:" + threadnum + "is ready");
     try {
-      /**等待60秒，保证子线程完全执行结束*/
+      /**等待60秒，保證子線程完全執行結束*/
       cyclicBarrier.await(60, TimeUnit.SECONDS);
     } catch (Exception e) {
       System.out.println("-----CyclicBarrierException------");
@@ -1506,7 +1506,7 @@ public class CyclicBarrierExample1 {
 }
 ```
 
-运行结果，如下：
+運行結果，如下：
 
 ```plain
 threadnum:0is ready
@@ -1532,23 +1532,23 @@ threadnum:6is finish
 ......
 ```
 
-可以看到当线程数量也就是请求数量达到我们定义的 5 个的时候， `await()` 方法之后的方法才被执行。
+可以看到當線程數量也就是請求數量達到我們定義的 5 個的時候， `await()` 方法之後的方法才被執行。
 
-另外，`CyclicBarrier` 还提供一个更高级的构造函数 `CyclicBarrier(int parties, Runnable barrierAction)`，用于在线程到达屏障时，优先执行 `barrierAction`，方便处理更复杂的业务场景。
+另外，`CyclicBarrier` 還提供一個更高級的構造函數 `CyclicBarrier(int parties, Runnable barrierAction)`，用於在線程到達屏障時，優先執行 `barrierAction`，方便處理更復雜的業務場景。
 
 示例 2：
 
 ```java
 public class CyclicBarrierExample2 {
-  // 请求的数量
+  // 請求的數量
   private static final int threadCount = 550;
-  // 需要同步的线程数量
+  // 需要同步的線程數量
   private static final CyclicBarrier cyclicBarrier = new CyclicBarrier(5, () -> {
-    System.out.println("------当线程数达到之后，优先执行------");
+    System.out.println("------當線程數達到之後，優先執行------");
   });
 
   public static void main(String[] args) throws InterruptedException {
-    // 创建线程池
+    // 創建線程池
     ExecutorService threadPool = Executors.newFixedThreadPool(10);
 
     for (int i = 0; i < threadCount; i++) {
@@ -1578,7 +1578,7 @@ public class CyclicBarrierExample2 {
 }
 ```
 
-运行结果，如下：
+運行結果，如下：
 
 ```plain
 threadnum:0is ready
@@ -1586,7 +1586,7 @@ threadnum:1is ready
 threadnum:2is ready
 threadnum:3is ready
 threadnum:4is ready
-------当线程数达到之后，优先执行------
+------當線程數達到之後，優先執行------
 threadnum:4is finish
 threadnum:0is finish
 threadnum:2is finish
@@ -1597,7 +1597,7 @@ threadnum:6is ready
 threadnum:7is ready
 threadnum:8is ready
 threadnum:9is ready
-------当线程数达到之后，优先执行------
+------當線程數達到之後，優先執行------
 threadnum:9is finish
 threadnum:5is finish
 threadnum:6is finish
@@ -1606,9 +1606,9 @@ threadnum:7is finish
 ......
 ```
 
-## 参考
+## 參考
 
-- Java 并发之 AQS 详解：<https://www.cnblogs.com/waterystone/p/4920797.html>
-- 从 ReentrantLock 的实现看 AQS 的原理及应用：<https://tech.meituan.com/2019/12/05/aqs-theory-and-apply.html>
+- Java 併發之 AQS 詳解：<https://www.cnblogs.com/waterystone/p/4920797.html>
+- 從 ReentrantLock 的實現看 AQS 的原理及應用：<https://tech.meituan.com/2019/12/05/aqs-theory-and-apply.html>
 
 <!-- @include: @article-footer.snippet.md -->

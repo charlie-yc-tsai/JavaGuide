@@ -1,77 +1,77 @@
 ---
-title: Java 17 新特性概览（重要）
+title: Java 17 新特性概覽（重要）
 category: Java
 tag:
   - Java新特性
 head:
   - - meta
     - name: keywords
-      content: Java 17,JDK17,LTS,密封类,记录类,模式匹配,API 更新,JEP
+      content: Java 17,JDK17,LTS,密封類,記錄類,模式匹配,API 更新,JEP
   - - meta
     - name: description
-      content: 总结 JDK 17 的重要更新与 JEP，涵盖密封类、记录类与模式匹配等特性。
+      content: 總結 JDK 17 的重要更新與 JEP，涵蓋密封類、記錄類與模式匹配等特性。
 ---
 
-Java 17 在 2021 年 9 月 14 日正式发布，是一个长期支持（LTS）版本。
+Java 17 在 2021 年 9 月 14 日正式發佈，是一個長期支持（LTS）版本。
 
-下面这张图是 Oracle 官方给出的 Oracle JDK 支持的时间线。可以看得到，Java
+下面這張圖是 Oracle 官方給出的 Oracle JDK 支持的時間線。可以看得到，Java
 
 17 最多可以支持到 2029 年 9 月份。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/new-features/4c1611fad59449edbbd6e233690e9fa7.png)
 
-Java 17 将是继 Java 8 以来最重要的长期支持（LTS）版本，是 Java 社区八年努力的成果。Spring 6.x 和 Spring Boot 3.x 最低支持的就是 Java 17。
+Java 17 將是繼 Java 8 以來最重要的長期支持（LTS）版本，是 Java 社區八年努力的成果。Spring 6.x 和 Spring Boot 3.x 最低支持的就是 Java 17。
 
-这次更新共带来 14 个新特性：
+這次更新共帶來 14 個新特性：
 
-- [JEP 306:Restore Always-Strict Floating-Point Semantics（恢复始终严格的浮点语义）](https://openjdk.java.net/jeps/306)
-- [JEP 356:Enhanced Pseudo-Random Number Generators（增强的伪随机数生成器）](https://openjdk.java.net/jeps/356)
+- [JEP 306:Restore Always-Strict Floating-Point Semantics（恢復始終嚴格的浮點語義）](https://openjdk.java.net/jeps/306)
+- [JEP 356:Enhanced Pseudo-Random Number Generators（增強的僞隨機數生成器）](https://openjdk.java.net/jeps/356)
 - [JEP 382:New macOS Rendering Pipeline（新的 macOS 渲染管道）](https://openjdk.java.net/jeps/382)
 - [JEP 391:macOS/AArch64 Port（支持 macOS AArch64）](https://openjdk.java.net/jeps/391)
-- [JEP 398:Deprecate the Applet API for Removal（删除已弃用的 Applet API）](https://openjdk.java.net/jeps/398)
-- [JEP 403:Strongly Encapsulate JDK Internals（更强大的封装 JDK 内部元素）](https://openjdk.java.net/jeps/403)
-- [JEP 406:Pattern Matching for switch (switch 的类型匹配)](https://openjdk.java.net/jeps/406)（预览）
-- [JEP 407:Remove RMI Activation（删除远程方法调用激活机制）](https://openjdk.java.net/jeps/407)
-- [JEP 409:Sealed Classes（密封类）](https://openjdk.java.net/jeps/409)（转正）
-- [JEP 410:Remove the Experimental AOT and JIT Compiler（删除实验性的 AOT 和 JIT 编译器）](https://openjdk.java.net/jeps/410)
-- [JEP 411:Deprecate the Security Manager for Removal（弃用安全管理器以进行删除）](https://openjdk.java.net/jeps/411)
-- [JEP 412:Foreign Function & Memory API (外部函数和内存 API)](https://openjdk.java.net/jeps/412)（孵化）
+- [JEP 398:Deprecate the Applet API for Removal（刪除已棄用的 Applet API）](https://openjdk.java.net/jeps/398)
+- [JEP 403:Strongly Encapsulate JDK Internals（更強大的封裝 JDK 內部元素）](https://openjdk.java.net/jeps/403)
+- [JEP 406:Pattern Matching for switch (switch 的類型匹配)](https://openjdk.java.net/jeps/406)（預覽）
+- [JEP 407:Remove RMI Activation（刪除遠程方法調用激活機制）](https://openjdk.java.net/jeps/407)
+- [JEP 409:Sealed Classes（密封類）](https://openjdk.java.net/jeps/409)（轉正）
+- [JEP 410:Remove the Experimental AOT and JIT Compiler（刪除實驗性的 AOT 和 JIT 編譯器）](https://openjdk.java.net/jeps/410)
+- [JEP 411:Deprecate the Security Manager for Removal（棄用安全管理器以進行刪除）](https://openjdk.java.net/jeps/411)
+- [JEP 412:Foreign Function & Memory API (外部函數和內存 API)](https://openjdk.java.net/jeps/412)（孵化）
 - [JEP 414:Vector（向量） API](https://openjdk.java.net/jeps/417)（第二次孵化）
 - [JEP 415:Context-Specific Deserialization Filters](https://openjdk.java.net/jeps/415)
 
-这里只对 356、398、413、406、407、409、410、411、412、414 这几个我觉得比较重要的新特性进行详细介绍。
+這裏只對 356、398、413、406、407、409、410、411、412、414 這幾個我覺得比較重要的新特性進行詳細介紹。
 
-相关阅读：[OpenJDK Java 17 文档](https://openjdk.java.net/projects/jdk/17/) 。
+相關閱讀：[OpenJDK Java 17 文檔](https://openjdk.java.net/projects/jdk/17/) 。
 
-## JEP 356:增强的伪随机数生成器
+## JEP 356:增強的僞隨機數生成器
 
-JDK 17 之前，我们可以借助 `Random`、`ThreadLocalRandom`和`SplittableRandom`来生成随机数。不过，这 3 个类都各有缺陷，且缺少常见的伪随机算法支持。
+JDK 17 之前，我們可以藉助 `Random`、`ThreadLocalRandom`和`SplittableRandom`來生成隨機數。不過，這 3 個類都各有缺陷，且缺少常見的僞隨機算法支持。
 
-Java 17 为伪随机数生成器 （pseudorandom number generator，PRNG，又称为确定性随机位生成器）增加了新的接口类型和实现，使得开发者更容易在应用程序中互换使用各种 PRNG 算法。
+Java 17 爲僞隨機數生成器 （pseudorandom number generator，PRNG，又稱爲確定性隨機位生成器）增加了新的接口類型和實現，使得開發者更容易在應用程序中互換使用各種 PRNG 算法。
 
-> [PRNG](https://ctf-wiki.org/crypto/streamcipher/prng/intro/) 用来生成接近于绝对随机数序列的数字序列。一般来说，PRNG 会依赖于一个初始值，也称为种子，来生成对应的伪随机数序列。只要种子确定了，PRNG 所生成的随机数就是完全确定的，因此其生成的随机数序列并不是真正随机的。
+> [PRNG](https://ctf-wiki.org/crypto/streamcipher/prng/intro/) 用來生成接近於絕對隨機數序列的數字序列。一般來說，PRNG 會依賴於一個初始值，也稱爲種子，來生成對應的僞隨機數序列。只要種子確定了，PRNG 所生成的隨機數就是完全確定的，因此其生成的隨機數序列並不是真正隨機的。
 
 使用示例：
 
 ```java
 RandomGeneratorFactory<RandomGenerator> l128X256MixRandom = RandomGeneratorFactory.of("L128X256MixRandom");
-// 使用时间戳作为随机数种子
+// 使用時間戳作爲隨機數種子
 RandomGenerator randomGenerator = l128X256MixRandom.create(System.currentTimeMillis());
-// 生成随机数
+// 生成隨機數
 randomGenerator.nextInt(10);
 ```
 
-## JEP 398:弃用 Applet API 以进行删除
+## JEP 398:棄用 Applet API 以進行刪除
 
-Applet API 用于编写在 Web 浏览器端运行的 Java 小程序，很多年前就已经被淘汰了，已经没有理由使用了。
+Applet API 用於編寫在 Web 瀏覽器端運行的 Java 小程序，很多年前就已經被淘汰了，已經沒有理由使用了。
 
-Applet API 在 Java 9 时被标记弃用（[JEP 289](https://openjdk.java.net/jeps/289)），但不是为了删除。
+Applet API 在 Java 9 時被標記棄用（[JEP 289](https://openjdk.java.net/jeps/289)），但不是爲了刪除。
 
-## JEP 406:switch 的类型匹配（预览）
+## JEP 406:switch 的類型匹配（預覽）
 
-正如 `instanceof` 一样， `switch` 也紧跟着增加了类型匹配自动转换功能。
+正如 `instanceof` 一樣， `switch` 也緊跟着增加了類型匹配自動轉換功能。
 
-`instanceof` 代码示例：
+`instanceof` 代碼示例：
 
 ```java
 // Old code
@@ -86,7 +86,7 @@ if (o instanceof String s) {
 }
 ```
 
-`switch` 代码示例：
+`switch` 代碼示例：
 
 ```java
 // Old code
@@ -117,7 +117,7 @@ static String formatterPatternSwitch(Object o) {
 
 ```
 
-对于 `null` 值的判断也进行了优化。
+對於 `null` 值的判斷也進行了優化。
 
 ```java
 // Old code
@@ -142,42 +142,42 @@ static void testFooBar(String s) {
 }
 ```
 
-## JEP 407:删除远程方法调用激活机制
+## JEP 407:刪除遠程方法調用激活機制
 
-删除远程方法调用 (RMI) 激活机制，同时保留 RMI 的其余部分。RMI 激活机制已过时且不再使用。
+刪除遠程方法調用 (RMI) 激活機制，同時保留 RMI 的其餘部分。RMI 激活機制已過時且不再使用。
 
-## JEP 409:密封类（转正）
+## JEP 409:密封類（轉正）
 
-密封类由 [JEP 360](https://openjdk.java.net/jeps/360) 提出预览，集成到了 Java 15 中。在 JDK 16 中， 密封类得到了改进（更加严格的引用检查和密封类的继承关系），由 [JEP 397](https://openjdk.java.net/jeps/397) 提出了再次预览。
+密封類由 [JEP 360](https://openjdk.java.net/jeps/360) 提出預覽，集成到了 Java 15 中。在 JDK 16 中， 密封類得到了改進（更加嚴格的引用檢查和密封類的繼承關係），由 [JEP 397](https://openjdk.java.net/jeps/397) 提出了再次預覽。
 
-在 [Java 14 & 15 新特性概览](./java14-15.md) 中，我有详细介绍到密封类，这里就不再做额外的介绍了。
+在 [Java 14 & 15 新特性概覽](./java14-15.md) 中，我有詳細介紹到密封類，這裏就不再做額外的介紹了。
 
-## JEP 410:删除实验性的 AOT 和 JIT 编译器
+## JEP 410:刪除實驗性的 AOT 和 JIT 編譯器
 
-在 Java 9 的 [JEP 295](https://openjdk.java.net/jeps/295) ,引入了实验性的提前 (AOT) 编译器，在启动虚拟机之前将 Java 类编译为本机代码。
+在 Java 9 的 [JEP 295](https://openjdk.java.net/jeps/295) ,引入了實驗性的提前 (AOT) 編譯器，在啓動虛擬機之前將 Java 類編譯爲本機代碼。
 
-Java 17，删除实验性的提前 (AOT) 和即时 (JIT) 编译器，因为该编译器自推出以来很少使用，维护它所需的工作量很大。保留实验性的 Java 级 JVM 编译器接口 (JVMCI)，以便开发人员可以继续使用外部构建的编译器版本进行 JIT 编译。
+Java 17，刪除實驗性的提前 (AOT) 和即時 (JIT) 編譯器，因爲該編譯器自推出以來很少使用，維護它所需的工作量很大。保留實驗性的 Java 級 JVM 編譯器接口 (JVMCI)，以便開發人員可以繼續使用外部構建的編譯器版本進行 JIT 編譯。
 
-## JEP 411:弃用安全管理器以进行删除
+## JEP 411:棄用安全管理器以進行刪除
 
-弃用安全管理器以便在将来的版本中删除。
+棄用安全管理器以便在將來的版本中刪除。
 
-安全管理器可追溯到 Java 1.0，多年来，它一直不是保护客户端 Java 代码的主要方法，也很少用于保护服务器端代码。为了推动 Java 向前发展，Java 17 弃用安全管理器，以便与旧版 Applet API ( [JEP 398](https://openjdk.java.net/jeps/398) ) 一起移除。
+安全管理器可追溯到 Java 1.0，多年來，它一直不是保護客戶端 Java 代碼的主要方法，也很少用於保護服務器端代碼。爲了推動 Java 向前發展，Java 17 棄用安全管理器，以便與舊版 Applet API ( [JEP 398](https://openjdk.java.net/jeps/398) ) 一起移除。
 
-## JEP 412:外部函数和内存 API（孵化）
+## JEP 412:外部函數和內存 API（孵化）
 
-Java 程序可以通过该 API 与 Java 运行时之外的代码和数据进行互操作。通过高效地调用外部函数（即 JVM 之外的代码）和安全地访问外部内存（即不受 JVM 管理的内存），该 API 使 Java 程序能够调用本机库并处理本机数据，而不会像 JNI 那样危险和脆弱。
+Java 程序可以通過該 API 與 Java 運行時之外的代碼和數據進行互操作。通過高效地調用外部函數（即 JVM 之外的代碼）和安全地訪問外部內存（即不受 JVM 管理的內存），該 API 使 Java 程序能夠調用本機庫並處理本機數據，而不會像 JNI 那樣危險和脆弱。
 
-外部函数和内存 API 在 Java 17 中进行了第一轮孵化，由 [JEP 412](https://openjdk.java.net/jeps/412) 提出。第二轮孵化由[JEP 419](https://openjdk.org/jeps/419) 提出并集成到了 Java 18 中，预览由 [JEP 424](https://openjdk.org/jeps/424) 提出并集成到了 Java 19 中。
+外部函數和內存 API 在 Java 17 中進行了第一輪孵化，由 [JEP 412](https://openjdk.java.net/jeps/412) 提出。第二輪孵化由[JEP 419](https://openjdk.org/jeps/419) 提出並集成到了 Java 18 中，預覽由 [JEP 424](https://openjdk.org/jeps/424) 提出並集成到了 Java 19 中。
 
-在 [Java 19 新特性概览](./java19.md) 中，我有详细介绍到外部函数和内存 API，这里就不再做额外的介绍了。
+在 [Java 19 新特性概覽](./java19.md) 中，我有詳細介紹到外部函數和內存 API，這裏就不再做額外的介紹了。
 
 ## JEP 414:向量 API（第二次孵化）
 
-向量（Vector） API 最初由 [JEP 338](https://openjdk.java.net/jeps/338) 提出，并作为[孵化 API](http://openjdk.java.net/jeps/11)集成到 Java 16 中。第二轮孵化由 [JEP 414](https://openjdk.java.net/jeps/414) 提出并集成到 Java 17 中，第三轮孵化由 [JEP 417](https://openjdk.java.net/jeps/417) 提出并集成到 Java 18 中，第四轮由 [JEP 426](https://openjdk.java.net/jeps/426) 提出并集成到了 Java 19 中。
+向量（Vector） API 最初由 [JEP 338](https://openjdk.java.net/jeps/338) 提出，並作爲[孵化 API](http://openjdk.java.net/jeps/11)集成到 Java 16 中。第二輪孵化由 [JEP 414](https://openjdk.java.net/jeps/414) 提出並集成到 Java 17 中，第三輪孵化由 [JEP 417](https://openjdk.java.net/jeps/417) 提出並集成到 Java 18 中，第四輪由 [JEP 426](https://openjdk.java.net/jeps/426) 提出並集成到了 Java 19 中。
 
-该孵化器 API 提供了一个 API 的初始迭代以表达一些向量计算，这些计算在运行时可靠地编译为支持的 CPU 架构上的最佳向量硬件指令，从而获得优于同等标量计算的性能，充分利用单指令多数据（SIMD）技术（大多数现代 CPU 上都可以使用的一种指令）。尽管 HotSpot 支持自动向量化，但是可转换的标量操作集有限且易受代码更改的影响。该 API 将使开发人员能够轻松地用 Java 编写可移植的高性能向量算法。
+該孵化器 API 提供了一個 API 的初始迭代以表達一些向量計算，這些計算在運行時可靠地編譯爲支持的 CPU 架構上的最佳向量硬件指令，從而獲得優於同等標量計算的性能，充分利用單指令多數據（SIMD）技術（大多數現代 CPU 上都可以使用的一種指令）。儘管 HotSpot 支持自動向量化，但是可轉換的標量操作集有限且易受代碼更改的影響。該 API 將使開發人員能夠輕鬆地用 Java 編寫可移植的高性能向量算法。
 
-在 [Java 18 新特性概览](./java18.md) 中，我有详细介绍到向量 API，这里就不再做额外的介绍了。
+在 [Java 18 新特性概覽](./java18.md) 中，我有詳細介紹到向量 API，這裏就不再做額外的介紹了。
 
 <!-- @include: @article-footer.snippet.md -->

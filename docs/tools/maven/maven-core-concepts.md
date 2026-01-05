@@ -1,48 +1,48 @@
 ---
-title: Maven核心概念总结
-category: 开发工具
+title: Maven核心概念總結
+category: 開發工具
 head:
   - - meta
     - name: keywords
-      content: Maven坐标,Maven仓库,Maven生命周期,Maven多模块管理
+      content: Maven座標,Maven倉庫,Maven生命週期,Maven多模塊管理
   - - meta
     - name: description
-      content: Apache Maven 的本质是一个软件项目管理和理解工具。基于项目对象模型 (Project Object Model，POM) 的概念，Maven 可以从一条中心信息管理项目的构建、报告和文档。
+      content: Apache Maven 的本質是一個軟件項目管理和理解工具。基於項目對象模型 (Project Object Model，POM) 的概念，Maven 可以從一條中心信息管理項目的構建、報告和文檔。
 ---
 
-> 这部分内容主要根据 Maven 官方文档整理，做了对应的删减，主要保留比较重要的部分，不涉及实战，主要是一些重要概念的介绍。
+> 這部分內容主要根據 Maven 官方文檔整理，做了對應的刪減，主要保留比較重要的部分，不涉及實戰，主要是一些重要概念的介紹。
 
-## Maven 介绍
+## Maven 介紹
 
-[Maven](https://github.com/apache/maven) 官方文档是这样介绍的 Maven 的：
+[Maven](https://github.com/apache/maven) 官方文檔是這樣介紹的 Maven 的：
 
 > Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
 >
-> Apache Maven 的本质是一个软件项目管理和理解工具。基于项目对象模型 (Project Object Model，POM) 的概念，Maven 可以从一条中心信息管理项目的构建、报告和文档。
+> Apache Maven 的本質是一個軟件項目管理和理解工具。基於項目對象模型 (Project Object Model，POM) 的概念，Maven 可以從一條中心信息管理項目的構建、報告和文檔。
 
-**什么是 POM？** 每一个 Maven 工程都有一个 `pom.xml` 文件，位于根目录中，包含项目构建生命周期的详细信息。通过 `pom.xml` 文件，我们可以定义项目的坐标、项目依赖、项目信息、插件信息等等配置。
+**什麼是 POM？** 每一個 Maven 工程都有一個 `pom.xml` 文件，位於根目錄中，包含項目構建生命週期的詳細信息。通過 `pom.xml` 文件，我們可以定義項目的座標、項目依賴、項目信息、插件信息等等配置。
 
-对于开发者来说，Maven 的主要作用主要有 3 个：
+對於開發者來說，Maven 的主要作用主要有 3 個：
 
-1. **项目构建**：提供标准的、跨平台的自动化项目构建方式。
-2. **依赖管理**：方便快捷的管理项目依赖的资源（jar 包），避免资源间的版本冲突问题。
-3. **统一开发结构**：提供标准的、统一的项目结构。
+1. **項目構建**：提供標準的、跨平臺的自動化項目構建方式。
+2. **依賴管理**：方便快捷的管理項目依賴的資源（jar 包），避免資源間的版本衝突問題。
+3. **統一開發結構**：提供標準的、統一的項目結構。
 
-关于 Maven 的基本使用这里就不介绍了，建议看看官网的 5 分钟上手 Maven 的教程：[Maven in 5 Minutes](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) 。
+關於 Maven 的基本使用這裏就不介紹了，建議看看官網的 5 分鐘上手 Maven 的教程：[Maven in 5 Minutes](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) 。
 
-## Maven 坐标
+## Maven 座標
 
-项目中依赖的第三方库以及插件可统称为构件。每一个构件都可以使用 Maven 坐标唯一标识，坐标元素包括：
+項目中依賴的第三方庫以及插件可統稱爲構件。每一個構件都可以使用 Maven 座標唯一標識，座標元素包括：
 
-- **groupId**(必须): 定义了当前 Maven 项目隶属的组织或公司。groupId 一般分为多段，通常情况下，第一段为域，第二段为公司名称。域又分为 org、com、cn 等，其中 org 为非营利组织，com 为商业组织，cn 表示中国。以 apache 开源社区的 tomcat 项目为例，这个项目的 groupId 是 org.apache，它的域是 org（因为 tomcat 是非营利项目），公司名称是 apache，artifactId 是 tomcat。
-- **artifactId**(必须)：定义了当前 Maven 项目的名称，项目的唯一的标识符，对应项目根目录的名称。
-- **version**(必须)：定义了 Maven 项目当前所处版本。
-- **packaging**（可选）：定义了 Maven 项目的打包方式（比如 jar，war...），默认使用 jar。
-- **classifier**(可选)：常用于区分从同一 POM 构建的具有不同内容的构件，可以是任意的字符串，附加在版本号之后。
+- **groupId**(必須): 定義了當前 Maven 項目隸屬的組織或公司。groupId 一般分爲多段，通常情況下，第一段爲域，第二段爲公司名稱。域又分爲 org、com、cn 等，其中 org 爲非營利組織，com 爲商業組織，cn 表示中國。以 apache 開源社區的 tomcat 項目爲例，這個項目的 groupId 是 org.apache，它的域是 org（因爲 tomcat 是非營利項目），公司名稱是 apache，artifactId 是 tomcat。
+- **artifactId**(必須)：定義了當前 Maven 項目的名稱，項目的唯一的標識符，對應項目根目錄的名稱。
+- **version**(必須)：定義了 Maven 項目當前所處版本。
+- **packaging**（可選）：定義了 Maven 項目的打包方式（比如 jar，war...），默認使用 jar。
+- **classifier**(可選)：常用於區分從同一 POM 構建的具有不同內容的構件，可以是任意的字符串，附加在版本號之後。
 
-只要你提供正确的坐标，就能从 Maven 仓库中找到相应的构件供我们使用。
+只要你提供正確的座標，就能從 Maven 倉庫中找到相應的構件供我們使用。
 
-举个例子（引入阿里巴巴开源的 EasyExcel）：
+舉個例子（引入阿里巴巴開源的 EasyExcel）：
 
 ```xml
 <dependency>
@@ -52,15 +52,15 @@ head:
 </dependency>
 ```
 
-你可以在 <https://mvnrepository.com/> 这个网站上找到几乎所有可用的构件，如果你的项目使用的是 Maven 作为构建工具，那这个网站你一定会经常接触。
+你可以在 <https://mvnrepository.com/> 這個網站上找到幾乎所有可用的構件，如果你的項目使用的是 Maven 作爲構建工具，那這個網站你一定會經常接觸。
 
-![Maven 仓库](https://oss.javaguide.cn/github/javaguide/tools/maven/mvnrepository.com.png)
+![Maven 倉庫](https://oss.javaguide.cn/github/javaguide/tools/maven/mvnrepository.com.png)
 
-## Maven 依赖
+## Maven 依賴
 
-如果使用 Maven 构建产生的构件（例如 Jar 文件）被其他的项目引用，那么该构件就是其他项目的依赖。
+如果使用 Maven 構建產生的構件（例如 Jar 文件）被其他的項目引用，那麼該構件就是其他項目的依賴。
 
-### 依赖配置
+### 依賴配置
 
 **配置信息示例**：
 
@@ -85,39 +85,39 @@ head:
 </project>
 ```
 
-**配置说明**：
+**配置說明**：
 
-- dependencies：一个 pom.xml 文件中只能存在一个这样的标签，是用来管理依赖的总标签。
-- dependency：包含在 dependencies 标签中，可以有多个，每一个表示项目的一个依赖。
-- groupId,artifactId,version(必要)：依赖的基本坐标，对于任何一个依赖来说，基本坐标是最重要的，Maven 根据坐标才能找到需要的依赖。我们在上面解释过这些元素的具体意思，这里就不重复提了。
-- type(可选)：依赖的类型，对应于项目坐标定义的 packaging。大部分情况下，该元素不必声明，其默认值是 jar。
-- scope(可选)：依赖的范围，默认值是 compile。
-- optional(可选)：标记依赖是否可选
-- exclusions(可选)：用来排除传递性依赖,例如 jar 包冲突
+- dependencies：一個 pom.xml 文件中只能存在一個這樣的標籤，是用來管理依賴的總標籤。
+- dependency：包含在 dependencies 標籤中，可以有多個，每一個表示項目的一個依賴。
+- groupId,artifactId,version(必要)：依賴的基本座標，對於任何一個依賴來說，基本座標是最重要的，Maven 根據座標才能找到需要的依賴。我們在上面解釋過這些元素的具體意思，這裏就不重複提了。
+- type(可選)：依賴的類型，對應於項目座標定義的 packaging。大部分情況下，該元素不必聲明，其默認值是 jar。
+- scope(可選)：依賴的範圍，默認值是 compile。
+- optional(可選)：標記依賴是否可選
+- exclusions(可選)：用來排除傳遞性依賴,例如 jar 包衝突
 
-### 依赖范围
+### 依賴範圍
 
-**classpath** 用于指定 `.class` 文件存放的位置，类加载器会从该路径中加载所需的 `.class` 文件到内存中。
+**classpath** 用於指定 `.class` 文件存放的位置，類加載器會從該路徑中加載所需的 `.class` 文件到內存中。
 
-Maven 在编译、执行测试、实际运行有着三套不同的 classpath：
+Maven 在編譯、執行測試、實際運行有着三套不同的 classpath：
 
-- **编译 classpath**：编译主代码有效
-- **测试 classpath**：编译、运行测试代码有效
-- **运行 classpath**：项目运行时有效
+- **編譯 classpath**：編譯主代碼有效
+- **測試 classpath**：編譯、運行測試代碼有效
+- **運行 classpath**：項目運行時有效
 
-Maven 的依赖范围如下：
+Maven 的依賴範圍如下：
 
-- **compile**：编译依赖范围（默认），使用此依赖范围对于编译、测试、运行三种都有效，即在编译、测试和运行的时候都要使用该依赖 Jar 包。
-- **test**：测试依赖范围，从字面意思就可以知道此依赖范围只能用于测试，而在编译和运行项目时无法使用此类依赖，典型的是 JUnit，它只用于编译测试代码和运行测试代码的时候才需要。
-- **provided**：此依赖范围，对于编译和测试有效，而对运行时无效。比如 `servlet-api.jar` 在 Tomcat 中已经提供了，我们只需要的是编译期提供而已。
-- **runtime**：运行时依赖范围，对于测试和运行有效，但是在编译主代码时无效，典型的就是 JDBC 驱动实现。
-- **system**：系统依赖范围，使用 system 范围的依赖时必须通过 systemPath 元素显示地指定依赖文件的路径，不依赖 Maven 仓库解析，所以可能会造成建构的不可移植。
+- **compile**：編譯依賴範圍（默認），使用此依賴範圍對於編譯、測試、運行三種都有效，即在編譯、測試和運行的時候都要使用該依賴 Jar 包。
+- **test**：測試依賴範圍，從字面意思就可以知道此依賴範圍只能用於測試，而在編譯和運行項目時無法使用此類依賴，典型的是 JUnit，它只用於編譯測試代碼和運行測試代碼的時候才需要。
+- **provided**：此依賴範圍，對於編譯和測試有效，而對運行時無效。比如 `servlet-api.jar` 在 Tomcat 中已經提供了，我們只需要的是編譯期提供而已。
+- **runtime**：運行時依賴範圍，對於測試和運行有效，但是在編譯主代碼時無效，典型的就是 JDBC 驅動實現。
+- **system**：系統依賴範圍，使用 system 範圍的依賴時必須通過 systemPath 元素顯示地指定依賴文件的路徑，不依賴 Maven 倉庫解析，所以可能會造成建構的不可移植。
 
-### 传递依赖性
+### 傳遞依賴性
 
-### 依赖冲突
+### 依賴衝突
 
-**1、对于 Maven 而言，同一个 groupId 同一个 artifactId 下，只能使用一个 version。**
+**1、對於 Maven 而言，同一個 groupId 同一個 artifactId 下，只能使用一個 version。**
 
 ```xml
 <dependency>
@@ -125,7 +125,7 @@ Maven 的依赖范围如下：
     <artifactId>mybatis-plus-spring-boot-starter</artifactId>
     <version>1.0.48</version>
 </dependency>
-<!-- 只会使用 1.0.49 这个版本的依赖 -->
+<!-- 只會使用 1.0.49 這個版本的依賴 -->
 <dependency>
     <groupId>in.hocg.boot</groupId>
     <artifactId>mybatis-plus-spring-boot-starter</artifactId>
@@ -133,46 +133,46 @@ Maven 的依赖范围如下：
 </dependency>
 ```
 
-若相同类型但版本不同的依赖存在于同一个 pom 文件，只会引入后一个声明的依赖。
+若相同類型但版本不同的依賴存在於同一個 pom 文件，只會引入後一個聲明的依賴。
 
-**2、项目的两个依赖同时引入了某个依赖。**
+**2、項目的兩個依賴同時引入了某個依賴。**
 
-举个例子，项目存在下面这样的依赖关系：
-
-```plain
-依赖链路一：A -> B -> C -> X(1.0)
-依赖链路二：A -> D -> X(2.0)
-```
-
-这两条依赖路径上有两个版本的 X，为了避免依赖重复，Maven 只会选择其中的一个进行解析。
-
-**哪个版本的 X 会被 Maven 解析使用呢?**
-
-Maven 在遇到这种问题的时候，会遵循 **路径最短优先** 和 **声明顺序优先** 两大原则。解决这个问题的过程也被称为 **Maven 依赖调解** 。
-
-**路径最短优先**
+舉個例子，項目存在下面這樣的依賴關係：
 
 ```plain
-依赖链路一：A -> B -> C -> X(1.0) // dist = 3
-依赖链路二：A -> D -> X(2.0) // dist = 2
+依賴鏈路一：A -> B -> C -> X(1.0)
+依賴鏈路二：A -> D -> X(2.0)
 ```
 
-依赖链路二的路径最短，因此，X(2.0)会被解析使用。
+這兩條依賴路徑上有兩個版本的 X，爲了避免依賴重複，Maven 只會選擇其中的一個進行解析。
 
-不过，你也可以发现。路径最短优先原则并不是通用的，像下面这种路径长度相等的情况就不能单单通过其解决了：
+**哪個版本的 X 會被 Maven 解析使用呢?**
+
+Maven 在遇到這種問題的時候，會遵循 **路徑最短優先** 和 **聲明順序優先** 兩大原則。解決這個問題的過程也被稱爲 **Maven 依賴調解** 。
+
+**路徑最短優先**
 
 ```plain
-依赖链路一：A -> B -> X(1.0) // dist = 2
-依赖链路二：A -> D -> X(2.0) // dist = 2
+依賴鏈路一：A -> B -> C -> X(1.0) // dist = 3
+依賴鏈路二：A -> D -> X(2.0) // dist = 2
 ```
 
-因此，Maven 又定义了声明顺序优先原则。
+依賴鏈路二的路徑最短，因此，X(2.0)會被解析使用。
 
-依赖调解第一原则不能解决所有问题，比如这样的依赖关系：A->B->Y(1.0)、A-> C->Y(2.0)，Y(1.0)和 Y(2.0)的依赖路径长度是一样的，都为 2。Maven 定义了依赖调解的第二原则：
+不過，你也可以發現。路徑最短優先原則並不是通用的，像下面這種路徑長度相等的情況就不能單單通過其解決了：
 
-**声明顺序优先**
+```plain
+依賴鏈路一：A -> B -> X(1.0) // dist = 2
+依賴鏈路二：A -> D -> X(2.0) // dist = 2
+```
 
-在依赖路径长度相等的前提下，在 `pom.xml` 中依赖声明的顺序决定了谁会被解析使用，顺序最前的那个依赖优胜。该例中，如果 B 的依赖声明在 D 之前，那么 X (1.0)就会被解析使用。
+因此，Maven 又定義了聲明順序優先原則。
+
+依賴調解第一原則不能解決所有問題，比如這樣的依賴關係：A->B->Y(1.0)、A-> C->Y(2.0)，Y(1.0)和 Y(2.0)的依賴路徑長度是一樣的，都爲 2。Maven 定義了依賴調解的第二原則：
+
+**聲明順序優先**
+
+在依賴路徑長度相等的前提下，在 `pom.xml` 中依賴聲明的順序決定了誰會被解析使用，順序最前的那個依賴優勝。該例中，如果 B 的依賴聲明在 D 之前，那麼 X (1.0)就會被解析使用。
 
 ```xml
 <!-- A pom.xml -->
@@ -184,24 +184,24 @@ Maven 在遇到这种问题的时候，会遵循 **路径最短优先** 和 **�
 </dependencies>
 ```
 
-### 排除依赖
+### 排除依賴
 
-单纯依赖 Maven 来进行依赖调解，在很多情况下是不适用的，需要我们手动排除依赖。
+單純依賴 Maven 來進行依賴調解，在很多情況下是不適用的，需要我們手動排除依賴。
 
-举个例子，当前项目存在下面这样的依赖关系：
+舉個例子，當前項目存在下面這樣的依賴關係：
 
 ```plain
-依赖链路一：A -> B -> C -> X(1.5) // dist = 3
-依赖链路二：A -> D -> X(1.0) // dist = 2
+依賴鏈路一：A -> B -> C -> X(1.5) // dist = 3
+依賴鏈路二：A -> D -> X(1.0) // dist = 2
 ```
 
-根据路径最短优先原则，X(1.0) 会被解析使用，也就是说实际用的是 1.0 版本的 X。
+根據路徑最短優先原則，X(1.0) 會被解析使用，也就是說實際用的是 1.0 版本的 X。
 
-但是！！！这会一些问题：如果 C 依赖用到了 1.5 版本的 X 中才有的一个类，运行项目就会报`NoClassDefFoundError`错误。如果 C 依赖用到了 1.5 版本的 X 中才有的一个方法，运行项目就会报`NoSuchMethodError`错误。
+但是！！！這會一些問題：如果 C 依賴用到了 1.5 版本的 X 中才有的一個類，運行項目就會報`NoClassDefFoundError`錯誤。如果 C 依賴用到了 1.5 版本的 X 中才有的一個方法，運行項目就會報`NoSuchMethodError`錯誤。
 
-现在知道为什么你的 Maven 项目总是会报`NoClassDefFoundError`和`NoSuchMethodError`错误了吧？
+現在知道爲什麼你的 Maven 項目總是會報`NoClassDefFoundError`和`NoSuchMethodError`錯誤了吧？
 
-**如何解决呢？** 我们可以通过`exclusion`标签手动将 X(1.0) 给排除。
+**如何解決呢？** 我們可以通過`exclusion`標籤手動將 X(1.0) 給排除。
 
 ```xml
 <dependency>
@@ -215,120 +215,120 @@ Maven 在遇到这种问题的时候，会遵循 **路径最短优先** 和 **�
 </dependency>
 ```
 
-一般我们在解决依赖冲突的时候，都会优先保留版本较高的。这是因为大部分 jar 在升级的时候都会做到向下兼容。
+一般我們在解決依賴衝突的時候，都會優先保留版本較高的。這是因爲大部分 jar 在升級的時候都會做到向下兼容。
 
-如果高版本修改了低版本的一些类或者方法的话，这个时候就不能直接保留高版本了，而是应该考虑优化上层依赖，比如升级上层依赖的版本。
+如果高版本修改了低版本的一些類或者方法的話，這個時候就不能直接保留高版本了，而是應該考慮優化上層依賴，比如升級上層依賴的版本。
 
-还是上面的例子：
+還是上面的例子：
 
 ```plain
-依赖链路一：A -> B -> C -> X(1.5) // dist = 3
-依赖链路二：A -> D -> X(1.0) // dist = 2
+依賴鏈路一：A -> B -> C -> X(1.5) // dist = 3
+依賴鏈路二：A -> D -> X(1.0) // dist = 2
 ```
 
-我们保留了 1.5 版本的 X，但是这个版本的 X 删除了 1.0 版本中的某些类。这个时候，我们可以考虑升级 D 的版本到一个 X 兼容的版本。
+我們保留了 1.5 版本的 X，但是這個版本的 X 刪除了 1.0 版本中的某些類。這個時候，我們可以考慮升級 D 的版本到一個 X 兼容的版本。
 
-## Maven 仓库
+## Maven 倉庫
 
-在 Maven 世界中，任何一个依赖、插件或者项目构建的输出，都可以称为 **构件** 。
+在 Maven 世界中，任何一個依賴、插件或者項目構建的輸出，都可以稱爲 **構件** 。
 
-坐标和依赖是构件在 Maven 世界中的逻辑表示方式，构件的物理表示方式是文件，Maven 通过仓库来统一管理这些文件。 任何一个构件都有一组坐标唯一标识。有了仓库之后，无需手动引入构件，我们直接给定构件的坐标即可在 Maven 仓库中找到该构件。
+座標和依賴是構件在 Maven 世界中的邏輯表示方式，構件的物理表示方式是文件，Maven 通過倉庫來統一管理這些文件。 任何一個構件都有一組座標唯一標識。有了倉庫之後，無需手動引入構件，我們直接給定構件的座標即可在 Maven 倉庫中找到該構件。
 
-Maven 仓库分为：
+Maven 倉庫分爲：
 
-- **本地仓库**：运行 Maven 的计算机上的一个目录，它缓存远程下载的构件并包含尚未发布的临时构件。`settings.xml` 文件中可以看到 Maven 的本地仓库路径配置，默认本地仓库路径是在 `${user.home}/.m2/repository`。
-- **远程仓库**：官方或者其他组织维护的 Maven 仓库。
+- **本地倉庫**：運行 Maven 的計算機上的一個目錄，它緩存遠程下載的構件幷包含尚未發佈的臨時構件。`settings.xml` 文件中可以看到 Maven 的本地倉庫路徑配置，默認本地倉庫路徑是在 `${user.home}/.m2/repository`。
+- **遠程倉庫**：官方或者其他組織維護的 Maven 倉庫。
 
-Maven 远程仓库可以分为：
+Maven 遠程倉庫可以分爲：
 
-- **中央仓库**：这个仓库是由 Maven 社区来维护的，里面存放了绝大多数开源软件的包，并且是作为 Maven 的默认配置，不需要开发者额外配置。另外为了方便查询，还提供了一个[查询地址](https://search.maven.org/)，开发者可以通过这个地址更快的搜索需要构件的坐标。
-- **私服**：私服是一种特殊的远程 Maven 仓库，它是架设在局域网内的仓库服务，私服一般被配置为互联网远程仓库的镜像，供局域网内的 Maven 用户使用。
-- **其他的公共仓库**：有一些公共仓库是为了加速访问（比如阿里云 Maven 镜像仓库）或者部分构件不存在于中央仓库中。
+- **中央倉庫**：這個倉庫是由 Maven 社區來維護的，裏面存放了絕大多數開源軟件的包，並且是作爲 Maven 的默認配置，不需要開發者額外配置。另外爲了方便查詢，還提供了一個[查詢地址](https://search.maven.org/)，開發者可以通過這個地址更快的搜索需要構件的座標。
+- **私服**：私服是一種特殊的遠程 Maven 倉庫，它是架設在局域網內的倉庫服務，私服一般被配置爲互聯網遠程倉庫的鏡像，供局域網內的 Maven 用戶使用。
+- **其他的公共倉庫**：有一些公共倉庫是爲了加速訪問（比如阿里雲 Maven 鏡像倉庫）或者部分構件不存在於中央倉庫中。
 
-Maven 依赖包寻找顺序：
+Maven 依賴包尋找順序：
 
-1. 先去本地仓库找寻，有的话，直接使用。
-2. 本地仓库没有找到的话，会去远程仓库找寻，下载包到本地仓库。
-3. 远程仓库没有找到的话，会报错。
+1. 先去本地倉庫找尋，有的話，直接使用。
+2. 本地倉庫沒有找到的話，會去遠程倉庫找尋，下載包到本地倉庫。
+3. 遠程倉庫沒有找到的話，會報錯。
 
-## Maven 生命周期
+## Maven 生命週期
 
-Maven 的生命周期就是为了对所有的构建过程进行抽象和统一，包含了项目的清理、初始化、编译、测试、打包、集成测试、验证、部署和站点生成等几乎所有构建步骤。
+Maven 的生命週期就是爲了對所有的構建過程進行抽象和統一，包含了項目的清理、初始化、編譯、測試、打包、集成測試、驗證、部署和站點生成等幾乎所有構建步驟。
 
-Maven 定义了 3 个生命周期`META-INF/plexus/components.xml`：
+Maven 定義了 3 個生命週期`META-INF/plexus/components.xml`：
 
-- `default` 生命周期
-- `clean`生命周期
-- `site`生命周期
+- `default` 生命週期
+- `clean`生命週期
+- `site`生命週期
 
-这些生命周期是相互独立的，每个生命周期包含多个阶段(phase)。并且，这些阶段是有序的，也就是说，后面的阶段依赖于前面的阶段。当执行某个阶段的时候，会先执行它前面的阶段。
+這些生命週期是相互獨立的，每個生命週期包含多個階段(phase)。並且，這些階段是有序的，也就是說，後面的階段依賴於前面的階段。當執行某個階段的時候，會先執行它前面的階段。
 
-执行 Maven 生命周期的命令格式如下：
+執行 Maven 生命週期的命令格式如下：
 
 ```bash
-mvn 阶段 [阶段2] ...[阶段n]
+mvn 階段 [階段2] ...[階段n]
 ```
 
-### default 生命周期
+### default 生命週期
 
-`default`生命周期是在没有任何关联插件的情况下定义的，是 Maven 的主要生命周期，用于构建应用程序，共包含 23 个阶段。
+`default`生命週期是在沒有任何關聯插件的情況下定義的，是 Maven 的主要生命週期，用於構建應用程序，共包含 23 個階段。
 
 ```xml
 <phases>
-  <!-- 验证项目是否正确，并且所有必要的信息可用于完成构建过程 -->
+  <!-- 驗證項目是否正確，並且所有必要的信息可用於完成構建過程 -->
   <phase>validate</phase>
-  <!-- 建立初始化状态，例如设置属性 -->
+  <!-- 建立初始化狀態，例如設置屬性 -->
   <phase>initialize</phase>
-  <!-- 生成要包含在编译阶段的源代码 -->
+  <!-- 生成要包含在編譯階段的源代碼 -->
   <phase>generate-sources</phase>
-  <!-- 处理源代码 -->
+  <!-- 處理源代碼 -->
   <phase>process-sources</phase>
-  <!-- 生成要包含在包中的资源 -->
+  <!-- 生成要包含在包中的資源 -->
   <phase>generate-resources</phase>
-  <!-- 将资源复制并处理到目标目录中，为打包阶段做好准备。 -->
+  <!-- 將資源複製並處理到目標目錄中，爲打包階段做好準備。 -->
   <phase>process-resources</phase>
-  <!-- 编译项目的源代码  -->
+  <!-- 編譯項目的源代碼  -->
   <phase>compile</phase>
-  <!-- 对编译生成的文件进行后处理，例如对 Java 类进行字节码增强/优化 -->
+  <!-- 對編譯生成的文件進行後處理，例如對 Java 類進行字節碼增強/優化 -->
   <phase>process-classes</phase>
-  <!-- 生成要包含在编译阶段的任何测试源代码 -->
+  <!-- 生成要包含在編譯階段的任何測試源代碼 -->
   <phase>generate-test-sources</phase>
-  <!-- 处理测试源代码 -->
+  <!-- 處理測試源代碼 -->
   <phase>process-test-sources</phase>
-  <!-- 生成要包含在编译阶段的测试源代码 -->
+  <!-- 生成要包含在編譯階段的測試源代碼 -->
   <phase>generate-test-resources</phase>
-  <!-- 处理从测试代码文件编译生成的文件 -->
+  <!-- 處理從測試代碼文件編譯生成的文件 -->
   <phase>process-test-resources</phase>
-  <!-- 编译测试源代码 -->
+  <!-- 編譯測試源代碼 -->
   <phase>test-compile</phase>
-  <!-- 处理从测试代码文件编译生成的文件 -->
+  <!-- 處理從測試代碼文件編譯生成的文件 -->
   <phase>process-test-classes</phase>
-  <!-- 使用合适的单元测试框架（Junit 就是其中之一）运行测试 -->
+  <!-- 使用合適的單元測試框架（Junit 就是其中之一）運行測試 -->
   <phase>test</phase>
-  <!-- 在实际打包之前，执行任何的必要的操作为打包做准备 -->
+  <!-- 在實際打包之前，執行任何的必要的操作爲打包做準備 -->
   <phase>prepare-package</phase>
-  <!-- 获取已编译的代码并将其打包成可分发的格式，例如 JAR、WAR 或 EAR 文件 -->
+  <!-- 獲取已編譯的代碼並將其打包成可分發的格式，例如 JAR、WAR 或 EAR 文件 -->
   <phase>package</phase>
-  <!-- 在执行集成测试之前执行所需的操作。 例如，设置所需的环境 -->
+  <!-- 在執行集成測試之前執行所需的操作。 例如，設置所需的環境 -->
   <phase>pre-integration-test</phase>
-  <!-- 处理并在必要时部署软件包到集成测试可以运行的环境 -->
+  <!-- 處理並在必要時部署軟件包到集成測試可以運行的環境 -->
   <phase>integration-test</phase>
-  <!-- 执行集成测试后执行所需的操作。 例如，清理环境  -->
+  <!-- 執行集成測試後執行所需的操作。 例如，清理環境  -->
   <phase>post-integration-test</phase>
-  <!-- 运行任何检查以验证打的包是否有效并符合质量标准。 -->
+  <!-- 運行任何檢查以驗證打的包是否有效並符合質量標準。 -->
   <phase>verify</phase>
-  <!-- 	将包安装到本地仓库中，可以作为本地其他项目的依赖 -->
+  <!-- 	將包安裝到本地倉庫中，可以作爲本地其他項目的依賴 -->
   <phase>install</phase>
-  <!-- 将最终的项目包复制到远程仓库中与其他开发者和项目共享 -->
+  <!-- 將最終的項目包複製到遠程倉庫中與其他開發者和項目共享 -->
   <phase>deploy</phase>
 </phases>
 ```
 
-根据前面提到的阶段间依赖关系理论，当我们执行 `mvn test`命令的时候，会执行从 validate 到 test 的所有阶段，这也就解释了为什么执行测试的时候，项目的代码能够自动编译。
+根據前面提到的階段間依賴關係理論，當我們執行 `mvn test`命令的時候，會執行從 validate 到 test 的所有階段，這也就解釋了爲什麼執行測試的時候，項目的代碼能夠自動編譯。
 
-### clean 生命周期
+### clean 生命週期
 
-clean 生命周期的目的是清理项目，共包含 3 个阶段：
+clean 生命週期的目的是清理項目，共包含 3 個階段：
 
 1. pre-clean
 2. clean
@@ -336,11 +336,11 @@ clean 生命周期的目的是清理项目，共包含 3 个阶段：
 
 ```xml
 <phases>
-  <!--  执行一些需要在clean之前完成的工作 -->
+  <!--  執行一些需要在clean之前完成的工作 -->
   <phase>pre-clean</phase>
-  <!--  移除所有上一次构建生成的文件 -->
+  <!--  移除所有上一次構建生成的文件 -->
   <phase>clean</phase>
-  <!--  执行一些需要在clean之后立刻完成的工作 -->
+  <!--  執行一些需要在clean之後立刻完成的工作 -->
   <phase>post-clean</phase>
 </phases>
 <default-phases>
@@ -350,11 +350,11 @@ clean 生命周期的目的是清理项目，共包含 3 个阶段：
 </default-phases>
 ```
 
-根据前面提到的阶段间依赖关系理论，当我们执行 `mvn clean` 的时候，会执行 clean 生命周期中的 pre-clean 和 clean 阶段。
+根據前面提到的階段間依賴關係理論，當我們執行 `mvn clean` 的時候，會執行 clean 生命週期中的 pre-clean 和 clean 階段。
 
-### site 生命周期
+### site 生命週期
 
-site 生命周期的目的是建立和发布项目站点，共包含 4 个阶段：
+site 生命週期的目的是建立和發佈項目站點，共包含 4 個階段：
 
 1. pre-site
 2. site
@@ -363,13 +363,13 @@ site 生命周期的目的是建立和发布项目站点，共包含 4 个阶段
 
 ```xml
 <phases>
-  <!--  执行一些需要在生成站点文档之前完成的工作 -->
+  <!--  執行一些需要在生成站點文檔之前完成的工作 -->
   <phase>pre-site</phase>
-  <!--  生成项目的站点文档作 -->
+  <!--  生成項目的站點文檔作 -->
   <phase>site</phase>
-  <!--  执行一些需要在生成站点文档之后完成的工作，并且为部署做准备 -->
+  <!--  執行一些需要在生成站點文檔之後完成的工作，並且爲部署做準備 -->
   <phase>post-site</phase>
-  <!--  将生成的站点文档部署到特定的服务器上 -->
+  <!--  將生成的站點文檔部署到特定的服務器上 -->
   <phase>site-deploy</phase>
 </phases>
 <default-phases>
@@ -382,17 +382,17 @@ site 生命周期的目的是建立和发布项目站点，共包含 4 个阶段
 </default-phases>
 ```
 
-Maven 能够基于 `pom.xml` 所包含的信息，自动生成一个友好的站点，方便团队交流和发布项目信息。
+Maven 能夠基於 `pom.xml` 所包含的信息，自動生成一個友好的站點，方便團隊交流和發佈項目信息。
 
 ## Maven 插件
 
-Maven 本质上是一个插件执行框架，所有的执行过程，都是由一个一个插件独立完成的。像咱们日常使用到的 install、clean、deploy 等命令，其实底层都是一个一个的 Maven 插件。关于 Maven 的核心插件可以参考官方的这篇文档：<https://maven.apache.org/plugins/index.html> 。
+Maven 本質上是一個插件執行框架，所有的執行過程，都是由一個一個插件獨立完成的。像咱們日常使用到的 install、clean、deploy 等命令，其實底層都是一個一個的 Maven 插件。關於 Maven 的核心插件可以參考官方的這篇文檔：<https://maven.apache.org/plugins/index.html> 。
 
-本地默认插件路径: `${user.home}/.m2/repository/org/apache/maven/plugins`
+本地默認插件路徑: `${user.home}/.m2/repository/org/apache/maven/plugins`
 
 ![](https://oss.javaguide.cn/github/javaguide/tools/maven/maven-plugins.png)
 
-除了 Maven 自带的插件之外，还有一些三方提供的插件比如单测覆盖率插件 jacoco-maven-plugin、帮助开发检测代码中不合规范的地方的插件 maven-checkstyle-plugin、分析代码质量的 sonar-maven-plugin。并且，我们还可以自定义插件来满足自己的需求。
+除了 Maven 自帶的插件之外，還有一些三方提供的插件比如單測覆蓋率插件 jacoco-maven-plugin、幫助開發檢測代碼中不合規範的地方的插件 maven-checkstyle-plugin、分析代碼質量的 sonar-maven-plugin。並且，我們還可以自定義插件來滿足自己的需求。
 
 jacoco-maven-plugin 使用示例：
 
@@ -422,43 +422,43 @@ jacoco-maven-plugin 使用示例：
 </build>
 ```
 
-你可以将 Maven 插件理解为一组任务的集合，用户可以通过命令行直接运行指定插件的任务，也可以将插件任务挂载到构建生命周期，随着生命周期运行。
+你可以將 Maven 插件理解爲一組任務的集合，用戶可以通過命令行直接運行指定插件的任務，也可以將插件任務掛載到構建生命週期，隨着生命週期運行。
 
-Maven 插件被分为下面两种类型：
+Maven 插件被分爲下面兩種類型：
 
-- **Build plugins**：在构建时执行。
-- **Reporting plugins**：在网站生成过程中执行。
+- **Build plugins**：在構建時執行。
+- **Reporting plugins**：在網站生成過程中執行。
 
-## Maven 多模块管理
+## Maven 多模塊管理
 
-多模块管理简单地来说就是将一个项目分为多个模块，每个模块只负责单一的功能实现。直观的表现就是一个 Maven 项目中不止有一个 `pom.xml` 文件，会在不同的目录中有多个 `pom.xml` 文件，进而实现多模块管理。
+多模塊管理簡單地來說就是將一個項目分爲多個模塊，每個模塊只負責單一的功能實現。直觀的表現就是一個 Maven 項目中不止有一個 `pom.xml` 文件，會在不同的目錄中有多個 `pom.xml` 文件，進而實現多模塊管理。
 
-多模块管理除了可以更加便于项目开发和管理，还有如下好处：
+多模塊管理除了可以更加便於項目開發和管理，還有如下好處：
 
-1. 降低代码之间的耦合性（从类级别的耦合提升到 jar 包级别的耦合）；
-2. 减少重复，提升复用性；
-3. 每个模块都可以是自解释的（通过模块名或者模块文档）；
-4. 模块还规范了代码边界的划分，开发者很容易通过模块确定自己所负责的内容。
+1. 降低代碼之間的耦合性（從類級別的耦合提升到 jar 包級別的耦合）；
+2. 減少重複，提升複用性；
+3. 每個模塊都可以是自解釋的（通過模塊名或者模塊文檔）；
+4. 模塊還規範了代碼邊界的劃分，開發者很容易通過模塊確定自己所負責的內容。
 
-多模块管理下，会有一个父模块，其他的都是子模块。父模块通常只有一个 `pom.xml`，没有其他内容。父模块的 `pom.xml` 一般只定义了各个依赖的版本号、包含哪些子模块以及插件有哪些。不过，要注意的是，如果依赖只在某个子项目中使用，则可以在子项目的 pom.xml 中直接引入，防止父 pom 的过于臃肿。
+多模塊管理下，會有一個父模塊，其他的都是子模塊。父模塊通常只有一個 `pom.xml`，沒有其他內容。父模塊的 `pom.xml` 一般只定義了各個依賴的版本號、包含哪些子模塊以及插件有哪些。不過，要注意的是，如果依賴只在某個子項目中使用，則可以在子項目的 pom.xml 中直接引入，防止父 pom 的過於臃腫。
 
-如下图所示，Dubbo 项目就被分成了多个子模块比如 dubbo-common（公共逻辑模块）、dubbo-remoting（远程通讯模块）、dubbo-rpc（远程调用模块）。
+如下圖所示，Dubbo 項目就被分成了多個子模塊比如 dubbo-common（公共邏輯模塊）、dubbo-remoting（遠程通訊模塊）、dubbo-rpc（遠程調用模塊）。
 
 ![](https://oss.javaguide.cn/github/javaguide/tools/maven/dubbo-maven-multi-module.png)
 
-## 文章推荐
+## 文章推薦
 
-- [安全同学讲 Maven 间接依赖场景的仲裁机制 - 阿里开发者 - 2022](https://mp.weixin.qq.com/s/flniMiP-eu3JSBnswfd_Ew)
-- [高效使用 Java 构建工具｜ Maven 篇 - 阿里开发者 - 2022](https://mp.weixin.qq.com/s/Wvq7t2FC58jaCh4UFJ6GGQ)
-- [安全同学讲 Maven 重打包的故事 - 阿里开发者 - 2022](https://mp.weixin.qq.com/s/xsJkB0onUkakrVH0wejcIg)
+- [安全同學講 Maven 間接依賴場景的仲裁機制 - 阿里開發者 - 2022](https://mp.weixin.qq.com/s/flniMiP-eu3JSBnswfd_Ew)
+- [高效使用 Java 構建工具｜ Maven 篇 - 阿里開發者 - 2022](https://mp.weixin.qq.com/s/Wvq7t2FC58jaCh4UFJ6GGQ)
+- [安全同學講 Maven 重打包的故事 - 阿里開發者 - 2022](https://mp.weixin.qq.com/s/xsJkB0onUkakrVH0wejcIg)
 
-## 参考
+## 參考
 
-- 《Maven 实战》
-- Introduction to Repositories - Maven 官方文档：<https://maven.apache.org/guides/introduction/introduction-to-repositories.html>
-- Introduction to the Build Lifecycle - Maven 官方文档：<https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference>
-- Maven 依赖范围：<http://www.mvnbook.com/maven-dependency.html>
-- 解决 maven 依赖冲突，这篇就够了！：<https://www.cnblogs.com/qdhxhz/p/16363532.html>
+- 《Maven 實戰》
+- Introduction to Repositories - Maven 官方文檔：<https://maven.apache.org/guides/introduction/introduction-to-repositories.html>
+- Introduction to the Build Lifecycle - Maven 官方文檔：<https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference>
+- Maven 依賴範圍：<http://www.mvnbook.com/maven-dependency.html>
+- 解決 maven 依賴衝突，這篇就夠了！：<https://www.cnblogs.com/qdhxhz/p/16363532.html>
 - Multi-Module Project with Maven：<https://www.baeldung.com/maven-multi-module>
 
 <!-- @include: @article-footer.snippet.md -->

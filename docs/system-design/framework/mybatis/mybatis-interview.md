@@ -1,5 +1,5 @@
 ---
-title: MyBatis常见面试题总结
+title: MyBatis常見面試題總結
 category: 框架
 icon: "database"
 tag:
@@ -10,54 +10,54 @@ head:
       content: MyBatis
   - - meta
     - name: description
-      content: 几道常见的 MyBatis 常见
+      content: 幾道常見的 MyBatis 常見
 ---
 
 <!-- @include: @small-advertisement.snippet.md -->
 
-> 本篇文章由 JavaGuide 收集自网络，原出处不明。
+> 本篇文章由 JavaGuide 收集自網絡，原出處不明。
 >
-> 比起这些枯燥的面试题，我更建议你看看文末推荐的 MyBatis 优质好文。
+> 比起這些枯燥的面試題，我更建議你看看文末推薦的 MyBatis 優質好文。
 
-### #{} 和 \${} 的区别是什么？
+### #{} 和 \${} 的區別是什麼？
 
-注：这道题是面试官面试我同事的。
+注：這道題是面試官面試我同事的。
 
 答：
 
-- `${}`是 Properties 文件中的变量占位符，它可以用于标签属性值和 sql 内部，属于原样文本替换，可以替换任意内容，比如\${driver}会被原样替换为`com.mysql.jdbc. Driver`。
+- `${}`是 Properties 文件中的變量佔位符，它可以用於標籤屬性值和 sql 內部，屬於原樣文本替換，可以替換任意內容，比如\${driver}會被原樣替換爲`com.mysql.jdbc. Driver`。
 
-一个示例：根据参数按任意字段排序：
+一個示例：根據參數按任意字段排序：
 
 ```sql
 select * from users order by ${orderCols}
 ```
 
-`orderCols`可以是 `name`、`name desc`、`name,sex asc`等，实现灵活的排序。
+`orderCols`可以是 `name`、`name desc`、`name,sex asc`等，實現靈活的排序。
 
-- `#{}`是 sql 的参数占位符，MyBatis 会将 sql 中的`#{}`替换为? 号，在 sql 执行前会使用 PreparedStatement 的参数设置方法，按序给 sql 的? 号占位符设置参数值，比如 ps.setInt(0, parameterValue)，`#{item.name}` 的取值方式为使用反射从参数对象中获取 item 对象的 name 属性值，相当于 `param.getItem().getName()`。
+- `#{}`是 sql 的參數佔位符，MyBatis 會將 sql 中的`#{}`替換爲? 號，在 sql 執行前會使用 PreparedStatement 的參數設置方法，按序給 sql 的? 號佔位符設置參數值，比如 ps.setInt(0, parameterValue)，`#{item.name}` 的取值方式爲使用反射從參數對象中獲取 item 對象的 name 屬性值，相當於 `param.getItem().getName()`。
 
-### xml 映射文件中，除了常见的 select、insert、update、delete 标签之外，还有哪些标签？
+### xml 映射文件中，除了常見的 select、insert、update、delete 標籤之外，還有哪些標籤？
 
-注：这道题是京东面试官面试我时问的。
+注：這道題是京東面試官面試我時問的。
 
-答：还有很多其他的标签， `<resultMap>`、 `<parameterMap>`、 `<sql>`、 `<include>`、 `<selectKey>` ，加上动态 sql 的 9 个标签， `trim|where|set|foreach|if|choose|when|otherwise|bind` 等，其中 `<sql>` 为 sql 片段标签，通过 `<include>` 标签引入 sql 片段， `<selectKey>` 为不支持自增的主键生成策略标签。
+答：還有很多其他的標籤， `<resultMap>`、 `<parameterMap>`、 `<sql>`、 `<include>`、 `<selectKey>` ，加上動態 sql 的 9 個標籤， `trim|where|set|foreach|if|choose|when|otherwise|bind` 等，其中 `<sql>` 爲 sql 片段標籤，通過 `<include>` 標籤引入 sql 片段， `<selectKey>` 爲不支持自增的主鍵生成策略標籤。
 
-### Dao 接口的工作原理是什么？Dao 接口里的方法，参数不同时，方法能重载吗？
+### Dao 接口的工作原理是什麼？Dao 接口裏的方法，參數不同時，方法能重載嗎？
 
-注：这道题也是京东面试官面试我被问的。
+注：這道題也是京東面試官面試我被問的。
 
-答：最佳实践中，通常一个 xml 映射文件，都会写一个 Dao 接口与之对应。Dao 接口就是人们常说的 `Mapper` 接口，接口的全限名，就是映射文件中的 namespace 的值，接口的方法名，就是映射文件中 `MappedStatement` 的 id 值，接口方法内的参数，就是传递给 sql 的参数。 `Mapper` 接口是没有实现类的，当调用接口方法时，接口全限名+方法名拼接字符串作为 key 值，可唯一定位一个 `MappedStatement` ，举例：`com.mybatis3.mappers. StudentDao.findStudentById` ，可以唯一找到 namespace 为 `com.mybatis3.mappers. StudentDao` 下面 `id = findStudentById` 的 `MappedStatement` 。在 MyBatis 中，每一个 `<select>`、 `<insert>`、 `<update>`、 `<delete>` 标签，都会被解析为一个 `MappedStatement` 对象。
+答：最佳實踐中，通常一個 xml 映射文件，都會寫一個 Dao 接口與之對應。Dao 接口就是人們常說的 `Mapper` 接口，接口的全限名，就是映射文件中的 namespace 的值，接口的方法名，就是映射文件中 `MappedStatement` 的 id 值，接口方法內的參數，就是傳遞給 sql 的參數。 `Mapper` 接口是沒有實現類的，當調用接口方法時，接口全限名+方法名拼接字符串作爲 key 值，可唯一定位一個 `MappedStatement` ，舉例：`com.mybatis3.mappers. StudentDao.findStudentById` ，可以唯一找到 namespace 爲 `com.mybatis3.mappers. StudentDao` 下面 `id = findStudentById` 的 `MappedStatement` 。在 MyBatis 中，每一個 `<select>`、 `<insert>`、 `<update>`、 `<delete>` 標籤，都會被解析爲一個 `MappedStatement` 對象。
 
-~~Dao 接口里的方法，是不能重载的，因为是全限名+方法名的保存和寻找策略。~~
+~~Dao 接口裏的方法，是不能重載的，因爲是全限名+方法名的保存和尋找策略。~~
 
-Dao 接口里的方法可以重载，但是 Mybatis 的 xml 里面的 ID 不允许重复。
+Dao 接口裏的方法可以重載，但是 Mybatis 的 xml 裏面的 ID 不允許重複。
 
-Mybatis 版本 3.3.0，亲测如下：
+Mybatis 版本 3.3.0，親測如下：
 
 ```java
 /**
- * Mapper接口里面方法重载
+ * Mapper接口裏面方法重載
  */
 public interface StuMapper {
 
@@ -67,7 +67,7 @@ public interface StuMapper {
 }
 ```
 
-然后在 `StuMapper.xml` 中利用 Mybatis 的动态 sql 就可以实现。
+然後在 `StuMapper.xml` 中利用 Mybatis 的動態 sql 就可以實現。
 
 ```xml
 <select id="getAllStu" resultType="com.pojo.Student">
@@ -80,22 +80,22 @@ public interface StuMapper {
 </select>
 ```
 
-能正常运行，并能得到相应的结果，这样就实现了在 Dao 接口中写重载方法。
+能正常運行，並能得到相應的結果，這樣就實現了在 Dao 接口中寫重載方法。
 
-**Mybatis 的 Dao 接口可以有多个重载方法，但是多个方法对应的映射必须只有一个，否则启动会报错。**
+**Mybatis 的 Dao 接口可以有多個重載方法，但是多個方法對應的映射必須只有一個，否則啓動會報錯。**
 
-相关 issue：[更正：Dao 接口里的方法可以重载，但是 Mybatis 的 xml 里面的 ID 不允许重复！](https://github.com/Snailclimb/JavaGuide/issues/1122)。
+相關 issue：[更正：Dao 接口裏的方法可以重載，但是 Mybatis 的 xml 裏面的 ID 不允許重複！](https://github.com/Snailclimb/JavaGuide/issues/1122)。
 
-Dao 接口的工作原理是 JDK 动态代理，MyBatis 运行时会使用 JDK 动态代理为 Dao 接口生成代理 proxy 对象，代理对象 proxy 会拦截接口方法，转而执行 `MappedStatement` 所代表的 sql，然后将 sql 执行结果返回。
+Dao 接口的工作原理是 JDK 動態代理，MyBatis 運行時會使用 JDK 動態代理爲 Dao 接口生成代理 proxy 對象，代理對象 proxy 會攔截接口方法，轉而執行 `MappedStatement` 所代表的 sql，然後將 sql 執行結果返回。
 
-**补充**：
+**補充**：
 
-Dao 接口方法可以重载，但是需要满足以下条件：
+Dao 接口方法可以重載，但是需要滿足以下條件：
 
-1. 仅有一个无参方法和一个有参方法
-2. 多个有参方法时，参数数量必须一致。且使用相同的 `@Param` ，或者使用 `param1` 这种
+1. 僅有一個無參方法和一個有參方法
+2. 多個有參方法時，參數數量必須一致。且使用相同的 `@Param` ，或者使用 `param1` 這種
 
-**测试如下**：
+**測試如下**：
 
 `PersonDao.java`
 
@@ -126,7 +126,7 @@ Person queryById(@Param("id") Long id, @Param("name") String name);
 </select>
 ```
 
-`org.apache.ibatis.scripting.xmltags. DynamicContext. ContextAccessor#getProperty` 方法用于获取 `<if>` 标签中的条件值
+`org.apache.ibatis.scripting.xmltags. DynamicContext. ContextAccessor#getProperty` 方法用於獲取 `<if>` 標籤中的條件值
 
 ```java
 public Object getProperty(Map context, Object target, Object name) {
@@ -146,7 +146,7 @@ public Object getProperty(Map context, Object target, Object name) {
 }
 ```
 
-`parameterObject` 为 map，存放的是 Dao 接口中参数相关信息。
+`parameterObject` 爲 map，存放的是 Dao 接口中參數相關信息。
 
 `((Map)parameterObject).get(name)` 方法如下
 
@@ -159,41 +159,41 @@ public V get(Object key) {
 }
 ```
 
-1. `queryById()`方法执行时，`parameterObject`为 null，`getProperty`方法返回 null 值，`<if>`标签获取的所有条件值都为 null，所有条件不成立，动态 sql 可以正常执行。
-2. `queryById(1L)`方法执行时，`parameterObject`为 map，包含了`id`和`param1`两个 key 值。当获取`<if>`标签中`name`的属性值时，进入`((Map)parameterObject).get(name)`方法中，map 中 key 不包含`name`，所以抛出异常。
-3. `queryById(1L,"1")`方法执行时，`parameterObject`中包含`id`,`param1`,`name`,`param2`四个 key 值，`id`和`name`属性都可以获取到，动态 sql 正常执行。
+1. `queryById()`方法執行時，`parameterObject`爲 null，`getProperty`方法返回 null 值，`<if>`標籤獲取的所有條件值都爲 null，所有條件不成立，動態 sql 可以正常執行。
+2. `queryById(1L)`方法執行時，`parameterObject`爲 map，包含了`id`和`param1`兩個 key 值。當獲取`<if>`標籤中`name`的屬性值時，進入`((Map)parameterObject).get(name)`方法中，map 中 key 不包含`name`，所以拋出異常。
+3. `queryById(1L,"1")`方法執行時，`parameterObject`中包含`id`,`param1`,`name`,`param2`四個 key 值，`id`和`name`屬性都可以獲取到，動態 sql 正常執行。
 
-### MyBatis 是如何进行分页的？分页插件的原理是什么？
-
-注：我出的。
-
-答：**(1)** MyBatis 使用 RowBounds 对象进行分页，它是针对 ResultSet 结果集执行的内存分页，而非物理分页；**(2)** 可以在 sql 内直接书写带有物理分页的参数来完成物理分页功能，**(3)** 也可以使用分页插件来完成物理分页。
-
-分页插件的基本原理是使用 MyBatis 提供的插件接口，实现自定义插件，在插件的拦截方法内拦截待执行的 sql，然后重写 sql，根据 dialect 方言，添加对应的物理分页语句和物理分页参数。
-
-举例：`select _ from student` ，拦截 sql 后重写为：`select t._ from （select \* from student）t limit 0，10`
-
-### 简述 MyBatis 的插件运行原理，以及如何编写一个插件
+### MyBatis 是如何進行分頁的？分頁插件的原理是什麼？
 
 注：我出的。
 
-答：MyBatis 仅可以编写针对 `ParameterHandler`、 `ResultSetHandler`、 `StatementHandler`、 `Executor` 这 4 种接口的插件，MyBatis 使用 JDK 的动态代理，为需要拦截的接口生成代理对象以实现接口方法拦截功能，每当执行这 4 种接口对象的方法时，就会进入拦截方法，具体就是 `InvocationHandler` 的 `invoke()` 方法，当然，只会拦截那些你指定需要拦截的方法。
+答：**(1)** MyBatis 使用 RowBounds 對象進行分頁，它是針對 ResultSet 結果集執行的內存分頁，而非物理分頁；**(2)** 可以在 sql 內直接書寫帶有物理分頁的參數來完成物理分頁功能，**(3)** 也可以使用分頁插件來完成物理分頁。
 
-实现 MyBatis 的 `Interceptor` 接口并复写 `intercept()` 方法，然后在给插件编写注解，指定要拦截哪一个接口的哪些方法即可，记住，别忘了在配置文件中配置你编写的插件。
+分頁插件的基本原理是使用 MyBatis 提供的插件接口，實現自定義插件，在插件的攔截方法內攔截待執行的 sql，然後重寫 sql，根據 dialect 方言，添加對應的物理分頁語句和物理分頁參數。
 
-### MyBatis 执行批量插入，能返回数据库主键列表吗？
+舉例：`select _ from student` ，攔截 sql 後重寫爲：`select t._ from （select \* from student）t limit 0，10`
 
-注：我出的。
-
-答：能，JDBC 都能，MyBatis 当然也能。
-
-### MyBatis 动态 sql 是做什么的？都有哪些动态 sql？能简述一下动态 sql 的执行原理不？
+### 簡述 MyBatis 的插件運行原理，以及如何編寫一個插件
 
 注：我出的。
 
-答：MyBatis 动态 sql 可以让我们在 xml 映射文件内，以标签的形式编写动态 sql，完成逻辑判断和动态拼接 sql 的功能。其执行原理为，使用 OGNL 从 sql 参数对象中计算表达式的值，根据表达式的值动态拼接 sql，以此来完成动态 sql 的功能。
+答：MyBatis 僅可以編寫針對 `ParameterHandler`、 `ResultSetHandler`、 `StatementHandler`、 `Executor` 這 4 種接口的插件，MyBatis 使用 JDK 的動態代理，爲需要攔截的接口生成代理對象以實現接口方法攔截功能，每當執行這 4 種接口對象的方法時，就會進入攔截方法，具體就是 `InvocationHandler` 的 `invoke()` 方法，當然，只會攔截那些你指定需要攔截的方法。
 
-MyBatis 提供了 9 种动态 sql 标签:
+實現 MyBatis 的 `Interceptor` 接口並複寫 `intercept()` 方法，然後在給插件編寫註解，指定要攔截哪一個接口的哪些方法即可，記住，別忘了在配置文件中配置你編寫的插件。
+
+### MyBatis 執行批量插入，能返回數據庫主鍵列表嗎？
+
+注：我出的。
+
+答：能，JDBC 都能，MyBatis 當然也能。
+
+### MyBatis 動態 sql 是做什麼的？都有哪些動態 sql？能簡述一下動態 sql 的執行原理不？
+
+注：我出的。
+
+答：MyBatis 動態 sql 可以讓我們在 xml 映射文件內，以標籤的形式編寫動態 sql，完成邏輯判斷和動態拼接 sql 的功能。其執行原理爲，使用 OGNL 從 sql 參數對象中計算表達式的值，根據表達式的值動態拼接 sql，以此來完成動態 sql 的功能。
+
+MyBatis 提供了 9 種動態 sql 標籤:
 
 - `<if></if>`
 - `<where></where>(trim,set)`
@@ -201,31 +201,31 @@ MyBatis 提供了 9 种动态 sql 标签:
 - `<foreach></foreach>`
 - `<bind/>`
 
-关于 MyBatis 动态 SQL 的详细介绍，请看这篇文章：[Mybatis 系列全解（八）：Mybatis 的 9 大动态 SQL 标签你知道几个？](https://segmentfault.com/a/1190000039335704) 。
+關於 MyBatis 動態 SQL 的詳細介紹，請看這篇文章：[Mybatis 系列全解（八）：Mybatis 的 9 大動態 SQL 標籤你知道幾個？](https://segmentfault.com/a/1190000039335704) 。
 
-关于这些动态 SQL 的具体使用方法，请看这篇文章：[Mybatis【13】-- Mybatis 动态 sql 标签怎么使用？](https://cloud.tencent.com/developer/article/1943349)
+關於這些動態 SQL 的具體使用方法，請看這篇文章：[Mybatis【13】-- Mybatis 動態 sql 標籤怎麼使用？](https://cloud.tencent.com/developer/article/1943349)
 
-### MyBatis 是如何将 sql 执行结果封装为目标对象并返回的？都有哪些映射形式？
-
-注：我出的。
-
-答：第一种是使用 `<resultMap>` 标签，逐一定义列名和对象属性名之间的映射关系。第二种是使用 sql 列的别名功能，将列别名书写为对象属性名，比如 T_NAME AS NAME，对象属性名一般是 name，小写，但是列名不区分大小写，MyBatis 会忽略列名大小写，智能找到与之对应对象属性名，你甚至可以写成 T_NAME AS NaMe，MyBatis 一样可以正常工作。
-
-有了列名与属性名的映射关系后，MyBatis 通过反射创建对象，同时使用反射给对象的属性逐一赋值并返回，那些找不到映射关系的属性，是无法完成赋值的。
-
-### MyBatis 能执行一对一、一对多的关联查询吗？都有哪些实现方式，以及它们之间的区别
+### MyBatis 是如何將 sql 執行結果封裝爲目標對象並返回的？都有哪些映射形式？
 
 注：我出的。
 
-答：能，MyBatis 不仅可以执行一对一、一对多的关联查询，还可以执行多对一，多对多的关联查询，多对一查询，其实就是一对一查询，只需要把 `selectOne()` 修改为 `selectList()` 即可；多对多查询，其实就是一对多查询，只需要把 `selectOne()` 修改为 `selectList()` 即可。
+答：第一種是使用 `<resultMap>` 標籤，逐一定義列名和對象屬性名之間的映射關係。第二種是使用 sql 列的別名功能，將列別名書寫爲對象屬性名，比如 T_NAME AS NAME，對象屬性名一般是 name，小寫，但是列名不區分大小寫，MyBatis 會忽略列名大小寫，智能找到與之對應對象屬性名，你甚至可以寫成 T_NAME AS NaMe，MyBatis 一樣可以正常工作。
 
-关联对象查询，有两种实现方式，一种是单独发送一个 sql 去查询关联对象，赋给主对象，然后返回主对象。另一种是使用嵌套查询，嵌套查询的含义为使用 join 查询，一部分列是 A 对象的属性值，另外一部分列是关联对象 B 的属性值，好处是只发一个 sql 查询，就可以把主对象和其关联对象查出来。
+有了列名與屬性名的映射關係後，MyBatis 通過反射創建對象，同時使用反射給對象的屬性逐一賦值並返回，那些找不到映射關係的屬性，是無法完成賦值的。
 
-那么问题来了，join 查询出来 100 条记录，如何确定主对象是 5 个，而不是 100 个？其去重复的原理是 `<resultMap>` 标签内的 `<id>` 子标签，指定了唯一确定一条记录的 id 列，MyBatis 根据 `<id>` 列值来完成 100 条记录的去重复功能， `<id>` 可以有多个，代表了联合主键的语意。
+### MyBatis 能執行一對一、一對多的關聯查詢嗎？都有哪些實現方式，以及它們之間的區別
 
-同样主对象的关联对象，也是根据这个原理去重复的，尽管一般情况下，只有主对象会有重复记录，关联对象一般不会重复。
+注：我出的。
 
-举例：下面 join 查询出来 6 条记录，一、二列是 Teacher 对象列，第三列为 Student 对象列，MyBatis 去重复处理后，结果为 1 个老师 6 个学生，而不是 6 个老师 6 个学生。
+答：能，MyBatis 不僅可以執行一對一、一對多的關聯查詢，還可以執行多對一，多對多的關聯查詢，多對一查詢，其實就是一對一查詢，只需要把 `selectOne()` 修改爲 `selectList()` 即可；多對多查詢，其實就是一對多查詢，只需要把 `selectOne()` 修改爲 `selectList()` 即可。
+
+關聯對象查詢，有兩種實現方式，一種是單獨發送一個 sql 去查詢關聯對象，賦給主對象，然後返回主對象。另一種是使用嵌套查詢，嵌套查詢的含義爲使用 join 查詢，一部分列是 A 對象的屬性值，另外一部分列是關聯對象 B 的屬性值，好處是隻發一個 sql 查詢，就可以把主對象和其關聯對象查出來。
+
+那麼問題來了，join 查詢出來 100 條記錄，如何確定主對象是 5 個，而不是 100 個？其去重複的原理是 `<resultMap>` 標籤內的 `<id>` 子標籤，指定了唯一確定一條記錄的 id 列，MyBatis 根據 `<id>` 列值來完成 100 條記錄的去重複功能， `<id>` 可以有多個，代表了聯合主鍵的語意。
+
+同樣主對象的關聯對象，也是根據這個原理去重複的，儘管一般情況下，只有主對象會有重複記錄，關聯對象一般不會重複。
+
+舉例：下面 join 查詢出來 6 條記錄，一、二列是 Teacher 對象列，第三列爲 Student 對象列，MyBatis 去重複處理後，結果爲 1 個老師 6 個學生，而不是 6 個老師 6 個學生。
 
 | t_id | t_name  | s_id |
 | ---- | ------- | ---- |
@@ -236,85 +236,85 @@ MyBatis 提供了 9 种动态 sql 标签:
 | 1    | teacher | 42   |
 | 1    | teacher | 43   |
 
-### MyBatis 是否支持延迟加载？如果支持，它的实现原理是什么？
+### MyBatis 是否支持延遲加載？如果支持，它的實現原理是什麼？
 
 注：我出的。
 
-答：MyBatis 仅支持 association 关联对象和 collection 关联集合对象的延迟加载，association 指的就是一对一，collection 指的就是一对多查询。在 MyBatis 配置文件中，可以配置是否启用延迟加载 `lazyLoadingEnabled=true|false。`
+答：MyBatis 僅支持 association 關聯對象和 collection 關聯集合對象的延遲加載，association 指的就是一對一，collection 指的就是一對多查詢。在 MyBatis 配置文件中，可以配置是否啓用延遲加載 `lazyLoadingEnabled=true|false。`
 
-它的原理是，使用 `CGLIB` 创建目标对象的代理对象，当调用目标方法时，进入拦截器方法，比如调用 `a.getB().getName()` ，拦截器 `invoke()` 方法发现 `a.getB()` 是 null 值，那么就会单独发送事先保存好的查询关联 B 对象的 sql，把 B 查询上来，然后调用 a.setB(b)，于是 a 的对象 b 属性就有值了，接着完成 `a.getB().getName()` 方法的调用。这就是延迟加载的基本原理。
+它的原理是，使用 `CGLIB` 創建目標對象的代理對象，當調用目標方法時，進入攔截器方法，比如調用 `a.getB().getName()` ，攔截器 `invoke()` 方法發現 `a.getB()` 是 null 值，那麼就會單獨發送事先保存好的查詢關聯 B 對象的 sql，把 B 查詢上來，然後調用 a.setB(b)，於是 a 的對象 b 屬性就有值了，接着完成 `a.getB().getName()` 方法的調用。這就是延遲加載的基本原理。
 
-当然了，不光是 MyBatis，几乎所有的包括 Hibernate，支持延迟加载的原理都是一样的。
+當然了，不光是 MyBatis，幾乎所有的包括 Hibernate，支持延遲加載的原理都是一樣的。
 
-### MyBatis 的 xml 映射文件中，不同的 xml 映射文件，id 是否可以重复？
-
-注：我出的。
-
-答：不同的 xml 映射文件，如果配置了 namespace，那么 id 可以重复；如果没有配置 namespace，那么 id 不能重复；毕竟 namespace 不是必须的，只是最佳实践而已。
-
-原因就是 namespace+id 是作为 `Map<String, MappedStatement>` 的 key 使用的，如果没有 namespace，就剩下 id，那么，id 重复会导致数据互相覆盖。有了 namespace，自然 id 就可以重复，namespace 不同，namespace+id 自然也就不同。
-
-### MyBatis 中如何执行批处理？
+### MyBatis 的 xml 映射文件中，不同的 xml 映射文件，id 是否可以重複？
 
 注：我出的。
 
-答：使用 `BatchExecutor` 完成批处理。
+答：不同的 xml 映射文件，如果配置了 namespace，那麼 id 可以重複；如果沒有配置 namespace，那麼 id 不能重複；畢竟 namespace 不是必須的，只是最佳實踐而已。
 
-### MyBatis 都有哪些 Executor 执行器？它们之间的区别是什么？
+原因就是 namespace+id 是作爲 `Map<String, MappedStatement>` 的 key 使用的，如果沒有 namespace，就剩下 id，那麼，id 重複會導致數據互相覆蓋。有了 namespace，自然 id 就可以重複，namespace 不同，namespace+id 自然也就不同。
 
-注：我出的
+### MyBatis 中如何執行批處理？
 
-答：MyBatis 有三种基本的 `Executor` 执行器：
+注：我出的。
 
-- **`SimpleExecutor`：** 每执行一次 update 或 select，就开启一个 Statement 对象，用完立刻关闭 Statement 对象。
-- **`ReuseExecutor`：** 执行 update 或 select，以 sql 作为 key 查找 Statement 对象，存在就使用，不存在就创建，用完后，不关闭 Statement 对象，而是放置于 Map<String, Statement>内，供下一次使用。简言之，就是重复使用 Statement 对象。
-- **`BatchExecutor`**：执行 update（没有 select，JDBC 批处理不支持 select），将所有 sql 都添加到批处理中（addBatch()），等待统一执行（executeBatch()），它缓存了多个 Statement 对象，每个 Statement 对象都是 addBatch()完毕后，等待逐一执行 executeBatch()批处理。与 JDBC 批处理相同。
+答：使用 `BatchExecutor` 完成批處理。
 
-作用范围：`Executor` 的这些特点，都严格限制在 SqlSession 生命周期范围内。
-
-### MyBatis 中如何指定使用哪一种 Executor 执行器？
+### MyBatis 都有哪些 Executor 執行器？它們之間的區別是什麼？
 
 注：我出的
 
-答：在 MyBatis 配置文件中，可以指定默认的 `ExecutorType` 执行器类型，也可以手动给 `DefaultSqlSessionFactory` 的创建 SqlSession 的方法传递 `ExecutorType` 类型参数。
+答：MyBatis 有三種基本的 `Executor` 執行器：
 
-### MyBatis 是否可以映射 Enum 枚举类？
+- **`SimpleExecutor`：** 每執行一次 update 或 select，就開啓一個 Statement 對象，用完立刻關閉 Statement 對象。
+- **`ReuseExecutor`：** 執行 update 或 select，以 sql 作爲 key 查找 Statement 對象，存在就使用，不存在就創建，用完後，不關閉 Statement 對象，而是放置於 Map<String, Statement>內，供下一次使用。簡言之，就是重複使用 Statement 對象。
+- **`BatchExecutor`**：執行 update（沒有 select，JDBC 批處理不支持 select），將所有 sql 都添加到批處理中（addBatch()），等待統一執行（executeBatch()），它緩存了多個 Statement 對象，每個 Statement 對象都是 addBatch()完畢後，等待逐一執行 executeBatch()批處理。與 JDBC 批處理相同。
 
-注：我出的
+作用範圍：`Executor` 的這些特點，都嚴格限制在 SqlSession 生命週期範圍內。
 
-答：MyBatis 可以映射枚举类，不单可以映射枚举类，MyBatis 可以映射任何对象到表的一列上。映射方式为自定义一个 `TypeHandler` ，实现 `TypeHandler` 的 `setParameter()` 和 `getResult()` 接口方法。 `TypeHandler` 有两个作用：
-
-- 一是完成从 javaType 至 jdbcType 的转换；
-- 二是完成 jdbcType 至 javaType 的转换，体现为 `setParameter()` 和 `getResult()` 两个方法，分别代表设置 sql 问号占位符参数和获取列查询结果。
-
-### MyBatis 映射文件中，如果 A 标签通过 include 引用了 B 标签的内容，请问，B 标签能否定义在 A 标签的后面，还是说必须定义在 A 标签的前面？
+### MyBatis 中如何指定使用哪一種 Executor 執行器？
 
 注：我出的
 
-答：虽然 MyBatis 解析 xml 映射文件是按照顺序解析的，但是，被引用的 B 标签依然可以定义在任何地方，MyBatis 都可以正确识别。
+答：在 MyBatis 配置文件中，可以指定默認的 `ExecutorType` 執行器類型，也可以手動給 `DefaultSqlSessionFactory` 的創建 SqlSession 的方法傳遞 `ExecutorType` 類型參數。
 
-原理是，MyBatis 解析 A 标签，发现 A 标签引用了 B 标签，但是 B 标签尚未解析到，尚不存在，此时，MyBatis 会将 A 标签标记为未解析状态，然后继续解析余下的标签，包含 B 标签，待所有标签解析完毕，MyBatis 会重新解析那些被标记为未解析的标签，此时再解析 A 标签时，B 标签已经存在，A 标签也就可以正常解析完成了。
-
-### 简述 MyBatis 的 xml 映射文件和 MyBatis 内部数据结构之间的映射关系？
+### MyBatis 是否可以映射 Enum 枚舉類？
 
 注：我出的
 
-答：MyBatis 将所有 xml 配置信息都封装到 All-In-One 重量级对象 Configuration 内部。在 xml 映射文件中， `<parameterMap>` 标签会被解析为 `ParameterMap` 对象，其每个子元素会被解析为 ParameterMapping 对象。 `<resultMap>` 标签会被解析为 `ResultMap` 对象，其每个子元素会被解析为 `ResultMapping` 对象。每一个 `<select>、<insert>、<update>、<delete>` 标签均会被解析为 `MappedStatement` 对象，标签内的 sql 会被解析为 BoundSql 对象。
+答：MyBatis 可以映射枚舉類，不單可以映射枚舉類，MyBatis 可以映射任何對象到表的一列上。映射方式爲自定義一個 `TypeHandler` ，實現 `TypeHandler` 的 `setParameter()` 和 `getResult()` 接口方法。 `TypeHandler` 有兩個作用：
 
-### 为什么说 MyBatis 是半自动 ORM 映射工具？它与全自动的区别在哪里？
+- 一是完成從 javaType 至 jdbcType 的轉換；
+- 二是完成 jdbcType 至 javaType 的轉換，體現爲 `setParameter()` 和 `getResult()` 兩個方法，分別代表設置 sql 問號佔位符參數和獲取列查詢結果。
+
+### MyBatis 映射文件中，如果 A 標籤通過 include 引用了 B 標籤的內容，請問，B 標籤能否定義在 A 標籤的後面，還是說必須定義在 A 標籤的前面？
 
 注：我出的
 
-答：Hibernate 属于全自动 ORM 映射工具，使用 Hibernate 查询关联对象或者关联集合对象时，可以根据对象关系模型直接获取，所以它是全自动的。而 MyBatis 在查询关联对象或关联集合对象时，需要手动编写 sql 来完成，所以，称之为半自动 ORM 映射工具。
+答：雖然 MyBatis 解析 xml 映射文件是按照順序解析的，但是，被引用的 B 標籤依然可以定義在任何地方，MyBatis 都可以正確識別。
 
-面试题看似都很简单，但是想要能正确回答上来，必定是研究过源码且深入的人，而不是仅会使用的人或者用的很熟的人，以上所有面试题及其答案所涉及的内容，在我的 MyBatis 系列博客中都有详细讲解和原理分析。
+原理是，MyBatis 解析 A 標籤，發現 A 標籤引用了 B 標籤，但是 B 標籤尚未解析到，尚不存在，此時，MyBatis 會將 A 標籤標記爲未解析狀態，然後繼續解析餘下的標籤，包含 B 標籤，待所有標籤解析完畢，MyBatis 會重新解析那些被標記爲未解析的標籤，此時再解析 A 標籤時，B 標籤已經存在，A 標籤也就可以正常解析完成了。
+
+### 簡述 MyBatis 的 xml 映射文件和 MyBatis 內部數據結構之間的映射關係？
+
+注：我出的
+
+答：MyBatis 將所有 xml 配置信息都封裝到 All-In-One 重量級對象 Configuration 內部。在 xml 映射文件中， `<parameterMap>` 標籤會被解析爲 `ParameterMap` 對象，其每個子元素會被解析爲 ParameterMapping 對象。 `<resultMap>` 標籤會被解析爲 `ResultMap` 對象，其每個子元素會被解析爲 `ResultMapping` 對象。每一個 `<select>、<insert>、<update>、<delete>` 標籤均會被解析爲 `MappedStatement` 對象，標籤內的 sql 會被解析爲 BoundSql 對象。
+
+### 爲什麼說 MyBatis 是半自動 ORM 映射工具？它與全自動的區別在哪裏？
+
+注：我出的
+
+答：Hibernate 屬於全自動 ORM 映射工具，使用 Hibernate 查詢關聯對象或者關聯集合對象時，可以根據對象關係模型直接獲取，所以它是全自動的。而 MyBatis 在查詢關聯對象或關聯集合對象時，需要手動編寫 sql 來完成，所以，稱之爲半自動 ORM 映射工具。
+
+面試題看似都很簡單，但是想要能正確回答上來，必定是研究過源碼且深入的人，而不是僅會使用的人或者用的很熟的人，以上所有面試題及其答案所涉及的內容，在我的 MyBatis 系列博客中都有詳細講解和原理分析。
 
 <!-- @include: @article-footer.snippet.md -->
 
-### 文章推荐
+### 文章推薦
 
-- [2W 字全面剖析 Mybatis 中的 9 种设计模式](https://juejin.cn/post/7273516671574687759)
-- [从零开始实现一个 MyBatis 加解密插件](https://mp.weixin.qq.com/s/WUEAdFDwZsZ4EKO8ix0ijg)
+- [2W 字全面剖析 Mybatis 中的 9 種設計模式](https://juejin.cn/post/7273516671574687759)
+- [從零開始實現一個 MyBatis 加解密插件](https://mp.weixin.qq.com/s/WUEAdFDwZsZ4EKO8ix0ijg)
 - [MyBatis 最全使用指南](https://juejin.cn/post/7051910683264286750)
-- [脑洞打开！第一次看到这样使用 MyBatis 的，看得我一愣一愣的。](https://juejin.cn/post/7269390456530190376)
-- [MyBatis 居然也有并发问题](https://juejin.cn/post/7264921613551730722)
+- [腦洞打開！第一次看到這樣使用 MyBatis 的，看得我一愣一愣的。](https://juejin.cn/post/7269390456530190376)
+- [MyBatis 居然也有併發問題](https://juejin.cn/post/7264921613551730722)

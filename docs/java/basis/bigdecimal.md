@@ -1,22 +1,22 @@
 ---
-title: BigDecimal 详解
+title: BigDecimal 詳解
 category: Java
 tag:
-  - Java基础
+  - Java基礎
 head:
   - - meta
     - name: keywords
-      content: BigDecimal,浮点数精度,小数运算,compareTo,舍入规则,RoundingMode,divide,阿里巴巴规范
+      content: BigDecimal,浮點數精度,小數運算,compareTo,舍入規則,RoundingMode,divide,阿里巴巴規範
   - - meta
     - name: description
-      content: 讲解 BigDecimal 的使用场景与核心 API，解决浮点数精度问题并总结常见舍入规则与最佳实践。
+      content: 講解 BigDecimal 的使用場景與核心 API，解決浮點數精度問題並總結常見舍入規則與最佳實踐。
 ---
 
-《阿里巴巴 Java 开发手册》中提到：“为了避免精度丢失，可以使用 `BigDecimal` 来进行浮点数的运算”。
+《阿里巴巴 Java 開發手冊》中提到：“爲了避免精度丟失，可以使用 `BigDecimal` 來進行浮點數的運算”。
 
-浮点数的运算竟然还会有精度丢失的风险吗？确实会！
+浮點數的運算竟然還會有精度丟失的風險嗎？確實會！
 
-示例代码：
+示例代碼：
 
 ```java
 float a = 2.0f - 1.9f;
@@ -26,38 +26,38 @@ System.out.println(b);// 0.099999905
 System.out.println(a == b);// false
 ```
 
-**为什么浮点数 `float` 或 `double` 运算的时候会有精度丢失的风险呢？**
+**爲什麼浮點數 `float` 或 `double` 運算的時候會有精度丟失的風險呢？**
 
-这个和计算机保存小数的机制有很大关系。我们知道计算机是二进制的，而且计算机在表示一个数字时，宽度是有限的，无限循环的小数存储在计算机时，只能被截断，所以就会导致小数精度发生损失的情况。这也就是解释了为什么十进制小数没有办法用二进制精确表示。
+這個和計算機保存小數的機制有很大關係。我們知道計算機是二進制的，而且計算機在表示一個數字時，寬度是有限的，無限循環的小數存儲在計算機時，只能被截斷，所以就會導致小數精度發生損失的情況。這也就是解釋了爲什麼十進制小數沒有辦法用二進制精確表示。
 
-就比如说十进制下的 0.2 就没办法精确转换成二进制小数：
+就比如說十進制下的 0.2 就沒辦法精確轉換成二進制小數：
 
 ```java
-// 0.2 转换为二进制数的过程为，不断乘以 2，直到不存在小数为止，
-// 在这个计算过程中，得到的整数部分从上到下排列就是二进制的结果。
+// 0.2 轉換爲二進制數的過程爲，不斷乘以 2，直到不存在小數爲止，
+// 在這個計算過程中，得到的整數部分從上到下排列就是二進制的結果。
 0.2 * 2 = 0.4 -> 0
 0.4 * 2 = 0.8 -> 0
 0.8 * 2 = 1.6 -> 1
 0.6 * 2 = 1.2 -> 1
-0.2 * 2 = 0.4 -> 0（发生循环）
+0.2 * 2 = 0.4 -> 0（發生循環）
 ...
 ```
 
-关于浮点数的更多内容，建议看一下[计算机系统基础（四）浮点数](http://kaito-kidd.com/2018/08/08/computer-system-float-point/)这篇文章。
+關於浮點數的更多內容，建議看一下[計算機系統基礎（四）浮點數](http://kaito-kidd.com/2018/08/08/computer-system-float-point/)這篇文章。
 
-## BigDecimal 介绍
+## BigDecimal 介紹
 
-`BigDecimal` 可以实现对小数的运算，不会造成精度丢失。
+`BigDecimal` 可以實現對小數的運算，不會造成精度丟失。
 
-通常情况下，大部分需要小数精确运算结果的业务场景（比如涉及到钱的场景）都是通过 `BigDecimal` 来做的。
+通常情況下，大部分需要小數精確運算結果的業務場景（比如涉及到錢的場景）都是通過 `BigDecimal` 來做的。
 
-《阿里巴巴 Java 开发手册》中提到：**浮点数之间的等值判断，基本数据类型不能用 == 来比较，包装数据类型不能用 equals 来判断。**
+《阿里巴巴 Java 開發手冊》中提到：**浮點數之間的等值判斷，基本數據類型不能用 == 來比較，包裝數據類型不能用 equals 來判斷。**
 
 ![](https://oss.javaguide.cn/javaguide/image-20211213101646884.png)
 
-具体原因我们在上面已经详细介绍了，这里就不多提了。
+具體原因我們在上面已經詳細介紹了，這裏就不多提了。
 
-想要解决浮点数运算精度丢失这个问题，可以直接使用 `BigDecimal` 来定义小数的值，然后再进行小数的运算操作即可。
+想要解決浮點數運算精度丟失這個問題，可以直接使用 `BigDecimal` 來定義小數的值，然後再進行小數的運算操作即可。
 
 ```java
 BigDecimal a = new BigDecimal("1.0");
@@ -70,19 +70,19 @@ BigDecimal y = b.subtract(c);
 System.out.println(x.compareTo(y));// 0
 ```
 
-## BigDecimal 常见方法
+## BigDecimal 常見方法
 
-### 创建
+### 創建
 
-我们在使用 `BigDecimal` 时，为了防止精度丢失，推荐使用它的`BigDecimal(String val)`构造方法或者 `BigDecimal.valueOf(double val)` 静态方法来创建对象。
+我們在使用 `BigDecimal` 時，爲了防止精度丟失，推薦使用它的`BigDecimal(String val)`構造方法或者 `BigDecimal.valueOf(double val)` 靜態方法來創建對象。
 
-《阿里巴巴 Java 开发手册》对这部分内容也有提到，如下图所示。
+《阿里巴巴 Java 開發手冊》對這部分內容也有提到，如下圖所示。
 
 ![](https://oss.javaguide.cn/javaguide/image-20211213102222601.png)
 
-### 加减乘除
+### 加減乘除
 
-`add` 方法用于将两个 `BigDecimal` 对象相加，`subtract` 方法用于将两个 `BigDecimal` 对象相减。`multiply` 方法用于将两个 `BigDecimal` 对象相乘，`divide` 方法用于将两个 `BigDecimal` 对象相除。
+`add` 方法用於將兩個 `BigDecimal` 對象相加，`subtract` 方法用於將兩個 `BigDecimal` 對象相減。`multiply` 方法用於將兩個 `BigDecimal` 對象相乘，`divide` 方法用於將兩個 `BigDecimal` 對象相除。
 
 ```java
 BigDecimal a = new BigDecimal("1.0");
@@ -90,11 +90,11 @@ BigDecimal b = new BigDecimal("0.9");
 System.out.println(a.add(b));// 1.9
 System.out.println(a.subtract(b));// 0.1
 System.out.println(a.multiply(b));// 0.90
-System.out.println(a.divide(b));// 无法除尽，抛出 ArithmeticException 异常
+System.out.println(a.divide(b));// 無法除盡，拋出 ArithmeticException 異常
 System.out.println(a.divide(b, 2, RoundingMode.HALF_UP));// 1.11
 ```
 
-这里需要注意的是，在我们使用 `divide` 方法的时候尽量使用 3 个参数版本，并且`RoundingMode` 不要选择 `UNNECESSARY`，否则很可能会遇到 `ArithmeticException`（无法除尽出现无限循环小数的时候），其中 `scale` 表示要保留几位小数，`roundingMode` 代表保留规则。
+這裏需要注意的是，在我們使用 `divide` 方法的時候儘量使用 3 個參數版本，並且`RoundingMode` 不要選擇 `UNNECESSARY`，否則很可能會遇到 `ArithmeticException`（無法除盡出現無限循環小數的時候），其中 `scale` 表示要保留幾位小數，`roundingMode` 代表保留規則。
 
 ```java
 public BigDecimal divide(BigDecimal divisor, int scale, RoundingMode roundingMode) {
@@ -102,7 +102,7 @@ public BigDecimal divide(BigDecimal divisor, int scale, RoundingMode roundingMod
 }
 ```
 
-保留规则非常多，这里列举几种:
+保留規則非常多，這裏列舉幾種:
 
 ```java
 public enum RoundingMode {
@@ -125,9 +125,9 @@ public enum RoundingMode {
 }
 ```
 
-### 大小比较
+### 大小比較
 
-`a.compareTo(b)` : 返回 -1 表示 `a` 小于 `b`，0 表示 `a` 等于 `b` ， 1 表示 `a` 大于 `b`。
+`a.compareTo(b)` : 返回 -1 表示 `a` 小於 `b`，0 表示 `a` 等於 `b` ， 1 表示 `a` 大於 `b`。
 
 ```java
 BigDecimal a = new BigDecimal("1.0");
@@ -135,9 +135,9 @@ BigDecimal b = new BigDecimal("0.9");
 System.out.println(a.compareTo(b));// 1
 ```
 
-### 保留几位小数
+### 保留幾位小數
 
-通过 `setScale`方法设置保留几位小数以及保留规则。保留规则有挺多种，不需要记，IDEA 会提示。
+通過 `setScale`方法設置保留幾位小數以及保留規則。保留規則有挺多種，不需要記，IDEA 會提示。
 
 ```java
 BigDecimal m = new BigDecimal("1.255433");
@@ -145,13 +145,13 @@ BigDecimal n = m.setScale(3,RoundingMode.HALF_DOWN);
 System.out.println(n);// 1.255
 ```
 
-## BigDecimal 等值比较问题
+## BigDecimal 等值比較問題
 
-《阿里巴巴 Java 开发手册》中提到：
+《阿里巴巴 Java 開發手冊》中提到：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/basis/image-20220714161315993.png)
 
-`BigDecimal` 使用 `equals()` 方法进行等值比较出现问题的代码示例：
+`BigDecimal` 使用 `equals()` 方法進行等值比較出現問題的代碼示例：
 
 ```java
 BigDecimal a = new BigDecimal("1");
@@ -159,13 +159,13 @@ BigDecimal b = new BigDecimal("1.0");
 System.out.println(a.equals(b));//false
 ```
 
-这是因为 `equals()` 方法不仅仅会比较值的大小（value）还会比较精度（scale），而 `compareTo()` 方法比较的时候会忽略精度。
+這是因爲 `equals()` 方法不僅僅會比較值的大小（value）還會比較精度（scale），而 `compareTo()` 方法比較的時候會忽略精度。
 
-1.0 的 scale 是 1，1 的 scale 是 0，因此 `a.equals(b)` 的结果是 false。
+1.0 的 scale 是 1，1 的 scale 是 0，因此 `a.equals(b)` 的結果是 false。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/basis/image-20220714164706390.png)
 
-`compareTo()` 方法可以比较两个 `BigDecimal` 的值，如果相等就返回 0，如果第 1 个数比第 2 个数大则返回 1，反之返回-1。
+`compareTo()` 方法可以比較兩個 `BigDecimal` 的值，如果相等就返回 0，如果第 1 個數比第 2 個數大則返回 1，反之返回-1。
 
 ```java
 BigDecimal a = new BigDecimal("1");
@@ -173,23 +173,23 @@ BigDecimal b = new BigDecimal("1.0");
 System.out.println(a.compareTo(b));//0
 ```
 
-## BigDecimal 工具类分享
+## BigDecimal 工具類分享
 
-网上有一个使用人数比较多的 `BigDecimal` 工具类，提供了多个静态方法来简化 `BigDecimal` 的操作。
+網上有一個使用人數比較多的 `BigDecimal` 工具類，提供了多個靜態方法來簡化 `BigDecimal` 的操作。
 
-我对其进行了简单改进，分享一下源码：
+我對其進行了簡單改進，分享一下源碼：
 
 ```java
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * 简化BigDecimal计算的小工具类
+ * 簡化BigDecimal計算的小工具類
  */
 public class BigDecimalUtil {
 
     /**
-     * 默认除法运算精度
+     * 默認除法運算精度
      */
     private static final int DEF_DIV_SCALE = 10;
 
@@ -197,11 +197,11 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 提供精确的加法运算。
+     * 提供精確的加法運算。
      *
-     * @param v1 被加数
-     * @param v2 加数
-     * @return 两个参数的和
+     * @param v1 被加數
+     * @param v2 加數
+     * @return 兩個參數的和
      */
     public static double add(double v1, double v2) {
         BigDecimal b1 = BigDecimal.valueOf(v1);
@@ -210,11 +210,11 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 提供精确的减法运算。
+     * 提供精確的減法運算。
      *
-     * @param v1 被减数
-     * @param v2 减数
-     * @return 两个参数的差
+     * @param v1 被減數
+     * @param v2 減數
+     * @return 兩個參數的差
      */
     public static double subtract(double v1, double v2) {
         BigDecimal b1 = BigDecimal.valueOf(v1);
@@ -223,11 +223,11 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 提供精确的乘法运算。
+     * 提供精確的乘法運算。
      *
-     * @param v1 被乘数
-     * @param v2 乘数
-     * @return 两个参数的积
+     * @param v1 被乘數
+     * @param v2 乘數
+     * @return 兩個參數的積
      */
     public static double multiply(double v1, double v2) {
         BigDecimal b1 = BigDecimal.valueOf(v1);
@@ -236,25 +236,25 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 提供（相对）精确的除法运算，当发生除不尽的情况时，精确到
-     * 小数点以后10位，以后的数字四舍六入五成双。
+     * 提供（相對）精確的除法運算，當發生除不盡的情況時，精確到
+     * 小數點以後10位，以後的數字四捨六入五成雙。
      *
-     * @param v1 被除数
-     * @param v2 除数
-     * @return 两个参数的商
+     * @param v1 被除數
+     * @param v2 除數
+     * @return 兩個參數的商
      */
     public static double divide(double v1, double v2) {
         return divide(v1, v2, DEF_DIV_SCALE);
     }
 
     /**
-     * 提供（相对）精确的除法运算。当发生除不尽的情况时，由scale参数指
-     * 定精度，以后的数字四舍六入五成双。
+     * 提供（相對）精確的除法運算。當發生除不盡的情況時，由scale參數指
+     * 定精度，以後的數字四捨六入五成雙。
      *
-     * @param v1    被除数
-     * @param v2    除数
-     * @param scale 表示表示需要精确到小数点以后几位。
-     * @return 两个参数的商
+     * @param v1    被除數
+     * @param v2    除數
+     * @param scale 表示表示需要精確到小數點以後幾位。
+     * @return 兩個參數的商
      */
     public static double divide(double v1, double v2, int scale) {
         if (scale < 0) {
@@ -267,11 +267,11 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 提供精确的小数位四舍六入五成双处理。
+     * 提供精確的小數位四捨六入五成雙處理。
      *
-     * @param v     需要四舍六入五成双的数字
-     * @param scale 小数点后保留几位
-     * @return 四舍六入五成双后的结果
+     * @param v     需要四捨六入五成雙的數字
+     * @param scale 小數點後保留幾位
+     * @return 四捨六入五成雙後的結果
      */
     public static double round(double v, int scale) {
         if (scale < 0) {
@@ -284,10 +284,10 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 提供精确的类型转换(Float)
+     * 提供精確的類型轉換(Float)
      *
-     * @param v 需要被转换的数字
-     * @return 返回转换结果
+     * @param v 需要被轉換的數字
+     * @return 返回轉換結果
      */
     public static float convertToFloat(double v) {
         BigDecimal b = BigDecimal.valueOf(v);
@@ -295,10 +295,10 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 提供精确的类型转换(Int)不进行四舍六入五成双
+     * 提供精確的類型轉換(Int)不進行四捨六入五成雙
      *
-     * @param v 需要被转换的数字
-     * @return 返回转换结果
+     * @param v 需要被轉換的數字
+     * @return 返回轉換結果
      */
     public static int convertsToInt(double v) {
         BigDecimal b = BigDecimal.valueOf(v);
@@ -306,10 +306,10 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 提供精确的类型转换(Long)
+     * 提供精確的類型轉換(Long)
      *
-     * @param v 需要被转换的数字
-     * @return 返回转换结果
+     * @param v 需要被轉換的數字
+     * @return 返回轉換結果
      */
     public static long convertsToLong(double v) {
         BigDecimal b = BigDecimal.valueOf(v);
@@ -317,11 +317,11 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 返回两个数中大的一个值
+     * 返回兩個數中大的一個值
      *
-     * @param v1 需要被对比的第一个数
-     * @param v2 需要被对比的第二个数
-     * @return 返回两个数中大的一个值
+     * @param v1 需要被對比的第一個數
+     * @param v2 需要被對比的第二個數
+     * @return 返回兩個數中大的一個值
      */
     public static double returnMax(double v1, double v2) {
         BigDecimal b1 = BigDecimal.valueOf(v1);
@@ -330,11 +330,11 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 返回两个数中小的一个值
+     * 返回兩個數中小的一個值
      *
-     * @param v1 需要被对比的第一个数
-     * @param v2 需要被对比的第二个数
-     * @return 返回两个数中小的一个值
+     * @param v1 需要被對比的第一個數
+     * @param v2 需要被對比的第二個數
+     * @return 返回兩個數中小的一個值
      */
     public static double returnMin(double v1, double v2) {
         BigDecimal b1 = BigDecimal.valueOf(v1);
@@ -343,11 +343,11 @@ public class BigDecimalUtil {
     }
 
     /**
-     * 精确对比两个数字
+     * 精確對比兩個數字
      *
-     * @param v1 需要被对比的第一个数
-     * @param v2 需要被对比的第二个数
-     * @return 如果两个数一样则返回0，如果第一个数比第二个数大则返回1，反之返回-1
+     * @param v1 需要被對比的第一個數
+     * @param v2 需要被對比的第二個數
+     * @return 如果兩個數一樣則返回0，如果第一個數比第二個數大則返回1，反之返回-1
      */
     public static int compareTo(double v1, double v2) {
         BigDecimal b1 = BigDecimal.valueOf(v1);
@@ -358,14 +358,14 @@ public class BigDecimalUtil {
 }
 ```
 
-相关 issue：[建议对保留规则设置为 RoundingMode.HALF_EVEN,即四舍六入五成双,#2129](https://github.com/Snailclimb/JavaGuide/issues/2129) 。
+相關 issue：[建議對保留規則設置爲 RoundingMode.HALF_EVEN,即四捨六入五成雙,#2129](https://github.com/Snailclimb/JavaGuide/issues/2129) 。
 
 ![RoundingMode.HALF_EVEN](https://oss.javaguide.cn/github/javaguide/java/basis/RoundingMode.HALF_EVEN.png)
 
-## 总结
+## 總結
 
-浮点数没有办法用二进制精确表示，因此存在精度丢失的风险。
+浮點數沒有辦法用二進制精確表示，因此存在精度丟失的風險。
 
-不过，Java 提供了`BigDecimal` 来操作浮点数。`BigDecimal` 的实现利用到了 `BigInteger` （用来操作大整数）, 所不同的是 `BigDecimal` 加入了小数位的概念。
+不過，Java 提供了`BigDecimal` 來操作浮點數。`BigDecimal` 的實現利用到了 `BigInteger` （用來操作大整數）, 所不同的是 `BigDecimal` 加入了小數位的概念。
 
 <!-- @include: @article-footer.snippet.md -->

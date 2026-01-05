@@ -1,79 +1,79 @@
 ---
-title: Java 24 新特性概览
+title: Java 24 新特性概覽
 category: Java
 tag:
   - Java新特性
 head:
   - - meta
     - name: keywords
-      content: Java 24,JDK24,JEP 更新,语言特性,GC 改进,平台增强
+      content: Java 24,JDK24,JEP 更新,語言特性,GC 改進,平臺增強
   - - meta
     - name: description
-      content: 总结 JDK 24 的新特性与改动，便于跟踪 Java 演进。
+      content: 總結 JDK 24 的新特性與改動，便於跟蹤 Java 演進。
 ---
 
-[JDK 24](https://openjdk.org/projects/jdk/24/) 是自 JDK 21 以来的第三个非长期支持版本，和 [JDK 22](https://javaguide.cn/java/new-features/java22-23.html)、[JDK 23](https://javaguide.cn/java/new-features/java22-23.html)一样。下一个长期支持版是 **JDK 25**，预计今年 9 月份发布。
+[JDK 24](https://openjdk.org/projects/jdk/24/) 是自 JDK 21 以來的第三個非長期支持版本，和 [JDK 22](https://javaguide.cn/java/new-features/java22-23.html)、[JDK 23](https://javaguide.cn/java/new-features/java22-23.html)一樣。下一個長期支持版是 **JDK 25**，預計今年 9 月份發佈。
 
-JDK 24 带来的新特性还是蛮多的，一共 24 个。JDK 22 和 JDK 23 都只有 12 个，JDK 24 的新特性相当于这两次的总和了。因此，这个版本还是非常有必要了解一下的。
+JDK 24 帶來的新特性還是蠻多的，一共 24 個。JDK 22 和 JDK 23 都只有 12 個，JDK 24 的新特性相當於這兩次的總和了。因此，這個版本還是非常有必要了解一下的。
 
-JDK 24 新特性概览：
+JDK 24 新特性概覽：
 
 ![JDK 24 新特性](https://oss.javaguide.cn/github/javaguide/java/new-features/jdk24-features.png)
 
-下图是从 JDK 8 到 JDK 24 每个版本的更新带来的新特性数量和更新时间：
+下圖是從 JDK 8 到 JDK 24 每個版本的更新帶來的新特性數量和更新時間：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/new-features/jdk8~jdk24.png)
 
-## JEP 478: 密钥派生函数 API（预览）
+## JEP 478: 密鑰派生函數 API（預覽）
 
-密钥派生函数 API 是一种用于从初始密钥和其他数据派生额外密钥的加密算法。它的核心作用是为不同的加密目的（如加密、认证等）生成多个不同的密钥，避免密钥重复使用带来的安全隐患。 这在现代加密中是一个重要的里程碑，为后续新兴的量子计算环境打下了基础
+密鑰派生函數 API 是一種用於從初始密鑰和其他數據派生額外密鑰的加密算法。它的核心作用是爲不同的加密目的（如加密、認證等）生成多個不同的密鑰，避免密鑰重複使用帶來的安全隱患。 這在現代加密中是一個重要的里程碑，爲後續新興的量子計算環境打下了基礎
 
-通过该 API，开发者可以使用最新的密钥派生算法（如 HKDF 和未来的 Argon2）：
+通過該 API，開發者可以使用最新的密鑰派生算法（如 HKDF 和未來的 Argon2）：
 
 ```java
-// 创建一个 KDF 对象，使用 HKDF-SHA256 算法
+// 創建一個 KDF 對象，使用 HKDF-SHA256 算法
 KDF hkdf = KDF.getInstance("HKDF-SHA256");
 
-// 创建 Extract 和 Expand 参数规范
+// 創建 Extract 和 Expand 參數規範
 AlgorithmParameterSpec params =
     HKDFParameterSpec.ofExtract()
-                     .addIKM(initialKeyMaterial) // 设置初始密钥材料
-                     .addSalt(salt)             // 设置盐值
-                     .thenExpand(info, 32);     // 设置扩展信息和目标长度
+                     .addIKM(initialKeyMaterial) // 設置初始密鑰材料
+                     .addSalt(salt)             // 設置鹽值
+                     .thenExpand(info, 32);     // 設置擴展信息和目標長度
 
-// 派生一个 32 字节的 AES 密钥
+// 派生一個 32 字節的 AES 密鑰
 SecretKey key = hkdf.deriveKey("AES", params);
 
-// 可以使用相同的 KDF 对象进行其他密钥派生操作
+// 可以使用相同的 KDF 對象進行其他密鑰派生操作
 ```
 
-## JEP 483: 提前类加载和链接
+## JEP 483: 提前類加載和鏈接
 
-在传统 JVM 中，应用在每次启动时需要动态加载和链接类。这种机制对启动时间敏感的应用（如微服务或无服务器函数）带来了显著的性能瓶颈。该特性通过缓存已加载和链接的类，显著减少了重复工作的开销，显著减少 Java 应用程序的启动时间。测试表明，对大型应用（如基于 Spring 的服务器应用），启动时间可减少 40% 以上。
+在傳統 JVM 中，應用在每次啓動時需要動態加載和鏈接類。這種機制對啓動時間敏感的應用（如微服務或無服務器函數）帶來了顯著的性能瓶頸。該特性通過緩存已加載和鏈接的類，顯著減少了重複工作的開銷，顯著減少 Java 應用程序的啓動時間。測試表明，對大型應用（如基於 Spring 的服務器應用），啓動時間可減少 40% 以上。
 
-这个优化是零侵入性的，对应用程序、库或框架的代码无需任何更改，启动也方式保持一致，仅需添加相关 JVM 参数（如 `-XX:+ClassDataSharing`）。
+這個優化是零侵入性的，對應用程序、庫或框架的代碼無需任何更改，啓動也方式保持一致，僅需添加相關 JVM 參數（如 `-XX:+ClassDataSharing`）。
 
-## JEP 484: 类文件 API
+## JEP 484: 類文件 API
 
-类文件 API 在 JDK 22 进行了第一次预览（[JEP 457](https://openjdk.org/jeps/457)），在 JDK 23 进行了第二次预览并进一步完善（[JEP 466](https://openjdk.org/jeps/466)）。最终，该特性在 JDK 24 中顺利转正。
+類文件 API 在 JDK 22 進行了第一次預覽（[JEP 457](https://openjdk.org/jeps/457)），在 JDK 23 進行了第二次預覽並進一步完善（[JEP 466](https://openjdk.org/jeps/466)）。最終，該特性在 JDK 24 中順利轉正。
 
-类文件 API 的目标是提供一套标准化的 API，用于解析、生成和转换 Java 类文件，取代过去对第三方库（如 ASM）在类文件处理上的依赖。
+類文件 API 的目標是提供一套標準化的 API，用於解析、生成和轉換 Java 類文件，取代過去對第三方庫（如 ASM）在類文件處理上的依賴。
 
 ```java
-// 创建一个 ClassFile 对象，这是操作类文件的入口。
+// 創建一個 ClassFile 對象，這是操作類文件的入口。
 ClassFile cf = ClassFile.of();
-// 解析字节数组为 ClassModel
+// 解析字節數組爲 ClassModel
 ClassModel classModel = cf.parse(bytes);
 
-// 构建新的类文件，移除以 "debug" 开头的所有方法
+// 構建新的類文件，移除以 "debug" 開頭的所有方法
 byte[] newBytes = cf.build(classModel.thisClass().asSymbol(),
         classBuilder -> {
-            // 遍历所有类元素
+            // 遍歷所有類元素
             for (ClassElement ce : classModel) {
-                // 判断是否为方法 且 方法名以 "debug" 开头
+                // 判斷是否爲方法 且 方法名以 "debug" 開頭
                 if (!(ce instanceof MethodModel mm
                         && mm.methodName().stringValue().startsWith("debug"))) {
-                    // 添加到新的类文件中
+                    // 添加到新的類文件中
                     classBuilder.with(ce);
                 }
             }
@@ -82,35 +82,35 @@ byte[] newBytes = cf.build(classModel.thisClass().asSymbol(),
 
 ## JEP 485: 流收集器
 
-流收集器 `Stream::gather(Gatherer)` 是一个强大的新特性，它允许开发者定义自定义的中间操作，从而实现更复杂、更灵活的数据转换。`Gatherer` 接口是该特性的核心，它定义了如何从流中收集元素，维护中间状态，并在处理过程中生成结果。
+流收集器 `Stream::gather(Gatherer)` 是一個強大的新特性，它允許開發者定義自定義的中間操作，從而實現更復雜、更靈活的數據轉換。`Gatherer` 接口是該特性的核心，它定義瞭如何從流中收集元素，維護中間狀態，並在處理過程中生成結果。
 
-与现有的 `filter`、`map` 或 `distinct` 等内置操作不同，`Stream::gather` 使得开发者能够实现那些难以用标准 Stream 操作完成的任务。例如，可以使用 `Stream::gather` 实现滑动窗口、自定义规则的去重、或者更复杂的状态转换和聚合。 这种灵活性极大地扩展了 Stream API 的应用范围，使开发者能够应对更复杂的数据处理场景。
+與現有的 `filter`、`map` 或 `distinct` 等內置操作不同，`Stream::gather` 使得開發者能夠實現那些難以用標準 Stream 操作完成的任務。例如，可以使用 `Stream::gather` 實現滑動窗口、自定義規則的去重、或者更復雜的狀態轉換和聚合。 這種靈活性極大地擴展了 Stream API 的應用範圍，使開發者能夠應對更復雜的數據處理場景。
 
-基于 `Stream::gather(Gatherer)` 实现字符串长度的去重逻辑：
+基於 `Stream::gather(Gatherer)` 實現字符串長度的去重邏輯：
 
 ```java
 var result = Stream.of("foo", "bar", "baz", "quux")
                    .gather(Gatherer.ofSequential(
-                       HashSet::new, // 初始化状态为 HashSet,用于保存已经遇到过的字符串长度
+                       HashSet::new, // 初始化狀態爲 HashSet,用於保存已經遇到過的字符串長度
                        (set, str, downstream) -> {
                            if (set.add(str.length())) {
                                return downstream.push(str);
                            }
-                           return true; // 继续处理流
+                           return true; // 繼續處理流
                        }
                    ))
-                   .toList();// 转换为列表
+                   .toList();// 轉換爲列表
 
-// 输出结果 ==> [foo, quux]
+// 輸出結果 ==> [foo, quux]
 ```
 
 ## JEP 486: 永久禁用安全管理器
 
-JDK 24 不再允许启用 `Security Manager`，即使通过 `java -Djava.security.manager`命令也无法启用，这是逐步移除该功能的关键一步。虽然 `Security Manager` 曾经是 Java 中限制代码权限（如访问文件系统或网络、读取或写入敏感文件、执行系统命令）的重要工具，但由于复杂性高、使用率低且维护成本大，Java 社区决定最终移除它。
+JDK 24 不再允許啓用 `Security Manager`，即使通過 `java -Djava.security.manager`命令也無法啓用，這是逐步移除該功能的關鍵一步。雖然 `Security Manager` 曾經是 Java 中限制代碼權限（如訪問文件系統或網絡、讀取或寫入敏感文件、執行系統命令）的重要工具，但由於複雜性高、使用率低且維護成本大，Java 社區決定最終移除它。
 
-## JEP 487: 作用域值 （第四次预览）
+## JEP 487: 作用域值 （第四次預覽）
 
-作用域值（Scoped Values）可以在线程内和线程间共享不可变的数据，优于线程局部变量，尤其是在使用大量虚拟线程时。
+作用域值（Scoped Values）可以在線程內和線程間共享不可變的數據，優於線程局部變量，尤其是在使用大量虛擬線程時。
 
 ```java
 final static ScopedValue<...> V = new ScopedValue<>();
@@ -123,28 +123,28 @@ ScopedValue.where(V, <value>)
 ... V.get() ...
 ```
 
-作用域值允许在大型程序中的组件之间安全有效地共享数据，而无需求助于方法参数。
+作用域值允許在大型程序中的組件之間安全有效地共享數據，而無需求助於方法參數。
 
-## JEP 491: 虚拟线程的同步而不固定平台线程
+## JEP 491: 虛擬線程的同步而不固定平臺線程
 
-优化了虚拟线程与 `synchronized` 的工作机制。 虚拟线程在 `synchronized` 方法和代码块中阻塞时，通常能够释放其占用的操作系统线程（平台线程），避免了对平台线程的长时间占用，从而提升应用程序的并发能力。 这种机制避免了“固定 (Pinning)”——即虚拟线程长时间占用平台线程，阻止其服务于其他虚拟线程的情况。
+優化了虛擬線程與 `synchronized` 的工作機制。 虛擬線程在 `synchronized` 方法和代碼塊中阻塞時，通常能夠釋放其佔用的操作系統線程（平臺線程），避免了對平臺線程的長時間佔用，從而提升應用程序的併發能力。 這種機制避免了“固定 (Pinning)”——即虛擬線程長時間佔用平臺線程，阻止其服務於其他虛擬線程的情況。
 
-现有的使用 `synchronized` 的 Java 代码无需修改即可受益于虚拟线程的扩展能力。 例如，一个 I/O 密集型的应用程序，如果使用传统的平台线程，可能会因为线程阻塞而导致并发能力下降。 而使用虚拟线程，即使在 `synchronized` 块中发生阻塞，也不会固定平台线程，从而允许平台线程继续服务于其他虚拟线程，提高整体的并发性能。
+現有的使用 `synchronized` 的 Java 代碼無需修改即可受益於虛擬線程的擴展能力。 例如，一個 I/O 密集型的應用程序，如果使用傳統的平臺線程，可能會因爲線程阻塞而導致併發能力下降。 而使用虛擬線程，即使在 `synchronized` 塊中發生阻塞，也不會固定平臺線程，從而允許平臺線程繼續服務於其他虛擬線程，提高整體的併發性能。
 
-## JEP 493: 在没有 JMOD 文件的情况下链接运行时镜像
+## JEP 493: 在沒有 JMOD 文件的情況下鏈接運行時鏡像
 
-默认情况下，JDK 同时包含运行时镜像（运行时所需的模块）和 JMOD 文件。这个特性使得 jlink 工具无需使用 JDK 的 JMOD 文件就可以创建自定义运行时镜像，减少了 JDK 的安装体积（约 25%）。
+默認情況下，JDK 同時包含運行時鏡像（運行時所需的模塊）和 JMOD 文件。這個特性使得 jlink 工具無需使用 JDK 的 JMOD 文件就可以創建自定義運行時鏡像，減少了 JDK 的安裝體積（約 25%）。
 
-说明：
+說明：
 
-- Jlink 是随 Java 9 一起发布的新命令行工具。它允许开发人员为基于模块的 Java 应用程序创建自己的轻量级、定制的 JRE。
-- JMOD 文件是 Java 模块的描述文件，包含了模块的元数据和资源。
+- Jlink 是隨 Java 9 一起發佈的新命令行工具。它允許開發人員爲基於模塊的 Java 應用程序創建自己的輕量級、定製的 JRE。
+- JMOD 文件是 Java 模塊的描述文件，包含了模塊的元數據和資源。
 
-## JEP 495: 简化的源文件和实例主方法（第四次预览）
+## JEP 495: 簡化的源文件和實例主方法（第四次預覽）
 
-这个特性主要简化了 `main` 方法的声明。对于 Java 初学者来说，这个 `main` 方法的声明引入了太多的 Java 语法概念，不利于初学者快速上手。
+這個特性主要簡化了 `main` 方法的聲明。對於 Java 初學者來說，這個 `main` 方法的聲明引入了太多的 Java 語法概念，不利於初學者快速上手。
 
-没有使用该特性之前定义一个 `main` 方法：
+沒有使用該特性之前定義一個 `main` 方法：
 
 ```java
 public class HelloWorld {
@@ -154,7 +154,7 @@ public class HelloWorld {
 }
 ```
 
-使用该新特性之后定义一个 `main` 方法：
+使用該新特性之後定義一個 `main` 方法：
 
 ```java
 class HelloWorld {
@@ -164,7 +164,7 @@ class HelloWorld {
 }
 ```
 
-进一步简化（未命名的类允许我们省略类名）
+進一步簡化（未命名的類允許我們省略類名）
 
 ```java
 void main() {
@@ -172,63 +172,63 @@ void main() {
 }
 ```
 
-## JEP 497: 量子抗性数字签名算法 (ML-DSA)
+## JEP 497: 量子抗性數字簽名算法 (ML-DSA)
 
-JDK 24 引入了支持实施抗量子的基于模块晶格的数字签名算法 （Module-Lattice-Based Digital Signature Algorithm, **ML-DSA**），为抵御未来量子计算机可能带来的威胁做准备。
+JDK 24 引入了支持實施抗量子的基於模塊晶格的數字簽名算法 （Module-Lattice-Based Digital Signature Algorithm, **ML-DSA**），爲抵禦未來量子計算機可能帶來的威脅做準備。
 
-ML-DSA 是美国国家标准与技术研究院（NIST）在 FIPS 204 中标准化的量子抗性算法，用于数字签名和身份验证。
+ML-DSA 是美國國家標準與技術研究院（NIST）在 FIPS 204 中標準化的量子抗性算法，用於數字簽名和身份驗證。
 
-## JEP 498: 使用 `sun.misc.Unsafe` 内存访问方法时发出警告
+## JEP 498: 使用 `sun.misc.Unsafe` 內存訪問方法時發出警告
 
-JDK 23([JEP 471](https://openjdk.org/jeps/471)) 提议弃用 `sun.misc.Unsafe` 中的内存访问方法，这些方法将来的版本中会被移除。在 JDK 24 中，当首次调用 `sun.misc.Unsafe` 的任何内存访问方法时，运行时会发出警告。
+JDK 23([JEP 471](https://openjdk.org/jeps/471)) 提議棄用 `sun.misc.Unsafe` 中的內存訪問方法，這些方法將來的版本中會被移除。在 JDK 24 中，當首次調用 `sun.misc.Unsafe` 的任何內存訪問方法時，運行時會發出警告。
 
-这些不安全的方法已有安全高效的替代方案：
+這些不安全的方法已有安全高效的替代方案：
 
-- `java.lang.invoke.VarHandle` ：JDK 9 (JEP 193) 中引入，提供了一种安全有效地操作堆内存的方法，包括对象的字段、类的静态字段以及数组元素。
-- `java.lang.foreign.MemorySegment` ：JDK 22 (JEP 454) 中引入，提供了一种安全有效地访问堆外内存的方法，有时会与 `VarHandle` 协同工作。
+- `java.lang.invoke.VarHandle` ：JDK 9 (JEP 193) 中引入，提供了一種安全有效地操作堆內存的方法，包括對象的字段、類的靜態字段以及數組元素。
+- `java.lang.foreign.MemorySegment` ：JDK 22 (JEP 454) 中引入，提供了一種安全有效地訪問堆外內存的方法，有時會與 `VarHandle` 協同工作。
 
-这两个类是 Foreign Function & Memory API（外部函数和内存 API） 的核心组件，分别用于管理和操作堆外内存。Foreign Function & Memory API 在 JDK 22 中正式转正，成为标准特性。
+這兩個類是 Foreign Function & Memory API（外部函數和內存 API） 的核心組件，分別用於管理和操作堆外內存。Foreign Function & Memory API 在 JDK 22 中正式轉正，成爲標準特性。
 
 ```java
 import jdk.incubator.foreign.*;
 import java.lang.invoke.VarHandle;
 
-// 管理堆外整数数组的类
+// 管理堆外整數數組的類
 class OffHeapIntBuffer {
 
-    // 用于访问整数元素的VarHandle
+    // 用於訪問整數元素的VarHandle
     private static final VarHandle ELEM_VH = ValueLayout.JAVA_INT.arrayElementVarHandle();
 
-    // 内存管理器
+    // 內存管理器
     private final Arena arena;
 
-    // 堆外内存段
+    // 堆外內存段
     private final MemorySegment buffer;
 
-    // 构造函数，分配指定数量的整数空间
+    // 構造函數，分配指定數量的整數空間
     public OffHeapIntBuffer(long size) {
         this.arena  = Arena.ofShared();
         this.buffer = arena.allocate(ValueLayout.JAVA_INT, size);
     }
 
-    // 释放内存
+    // 釋放內存
     public void deallocate() {
         arena.close();
     }
 
-    // 以volatile方式设置指定索引的值
+    // 以volatile方式設置指定索引的值
     public void setVolatile(long index, int value) {
         ELEM_VH.setVolatile(buffer, 0L, index, value);
     }
 
-    // 初始化指定范围的元素为0
+    // 初始化指定範圍的元素爲0
     public void initialize(long start, long n) {
         buffer.asSlice(ValueLayout.JAVA_INT.byteSize() * start,
                        ValueLayout.JAVA_INT.byteSize() * n)
               .fill((byte) 0);
     }
 
-    // 将指定范围的元素复制到新数组
+    // 將指定範圍的元素複製到新數組
     public int[] copyToNewArray(long start, int n) {
         return buffer.asSlice(ValueLayout.JAVA_INT.byteSize() * start,
                               ValueLayout.JAVA_INT.byteSize() * n)
@@ -237,26 +237,26 @@ class OffHeapIntBuffer {
 }
 ```
 
-## JEP 499: 结构化并发（第四次预览）
+## JEP 499: 結構化併發（第四次預覽）
 
-JDK 19 引入了结构化并发，一种多线程编程方法，目的是为了通过结构化并发 API 来简化多线程编程，并不是为了取代`java.util.concurrent`，目前处于孵化器阶段。
+JDK 19 引入了結構化併發，一種多線程編程方法，目的是爲了通過結構化併發 API 來簡化多線程編程，並不是爲了取代`java.util.concurrent`，目前處於孵化器階段。
 
-结构化并发将不同线程中运行的多个任务视为单个工作单元，从而简化错误处理、提高可靠性并增强可观察性。也就是说，结构化并发保留了单线程代码的可读性、可维护性和可观察性。
+結構化併發將不同線程中運行的多個任務視爲單個工作單元，從而簡化錯誤處理、提高可靠性並增強可觀察性。也就是說，結構化併發保留了單線程代碼的可讀性、可維護性和可觀察性。
 
-结构化并发的基本 API 是`StructuredTaskScope`，它支持将任务拆分为多个并发子任务，在它们自己的线程中执行，并且子任务必须在主任务继续之前完成。
+結構化併發的基本 API 是`StructuredTaskScope`，它支持將任務拆分爲多個併發子任務，在它們自己的線程中執行，並且子任務必須在主任務繼續之前完成。
 
 `StructuredTaskScope` 的基本用法如下：
 
 ```java
     try (var scope = new StructuredTaskScope<Object>()) {
-        // 使用fork方法派生线程来执行子任务
+        // 使用fork方法派生線程來執行子任務
         Future<Integer> future1 = scope.fork(task1);
         Future<String> future2 = scope.fork(task2);
-        // 等待线程完成
+        // 等待線程完成
         scope.join();
-        // 结果的处理可能包括处理或重新抛出异常
+        // 結果的處理可能包括處理或重新拋出異常
         ... process results/exceptions ...
     } // close
 ```
 
-结构化并发非常适合虚拟线程，虚拟线程是 JDK 实现的轻量级线程。许多虚拟线程共享同一个操作系统线程，从而允许非常多的虚拟线程。
+結構化併發非常適合虛擬線程，虛擬線程是 JDK 實現的輕量級線程。許多虛擬線程共享同一個操作系統線程，從而允許非常多的虛擬線程。

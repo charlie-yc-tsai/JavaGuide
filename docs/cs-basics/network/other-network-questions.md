@@ -1,474 +1,474 @@
 ---
-title: 计算机网络常见面试题总结(上)
-category: 计算机基础
+title: 計算機網絡常見面試題總結(上)
+category: 計算機基礎
 tag:
-  - 计算机网络
+  - 計算機網絡
 head:
   - - meta
     - name: keywords
-      content: 计算机网络面试题,TCP/IP四层模型,HTTP面试,HTTPS vs HTTP,HTTP/1.1 vs HTTP/2,HTTP/3 QUIC,TCP三次握手,UDP区别,DNS解析,WebSocket vs SSE,GET vs POST,应用层协议,网络分层,队头阻塞,PING命令,ARP协议
+      content: 計算機網絡面試題,TCP/IP四層模型,HTTP面試,HTTPS vs HTTP,HTTP/1.1 vs HTTP/2,HTTP/3 QUIC,TCP三次握手,UDP區別,DNS解析,WebSocket vs SSE,GET vs POST,應用層協議,網絡分層,隊頭阻塞,PING命令,ARP協議
   - - meta
     - name: description
-      content: 最新计算机网络高频面试题总结（上）：TCP/IP四层模型、HTTP全版本对比、TCP三次握手、DNS解析、WebSocket/SSE实时推送等，附图解+⭐️重点标注，一文搞定应用层&传输层&网络层核心考点，快速备战后端面试！
+      content: 最新計算機網絡高頻面試題總結（上）：TCP/IP四層模型、HTTP全版本對比、TCP三次握手、DNS解析、WebSocket/SSE實時推送等，附圖解+⭐️重點標註，一文搞定應用層&傳輸層&網絡層核心考點，快速備戰後端面試！
 ---
 
 <!-- @include: @small-advertisement.snippet.md -->
 
-上篇主要是计算机网络基础和应用层相关的内容。
+上篇主要是計算機網絡基礎和應用層相關的內容。
 
-## 计算机网络基础
+## 計算機網絡基礎
 
-### 网络分层模型
+### 網絡分層模型
 
-#### OSI 七层模型是什么？每一层的作用是什么？
+#### OSI 七層模型是什麼？每一層的作用是什麼？
 
-**OSI 七层模型** 是国际标准化组织提出的一个网络分层模型，其大体结构以及每一层提供的功能如下图所示：
+**OSI 七層模型** 是國際標準化組織提出的一個網絡分層模型，其大體結構以及每一層提供的功能如下圖所示：
 
-![OSI 七层模型](https://oss.javaguide.cn/github/javaguide/cs-basics/network/osi-7-model.png)
+![OSI 七層模型](https://oss.javaguide.cn/github/javaguide/cs-basics/network/osi-7-model.png)
 
-每一层都专注做一件事情，并且每一层都需要使用下一层提供的功能比如传输层需要使用网络层提供的路由和寻址功能，这样传输层才知道把数据传输到哪里去。
+每一層都專注做一件事情，並且每一層都需要使用下一層提供的功能比如傳輸層需要使用網絡層提供的路由和尋址功能，這樣傳輸層才知道把數據傳輸到哪裏去。
 
-**OSI 的七层体系结构概念清楚，理论也很完整，但是它比较复杂而且不实用，而且有些功能在多个层中重复出现。**
+**OSI 的七層體系結構概念清楚，理論也很完整，但是它比較複雜而且不實用，而且有些功能在多個層中重複出現。**
 
-上面这种图可能比较抽象，再来一个比较生动的图片。下面这个图片是我在国外的一个网站上看到的，非常赞！
+上面這種圖可能比較抽象，再來一個比較生動的圖片。下面這個圖片是我在國外的一個網站上看到的，非常贊！
 
-![osi七层模型2](https://oss.javaguide.cn/github/javaguide/osi七层模型2.png)
+![osi七層模型2](https://oss.javaguide.cn/github/javaguide/osi七層模型2.png)
 
-#### ⭐️TCP/IP 四层模型是什么？每一层的作用是什么？
+#### ⭐️TCP/IP 四層模型是什麼？每一層的作用是什麼？
 
-**TCP/IP 四层模型** 是目前被广泛采用的一种模型,我们可以将 TCP / IP 模型看作是 OSI 七层模型的精简版本，由以下 4 层组成：
+**TCP/IP 四層模型** 是目前被廣泛採用的一種模型,我們可以將 TCP / IP 模型看作是 OSI 七層模型的精簡版本，由以下 4 層組成：
 
-1. 应用层
-2. 传输层
-3. 网络层
-4. 网络接口层
+1. 應用層
+2. 傳輸層
+3. 網絡層
+4. 網絡接口層
 
-需要注意的是，我们并不能将 TCP/IP 四层模型 和 OSI 七层模型完全精确地匹配起来，不过可以简单将两者对应起来，如下图所示：
+需要注意的是，我們並不能將 TCP/IP 四層模型 和 OSI 七層模型完全精確地匹配起來，不過可以簡單將兩者對應起來，如下圖所示：
 
-![TCP/IP 四层模型](https://oss.javaguide.cn/github/javaguide/cs-basics/network/tcp-ip-4-model.png)
+![TCP/IP 四層模型](https://oss.javaguide.cn/github/javaguide/cs-basics/network/tcp-ip-4-model.png)
 
-关于每一层作用的详细介绍，请看 [OSI 和 TCP/IP 网络分层模型详解（基础）](https://javaguide.cn/cs-basics/network/osi-and-tcp-ip-model.html) 这篇文章。
+關於每一層作用的詳細介紹，請看 [OSI 和 TCP/IP 網絡分層模型詳解（基礎）](https://javaguide.cn/cs-basics/network/osi-and-tcp-ip-model.html) 這篇文章。
 
-#### 为什么网络要分层？
+#### 爲什麼網絡要分層？
 
-说到分层，我们先从我们平时使用框架开发一个后台程序来说，我们往往会按照每一层做不同的事情的原则将系统分为三层（复杂的系统分层会更多）:
+說到分層，我們先從我們平時使用框架開發一個後臺程序來說，我們往往會按照每一層做不同的事情的原則將系統分爲三層（複雜的系統分層會更多）:
 
-1. Repository（数据库操作）
-2. Service（业务操作）
-3. Controller（前后端数据交互）
+1. Repository（數據庫操作）
+2. Service（業務操作）
+3. Controller（前後端數據交互）
 
-**复杂的系统需要分层，因为每一层都需要专注于一类事情。网络分层的原因也是一样，每一层只专注于做一类事情。**
+**複雜的系統需要分層，因爲每一層都需要專注於一類事情。網絡分層的原因也是一樣，每一層只專注於做一類事情。**
 
-好了，再来说回：“为什么网络要分层？”。我觉得主要有 3 方面的原因：
+好了，再來說回：“爲什麼網絡要分層？”。我覺得主要有 3 方面的原因：
 
-1. **各层之间相互独立**：各层之间相互独立，各层之间不需要关心其他层是如何实现的，只需要知道自己如何调用下层提供好的功能就可以了（可以简单理解为接口调用）**。这个和我们对开发时系统进行分层是一个道理。**
-2. **提高了灵活性和可替换性**：每一层都可以使用最适合的技术来实现，你只需要保证你提供的功能以及暴露的接口的规则没有改变就行了。并且，每一层都可以根据需要进行修改或替换，而不会影响到整个网络的结构。**这个和我们平时开发系统的时候要求的高内聚、低耦合的原则也是可以对应上的。**
-3. **大问题化小**：分层可以将复杂的网络问题分解为许多比较小的、界线比较清晰简单的小问题来处理和解决。这样使得复杂的计算机网络系统变得易于设计，实现和标准化。 **这个和我们平时开发的时候，一般会将系统功能分解，然后将复杂的问题分解为容易理解的更小的问题是相对应的，这些较小的问题具有更好的边界（目标和接口）定义。**
+1. **各層之間相互獨立**：各層之間相互獨立，各層之間不需要關心其他層是如何實現的，只需要知道自己如何調用下層提供好的功能就可以了（可以簡單理解爲接口調用）**。這個和我們對開發時系統進行分層是一個道理。**
+2. **提高了靈活性和可替換性**：每一層都可以使用最適合的技術來實現，你只需要保證你提供的功能以及暴露的接口的規則沒有改變就行了。並且，每一層都可以根據需要進行修改或替換，而不會影響到整個網絡的結構。**這個和我們平時開發系統的時候要求的高內聚、低耦合的原則也是可以對應上的。**
+3. **大問題化小**：分層可以將複雜的網絡問題分解爲許多比較小的、界線比較清晰簡單的小問題來處理和解決。這樣使得複雜的計算機網絡系統變得易於設計，實現和標準化。 **這個和我們平時開發的時候，一般會將系統功能分解，然後將複雜的問題分解爲容易理解的更小的問題是相對應的，這些較小的問題具有更好的邊界（目標和接口）定義。**
 
-我想到了计算机世界非常非常有名的一句话，这里分享一下：
+我想到了計算機世界非常非常有名的一句話，這裏分享一下：
 
-> 计算机科学领域的任何问题都可以通过增加一个间接的中间层来解决，计算机整个体系从上到下都是按照严格的层次结构设计的。
+> 計算機科學領域的任何問題都可以通過增加一個間接的中間層來解決，計算機整個體系從上到下都是按照嚴格的層次結構設計的。
 
-### 常见网络协议
+### 常見網絡協議
 
-#### ⭐️应用层有哪些常见的协议？
+#### ⭐️應用層有哪些常見的協議？
 
-![应用层常见协议](https://oss.javaguide.cn/github/javaguide/cs-basics/network/application-layer-protocol.png)
+![應用層常見協議](https://oss.javaguide.cn/github/javaguide/cs-basics/network/application-layer-protocol.png)
 
-- **HTTP（Hypertext Transfer Protocol，超文本传输协议）**：基于 TCP 协议，是一种用于传输超文本和多媒体内容的协议，主要是为 Web 浏览器与 Web 服务器之间的通信而设计的。当我们使用浏览器浏览网页的时候，我们网页就是通过 HTTP 请求进行加载的。
-- **SMTP（Simple Mail Transfer Protocol，简单邮件发送协议）**：基于 TCP 协议，是一种用于发送电子邮件的协议。注意 ⚠️：SMTP 协议只负责邮件的发送，而不是接收。要从邮件服务器接收邮件，需要使用 POP3 或 IMAP 协议。
-- **POP3/IMAP（邮件接收协议）**：基于 TCP 协议，两者都是负责邮件接收的协议。IMAP 协议是比 POP3 更新的协议，它在功能和性能上都更加强大。IMAP 支持邮件搜索、标记、分类、归档等高级功能，而且可以在多个设备之间同步邮件状态。几乎所有现代电子邮件客户端和服务器都支持 IMAP。
-- **FTP（File Transfer Protocol，文件传输协议）** : 基于 TCP 协议，是一种用于在计算机之间传输文件的协议，可以屏蔽操作系统和文件存储方式。注意 ⚠️：FTP 是一种不安全的协议，因为它在传输过程中不会对数据进行加密。建议在传输敏感数据时使用更安全的协议，如 SFTP。
-- **Telnet（远程登陆协议）**：基于 TCP 协议，用于通过一个终端登陆到其他服务器。Telnet 协议的最大缺点之一是所有数据（包括用户名和密码）均以明文形式发送，这有潜在的安全风险。这就是为什么如今很少使用 Telnet，而是使用一种称为 SSH 的非常安全的网络传输协议的主要原因。
-- **SSH（Secure Shell Protocol，安全的网络传输协议）**：基于 TCP 协议，通过加密和认证机制实现安全的访问和文件传输等业务
-- **RTP（Real-time Transport Protocol，实时传输协议）**：通常基于 UDP 协议，但也支持 TCP 协议。它提供了端到端的实时传输数据的功能，但不包含资源预留存、不保证实时传输质量，这些功能由 WebRTC 实现。
-- **DNS（Domain Name System，域名管理系统）**: 基于 UDP 协议，用于解决域名和 IP 地址的映射问题。
+- **HTTP（Hypertext Transfer Protocol，超文本傳輸協議）**：基於 TCP 協議，是一種用於傳輸超文本和多媒體內容的協議，主要是爲 Web 瀏覽器與 Web 服務器之間的通信而設計的。當我們使用瀏覽器瀏覽網頁的時候，我們網頁就是通過 HTTP 請求進行加載的。
+- **SMTP（Simple Mail Transfer Protocol，簡單郵件發送協議）**：基於 TCP 協議，是一種用於發送電子郵件的協議。注意 ⚠️：SMTP 協議只負責郵件的發送，而不是接收。要從郵件服務器接收郵件，需要使用 POP3 或 IMAP 協議。
+- **POP3/IMAP（郵件接收協議）**：基於 TCP 協議，兩者都是負責郵件接收的協議。IMAP 協議是比 POP3 更新的協議，它在功能和性能上都更加強大。IMAP 支持郵件搜索、標記、分類、歸檔等高級功能，而且可以在多個設備之間同步郵件狀態。幾乎所有現代電子郵件客戶端和服務器都支持 IMAP。
+- **FTP（File Transfer Protocol，文件傳輸協議）** : 基於 TCP 協議，是一種用於在計算機之間傳輸文件的協議，可以屏蔽操作系統和文件存儲方式。注意 ⚠️：FTP 是一種不安全的協議，因爲它在傳輸過程中不會對數據進行加密。建議在傳輸敏感數據時使用更安全的協議，如 SFTP。
+- **Telnet（遠程登陸協議）**：基於 TCP 協議，用於通過一個終端登陸到其他服務器。Telnet 協議的最大缺點之一是所有數據（包括用戶名和密碼）均以明文形式發送，這有潛在的安全風險。這就是爲什麼如今很少使用 Telnet，而是使用一種稱爲 SSH 的非常安全的網絡傳輸協議的主要原因。
+- **SSH（Secure Shell Protocol，安全的網絡傳輸協議）**：基於 TCP 協議，通過加密和認證機制實現安全的訪問和文件傳輸等業務
+- **RTP（Real-time Transport Protocol，實時傳輸協議）**：通常基於 UDP 協議，但也支持 TCP 協議。它提供了端到端的實時傳輸數據的功能，但不包含資源預留存、不保證實時傳輸質量，這些功能由 WebRTC 實現。
+- **DNS（Domain Name System，域名管理系統）**: 基於 UDP 協議，用於解決域名和 IP 地址的映射問題。
 
-关于这些协议的详细介绍请看 [应用层常见协议总结（应用层）](./application-layer-protocol.md) 这篇文章。
+關於這些協議的詳細介紹請看 [應用層常見協議總結（應用層）](./application-layer-protocol.md) 這篇文章。
 
-#### 传输层有哪些常见的协议？
+#### 傳輸層有哪些常見的協議？
 
-![传输层常见协议](https://oss.javaguide.cn/github/javaguide/cs-basics/network/transport-layer-protocol.png)
+![傳輸層常見協議](https://oss.javaguide.cn/github/javaguide/cs-basics/network/transport-layer-protocol.png)
 
-- **TCP（Transmission Control Protocol，传输控制协议 ）**：提供 **面向连接** 的，**可靠** 的数据传输服务。
-- **UDP（User Datagram Protocol，用户数据协议）**：提供 **无连接** 的，**尽最大努力** 的数据传输服务（不保证数据传输的可靠性），简单高效。
+- **TCP（Transmission Control Protocol，傳輸控制協議 ）**：提供 **面向連接** 的，**可靠** 的數據傳輸服務。
+- **UDP（User Datagram Protocol，用戶數據協議）**：提供 **無連接** 的，**盡最大努力** 的數據傳輸服務（不保證數據傳輸的可靠性），簡單高效。
 
-#### 网络层有哪些常见的协议？
+#### 網絡層有哪些常見的協議？
 
-![网络层常见协议](images/network-model/nerwork-layer-protocol.png)
+![網絡層常見協議](images/network-model/nerwork-layer-protocol.png)
 
-- **IP（Internet Protocol，网际协议）**：TCP/IP 协议中最重要的协议之一，属于网络层的协议，主要作用是定义数据包的格式、对数据包进行路由和寻址，以便它们可以跨网络传播并到达正确的目的地。目前 IP 协议主要分为两种，一种是过去的 IPv4，另一种是较新的 IPv6，目前这两种协议都在使用，但后者已经被提议来取代前者。
-- **ARP（Address Resolution Protocol，地址解析协议）**：ARP 协议解决的是网络层地址和链路层地址之间的转换问题。因为一个 IP 数据报在物理上传输的过程中，总是需要知道下一跳（物理上的下一个目的地）该去往何处，但 IP 地址属于逻辑地址，而 MAC 地址才是物理地址，ARP 协议解决了 IP 地址转 MAC 地址的一些问题。
-- **ICMP（Internet Control Message Protocol，互联网控制报文协议）**：一种用于传输网络状态和错误消息的协议，常用于网络诊断和故障排除。例如，Ping 工具就使用了 ICMP 协议来测试网络连通性。
-- **NAT（Network Address Translation，网络地址转换协议）**：NAT 协议的应用场景如同它的名称——网络地址转换，应用于内部网到外部网的地址转换过程中。具体地说，在一个小的子网（局域网，LAN）内，各主机使用的是同一个 LAN 下的 IP 地址，但在该 LAN 以外，在广域网（WAN）中，需要一个统一的 IP 地址来标识该 LAN 在整个 Internet 上的位置。
-- **OSPF（Open Shortest Path First，开放式最短路径优先）**：一种内部网关协议（Interior Gateway Protocol，IGP），也是广泛使用的一种动态路由协议，基于链路状态算法，考虑了链路的带宽、延迟等因素来选择最佳路径。
-- **RIP(Routing Information Protocol，路由信息协议）**：一种内部网关协议（Interior Gateway Protocol，IGP），也是一种动态路由协议，基于距离向量算法，使用固定的跳数作为度量标准，选择跳数最少的路径作为最佳路径。
-- **BGP（Border Gateway Protocol，边界网关协议）**：一种用来在路由选择域之间交换网络层可达性信息（Network Layer Reachability Information，NLRI）的路由选择协议，具有高度的灵活性和可扩展性。
+- **IP（Internet Protocol，網際協議）**：TCP/IP 協議中最重要的協議之一，屬於網絡層的協議，主要作用是定義數據包的格式、對數據包進行路由和尋址，以便它們可以跨網絡傳播併到達正確的目的地。目前 IP 協議主要分爲兩種，一種是過去的 IPv4，另一種是較新的 IPv6，目前這兩種協議都在使用，但後者已經被提議來取代前者。
+- **ARP（Address Resolution Protocol，地址解析協議）**：ARP 協議解決的是網絡層地址和鏈路層地址之間的轉換問題。因爲一個 IP 數據報在物理上傳輸的過程中，總是需要知道下一跳（物理上的下一個目的地）該去往何處，但 IP 地址屬於邏輯地址，而 MAC 地址纔是物理地址，ARP 協議解決了 IP 地址轉 MAC 地址的一些問題。
+- **ICMP（Internet Control Message Protocol，互聯網控制報文協議）**：一種用於傳輸網絡狀態和錯誤消息的協議，常用於網絡診斷和故障排除。例如，Ping 工具就使用了 ICMP 協議來測試網絡連通性。
+- **NAT（Network Address Translation，網絡地址轉換協議）**：NAT 協議的應用場景如同它的名稱——網絡地址轉換，應用於內部網到外部網的地址轉換過程中。具體地說，在一個小的子網（局域網，LAN）內，各主機使用的是同一個 LAN 下的 IP 地址，但在該 LAN 以外，在廣域網（WAN）中，需要一個統一的 IP 地址來標識該 LAN 在整個 Internet 上的位置。
+- **OSPF（Open Shortest Path First，開放式最短路徑優先）**：一種內部網關協議（Interior Gateway Protocol，IGP），也是廣泛使用的一種動態路由協議，基於鏈路狀態算法，考慮了鏈路的帶寬、延遲等因素來選擇最佳路徑。
+- **RIP(Routing Information Protocol，路由信息協議）**：一種內部網關協議（Interior Gateway Protocol，IGP），也是一種動態路由協議，基於距離向量算法，使用固定的跳數作爲度量標準，選擇跳數最少的路徑作爲最佳路徑。
+- **BGP（Border Gateway Protocol，邊界網關協議）**：一種用來在路由選擇域之間交換網絡層可達性信息（Network Layer Reachability Information，NLRI）的路由選擇協議，具有高度的靈活性和可擴展性。
 
 ## HTTP
 
-### ⭐️从输入 URL 到页面展示到底发生了什么？（非常重要）
+### ⭐️從輸入 URL 到頁面展示到底發生了什麼？（非常重要）
 
-> 类似的问题：打开一个网页，整个过程会使用哪些协议？
+> 類似的問題：打開一個網頁，整個過程會使用哪些協議？
 
-先来看一张图（来源于《图解 HTTP》）：
+先來看一張圖（來源於《圖解 HTTP》）：
 
 <img src="https://oss.javaguide.cn/github/javaguide/url%E8%BE%93%E5%85%A5%E5%88%B0%E5%B1%95%E7%A4%BA%E5%87%BA%E6%9D%A5%E7%9A%84%E8%BF%87%E7%A8%8B.jpg" style="zoom:50%" />
 
-上图有一个错误需要注意：是 OSPF 不是 OPSF。 OSPF（Open Shortest Path First，ospf）开放最短路径优先协议, 是由 Internet 工程任务组开发的路由选择协议
+上圖有一個錯誤需要注意：是 OSPF 不是 OPSF。 OSPF（Open Shortest Path First，ospf）開放最短路徑優先協議, 是由 Internet 工程任務組開發的路由選擇協議
 
-总体来说分为以下几个步骤:
+總體來說分爲以下幾個步驟:
 
-1. 在浏览器中输入指定网页的 URL。
-2. 浏览器通过 DNS 协议，获取域名对应的 IP 地址。
-3. 浏览器根据 IP 地址和端口号，向目标服务器发起一个 TCP 连接请求。
-4. 浏览器在 TCP 连接上，向服务器发送一个 HTTP 请求报文，请求获取网页的内容。
-5. 服务器收到 HTTP 请求报文后，处理请求，并返回 HTTP 响应报文给浏览器。
-6. 浏览器收到 HTTP 响应报文后，解析响应体中的 HTML 代码，渲染网页的结构和样式，同时根据 HTML 中的其他资源的 URL（如图片、CSS、JS 等），再次发起 HTTP 请求，获取这些资源的内容，直到网页完全加载显示。
-7. 浏览器在不需要和服务器通信时，可以主动关闭 TCP 连接，或者等待服务器的关闭请求。
+1. 在瀏覽器中輸入指定網頁的 URL。
+2. 瀏覽器通過 DNS 協議，獲取域名對應的 IP 地址。
+3. 瀏覽器根據 IP 地址和端口號，向目標服務器發起一個 TCP 連接請求。
+4. 瀏覽器在 TCP 連接上，向服務器發送一個 HTTP 請求報文，請求獲取網頁的內容。
+5. 服務器收到 HTTP 請求報文後，處理請求，並返回 HTTP 響應報文給瀏覽器。
+6. 瀏覽器收到 HTTP 響應報文後，解析響應體中的 HTML 代碼，渲染網頁的結構和樣式，同時根據 HTML 中的其他資源的 URL（如圖片、CSS、JS 等），再次發起 HTTP 請求，獲取這些資源的內容，直到網頁完全加載顯示。
+7. 瀏覽器在不需要和服務器通信時，可以主動關閉 TCP 連接，或者等待服務器的關閉請求。
 
-详细介绍可以查看这篇文章：[访问网页的全过程（知识串联）](https://javaguide.cn/cs-basics/network/the-whole-process-of-accessing-web-pages.html)（强烈推荐）。
+詳細介紹可以查看這篇文章：[訪問網頁的全過程（知識串聯）](https://javaguide.cn/cs-basics/network/the-whole-process-of-accessing-web-pages.html)（強烈推薦）。
 
-### ⭐️HTTP 状态码有哪些？
+### ⭐️HTTP 狀態碼有哪些？
 
-HTTP 状态码用于描述 HTTP 请求的结果，比如 2xx 就代表请求被成功处理。
+HTTP 狀態碼用於描述 HTTP 請求的結果，比如 2xx 就代表請求被成功處理。
 
-![常见 HTTP 状态码](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-status-code.png)
+![常見 HTTP 狀態碼](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-status-code.png)
 
-关于 HTTP 状态码更详细的总结，可以看我写的这篇文章：[HTTP 常见状态码总结（应用层）](https://javaguide.cn/cs-basics/network/http-status-codes.html)。
+關於 HTTP 狀態碼更詳細的總結，可以看我寫的這篇文章：[HTTP 常見狀態碼總結（應用層）](https://javaguide.cn/cs-basics/network/http-status-codes.html)。
 
-### HTTP Header 中常见的字段有哪些？
+### HTTP Header 中常見的字段有哪些？
 
-| 请求头字段名        | 说明                                                                                                                                                                          | 示例                                                                             |
+| 請求頭字段名        | 說明                                                                                                                                                                          | 示例                                                                             |
 | :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
-| Accept              | 能够接受的回应内容类型（Content-Types）。                                                                                                                                     | Accept: text/plain                                                               |
-| Accept-Charset      | 能够接受的字符集                                                                                                                                                              | Accept-Charset: utf-8                                                            |
-| Accept-Datetime     | 能够接受的按照时间来表示的版本                                                                                                                                                | Accept-Datetime: Thu, 31 May 2007 20:35:00 GMT                                   |
-| Accept-Encoding     | 能够接受的编码方式列表。参考 HTTP 压缩。                                                                                                                                      | Accept-Encoding: gzip, deflate                                                   |
-| Accept-Language     | 能够接受的回应内容的自然语言列表。                                                                                                                                            | Accept-Language: en-US                                                           |
-| Authorization       | 用于超文本传输协议的认证的认证信息                                                                                                                                            | Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==                                |
-| Cache-Control       | 用来指定在这次的请求/响应链中的所有缓存机制 都必须 遵守的指令                                                                                                                 | Cache-Control: no-cache                                                          |
-| Connection          | 该浏览器想要优先使用的连接类型                                                                                                                                                | Connection: keep-alive                                                           |
-| Content-Length      | 以八位字节数组（8 位的字节）表示的请求体的长度                                                                                                                                | Content-Length: 348                                                              |
-| Content-MD5         | 请求体的内容的二进制 MD5 散列值，以 Base64 编码的结果                                                                                                                         | Content-MD5: Q2hlY2sgSW50ZWdyaXR5IQ==                                            |
-| Content-Type        | 请求体的多媒体类型（用于 POST 和 PUT 请求中）                                                                                                                                 | Content-Type: application/x-www-form-urlencoded                                  |
-| Cookie              | 之前由服务器通过 Set-Cookie（下文详述）发送的一个超文本传输协议 Cookie                                                                                                        | Cookie: $Version=1; Skin=new;                                                    |
-| Date                | 发送该消息的日期和时间(按照 RFC 7231 中定义的"超文本传输协议日期"格式来发送)                                                                                                  | Date: Tue, 15 Nov 1994 08:12:31 GMT                                              |
-| Expect              | 表明客户端要求服务器做出特定的行为                                                                                                                                            | Expect: 100-continue                                                             |
-| From                | 发起此请求的用户的邮件地址                                                                                                                                                    | From: `user@example.com`                                                         |
-| Host                | 服务器的域名(用于虚拟主机)，以及服务器所监听的传输控制协议端口号。如果所请求的端口是对应的服务的标准端口，则端口号可被省略。                                                  | Host: en.wikipedia.org                                                           |
-| If-Match            | 仅当客户端提供的实体与服务器上对应的实体相匹配时，才进行对应的操作。主要作用是用于像 PUT 这样的方法中，仅当从用户上次更新某个资源以来，该资源未被修改的情况下，才更新该资源。 | If-Match: "737060cd8c284d8af7ad3082f209582d"                                     |
-| If-Modified-Since   | 允许服务器在请求的资源自指定的日期以来未被修改的情况下返回 `304 Not Modified` 状态码                                                                                          | If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT                                 |
-| If-None-Match       | 允许服务器在请求的资源的 ETag 未发生变化的情况下返回 `304 Not Modified` 状态码                                                                                                | If-None-Match: "737060cd8c284d8af7ad3082f209582d"                                |
-| If-Range            | 如果该实体未被修改过，则向我发送我所缺少的那一个或多个部分；否则，发送整个新的实体                                                                                            | If-Range: "737060cd8c284d8af7ad3082f209582d"                                     |
-| If-Unmodified-Since | 仅当该实体自某个特定时间以来未被修改的情况下，才发送回应。                                                                                                                    | If-Unmodified-Since: Sat, 29 Oct 1994 19:43:31 GMT                               |
-| Max-Forwards        | 限制该消息可被代理及网关转发的次数。                                                                                                                                          | Max-Forwards: 10                                                                 |
-| Origin              | 发起一个针对跨来源资源共享的请求。                                                                                                                                            | `Origin: http://www.example-social-network.com`                                  |
-| Pragma              | 与具体的实现相关，这些字段可能在请求/回应链中的任何时候产生多种效果。                                                                                                         | Pragma: no-cache                                                                 |
-| Proxy-Authorization | 用来向代理进行认证的认证信息。                                                                                                                                                | Proxy-Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==                          |
-| Range               | 仅请求某个实体的一部分。字节偏移以 0 开始。参见字节服务。                                                                                                                     | Range: bytes=500-999                                                             |
-| Referer             | 表示浏览器所访问的前一个页面，正是那个页面上的某个链接将浏览器带到了当前所请求的这个页面。                                                                                    | `Referer: http://en.wikipedia.org/wiki/Main_Page`                                |
-| TE                  | 浏览器预期接受的传输编码方式：可使用回应协议头 Transfer-Encoding 字段中的值；                                                                                                 | TE: trailers, deflate                                                            |
-| Upgrade             | 要求服务器升级到另一个协议。                                                                                                                                                  | Upgrade: HTTP/2.0, SHTTP/1.3, IRC/6.9, RTA/x11                                   |
-| User-Agent          | 浏览器的浏览器身份标识字符串                                                                                                                                                  | User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:12.0) Gecko/20100101 Firefox/21.0 |
-| Via                 | 向服务器告知，这个请求是由哪些代理发出的。                                                                                                                                    | Via: 1.0 fred, 1.1 example.com (Apache/1.1)                                      |
-| Warning             | 一个一般性的警告，告知，在实体内容体中可能存在错误。                                                                                                                          | Warning: 199 Miscellaneous warning                                               |
+| Accept              | 能夠接受的回應內容類型（Content-Types）。                                                                                                                                     | Accept: text/plain                                                               |
+| Accept-Charset      | 能夠接受的字符集                                                                                                                                                              | Accept-Charset: utf-8                                                            |
+| Accept-Datetime     | 能夠接受的按照時間來表示的版本                                                                                                                                                | Accept-Datetime: Thu, 31 May 2007 20:35:00 GMT                                   |
+| Accept-Encoding     | 能夠接受的編碼方式列表。參考 HTTP 壓縮。                                                                                                                                      | Accept-Encoding: gzip, deflate                                                   |
+| Accept-Language     | 能夠接受的回應內容的自然語言列表。                                                                                                                                            | Accept-Language: en-US                                                           |
+| Authorization       | 用於超文本傳輸協議的認證的認證信息                                                                                                                                            | Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==                                |
+| Cache-Control       | 用來指定在這次的請求/響應鏈中的所有緩存機制 都必須 遵守的指令                                                                                                                 | Cache-Control: no-cache                                                          |
+| Connection          | 該瀏覽器想要優先使用的連接類型                                                                                                                                                | Connection: keep-alive                                                           |
+| Content-Length      | 以八位字節數組（8 位的字節）表示的請求體的長度                                                                                                                                | Content-Length: 348                                                              |
+| Content-MD5         | 請求體的內容的二進制 MD5 散列值，以 Base64 編碼的結果                                                                                                                         | Content-MD5: Q2hlY2sgSW50ZWdyaXR5IQ==                                            |
+| Content-Type        | 請求體的多媒體類型（用於 POST 和 PUT 請求中）                                                                                                                                 | Content-Type: application/x-www-form-urlencoded                                  |
+| Cookie              | 之前由服務器通過 Set-Cookie（下文詳述）發送的一個超文本傳輸協議 Cookie                                                                                                        | Cookie: $Version=1; Skin=new;                                                    |
+| Date                | 發送該消息的日期和時間(按照 RFC 7231 中定義的"超文本傳輸協議日期"格式來發送)                                                                                                  | Date: Tue, 15 Nov 1994 08:12:31 GMT                                              |
+| Expect              | 表明客戶端要求服務器做出特定的行爲                                                                                                                                            | Expect: 100-continue                                                             |
+| From                | 發起此請求的用戶的郵件地址                                                                                                                                                    | From: `user@example.com`                                                         |
+| Host                | 服務器的域名(用於虛擬主機)，以及服務器所監聽的傳輸控制協議端口號。如果所請求的端口是對應的服務的標準端口，則端口號可被省略。                                                  | Host: en.wikipedia.org                                                           |
+| If-Match            | 僅當客戶端提供的實體與服務器上對應的實體相匹配時，才進行對應的操作。主要作用是用於像 PUT 這樣的方法中，僅當從用戶上次更新某個資源以來，該資源未被修改的情況下，才更新該資源。 | If-Match: "737060cd8c284d8af7ad3082f209582d"                                     |
+| If-Modified-Since   | 允許服務器在請求的資源自指定的日期以來未被修改的情況下返回 `304 Not Modified` 狀態碼                                                                                          | If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT                                 |
+| If-None-Match       | 允許服務器在請求的資源的 ETag 未發生變化的情況下返回 `304 Not Modified` 狀態碼                                                                                                | If-None-Match: "737060cd8c284d8af7ad3082f209582d"                                |
+| If-Range            | 如果該實體未被修改過，則向我發送我所缺少的那一個或多個部分；否則，發送整個新的實體                                                                                            | If-Range: "737060cd8c284d8af7ad3082f209582d"                                     |
+| If-Unmodified-Since | 僅當該實體自某個特定時間以來未被修改的情況下，才發送回應。                                                                                                                    | If-Unmodified-Since: Sat, 29 Oct 1994 19:43:31 GMT                               |
+| Max-Forwards        | 限制該消息可被代理及網關轉發的次數。                                                                                                                                          | Max-Forwards: 10                                                                 |
+| Origin              | 發起一個針對跨來源資源共享的請求。                                                                                                                                            | `Origin: http://www.example-social-network.com`                                  |
+| Pragma              | 與具體的實現相關，這些字段可能在請求/回應鏈中的任何時候產生多種效果。                                                                                                         | Pragma: no-cache                                                                 |
+| Proxy-Authorization | 用來向代理進行認證的認證信息。                                                                                                                                                | Proxy-Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==                          |
+| Range               | 僅請求某個實體的一部分。字節偏移以 0 開始。參見字節服務。                                                                                                                     | Range: bytes=500-999                                                             |
+| Referer             | 表示瀏覽器所訪問的前一個頁面，正是那個頁面上的某個鏈接將瀏覽器帶到了當前所請求的這個頁面。                                                                                    | `Referer: http://en.wikipedia.org/wiki/Main_Page`                                |
+| TE                  | 瀏覽器預期接受的傳輸編碼方式：可使用回應協議頭 Transfer-Encoding 字段中的值；                                                                                                 | TE: trailers, deflate                                                            |
+| Upgrade             | 要求服務器升級到另一個協議。                                                                                                                                                  | Upgrade: HTTP/2.0, SHTTP/1.3, IRC/6.9, RTA/x11                                   |
+| User-Agent          | 瀏覽器的瀏覽器身份標識字符串                                                                                                                                                  | User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:12.0) Gecko/20100101 Firefox/21.0 |
+| Via                 | 向服務器告知，這個請求是由哪些代理發出的。                                                                                                                                    | Via: 1.0 fred, 1.1 example.com (Apache/1.1)                                      |
+| Warning             | 一個一般性的警告，告知，在實體內容體中可能存在錯誤。                                                                                                                          | Warning: 199 Miscellaneous warning                                               |
 
-### ⭐️HTTP 和 HTTPS 有什么区别？（重要）
+### ⭐️HTTP 和 HTTPS 有什麼區別？（重要）
 
-![HTTP 和 HTTPS 对比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-vs-https.png)
+![HTTP 和 HTTPS 對比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-vs-https.png)
 
-- **端口号**：HTTP 默认是 80，HTTPS 默认是 443。
-- **URL 前缀**：HTTP 的 URL 前缀是 `http://`，HTTPS 的 URL 前缀是 `https://`。
-- **安全性和资源消耗**：HTTP 协议运行在 TCP 之上，所有传输的内容都是明文，客户端和服务器端都无法验证对方的身份。HTTPS 是运行在 SSL/TLS 之上的 HTTP 协议，SSL/TLS 运行在 TCP 之上。所有传输的内容都经过加密，加密采用对称加密，但对称加密的密钥用服务器方的证书进行了非对称加密。所以说，HTTP 安全性没有 HTTPS 高，但是 HTTPS 比 HTTP 耗费更多服务器资源。
-- **SEO（搜索引擎优化）**：搜索引擎通常会更青睐使用 HTTPS 协议的网站，因为 HTTPS 能够提供更高的安全性和用户隐私保护。使用 HTTPS 协议的网站在搜索结果中可能会被优先显示，从而对 SEO 产生影响。
+- **端口號**：HTTP 默認是 80，HTTPS 默認是 443。
+- **URL 前綴**：HTTP 的 URL 前綴是 `http://`，HTTPS 的 URL 前綴是 `https://`。
+- **安全性和資源消耗**：HTTP 協議運行在 TCP 之上，所有傳輸的內容都是明文，客戶端和服務器端都無法驗證對方的身份。HTTPS 是運行在 SSL/TLS 之上的 HTTP 協議，SSL/TLS 運行在 TCP 之上。所有傳輸的內容都經過加密，加密採用對稱加密，但對稱加密的密鑰用服務器方的證書進行了非對稱加密。所以說，HTTP 安全性沒有 HTTPS 高，但是 HTTPS 比 HTTP 耗費更多服務器資源。
+- **SEO（搜索引擎優化）**：搜索引擎通常會更青睞使用 HTTPS 協議的網站，因爲 HTTPS 能夠提供更高的安全性和用戶隱私保護。使用 HTTPS 協議的網站在搜索結果中可能會被優先顯示，從而對 SEO 產生影響。
 
-关于 HTTP 和 HTTPS 更详细的对比总结，可以看我写的这篇文章：[HTTP vs HTTPS（应用层）](https://javaguide.cn/cs-basics/network/http-vs-https.html) 。
+關於 HTTP 和 HTTPS 更詳細的對比總結，可以看我寫的這篇文章：[HTTP vs HTTPS（應用層）](https://javaguide.cn/cs-basics/network/http-vs-https.html) 。
 
-### HTTP/1.0 和 HTTP/1.1 有什么区别？
+### HTTP/1.0 和 HTTP/1.1 有什麼區別？
 
-![HTTP/1.0 和 HTTP/1.1 对比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http1.0-vs-http1.1.png)
+![HTTP/1.0 和 HTTP/1.1 對比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http1.0-vs-http1.1.png)
 
-- **连接方式** : HTTP/1.0 为短连接，HTTP/1.1 支持长连接。HTTP 协议的长连接和短连接，实质上是 TCP 协议的长连接和短连接。
-- **状态响应码** : HTTP/1.1 中新加入了大量的状态码，光是错误响应状态码就新增了 24 种。比如说，`100 (Continue)`——在请求大资源前的预热请求，`206 (Partial Content)`——范围请求的标识码，`409 (Conflict)`——请求与当前资源的规定冲突，`410 (Gone)`——资源已被永久转移，而且没有任何已知的转发地址。
-- **缓存机制** : 在 HTTP/1.0 中主要使用 Header 里的 If-Modified-Since,Expires 来做为缓存判断的标准，HTTP/1.1 则引入了更多的缓存控制策略例如 Entity tag，If-Unmodified-Since, If-Match, If-None-Match 等更多可供选择的缓存头来控制缓存策略。
-- **带宽**：HTTP/1.0 中，存在一些浪费带宽的现象，例如客户端只是需要某个对象的一部分，而服务器却将整个对象送过来了，并且不支持断点续传功能，HTTP/1.1 则在请求头引入了 range 头域，它允许只请求资源的某个部分，即返回码是 206（Partial Content），这样就方便了开发者自由的选择以便于充分利用带宽和连接。
-- **Host 头（Host Header）处理** :HTTP/1.1 引入了 Host 头字段，允许在同一 IP 地址上托管多个域名，从而支持虚拟主机的功能。而 HTTP/1.0 没有 Host 头字段，无法实现虚拟主机。
+- **連接方式** : HTTP/1.0 爲短連接，HTTP/1.1 支持長連接。HTTP 協議的長連接和短連接，實質上是 TCP 協議的長連接和短連接。
+- **狀態響應碼** : HTTP/1.1 中新加入了大量的狀態碼，光是錯誤響應狀態碼就新增了 24 種。比如說，`100 (Continue)`——在請求大資源前的預熱請求，`206 (Partial Content)`——範圍請求的標識碼，`409 (Conflict)`——請求與當前資源的規定衝突，`410 (Gone)`——資源已被永久轉移，而且沒有任何已知的轉發地址。
+- **緩存機制** : 在 HTTP/1.0 中主要使用 Header 裏的 If-Modified-Since,Expires 來做爲緩存判斷的標準，HTTP/1.1 則引入了更多的緩存控制策略例如 Entity tag，If-Unmodified-Since, If-Match, If-None-Match 等更多可供選擇的緩存頭來控制緩存策略。
+- **帶寬**：HTTP/1.0 中，存在一些浪費帶寬的現象，例如客戶端只是需要某個對象的一部分，而服務器卻將整個對象送過來了，並且不支持斷點續傳功能，HTTP/1.1 則在請求頭引入了 range 頭域，它允許只請求資源的某個部分，即返回碼是 206（Partial Content），這樣就方便了開發者自由的選擇以便於充分利用帶寬和連接。
+- **Host 頭（Host Header）處理** :HTTP/1.1 引入了 Host 頭字段，允許在同一 IP 地址上託管多個域名，從而支持虛擬主機的功能。而 HTTP/1.0 沒有 Host 頭字段，無法實現虛擬主機。
 
-关于 HTTP/1.0 和 HTTP/1.1 更详细的对比总结，可以看我写的这篇文章：[HTTP/1.0 vs HTTP/1.1（应用层）](https://javaguide.cn/cs-basics/network/http1.0-vs-http1.1.html) 。
+關於 HTTP/1.0 和 HTTP/1.1 更詳細的對比總結，可以看我寫的這篇文章：[HTTP/1.0 vs HTTP/1.1（應用層）](https://javaguide.cn/cs-basics/network/http1.0-vs-http1.1.html) 。
 
-### ⭐️HTTP/1.1 和 HTTP/2.0 有什么区别？
+### ⭐️HTTP/1.1 和 HTTP/2.0 有什麼區別？
 
-![HTTP/1.0 和 HTTP/1.1 对比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http1.1-vs-http2.0.png)
+![HTTP/1.0 和 HTTP/1.1 對比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http1.1-vs-http2.0.png)
 
-- **多路复用（Multiplexing）**：HTTP/2.0 在同一连接上可以同时传输多个请求和响应（可以看作是 HTTP/1.1 中长链接的升级版本），互不干扰。HTTP/1.1 则使用串行方式，每个请求和响应都需要独立的连接，而浏览器为了控制资源会有 6-8 个 TCP 连接的限制。这使得 HTTP/2.0 在处理多个请求时更加高效，减少了网络延迟和提高了性能。
-- **二进制帧（Binary Frames）**：HTTP/2.0 使用二进制帧进行数据传输，而 HTTP/1.1 则使用文本格式的报文。二进制帧更加紧凑和高效，减少了传输的数据量和带宽消耗。
-- **队头阻塞**：HTTP/2 引入了多路复用技术，允许多个请求和响应在单个 TCP 连接上并行交错传输，解决了 HTTP/1.1 应用层的队头阻塞问题，但 HTTP/2 依然受到 TCP 层队头阻塞 的影响。
-- **头部压缩（Header Compression）**：HTTP/1.1 支持`Body`压缩，`Header`不支持压缩。HTTP/2.0 支持对`Header`压缩，使用了专门为`Header`压缩而设计的 HPACK 算法，减少了网络开销。
-- **服务器推送（Server Push）**：HTTP/2.0 支持服务器推送，可以在客户端请求一个资源时，将其他相关资源一并推送给客户端，从而减少了客户端的请求次数和延迟。而 HTTP/1.1 需要客户端自己发送请求来获取相关资源。
+- **多路複用（Multiplexing）**：HTTP/2.0 在同一連接上可以同時傳輸多個請求和響應（可以看作是 HTTP/1.1 中長鏈接的升級版本），互不干擾。HTTP/1.1 則使用串行方式，每個請求和響應都需要獨立的連接，而瀏覽器爲了控制資源會有 6-8 個 TCP 連接的限制。這使得 HTTP/2.0 在處理多個請求時更加高效，減少了網絡延遲和提高了性能。
+- **二進制幀（Binary Frames）**：HTTP/2.0 使用二進制幀進行數據傳輸，而 HTTP/1.1 則使用文本格式的報文。二進制幀更加緊湊和高效，減少了傳輸的數據量和帶寬消耗。
+- **隊頭阻塞**：HTTP/2 引入了多路複用技術，允許多個請求和響應在單個 TCP 連接上並行交錯傳輸，解決了 HTTP/1.1 應用層的隊頭阻塞問題，但 HTTP/2 依然受到 TCP 層隊頭阻塞 的影響。
+- **頭部壓縮（Header Compression）**：HTTP/1.1 支持`Body`壓縮，`Header`不支持壓縮。HTTP/2.0 支持對`Header`壓縮，使用了專門爲`Header`壓縮而設計的 HPACK 算法，減少了網絡開銷。
+- **服務器推送（Server Push）**：HTTP/2.0 支持服務器推送，可以在客戶端請求一個資源時，將其他相關資源一併推送給客戶端，從而減少了客戶端的請求次數和延遲。而 HTTP/1.1 需要客戶端自己發送請求來獲取相關資源。
 
-HTTP/2.0 多路复用效果图（图源： [HTTP/2 For Web Developers](https://blog.cloudflare.com/http-2-for-web-developers/)）：
+HTTP/2.0 多路複用效果圖（圖源： [HTTP/2 For Web Developers](https://blog.cloudflare.com/http-2-for-web-developers/)）：
 
 ![HTTP/2 Multiplexing](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http2.0-multiplexing.png)
 
-可以看到，HTTP/2 的多路复用机制允许多个请求和响应共享一个 TCP 连接，从而避免了 HTTP/1.1 在应对并发请求时需要建立多个并行连接的情况，减少了重复连接建立和维护的额外开销。而在 HTTP/1.1 中，尽管支持持久连接，但为了缓解队头阻塞问题，浏览器通常会为同一域名建立多个并行连接。
+可以看到，HTTP/2 的多路複用機制允許多個請求和響應共享一個 TCP 連接，從而避免了 HTTP/1.1 在應對併發請求時需要建立多個並行連接的情況，減少了重複連接建立和維護的額外開銷。而在 HTTP/1.1 中，儘管支持持久連接，但爲了緩解隊頭阻塞問題，瀏覽器通常會爲同一域名建立多個並行連接。
 
-### HTTP/2.0 和 HTTP/3.0 有什么区别？
+### HTTP/2.0 和 HTTP/3.0 有什麼區別？
 
-![HTTP/2.0 和 HTTP/3.0 对比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http2.0-vs-http3.0.png)
+![HTTP/2.0 和 HTTP/3.0 對比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http2.0-vs-http3.0.png)
 
-- **传输协议**：HTTP/2.0 是基于 TCP 协议实现的，HTTP/3.0 新增了 QUIC（Quick UDP Internet Connections） 协议来实现可靠的传输，提供与 TLS/SSL 相当的安全性，具有较低的连接和传输延迟。你可以将 QUIC 看作是 UDP 的升级版本，在其基础上新增了很多功能比如加密、重传等等。HTTP/3.0 之前名为 HTTP-over-QUIC，从这个名字中我们也可以发现，HTTP/3 最大的改造就是使用了 QUIC。
-- **连接建立**：HTTP/2.0 需要经过经典的 TCP 三次握手过程（由于安全的 HTTPS 连接建立还需要 TLS 握手，共需要大约 3 个 RTT）。由于 QUIC 协议的特性（TLS 1.3，TLS 1.3 除了支持 1 个 RTT 的握手，还支持 0 个 RTT 的握手）连接建立仅需 0-RTT 或者 1-RTT。这意味着 QUIC 在最佳情况下不需要任何的额外往返时间就可以建立新连接。
-- **头部压缩**：HTTP/2.0 使用 HPACK 算法进行头部压缩，而 HTTP/3.0 使用更高效的 QPACK 头压缩算法。
-- **队头阻塞**：HTTP/2.0 多请求复用一个 TCP 连接，一旦发生丢包，就会阻塞住所有的 HTTP 请求。由于 QUIC 协议的特性，HTTP/3.0 在一定程度上解决了队头阻塞（Head-of-Line blocking, 简写：HOL blocking）问题，一个连接建立多个不同的数据流，这些数据流之间独立互不影响，某个数据流发生丢包了，其数据流不受影响（本质上是多路复用+轮询）。
-- **连接迁移**：HTTP/3.0 支持连接迁移，因为 QUIC 使用 64 位 ID 标识连接，只要 ID 不变就不会中断，网络环境改变时（如从 Wi-Fi 切换到移动数据）也能保持连接。而 TCP 连接是由（源 IP，源端口，目的 IP，目的端口）组成，这个四元组中一旦有一项值发生改变，这个连接也就不能用了。
-- **错误恢复**：HTTP/3.0 具有更好的错误恢复机制，当出现丢包、延迟等网络问题时，可以更快地进行恢复和重传。而 HTTP/2.0 则需要依赖于 TCP 的错误恢复机制。
-- **安全性**：在 HTTP/2.0 中，TLS 用于加密和认证整个 HTTP 会话，包括所有的 HTTP 头部和数据负载。TLS 的工作是在 TCP 层之上，它加密的是在 TCP 连接中传输的应用层的数据，并不会对 TCP 头部以及 TLS 记录层头部进行加密，所以在传输的过程中 TCP 头部可能会被攻击者篡改来干扰通信。而 HTTP/3.0 的 QUIC 对整个数据包（包括报文头和报文体）进行了加密与认证处理，保障安全性。
+- **傳輸協議**：HTTP/2.0 是基於 TCP 協議實現的，HTTP/3.0 新增了 QUIC（Quick UDP Internet Connections） 協議來實現可靠的傳輸，提供與 TLS/SSL 相當的安全性，具有較低的連接和傳輸延遲。你可以將 QUIC 看作是 UDP 的升級版本，在其基礎上新增了很多功能比如加密、重傳等等。HTTP/3.0 之前名爲 HTTP-over-QUIC，從這個名字中我們也可以發現，HTTP/3 最大的改造就是使用了 QUIC。
+- **連接建立**：HTTP/2.0 需要經過經典的 TCP 三次握手過程（由於安全的 HTTPS 連接建立還需要 TLS 握手，共需要大約 3 個 RTT）。由於 QUIC 協議的特性（TLS 1.3，TLS 1.3 除了支持 1 個 RTT 的握手，還支持 0 個 RTT 的握手）連接建立僅需 0-RTT 或者 1-RTT。這意味着 QUIC 在最佳情況下不需要任何的額外往返時間就可以建立新連接。
+- **頭部壓縮**：HTTP/2.0 使用 HPACK 算法進行頭部壓縮，而 HTTP/3.0 使用更高效的 QPACK 頭壓縮算法。
+- **隊頭阻塞**：HTTP/2.0 多請求複用一個 TCP 連接，一旦發生丟包，就會阻塞住所有的 HTTP 請求。由於 QUIC 協議的特性，HTTP/3.0 在一定程度上解決了隊頭阻塞（Head-of-Line blocking, 簡寫：HOL blocking）問題，一個連接建立多個不同的數據流，這些數據流之間獨立互不影響，某個數據流發生丟包了，其數據流不受影響（本質上是多路複用+輪詢）。
+- **連接遷移**：HTTP/3.0 支持連接遷移，因爲 QUIC 使用 64 位 ID 標識連接，只要 ID 不變就不會中斷，網絡環境改變時（如從 Wi-Fi 切換到移動數據）也能保持連接。而 TCP 連接是由（源 IP，源端口，目的 IP，目的端口）組成，這個四元組中一旦有一項值發生改變，這個連接也就不能用了。
+- **錯誤恢復**：HTTP/3.0 具有更好的錯誤恢復機制，當出現丟包、延遲等網絡問題時，可以更快地進行恢復和重傳。而 HTTP/2.0 則需要依賴於 TCP 的錯誤恢復機制。
+- **安全性**：在 HTTP/2.0 中，TLS 用於加密和認證整個 HTTP 會話，包括所有的 HTTP 頭部和數據負載。TLS 的工作是在 TCP 層之上，它加密的是在 TCP 連接中傳輸的應用層的數據，並不會對 TCP 頭部以及 TLS 記錄層頭部進行加密，所以在傳輸的過程中 TCP 頭部可能會被攻擊者篡改來干擾通信。而 HTTP/3.0 的 QUIC 對整個數據包（包括報文頭和報文體）進行了加密與認證處理，保障安全性。
 
-HTTP/1.0、HTTP/2.0 和 HTTP/3.0 的协议栈比较：
+HTTP/1.0、HTTP/2.0 和 HTTP/3.0 的協議棧比較：
 
 ![http-3-implementation](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-3-implementation.png)
 
-下图是一个更详细的 HTTP/2.0 和 HTTP/3.0 对比图：
+下圖是一個更詳細的 HTTP/2.0 和 HTTP/3.0 對比圖：
 
-![HTTP/2.0 和 HTTP/3.0 详细对比图](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http2-and-http3-stacks-comparison.png)
+![HTTP/2.0 和 HTTP/3.0 詳細對比圖](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http2-and-http3-stacks-comparison.png)
 
-从上图可以看出：
+從上圖可以看出：
 
-- **HTTP/2.0**：使用 TCP 作为传输协议、使用 HPACK 进行头部压缩、依赖 TLS 进行加密。
-- **HTTP/3.0**：使用基于 UDP 的 QUIC 协议、使用更高效的 QPACK 进行头部压缩、在 QUIC 中直接集成了 TLS。QUIC 协议具备连接迁移、拥塞控制与避免、流量控制等特性。
+- **HTTP/2.0**：使用 TCP 作爲傳輸協議、使用 HPACK 進行頭部壓縮、依賴 TLS 進行加密。
+- **HTTP/3.0**：使用基於 UDP 的 QUIC 協議、使用更高效的 QPACK 進行頭部壓縮、在 QUIC 中直接集成了 TLS。QUIC 協議具備連接遷移、擁塞控制與避免、流量控制等特性。
 
-关于 HTTP/1.0 -> HTTP/3.0 更详细的演进介绍，推荐阅读[HTTP1 到 HTTP3 的工程优化](https://dbwu.tech/posts/http_evolution/)。
+關於 HTTP/1.0 -> HTTP/3.0 更詳細的演進介紹，推薦閱讀[HTTP1 到 HTTP3 的工程優化](https://dbwu.tech/posts/http_evolution/)。
 
-### HTTP/1.1 和 HTTP/2.0 的队头阻塞有什么不同？
+### HTTP/1.1 和 HTTP/2.0 的隊頭阻塞有什麼不同？
 
-HTTP/1.1 队头阻塞的主要原因是无法多路复用：
+HTTP/1.1 隊頭阻塞的主要原因是無法多路複用：
 
-- 在一个 TCP 连接中，资源的请求和响应是按顺序处理的。如果一个大的资源（如一个大文件）正在传输，后续的小资源（如较小的 CSS 文件）需要等待前面的资源传输完成后才能被发送。
-- 如果浏览器需要同时加载多个资源（如多个 CSS、JS 文件等），它通常会开启多个并行的 TCP 连接（一般限制为 6 个）。但每个连接仍然受限于顺序的请求-响应机制，因此仍然会发生 **应用层的队头阻塞**。
+- 在一個 TCP 連接中，資源的請求和響應是按順序處理的。如果一個大的資源（如一個大文件）正在傳輸，後續的小資源（如較小的 CSS 文件）需要等待前面的資源傳輸完成後才能被髮送。
+- 如果瀏覽器需要同時加載多個資源（如多個 CSS、JS 文件等），它通常會開啓多個並行的 TCP 連接（一般限制爲 6 個）。但每個連接仍然受限於順序的請求-響應機制，因此仍然會發生 **應用層的隊頭阻塞**。
 
-虽然 HTTP/2.0 引入了多路复用技术，允许多个请求和响应在单个 TCP 连接上并行交错传输，解决了 **HTTP/1.1 应用层的队头阻塞问题**，但 HTTP/2.0 依然受到 **TCP 层队头阻塞** 的影响：
+雖然 HTTP/2.0 引入了多路複用技術，允許多個請求和響應在單個 TCP 連接上並行交錯傳輸，解決了 **HTTP/1.1 應用層的隊頭阻塞問題**，但 HTTP/2.0 依然受到 **TCP 層隊頭阻塞** 的影響：
 
-- HTTP/2.0 通过帧（frame）机制将每个资源分割成小块，并为每个资源分配唯一的流 ID，这样多个资源的数据可以在同一 TCP 连接中交错传输。
-- TCP 作为传输层协议，要求数据按顺序交付。如果某个数据包在传输过程中丢失，即使后续的数据包已经到达，也必须等待丢失的数据包重传后才能继续处理。这种传输层的顺序性导致了 **TCP 层的队头阻塞**。
-- 举例来说，如果 HTTP/2 的一个 TCP 数据包中携带了多个资源的数据（例如 JS 和 CSS），而该数据包丢失了，那么后续数据包中的所有资源数据都需要等待丢失的数据包重传回来，导致所有流（streams）都被阻塞。
+- HTTP/2.0 通過幀（frame）機制將每個資源分割成小塊，併爲每個資源分配唯一的流 ID，這樣多個資源的數據可以在同一 TCP 連接中交錯傳輸。
+- TCP 作爲傳輸層協議，要求數據按順序交付。如果某個數據包在傳輸過程中丟失，即使後續的數據包已經到達，也必須等待丟失的數據包重傳後才能繼續處理。這種傳輸層的順序性導致了 **TCP 層的隊頭阻塞**。
+- 舉例來說，如果 HTTP/2 的一個 TCP 數據包中攜帶了多個資源的數據（例如 JS 和 CSS），而該數據包丟失了，那麼後續數據包中的所有資源數據都需要等待丟失的數據包重傳回來，導致所有流（streams）都被阻塞。
 
-最后，来一张表格总结补充一下：
+最後，來一張表格總結補充一下：
 
-| **方面**       | **HTTP/1.1 的队头阻塞**                  | **HTTP/2.0 的队头阻塞**                                          |
+| **方面**       | **HTTP/1.1 的隊頭阻塞**                  | **HTTP/2.0 的隊頭阻塞**                                          |
 | -------------- | ---------------------------------------- | ---------------------------------------------------------------- |
-| **层级**       | 应用层（HTTP 协议本身的限制）            | 传输层（TCP 协议的限制）                                         |
-| **根本原因**   | 无法多路复用，请求和响应必须按顺序传输   | TCP 要求数据包按顺序交付，丢包时阻塞整个连接                     |
-| **受影响范围** | 单个 HTTP 请求/响应会阻塞后续请求/响应。 | 单个 TCP 包丢失会影响所有 HTTP/2.0 流(依赖于同一个底层 TCP 连接) |
-| **缓解方法**   | 开启多个并行的 TCP 连接                  | 减少网络掉包或者使用基于 UDP 的 QUIC 协议                        |
-| **影响场景**   | 每次都会发生，尤其是大文件阻塞小文件时。 | 丢包率较高的网络环境下更容易发生。                               |
+| **層級**       | 應用層（HTTP 協議本身的限制）            | 傳輸層（TCP 協議的限制）                                         |
+| **根本原因**   | 無法多路複用，請求和響應必須按順序傳輸   | TCP 要求數據包按順序交付，丟包時阻塞整個連接                     |
+| **受影響範圍** | 單個 HTTP 請求/響應會阻塞後續請求/響應。 | 單個 TCP 包丟失會影響所有 HTTP/2.0 流(依賴於同一個底層 TCP 連接) |
+| **緩解方法**   | 開啓多個並行的 TCP 連接                  | 減少網絡掉包或者使用基於 UDP 的 QUIC 協議                        |
+| **影響場景**   | 每次都會發生，尤其是大文件阻塞小文件時。 | 丟包率較高的網絡環境下更容易發生。                               |
 
-### ⭐️HTTP 是不保存状态的协议, 如何保存用户状态?
+### ⭐️HTTP 是不保存狀態的協議, 如何保存用戶狀態?
 
-HTTP 协议本身是 **无状态的 (stateless)** 。这意味着服务器默认情况下无法区分两个连续的请求是否来自同一个用户，或者同一个用户之前的操作是什么。这就像一个“健忘”的服务员，每次你跟他说话，他都不知道你是谁，也不知道你之前点过什么菜。
+HTTP 協議本身是 **無狀態的 (stateless)** 。這意味着服務器默認情況下無法區分兩個連續的請求是否來自同一個用戶，或者同一個用戶之前的操作是什麼。這就像一個“健忘”的服務員，每次你跟他說話，他都不知道你是誰，也不知道你之前點過什麼菜。
 
-但在实际的 Web 应用中，比如网上购物、用户登录等场景，我们显然需要记住用户的状态（例如购物车里的商品、用户的登录信息）。为了解决这个问题，主要有以下几种常用机制：
+但在實際的 Web 應用中，比如網上購物、用戶登錄等場景，我們顯然需要記住用戶的狀態（例如購物車裏的商品、用戶的登錄信息）。爲了解決這個問題，主要有以下幾種常用機制：
 
-**方案一：Session (会话) 配合 Cookie (主流方式)：**
+**方案一：Session (會話) 配合 Cookie (主流方式)：**
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/security/session-cookie-authentication-process.png)
 
-这可以说是最经典也是最常用的方法了。基本流程是这样的：
+這可以說是最經典也是最常用的方法了。基本流程是這樣的：
 
-1. 用户向服务器发送用户名、密码、验证码用于登陆系统。
-2. 服务器验证通过后，会为这个用户创建一个专属的 Session 对象（可以理解为服务器上的一块内存，存放该用户的状态数据，如购物车、登录信息等）存储起来，并给这个 Session 分配一个唯一的 `SessionID`。
-3. 服务器通过 HTTP 响应头中的 `Set-Cookie` 指令，把这个 `SessionID` 发送给用户的浏览器。
-4. 浏览器接收到 `SessionID` 后，会将其以 Cookie 的形式保存在本地。当用户保持登录状态时，每次向该服务器发请求，浏览器都会自动带上这个存有 `SessionID` 的 Cookie。
-5. 服务器收到请求后，从 Cookie 中拿出 `SessionID`，就能找到之前保存的那个 Session 对象，从而知道这是哪个用户以及他之前的状态了。
+1. 用戶向服務器發送用戶名、密碼、驗證碼用於登陸系統。
+2. 服務器驗證通過後，會爲這個用戶創建一個專屬的 Session 對象（可以理解爲服務器上的一塊內存，存放該用戶的狀態數據，如購物車、登錄信息等）存儲起來，並給這個 Session 分配一個唯一的 `SessionID`。
+3. 服務器通過 HTTP 響應頭中的 `Set-Cookie` 指令，把這個 `SessionID` 發送給用戶的瀏覽器。
+4. 瀏覽器接收到 `SessionID` 後，會將其以 Cookie 的形式保存在本地。當用戶保持登錄狀態時，每次向該服務器發請求，瀏覽器都會自動帶上這個存有 `SessionID` 的 Cookie。
+5. 服務器收到請求後，從 Cookie 中拿出 `SessionID`，就能找到之前保存的那個 Session 對象，從而知道這是哪個用戶以及他之前的狀態了。
 
-使用 Session 的时候需要注意下面几个点：
+使用 Session 的時候需要注意下面幾個點：
 
-- **客户端 Cookie 支持**：依赖 Session 的核心功能要确保用户浏览器开启了 Cookie。
-- **Session 过期管理**：合理设置 Session 的过期时间，平衡安全性和用户体验。
-- **Session ID 安全**：为包含 `SessionID` 的 Cookie 设置 `HttpOnly` 标志可以防止客户端脚本（如 JavaScript）窃取，设置 Secure 标志可以保证 `SessionID` 只在 HTTPS 连接下传输，增加安全性。
+- **客戶端 Cookie 支持**：依賴 Session 的核心功能要確保用戶瀏覽器開啓了 Cookie。
+- **Session 過期管理**：合理設置 Session 的過期時間，平衡安全性和用戶體驗。
+- **Session ID 安全**：爲包含 `SessionID` 的 Cookie 設置 `HttpOnly` 標誌可以防止客戶端腳本（如 JavaScript）竊取，設置 Secure 標誌可以保證 `SessionID` 只在 HTTPS 連接下傳輸，增加安全性。
 
-Session 数据本身存储在服务器端。常见的存储方式有：
+Session 數據本身存儲在服務器端。常見的存儲方式有：
 
-- **服务器内存**:实现简单，访问速度快，但服务器重启数据会丢失，且不利于多服务器间的负载均衡。这种方式适合简单且用户量不大的业务场景。
-- **数据库 (如 MySQL, PostgreSQL)**:数据持久化，但读写性能相对较低，一般不会使用这种方式。
-- **分布式缓存 (如 Redis)**:性能高，支持分布式部署，是目前大规模应用中非常主流的方案。
+- **服務器內存**:實現簡單，訪問速度快，但服務器重啓數據會丟失，且不利於多服務器間的負載均衡。這種方式適合簡單且用戶量不大的業務場景。
+- **數據庫 (如 MySQL, PostgreSQL)**:數據持久化，但讀寫性能相對較低，一般不會使用這種方式。
+- **分佈式緩存 (如 Redis)**:性能高，支持分佈式部署，是目前大規模應用中非常主流的方案。
 
-**方案二：当 Cookie 被禁用时：URL 重写 (URL Rewriting)**
+**方案二：當 Cookie 被禁用時：URL 重寫 (URL Rewriting)**
 
-如果用户的浏览器禁用了 Cookie，或者某些情况下不便使用 Cookie，还有一种备选方案是 URL 重写。这种方式会将 `SessionID` 直接附加到 URL 的末尾，作为参数传递。例如：<http://www.example.com/page?sessionid=xxxxxx>。服务器端会解析 URL 中的 `sessionid` 参数来获取 `SessionID`，进而找到对应的 Session 数据。
+如果用戶的瀏覽器禁用了 Cookie，或者某些情況下不便使用 Cookie，還有一種備選方案是 URL 重寫。這種方式會將 `SessionID` 直接附加到 URL 的末尾，作爲參數傳遞。例如：<http://www.example.com/page?sessionid=xxxxxx>。服務器端會解析 URL 中的 `sessionid` 參數來獲取 `SessionID`，進而找到對應的 Session 數據。
 
-这种方法一般不会使用，存在以下缺点：
+這種方法一般不會使用，存在以下缺點：
 
-- URL 会变长且不美观；
-- `SessionID` 暴露在 URL 中，安全性较低（容易被复制、分享或记录在日志中）；
-- 对搜索引擎优化 (SEO) 可能不友好。
+- URL 會變長且不美觀；
+- `SessionID` 暴露在 URL 中，安全性較低（容易被複制、分享或記錄在日誌中）；
+- 對搜索引擎優化 (SEO) 可能不友好。
 
-**方案三：Token-based 认证 (如 JWT - JSON Web Tokens)**
+**方案三：Token-based 認證 (如 JWT - JSON Web Tokens)**
 
-这是一种越来越流行的无状态认证方式，尤其适用于前后端分离的架构和微服务。
+這是一種越來越流行的無狀態認證方式，尤其適用於前後端分離的架構和微服務。
 
-![ JWT 身份验证示意图](https://oss.javaguide.cn/github/javaguide/system-design/jwt/jwt-authentication%20process.png)
+![ JWT 身份驗證示意圖](https://oss.javaguide.cn/github/javaguide/system-design/jwt/jwt-authentication%20process.png)
 
-以 JWT 为例（普通 Token 方案也可以），简化后的步骤如下
+以 JWT 爲例（普通 Token 方案也可以），簡化後的步驟如下
 
-1. 用户向服务器发送用户名、密码以及验证码用于登陆系统；
-2. 如果用户用户名、密码以及验证码校验正确的话，服务端会返回已经签名的 Token，也就是 JWT；
-3. 客户端收到 Token 后自己保存起来（比如浏览器的 `localStorage` ）；
-4. 用户以后每次向后端发请求都在 Header 中带上这个 JWT ；
-5. 服务端检查 JWT 并从中获取用户相关信息。
+1. 用戶向服務器發送用戶名、密碼以及驗證碼用於登陸系統；
+2. 如果用戶用戶名、密碼以及驗證碼校驗正確的話，服務端會返回已經簽名的 Token，也就是 JWT；
+3. 客戶端收到 Token 後自己保存起來（比如瀏覽器的 `localStorage` ）；
+4. 用戶以後每次向後端發請求都在 Header 中帶上這個 JWT ；
+5. 服務端檢查 JWT 並從中獲取用戶相關信息。
 
-JWT 详细介绍可以查看这两篇文章：
+JWT 詳細介紹可以查看這兩篇文章：
 
-- [JWT 基础概念详解](https://javaguide.cn/system-design/security/jwt-intro.html)
-- [JWT 身份认证优缺点分析](https://javaguide.cn/system-design/security/advantages-and-disadvantages-of-jwt.html)
+- [JWT 基礎概念詳解](https://javaguide.cn/system-design/security/jwt-intro.html)
+- [JWT 身份認證優缺點分析](https://javaguide.cn/system-design/security/advantages-and-disadvantages-of-jwt.html)
 
-总结来说，虽然 HTTP 本身是无状态的，但通过 Cookie + Session、URL 重写或 Token 等机制，我们能够有效地在 Web 应用中跟踪和管理用户状态。其中，**Cookie + Session 是最传统也最广泛使用的方式，而 Token-based 认证则在现代 Web 应用中越来越受欢迎。**
+總結來說，雖然 HTTP 本身是無狀態的，但通過 Cookie + Session、URL 重寫或 Token 等機制，我們能夠有效地在 Web 應用中跟蹤和管理用戶狀態。其中，**Cookie + Session 是最傳統也最廣泛使用的方式，而 Token-based 認證則在現代 Web 應用中越來越受歡迎。**
 
-### URI 和 URL 的区别是什么?
+### URI 和 URL 的區別是什麼?
 
-- URI(Uniform Resource Identifier) 是统一资源标志符，可以唯一标识一个资源。
-- URL(Uniform Resource Locator) 是统一资源定位符，可以提供该资源的路径。它是一种具体的 URI，即 URL 可以用来标识一个资源，而且还指明了如何 locate 这个资源。
+- URI(Uniform Resource Identifier) 是統一資源標誌符，可以唯一標識一個資源。
+- URL(Uniform Resource Locator) 是統一資源定位符，可以提供該資源的路徑。它是一種具體的 URI，即 URL 可以用來標識一個資源，而且還指明瞭如何 locate 這個資源。
 
-URI 的作用像身份证号一样，URL 的作用更像家庭住址一样。URL 是一种具体的 URI，它不仅唯一标识资源，而且还提供了定位该资源的信息。
+URI 的作用像身份證號一樣，URL 的作用更像家庭住址一樣。URL 是一種具體的 URI，它不僅唯一標識資源，而且還提供了定位該資源的信息。
 
-### Cookie 和 Session 有什么区别？
+### Cookie 和 Session 有什麼區別？
 
-准确点来说，这个问题属于认证授权的范畴，你可以在 [认证授权基础概念详解](https://javaguide.cn/system-design/security/basis-of-authority-certification.html) 这篇文章中找到详细的答案。
+準確點來說，這個問題屬於認證授權的範疇，你可以在 [認證授權基礎概念詳解](https://javaguide.cn/system-design/security/basis-of-authority-certification.html) 這篇文章中找到詳細的答案。
 
-### ⭐️GET 和 POST 的区别
+### ⭐️GET 和 POST 的區別
 
-这个问题在知乎上被讨论的挺火热的，地址：<https://www.zhihu.com/question/28586791> 。
+這個問題在知乎上被討論的挺火熱的，地址：<https://www.zhihu.com/question/28586791> 。
 
 ![](https://static001.geekbang.org/infoq/04/0454a5fff1437c32754f1dfcc3881148.png)
 
-GET 和 POST 是 HTTP 协议中两种常用的请求方法，它们在不同的场景和目的下有不同的特点和用法。一般来说，可以从以下几个方面来区分二者（重点搞清两者在语义上的区别即可）：
+GET 和 POST 是 HTTP 協議中兩種常用的請求方法，它們在不同的場景和目的下有不同的特點和用法。一般來說，可以從以下幾個方面來區分二者（重點搞清兩者在語義上的區別即可）：
 
-- 语义（主要区别）：GET 通常用于获取或查询资源，而 POST 通常用于创建或修改资源。
-- 幂等：GET 请求是幂等的，即多次重复执行不会改变资源的状态，而 POST 请求是不幂等的，即每次执行可能会产生不同的结果或影响资源的状态。
-- 格式：GET 请求的参数通常放在 URL 中，形成查询字符串（querystring），而 POST 请求的参数通常放在请求体（body）中，可以有多种编码格式，如 application/x-www-form-urlencoded、multipart/form-data、application/json 等。GET 请求的 URL 长度受到浏览器和服务器的限制，而 POST 请求的 body 大小则没有明确的限制。不过，实际上 GET 请求也可以用 body 传输数据，只是并不推荐这样做，因为这样可能会导致一些兼容性或者语义上的问题。
-- 缓存：由于 GET 请求是幂等的，它可以被浏览器或其他中间节点（如代理、网关）缓存起来，以提高性能和效率。而 POST 请求则不适合被缓存，因为它可能有副作用，每次执行可能需要实时的响应。
-- 安全性：GET 请求和 POST 请求如果使用 HTTP 协议的话，那都不安全，因为 HTTP 协议本身是明文传输的，必须使用 HTTPS 协议来加密传输数据。另外，GET 请求相比 POST 请求更容易泄露敏感数据，因为 GET 请求的参数通常放在 URL 中。
+- 語義（主要區別）：GET 通常用於獲取或查詢資源，而 POST 通常用於創建或修改資源。
+- 冪等：GET 請求是冪等的，即多次重複執行不會改變資源的狀態，而 POST 請求是不冪等的，即每次執行可能會產生不同的結果或影響資源的狀態。
+- 格式：GET 請求的參數通常放在 URL 中，形成查詢字符串（querystring），而 POST 請求的參數通常放在請求體（body）中，可以有多種編碼格式，如 application/x-www-form-urlencoded、multipart/form-data、application/json 等。GET 請求的 URL 長度受到瀏覽器和服務器的限制，而 POST 請求的 body 大小則沒有明確的限制。不過，實際上 GET 請求也可以用 body 傳輸數據，只是並不推薦這樣做，因爲這樣可能會導致一些兼容性或者語義上的問題。
+- 緩存：由於 GET 請求是冪等的，它可以被瀏覽器或其他中間節點（如代理、網關）緩存起來，以提高性能和效率。而 POST 請求則不適合被緩存，因爲它可能有副作用，每次執行可能需要實時的響應。
+- 安全性：GET 請求和 POST 請求如果使用 HTTP 協議的話，那都不安全，因爲 HTTP 協議本身是明文傳輸的，必須使用 HTTPS 協議來加密傳輸數據。另外，GET 請求相比 POST 請求更容易泄露敏感數據，因爲 GET 請求的參數通常放在 URL 中。
 
-再次提示，重点搞清两者在语义上的区别即可，实际使用过程中，也是通过语义来区分使用 GET 还是 POST。不过，也有一些项目所有的请求都用 POST，这个并不是固定的，项目组达成共识即可。
+再次提示，重點搞清兩者在語義上的區別即可，實際使用過程中，也是通過語義來區分使用 GET 還是 POST。不過，也有一些項目所有的請求都用 POST，這個並不是固定的，項目組達成共識即可。
 
 ## WebSocket
 
-### 什么是 WebSocket?
+### 什麼是 WebSocket?
 
-WebSocket 是一种基于 TCP 连接的全双工通信协议，即客户端和服务器可以同时发送和接收数据。
+WebSocket 是一種基於 TCP 連接的全雙工通信協議，即客戶端和服務器可以同時發送和接收數據。
 
-WebSocket 协议在 2008 年诞生，2011 年成为国际标准，几乎所有主流较新版本的浏览器都支持该协议。不过，WebSocket 不只能在基于浏览器的应用程序中使用，很多编程语言、框架和服务器都提供了 WebSocket 支持。
+WebSocket 協議在 2008 年誕生，2011 年成爲國際標準，幾乎所有主流較新版本的瀏覽器都支持該協議。不過，WebSocket 不只能在基於瀏覽器的應用程序中使用，很多編程語言、框架和服務器都提供了 WebSocket 支持。
 
-WebSocket 协议本质上是应用层的协议，用于弥补 HTTP 协议在持久通信能力上的不足。客户端和服务器仅需一次握手，两者之间就直接可以创建持久性的连接，并进行双向数据传输。
+WebSocket 協議本質上是應用層的協議，用於彌補 HTTP 協議在持久通信能力上的不足。客戶端和服務器僅需一次握手，兩者之間就直接可以創建持久性的連接，並進行雙向數據傳輸。
 
-![Websocket 示意图](https://oss.javaguide.cn/github/javaguide/system-design/web-real-time-message-push/1460000042192394.png)
+![Websocket 示意圖](https://oss.javaguide.cn/github/javaguide/system-design/web-real-time-message-push/1460000042192394.png)
 
-下面是 WebSocket 的常见应用场景：
+下面是 WebSocket 的常見應用場景：
 
-- 视频弹幕
-- 实时消息推送，详见[Web 实时消息推送详解](https://javaguide.cn/system-design/web-real-time-message-push.html)这篇文章
-- 实时游戏对战
-- 多用户协同编辑
+- 視頻彈幕
+- 實時消息推送，詳見[Web 實時消息推送詳解](https://javaguide.cn/system-design/web-real-time-message-push.html)這篇文章
+- 實時遊戲對戰
+- 多用戶協同編輯
 - 社交聊天
 - ……
 
-### ⭐️WebSocket 和 HTTP 有什么区别？
+### ⭐️WebSocket 和 HTTP 有什麼區別？
 
-WebSocket 和 HTTP 两者都是基于 TCP 的应用层协议，都可以在网络中传输数据。
+WebSocket 和 HTTP 兩者都是基於 TCP 的應用層協議，都可以在網絡中傳輸數據。
 
-下面是二者的主要区别：
+下面是二者的主要區別：
 
-- WebSocket 是一种双向实时通信协议，而 HTTP 是一种单向通信协议。并且，HTTP 协议下的通信只能由客户端发起，服务器无法主动通知客户端。
-- WebSocket 使用 ws:// 或 wss://（使用 SSL/TLS 加密后的协议，类似于 HTTP 和 HTTPS 的关系） 作为协议前缀，HTTP 使用 http:// 或 https:// 作为协议前缀。
-- WebSocket 可以支持扩展，用户可以扩展协议，实现部分自定义的子协议，如支持压缩、加密等。
-- WebSocket 通信数据格式比较轻量，用于协议控制的数据包头部相对较小，网络开销小，而 HTTP 通信每次都要携带完整的头部，网络开销较大（HTTP/2.0 使用二进制帧进行数据传输，还支持头部压缩，减少了网络开销）。
+- WebSocket 是一種雙向實時通信協議，而 HTTP 是一種單向通信協議。並且，HTTP 協議下的通信只能由客戶端發起，服務器無法主動通知客戶端。
+- WebSocket 使用 ws:// 或 wss://（使用 SSL/TLS 加密後的協議，類似於 HTTP 和 HTTPS 的關係） 作爲協議前綴，HTTP 使用 http:// 或 https:// 作爲協議前綴。
+- WebSocket 可以支持擴展，用戶可以擴展協議，實現部分自定義的子協議，如支持壓縮、加密等。
+- WebSocket 通信數據格式比較輕量，用於協議控制的數據包頭部相對較小，網絡開銷小，而 HTTP 通信每次都要攜帶完整的頭部，網絡開銷較大（HTTP/2.0 使用二進制幀進行數據傳輸，還支持頭部壓縮，減少了網絡開銷）。
 
-### WebSocket 的工作过程是什么样的？
+### WebSocket 的工作過程是什麼樣的？
 
-WebSocket 的工作过程可以分为以下几个步骤：
+WebSocket 的工作過程可以分爲以下幾個步驟：
 
-1. 客户端向服务器发送一个 HTTP 请求，请求头中包含 `Upgrade: websocket` 和 `Sec-WebSocket-Key` 等字段，表示要求升级协议为 WebSocket；
-2. 服务器收到这个请求后，会进行升级协议的操作，如果支持 WebSocket，它将回复一个 HTTP 101 状态码，响应头中包含 ，`Connection: Upgrade`和 `Sec-WebSocket-Accept: xxx` 等字段、表示成功升级到 WebSocket 协议。
-3. 客户端和服务器之间建立了一个 WebSocket 连接，可以进行双向的数据传输。数据以帧（frames）的形式进行传送，WebSocket 的每条消息可能会被切分成多个数据帧（最小单位）。发送端会将消息切割成多个帧发送给接收端，接收端接收消息帧，并将关联的帧重新组装成完整的消息。
-4. 客户端或服务器可以主动发送一个关闭帧，表示要断开连接。另一方收到后，也会回复一个关闭帧，然后双方关闭 TCP 连接。
+1. 客戶端向服務器發送一個 HTTP 請求，請求頭中包含 `Upgrade: websocket` 和 `Sec-WebSocket-Key` 等字段，表示要求升級協議爲 WebSocket；
+2. 服務器收到這個請求後，會進行升級協議的操作，如果支持 WebSocket，它將回復一個 HTTP 101 狀態碼，響應頭中包含 ，`Connection: Upgrade`和 `Sec-WebSocket-Accept: xxx` 等字段、表示成功升級到 WebSocket 協議。
+3. 客戶端和服務器之間建立了一個 WebSocket 連接，可以進行雙向的數據傳輸。數據以幀（frames）的形式進行傳送，WebSocket 的每條消息可能會被切分成多個數據幀（最小單位）。發送端會將消息切割成多個幀發送給接收端，接收端接收消息幀，並將關聯的幀重新組裝成完整的消息。
+4. 客戶端或服務器可以主動發送一個關閉幀，表示要斷開連接。另一方收到後，也會回覆一個關閉幀，然後雙方關閉 TCP 連接。
 
-另外，建立 WebSocket 连接之后，通过心跳机制来保持 WebSocket 连接的稳定性和活跃性。
+另外，建立 WebSocket 連接之後，通過心跳機制來保持 WebSocket 連接的穩定性和活躍性。
 
-### ⭐️WebSocket 与短轮询、长轮询的区别
+### ⭐️WebSocket 與短輪詢、長輪詢的區別
 
-这三种方式，都是为了解决“**客户端如何及时获取服务器最新数据，实现实时更新**”的问题。它们的实现方式和效率、实时性差异较大。
+這三種方式，都是爲了解決“**客戶端如何及時獲取服務器最新數據，實現實時更新**”的問題。它們的實現方式和效率、實時性差異較大。
 
-**1.短轮询（Short Polling）**
+**1.短輪詢（Short Polling）**
 
-- **原理**：客户端每隔固定时间（如 5 秒）发起一次 HTTP 请求，询问服务器是否有新数据。服务器收到请求后立即响应。
-- **优点**：实现简单，兼容性好，直接用常规 HTTP 请求即可。
-- **缺点**：
-  - **实时性一般**：消息可能在两次轮询间到达，用户需等到下次请求才知晓。
-  - **资源浪费大**：反复建立/关闭连接，且大多数请求收到的都是“无新消息”，极大增加服务器和网络压力。
+- **原理**：客戶端每隔固定時間（如 5 秒）發起一次 HTTP 請求，詢問服務器是否有新數據。服務器收到請求後立即響應。
+- **優點**：實現簡單，兼容性好，直接用常規 HTTP 請求即可。
+- **缺點**：
+  - **實時性一般**：消息可能在兩次輪詢間到達，用戶需等到下次請求才知曉。
+  - **資源浪費大**：反覆建立/關閉連接，且大多數請求收到的都是“無新消息”，極大增加服務器和網絡壓力。
 
-**2.长轮询（Long Polling）**
+**2.長輪詢（Long Polling）**
 
-- **原理**：客户端发起请求后，若服务器暂时无新数据，则会保持连接，直到有新数据或超时才响应。客户端收到响应后立即发起下一次请求，实现“伪实时”。
-- **优点**：
-  - **实时性较好**：一旦有新数据可立即推送，无需等待下次定时请求。
-  - **空响应减少**：减少了无效的空响应，提升了效率。
-- **缺点**：
-  - **服务器资源占用高**：需长时间维护大量连接，消耗服务器线程/连接数。
-  - **资源浪费大**：每次响应后仍需重新建立连接，且依然基于 HTTP 单向请求-响应机制。
+- **原理**：客戶端發起請求後，若服務器暫時無新數據，則會保持連接，直到有新數據或超時才響應。客戶端收到響應後立即發起下一次請求，實現“僞實時”。
+- **優點**：
+  - **實時性較好**：一旦有新數據可立即推送，無需等待下次定時請求。
+  - **空響應減少**：減少了無效的空響應，提升了效率。
+- **缺點**：
+  - **服務器資源佔用高**：需長時間維護大量連接，消耗服務器線程/連接數。
+  - **資源浪費大**：每次響應後仍需重新建立連接，且依然基於 HTTP 單向請求-響應機制。
 
 **3. WebSocket**
 
-- **原理**：客户端与服务器通过一次 HTTP Upgrade 握手后，建立一条持久的 TCP 连接。之后，双方可以随时、主动地发送数据，实现真正的全双工、低延迟通信。
-- **优点**：
-  - **实时性强**：数据可即时双向收发，延迟极低。
-  - **资源效率高**：连接持续，无需反复建立/关闭，减少资源消耗。
-  - **功能强大**：支持服务端主动推送消息、客户端主动发起通信。
-- **缺点**：
-  - **使用限制**：需要服务器和客户端都支持 WebSocket 协议。对连接管理有一定要求（如心跳保活、断线重连等）。
-  - **实现麻烦**：实现起来比短轮询和长轮询要更麻烦一些。
+- **原理**：客戶端與服務器通過一次 HTTP Upgrade 握手後，建立一條持久的 TCP 連接。之後，雙方可以隨時、主動地發送數據，實現真正的全雙工、低延遲通信。
+- **優點**：
+  - **實時性強**：數據可即時雙向收發，延遲極低。
+  - **資源效率高**：連接持續，無需反覆建立/關閉，減少資源消耗。
+  - **功能強大**：支持服務端主動推送消息、客戶端主動發起通信。
+- **缺點**：
+  - **使用限制**：需要服務器和客戶端都支持 WebSocket 協議。對連接管理有一定要求（如心跳保活、斷線重連等）。
+  - **實現麻煩**：實現起來比短輪詢和長輪詢要更麻煩一些。
 
-![Websocket 示意图](https://oss.javaguide.cn/github/javaguide/system-design/web-real-time-message-push/1460000042192394.png)
+![Websocket 示意圖](https://oss.javaguide.cn/github/javaguide/system-design/web-real-time-message-push/1460000042192394.png)
 
-### ⭐️SSE 与 WebSocket 有什么区别？
+### ⭐️SSE 與 WebSocket 有什麼區別？
 
-SSE (Server-Sent Events) 和 WebSocket 都是用来实现服务器向浏览器实时推送消息的技术，让网页内容能自动更新，而不需要用户手动刷新。虽然目标相似，但它们在工作方式和适用场景上有几个关键区别：
+SSE (Server-Sent Events) 和 WebSocket 都是用來實現服務器向瀏覽器實時推送消息的技術，讓網頁內容能自動更新，而不需要用戶手動刷新。雖然目標相似，但它們在工作方式和適用場景上有幾個關鍵區別：
 
 1. **通信方式:**
-   - **SSE:** **单向通信**。只有服务器能向客户端（浏览器）发送数据。客户端不能通过同一个连接向服务器发送数据（需要发起新的 HTTP 请求）。
-   - **WebSocket:** **双向通信 (全双工)**。客户端和服务器可以随时互相发送消息，实现真正的实时交互。
-2. **底层协议:**
-   - **SSE:** 基于**标准的 HTTP/HTTPS 协议**。它本质上是一个“长连接”的 HTTP 请求，服务器保持连接打开并持续发送事件流。不需要特殊的服务器或协议支持，现有的 HTTP 基础设施就能用。
-   - **WebSocket:** 使用**独立的 ws:// 或 wss:// 协议**。它需要通过一个特定的 HTTP "Upgrade" 请求来建立连接，并且服务器需要明确支持 WebSocket 协议来处理连接和消息帧。
-3. **实现复杂度和成本:**
-   - **SSE:** **实现相对简单**，主要在服务器端处理。浏览器端有标准的 EventSource API，使用方便。开发和维护成本较低。
-   - **WebSocket:** **稍微复杂一些**。需要服务器端专门处理 WebSocket 连接和协议，客户端也需要使用 WebSocket API。如果需要考虑兼容性、心跳、重连等，开发成本会更高。
-4. **断线重连:**
-   - **SSE:** **浏览器原生支持**。EventSource API 提供了自动断线重连的机制。
-   - **WebSocket:** **需要手动实现**。开发者需要自己编写逻辑来检测断线并进行重连尝试。
-5. **数据类型:**
-   - **SSE:** **主要设计用来传输文本** (UTF-8 编码)。如果需要传输二进制数据，需要先进行 Base64 等编码转换成文本。
-   - **WebSocket:** **原生支持传输文本和二进制数据**，无需额外编码。
+   - **SSE:** **單向通信**。只有服務器能向客戶端（瀏覽器）發送數據。客戶端不能通過同一個連接向服務器發送數據（需要發起新的 HTTP 請求）。
+   - **WebSocket:** **雙向通信 (全雙工)**。客戶端和服務器可以隨時互相發送消息，實現真正的實時交互。
+2. **底層協議:**
+   - **SSE:** 基於**標準的 HTTP/HTTPS 協議**。它本質上是一個“長連接”的 HTTP 請求，服務器保持連接打開並持續發送事件流。不需要特殊的服務器或協議支持，現有的 HTTP 基礎設施就能用。
+   - **WebSocket:** 使用**獨立的 ws:// 或 wss:// 協議**。它需要通過一個特定的 HTTP "Upgrade" 請求來建立連接，並且服務器需要明確支持 WebSocket 協議來處理連接和消息幀。
+3. **實現複雜度和成本:**
+   - **SSE:** **實現相對簡單**，主要在服務器端處理。瀏覽器端有標準的 EventSource API，使用方便。開發和維護成本較低。
+   - **WebSocket:** **稍微複雜一些**。需要服務器端專門處理 WebSocket 連接和協議，客戶端也需要使用 WebSocket API。如果需要考慮兼容性、心跳、重連等，開發成本會更高。
+4. **斷線重連:**
+   - **SSE:** **瀏覽器原生支持**。EventSource API 提供了自動斷線重連的機制。
+   - **WebSocket:** **需要手動實現**。開發者需要自己編寫邏輯來檢測斷線並進行重連嘗試。
+5. **數據類型:**
+   - **SSE:** **主要設計用來傳輸文本** (UTF-8 編碼)。如果需要傳輸二進制數據，需要先進行 Base64 等編碼轉換成文本。
+   - **WebSocket:** **原生支持傳輸文本和二進制數據**，無需額外編碼。
 
-为了提供更好的用户体验和利用其简单、高效、基于标准 HTTP 的特性，**Server-Sent Events (SSE) 是目前大型语言模型 API（如 OpenAI、DeepSeek 等）实现流式响应的常用甚至可以说是标准的技术选择**。
+爲了提供更好的用戶體驗和利用其簡單、高效、基於標準 HTTP 的特性，**Server-Sent Events (SSE) 是目前大型語言模型 API（如 OpenAI、DeepSeek 等）實現流式響應的常用甚至可以說是標準的技術選擇**。
 
-这里以 DeepSeek 为例，我们发送一个请求并打开浏览器控制台验证一下：
+這裏以 DeepSeek 爲例，我們發送一個請求並打開瀏覽器控制檯驗證一下：
 
-![DeepSeek 响应标头](https://oss.javaguide.cn/github/javaguide/cs-basics/network/deepseek-sse.png)
+![DeepSeek 響應標頭](https://oss.javaguide.cn/github/javaguide/cs-basics/network/deepseek-sse.png)
 
 ![](https://oss.javaguide.cn/github/javaguide/cs-basics/network/deepseek-sse-eventstream.png)
 
-可以看到，响应头应里包含了 `text/event-stream`，说明使用的确实是 SSE。并且，响应数据也确实是持续分块传输。
+可以看到，響應頭應裏包含了 `text/event-stream`，說明使用的確實是 SSE。並且，響應數據也確實是持續分塊傳輸。
 
 ## PING
 
-### PING 命令的作用是什么？
+### PING 命令的作用是什麼？
 
-PING 命令是一种常用的网络诊断工具，经常用来测试网络中主机之间的连通性和网络延迟。
+PING 命令是一種常用的網絡診斷工具，經常用來測試網絡中主機之間的連通性和網絡延遲。
 
-这里简单举一个例子，我们来 PING 一下百度。
+這裏簡單舉一個例子，我們來 PING 一下百度。
 
 ```bash
-# 发送4个PING请求数据包到 www.baidu.com
+# 發送4個PING請求數據包到 www.baidu.com
 ❯ ping -c 4 www.baidu.com
 
 PING www.a.shifen.com (14.119.104.189): 56 data bytes
@@ -482,67 +482,67 @@ PING www.a.shifen.com (14.119.104.189): 56 data bytes
 round-trip min/avg/max/stddev = 27.571/27.938/28.732/0.474 ms
 ```
 
-PING 命令的输出结果通常包括以下几部分信息：
+PING 命令的輸出結果通常包括以下幾部分信息：
 
-1. **ICMP Echo Request（请求报文）信息**：序列号、TTL（Time to Live）值。
-2. **目标主机的域名或 IP 地址**：输出结果的第一行。
-3. **往返时间（RTT，Round-Trip Time）**：从发送 ICMP Echo Request（请求报文）到接收到 ICMP Echo Reply（响应报文）的总时间，用来衡量网络连接的延迟。
-4. **统计结果（Statistics）**：包括发送的 ICMP 请求数据包数量、接收到的 ICMP 响应数据包数量、丢包率、往返时间（RTT）的最小、平均、最大和标准偏差值。
+1. **ICMP Echo Request（請求報文）信息**：序列號、TTL（Time to Live）值。
+2. **目標主機的域名或 IP 地址**：輸出結果的第一行。
+3. **往返時間（RTT，Round-Trip Time）**：從發送 ICMP Echo Request（請求報文）到接收到 ICMP Echo Reply（響應報文）的總時間，用來衡量網絡連接的延遲。
+4. **統計結果（Statistics）**：包括髮送的 ICMP 請求數據包數量、接收到的 ICMP 響應數據包數量、丟包率、往返時間（RTT）的最小、平均、最大和標準偏差值。
 
-如果 PING 对应的目标主机无法得到正确的响应，则表明这两个主机之间的连通性存在问题（有些主机或网络管理员可能禁用了对 ICMP 请求的回复，这样也会导致无法得到正确的响应）。如果往返时间（RTT）过高，则表明网络延迟过高。
+如果 PING 對應的目標主機無法得到正確的響應，則表明這兩個主機之間的連通性存在問題（有些主機或網絡管理員可能禁用了對 ICMP 請求的回覆，這樣也會導致無法得到正確的響應）。如果往返時間（RTT）過高，則表明網絡延遲過高。
 
-### PING 命令的工作原理是什么？
+### PING 命令的工作原理是什麼？
 
-PING 基于网络层的 **ICMP（Internet Control Message Protocol，互联网控制报文协议）**，其主要原理就是通过在网络上发送和接收 ICMP 报文实现的。
+PING 基於網絡層的 **ICMP（Internet Control Message Protocol，互聯網控制報文協議）**，其主要原理就是通過在網絡上發送和接收 ICMP 報文實現的。
 
-ICMP 报文中包含了类型字段，用于标识 ICMP 报文类型。ICMP 报文的类型有很多种，但大致可以分为两类：
+ICMP 報文中包含了類型字段，用於標識 ICMP 報文類型。ICMP 報文的類型有很多種，但大致可以分爲兩類：
 
-- **查询报文类型**：向目标主机发送请求并期望得到响应。
-- **差错报文类型**：向源主机发送错误信息，用于报告网络中的错误情况。
+- **查詢報文類型**：向目標主機發送請求並期望得到響應。
+- **差錯報文類型**：向源主機發送錯誤信息，用於報告網絡中的錯誤情況。
 
-PING 用到的 ICMP Echo Request（类型为 8 ） 和 ICMP Echo Reply（类型为 0） 属于查询报文类型 。
+PING 用到的 ICMP Echo Request（類型爲 8 ） 和 ICMP Echo Reply（類型爲 0） 屬於查詢報文類型 。
 
-- PING 命令会向目标主机发送 ICMP Echo Request。
-- 如果两个主机的连通性正常，目标主机会返回一个对应的 ICMP Echo Reply。
+- PING 命令會向目標主機發送 ICMP Echo Request。
+- 如果兩個主機的連通性正常，目標主機會返回一個對應的 ICMP Echo Reply。
 
 ## DNS
 
-### DNS 的作用是什么？
+### DNS 的作用是什麼？
 
-DNS（Domain Name System）域名管理系统，是当用户使用浏览器访问网址之后，使用的第一个重要协议。DNS 要解决的是**域名和 IP 地址的映射问题**。
+DNS（Domain Name System）域名管理系統，是當用戶使用瀏覽器訪問網址之後，使用的第一個重要協議。DNS 要解決的是**域名和 IP 地址的映射問題**。
 
-![DNS:域名系统](https://oss.javaguide.cn/github/javaguide/cs-basics/network/dns-overview.png)
+![DNS:域名系統](https://oss.javaguide.cn/github/javaguide/cs-basics/network/dns-overview.png)
 
-在一台电脑上，可能存在浏览器 DNS 缓存，操作系统 DNS 缓存，路由器 DNS 缓存。如果以上缓存都查询不到，那么 DNS 就闪亮登场了。
+在一臺電腦上，可能存在瀏覽器 DNS 緩存，操作系統 DNS 緩存，路由器 DNS 緩存。如果以上緩存都查詢不到，那麼 DNS 就閃亮登場了。
 
-目前 DNS 的设计采用的是分布式、层次数据库结构，**DNS 是应用层协议，它可以在 UDP 或 TCP 协议之上运行，端口为 53** 。
+目前 DNS 的設計採用的是分佈式、層次數據庫結構，**DNS 是應用層協議，它可以在 UDP 或 TCP 協議之上運行，端口爲 53** 。
 
-### DNS 服务器有哪些？根服务器有多少个？
+### DNS 服務器有哪些？根服務器有多少個？
 
-DNS 服务器自底向上可以依次分为以下几个层级(所有 DNS 服务器都属于以下四个类别之一):
+DNS 服務器自底向上可以依次分爲以下幾個層級(所有 DNS 服務器都屬於以下四個類別之一):
 
-- 根 DNS 服务器。根 DNS 服务器提供 TLD 服务器的 IP 地址。目前世界上只有 13 组根服务器，我国境内目前仍没有根服务器。
-- 顶级域 DNS 服务器（TLD 服务器）。顶级域是指域名的后缀，如`com`、`org`、`net`和`edu`等。国家也有自己的顶级域，如`uk`、`fr`和`ca`。TLD 服务器提供了权威 DNS 服务器的 IP 地址。
-- 权威 DNS 服务器。在因特网上具有公共可访问主机的每个组织机构必须提供公共可访问的 DNS 记录，这些记录将这些主机的名字映射为 IP 地址。
-- 本地 DNS 服务器。每个 ISP（互联网服务提供商）都有一个自己的本地 DNS 服务器。当主机发出 DNS 请求时，该请求被发往本地 DNS 服务器，它起着代理的作用，并将该请求转发到 DNS 层次结构中。严格说来，不属于 DNS 层级结构
+- 根 DNS 服務器。根 DNS 服務器提供 TLD 服務器的 IP 地址。目前世界上只有 13 組根服務器，我國境內目前仍沒有根服務器。
+- 頂級域 DNS 服務器（TLD 服務器）。頂級域是指域名的後綴，如`com`、`org`、`net`和`edu`等。國家也有自己的頂級域，如`uk`、`fr`和`ca`。TLD 服務器提供了權威 DNS 服務器的 IP 地址。
+- 權威 DNS 服務器。在因特網上具有公共可訪問主機的每個組織機構必須提供公共可訪問的 DNS 記錄，這些記錄將這些主機的名字映射爲 IP 地址。
+- 本地 DNS 服務器。每個 ISP（互聯網服務提供商）都有一個自己的本地 DNS 服務器。當主機發出 DNS 請求時，該請求被髮往本地 DNS 服務器，它起着代理的作用，並將該請求轉發到 DNS 層次結構中。嚴格說來，不屬於 DNS 層級結構
 
-世界上并不是只有 13 台根服务器，这是很多人普遍的误解，网上很多文章也是这么写的。实际上，现在根服务器数量远远超过这个数量。最初确实是为 DNS 根服务器分配了 13 个 IP 地址，每个 IP 地址对应一个不同的根 DNS 服务器。然而，由于互联网的快速发展和增长，这个原始的架构变得不太适应当前的需求。为了提高 DNS 的可靠性、安全性和性能，目前这 13 个 IP 地址中的每一个都有多个服务器，截止到 2023 年底，所有根服务器之和达到了 1700 多台，未来还会继续增加。
+世界上並不是只有 13 臺根服務器，這是很多人普遍的誤解，網上很多文章也是這麼寫的。實際上，現在根服務器數量遠遠超過這個數量。最初確實是爲 DNS 根服務器分配了 13 個 IP 地址，每個 IP 地址對應一個不同的根 DNS 服務器。然而，由於互聯網的快速發展和增長，這個原始的架構變得不太適應當前的需求。爲了提高 DNS 的可靠性、安全性和性能，目前這 13 個 IP 地址中的每一個都有多個服務器，截止到 2023 年底，所有根服務器之和達到了 1700 多臺，未來還會繼續增加。
 
-### ⭐️DNS 解析的过程是什么样的？
+### ⭐️DNS 解析的過程是什麼樣的？
 
-整个过程的步骤比较多，我单独写了一篇文章详细介绍：[DNS 域名系统详解（应用层）](https://javaguide.cn/cs-basics/network/dns.html) 。
+整個過程的步驟比較多，我單獨寫了一篇文章詳細介紹：[DNS 域名系統詳解（應用層）](https://javaguide.cn/cs-basics/network/dns.html) 。
 
-### DNS 劫持了解吗？如何应对？
+### DNS 劫持瞭解嗎？如何應對？
 
-DNS 劫持是一种网络攻击，它通过修改 DNS 服务器的解析结果，使用户访问的域名指向错误的 IP 地址，从而导致用户无法访问正常的网站，或者被引导到恶意的网站。DNS 劫持有时也被称为 DNS 重定向、DNS 欺骗或 DNS 污染。
+DNS 劫持是一種網絡攻擊，它通過修改 DNS 服務器的解析結果，使用戶訪問的域名指向錯誤的 IP 地址，從而導致用戶無法訪問正常的網站，或者被引導到惡意的網站。DNS 劫持有時也被稱爲 DNS 重定向、DNS 欺騙或 DNS 污染。
 
-## 参考
+## 參考
 
-- 《图解 HTTP》
-- 《计算机网络自顶向下方法》（第七版）
-- 详解 HTTP/2.0 及 HTTPS 协议：<https://juejin.cn/post/7034668672262242318>
-- HTTP 请求头字段大全| HTTP Request Headers：<https://www.flysnow.org/tools/table/http-request-headers/>
+- 《圖解 HTTP》
+- 《計算機網絡自頂向下方法》（第七版）
+- 詳解 HTTP/2.0 及 HTTPS 協議：<https://juejin.cn/post/7034668672262242318>
+- HTTP 請求頭字段大全| HTTP Request Headers：<https://www.flysnow.org/tools/table/http-request-headers/>
 - HTTP1、HTTP2、HTTP3：<https://juejin.cn/post/6855470356657307662>
-- 如何看待 HTTP/3 ？ - 车小胖的回答 - 知乎: <https://www.zhihu.com/question/302412059/answer/533223530>
+- 如何看待 HTTP/3 ？ - 車小胖的回答 - 知乎: <https://www.zhihu.com/question/302412059/answer/533223530>
 
 <!-- @include: @article-footer.snippet.md -->

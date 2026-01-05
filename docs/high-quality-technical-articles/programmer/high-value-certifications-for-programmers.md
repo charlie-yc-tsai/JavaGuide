@@ -1,114 +1,114 @@
 ---
-title: 程序员最该拿的几种高含金量证书
-category: 技术文章精选集
+title: 程序員最該拿的幾種高含金量證書
+category: 技術文章精選集
 tag:
-  - 程序员
+  - 程序員
 ---
 
-证书是能有效证明自己能力的好东西，它就是你实力的象征。在短短的面试时间内，证书可以为你加不少分。通过考证来提升自己，是一种性价比很高的办法。不过，相比金融、建筑、医疗等行业，IT 行业的职业资格证书并没有那么多。
+證書是能有效證明自己能力的好東西，它就是你實力的象徵。在短短的面試時間內，證書可以爲你加不少分。通過考證來提升自己，是一種性價比很高的辦法。不過，相比金融、建築、醫療等行業，IT 行業的職業資格證書並沒有那麼多。
 
-下面我总结了一下程序员可以考的一些常见证书。
+下面我總結了一下程序員可以考的一些常見證書。
 
-## 软考
+## 軟考
 
-全国计算机技术与软件专业技术资格（水平）考试，简称“软考”，是国内认可度较高的一项计算机技术资格认证。尽管一些人吐槽其实际价值，但在特定领域和情况下，它还是非常有用的，例如软考证书在国企和事业单位中具有较高的认可度、在某些城市软考证书可以用于积分落户、可用于个税补贴。
+全國計算機技術與軟件專業技術資格（水平）考試，簡稱“軟考”，是國內認可度較高的一項計算機技術資格認證。儘管一些人吐槽其實際價值，但在特定領域和情況下，它還是非常有用的，例如軟考證書在國企和事業單位中具有較高的認可度、在某些城市軟考證書可以用於積分落戶、可用於個稅補貼。
 
-软考有初、中、高三个级别，建议直接考高级。相比于 PMP（项目管理专业人士认证），软考高项的难度更大，特别是论文部分，绝大部分人都挂在了论文部分。过了软考高项，在一些单位可以内部挂证，每个月多拿几百。
+軟考有初、中、高三個級別，建議直接考高級。相比於 PMP（項目管理專業人士認證），軟考高項的難度更大，特別是論文部分，絕大部分人都掛在了論文部分。過了軟考高項，在一些單位可以內部掛證，每個月多拿幾百。
 
-![软考高级证书](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/ruankao-advanced-certification%20.jpg)
+![軟考高級證書](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/ruankao-advanced-certification%20.jpg)
 
-官网地址：<https://www.ruankao.org.cn/>。
+官網地址：<https://www.ruankao.org.cn/>。
 
-备考建议：[2024 年上半年，一次通过软考高级架构师考试的备考秘诀 - 阿里云开发者](https://mp.weixin.qq.com/s/9aUXHJ7dXgrHuT19jRhCnw)
+備考建議：[2024 年上半年，一次通過軟考高級架構師考試的備考祕訣 - 阿里雲開發者](https://mp.weixin.qq.com/s/9aUXHJ7dXgrHuT19jRhCnw)
 
 ## PAT
 
-攀拓计算机能力测评（PAT）是一个专注于考察算法能力的测评体系，由浙江大学主办。该测评分为四个级别：基础级、乙级、甲级和顶级。
+攀拓計算機能力測評（PAT）是一個專注於考察算法能力的測評體系，由浙江大學主辦。該測評分爲四個級別：基礎級、乙級、甲級和頂級。
 
-通过 PAT 测评并达到联盟企业规定的相应评级和分数，可以跳过学历门槛，免除筛选简历和笔试环节，直接获得面试机会。具体有哪些公司可以去官网看看：<https://www.patest.cn/company> 。
+通過 PAT 測評並達到聯盟企業規定的相應評級和分數，可以跳過學歷門檻，免除篩選簡歷和筆試環節，直接獲得面試機會。具體有哪些公司可以去官網看看：<https://www.patest.cn/company> 。
 
-对于考研浙江大学的同学来说，PAT（甲级）成绩在一年内可以作为硕士研究生招生考试上机复试成绩。
+對於考研浙江大學的同學來說，PAT（甲級）成績在一年內可以作爲碩士研究生招生考試上機複試成績。
 
-![PAT（甲级）成绩作用](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/pat-enterprise-alliance.png)
+![PAT（甲級）成績作用](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/pat-enterprise-alliance.png)
 
 ## PMP
 
-PMP（Project Management Professional）认证由美国项目管理协会（PMI）提供，是全球范围内认可度最高的项目管理专业人士资格认证。PMP 认证旨在提升项目管理专业人士的知识和技能，确保项目顺利完成。
+PMP（Project Management Professional）認證由美國項目管理協會（PMI）提供，是全球範圍內認可度最高的項目管理專業人士資格認證。PMP 認證旨在提升項目管理專業人士的知識和技能，確保項目順利完成。
 
-![PMP 证书](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/pmp-certification.png)
+![PMP 證書](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/pmp-certification.png)
 
-PMP 是“一证在手，全球通用”的资格认证，对项目管理人士来说，PMP 证书含金量还是比较高的。放眼全球，很多成功企业都会将 PMP 认证作为项目经理的入职标准。
+PMP 是“一證在手，全球通用”的資格認證，對項目管理人士來說，PMP 證書含金量還是比較高的。放眼全球，很多成功企業都會將 PMP 認證作爲項目經理的入職標準。
 
-但是！真正有价值的不是 PMP 证书，而是《PMBOK》 那套项目管理体系，在《PMBOK》（PMP 考试指定用书）中也包含了非常多商业活动、实业项目、组织规划、建筑行业等各个领域的项目案例。
+但是！真正有價值的不是 PMP 證書，而是《PMBOK》 那套項目管理體系，在《PMBOK》（PMP 考試指定用書）中也包含了非常多商業活動、實業項目、組織規劃、建築行業等各個領域的項目案例。
 
-另外，PMP 证书不是一个高大上的证书，而是一个基础的证书。
+另外，PMP 證書不是一個高大上的證書，而是一個基礎的證書。
 
 ## ACP
 
-ACP（Agile Certified Practitioner）认证同样由美国项目管理协会（PMI）提供，是项目管理领域的另一个重要认证。与 PMP（Project Management Professional）注重传统的瀑布方法论不同，ACP 专注于敏捷项目管理方法论，如 Scrum、Kanban、Lean、Extreme Programming（XP）等。
+ACP（Agile Certified Practitioner）認證同樣由美國項目管理協會（PMI）提供，是項目管理領域的另一個重要認證。與 PMP（Project Management Professional）注重傳統的瀑布方法論不同，ACP 專注于敏捷項目管理方法論，如 Scrum、Kanban、Lean、Extreme Programming（XP）等。
 
 ## OCP
 
-Oracle Certified Professional（OCP）是 Oracle 公司提供的一项专业认证，专注于 Oracle 数据库及相关技术。这个认证旨在验证和认证个人在使用和管理 Oracle 数据库方面的专业知识和技能。
+Oracle Certified Professional（OCP）是 Oracle 公司提供的一項專業認證，專注於 Oracle 數據庫及相關技術。這個認證旨在驗證和認證個人在使用和管理 Oracle 數據庫方面的專業知識和技能。
 
-下图展示了 Oracle 认证的不同路径和相应的认证级别，分别是核心路径（Core Track）和专业路径（Speciality Track）。
+下圖展示了 Oracle 認證的不同路徑和相應的認證級別，分別是核心路徑（Core Track）和專業路徑（Speciality Track）。
 
-![OCP 认证路径](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/oracle-certified-professional.jpg)
+![OCP 認證路徑](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/oracle-certified-professional.jpg)
 
-## 阿里云认证
+## 阿里雲認證
 
-阿里云（Alibaba Cloud）提供的专业认证，认证方向包括云计算、大数据、人工智能、Devops 等。职业认证分为 ACA、ACP、ACE 三个等级，除了职业认证之外，还有一个开发者 Clouder 认证，这是专门为开发者设立的专项技能认证。
+阿里雲（Alibaba Cloud）提供的專業認證，認證方向包括雲計算、大數據、人工智能、Devops 等。職業認證分爲 ACA、ACP、ACE 三個等級，除了職業認證之外，還有一個開發者 Clouder 認證，這是專門爲開發者設立的專項技能認證。
 
 ![](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/aliyun-professional-certification.png)
 
-官网地址：<https://edu.aliyun.com/certification/>。
+官網地址：<https://edu.aliyun.com/certification/>。
 
-## 华为认证
+## 華爲認證
 
-华为认证是由华为技术有限公司提供的面向 ICT（信息与通信技术）领域的专业认证，认证方向包括网络、存储、云计算、大数据、人工智能等，非常庞大的认证体系。
+華爲認證是由華爲技術有限公司提供的面向 ICT（信息與通信技術）領域的專業認證，認證方向包括網絡、存儲、雲計算、大數據、人工智能等，非常龐大的認證體系。
 
 ![](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/huawei-professional-certification.png)
 
-## AWS 认证
+## AWS 認證
 
-AWS 云认证考试是 AWS 云计算服务的官方认证考试，旨在验证 IT 专业人士在设计、部署和管理 AWS 基础架构方面的技能。
+AWS 雲認證考試是 AWS 雲計算服務的官方認證考試，旨在驗證 IT 專業人士在設計、部署和管理 AWS 基礎架構方面的技能。
 
-AWS 认证分为多个级别，包括基础级、从业者级、助理级、专业级和专家级（Specialty），涵盖多个角色和技能：
+AWS 認證分爲多個級別，包括基礎級、從業者級、助理級、專業級和專家級（Specialty），涵蓋多個角色和技能：
 
-- **基础级别**：AWS Certified Cloud Practitioner，适合初学者，验证对 AWS 基础知识的理解，是最简单的入门认证。
-- **助理级别**：包括 AWS Certified Solutions Architect – Associate、AWS Certified Developer – Associate 和 AWS Certified SysOps Administrator – Associate，适合中级专业人士，验证其设计、开发和管理 AWS 应用的能力。
-- **专业级别**：包括 AWS Certified Solutions Architect – Professional 和 AWS Certified DevOps Engineer – Professional，适合高级专业人士，验证其在复杂和大规模 AWS 环境中的能力。
-- **专家级别**：包括 AWS Certified Advanced Networking – Specialty、AWS Certified Big Data – Specialty 等，专注于特定技术领域的深度知识和技能。
+- **基礎級別**：AWS Certified Cloud Practitioner，適合初學者，驗證對 AWS 基礎知識的理解，是最簡單的入門認證。
+- **助理級別**：包括 AWS Certified Solutions Architect – Associate、AWS Certified Developer – Associate 和 AWS Certified SysOps Administrator – Associate，適合中級專業人士，驗證其設計、開發和管理 AWS 應用的能力。
+- **專業級別**：包括 AWS Certified Solutions Architect – Professional 和 AWS Certified DevOps Engineer – Professional，適合高級專業人士，驗證其在複雜和大規模 AWS 環境中的能力。
+- **專家級別**：包括 AWS Certified Advanced Networking – Specialty、AWS Certified Big Data – Specialty 等，專注於特定技術領域的深度知識和技能。
 
-备考建议：[小白入门云计算的最佳方式，是去考一张 AWS 的证书（附备考经验）](https://mp.weixin.qq.com/s/xAqNOnfZ05GDRuUbAiMHIA)
+備考建議：[小白入門雲計算的最佳方式，是去考一張 AWS 的證書（附備考經驗）](https://mp.weixin.qq.com/s/xAqNOnfZ05GDRuUbAiMHIA)
 
-## Google Cloud 认证
+## Google Cloud 認證
 
-与 AWS 认证不同，Google Cloud 认证只有一门助理级认证（Associate Cloud Engineer），其他大部分为专业级（专家级）认证。
+與 AWS 認證不同，Google Cloud 認證只有一門助理級認證（Associate Cloud Engineer），其他大部分爲專業級（專家級）認證。
 
-备考建议：[如何备考谷歌云认证](https://mp.weixin.qq.com/s/Vw5LGPI_akA7TQl1FMygWw)
+備考建議：[如何備考谷歌雲認證](https://mp.weixin.qq.com/s/Vw5LGPI_akA7TQl1FMygWw)
 
-官网地址：<https://cloud.google.com/certification>
+官網地址：<https://cloud.google.com/certification>
 
-## 微软认证
+## 微軟認證
 
-微软的认证体系主要针对其 Azure 云平台，分为基础级别、助理级别和专家级别，认证方向包括云计算、数据管理、开发、生产力工具等。
+微軟的認證體系主要針對其 Azure 雲平臺，分爲基礎級別、助理級別和專家級別，認證方向包括雲計算、數據管理、開發、生產力工具等。
 
 ![](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/microsoft-certification.png)
 
-## Elastic 认证
+## Elastic 認證
 
-Elastic 认证是由 Elastic 公司提供的一系列专业认证，旨在验证个人在使用 Elastic Stack（包括 Elasticsearch、Logstash、Kibana 、Beats 等）方面的技能和知识。
+Elastic 認證是由 Elastic 公司提供的一系列專業認證，旨在驗證個人在使用 Elastic Stack（包括 Elasticsearch、Logstash、Kibana 、Beats 等）方面的技能和知識。
 
-如果你在日常开发核心工作是负责 ElasticSearch 相关业务的话，还是比较建议考的，含金量挺高。
+如果你在日常開發核心工作是負責 ElasticSearch 相關業務的話，還是比較建議考的，含金量挺高。
 
-目前 Elastic 认证证书分为四类：Elastic Certified Engineer、Elastic Certified Analyst、Elastic Certified Observability Engineer、Elastic Certified SIEM Specialist。
+目前 Elastic 認證證書分爲四類：Elastic Certified Engineer、Elastic Certified Analyst、Elastic Certified Observability Engineer、Elastic Certified SIEM Specialist。
 
-比较建议考 **Elastic Certified Engineer**，这个是 Elastic Stack 的基础认证，考察安装、配置、管理和维护 Elasticsearch 集群等核心技能。
+比較建議考 **Elastic Certified Engineer**，這個是 Elastic Stack 的基礎認證，考察安裝、配置、管理和維護 Elasticsearch 集羣等核心技能。
 
 ![](https://oss.javaguide.cn/github/javaguide/programmer-life/programmer-certification/elastic-certified-engineer-certification.png)
 
 ## 其他
 
-- PostgreSQL 认证：国内的 PostgreSQL 认证分为专员级（PCA）、专家级（PCP）和大师级（PCM），主要考查 PostgreSQL 数据库管理和优化，价格略贵，不是很推荐。
-- Kubernetes 认证：Cloud Native Computing Foundation (CNCF) 提供了几个官方认证，例如 Certified Kubernetes Administrator (CKA)、Certified Kubernetes Application Developer (CKAD)，主要考察 Kubernetes 方面的技能和知识。
+- PostgreSQL 認證：國內的 PostgreSQL 認證分爲專員級（PCA）、專家級（PCP）和大師級（PCM），主要考查 PostgreSQL 數據庫管理和優化，價格略貴，不是很推薦。
+- Kubernetes 認證：Cloud Native Computing Foundation (CNCF) 提供了幾個官方認證，例如 Certified Kubernetes Administrator (CKA)、Certified Kubernetes Application Developer (CKAD)，主要考察 Kubernetes 方面的技能和知識。

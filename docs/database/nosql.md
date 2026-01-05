@@ -1,6 +1,6 @@
 ---
-title: NoSQL基础知识总结
-category: 数据库
+title: NoSQL基礎知識總結
+category: 數據庫
 tag:
   - NoSQL
   - MongoDB
@@ -8,61 +8,61 @@ tag:
 head:
   - - meta
     - name: keywords
-      content: NoSQL,键值,文档,列族,图数据库,分布式,扩展性,数据模型
+      content: NoSQL,鍵值,文檔,列族,圖數據庫,分佈式,擴展性,數據模型
   - - meta
     - name: description
-      content: 总结 NoSQL 的分类与特性，对比关系型数据库，结合分布式与扩展性场景，指导模型与选型。
+      content: 總結 NoSQL 的分類與特性，對比關係型數據庫，結合分佈式與擴展性場景，指導模型與選型。
 ---
 
-## NoSQL 是什么？
+## NoSQL 是什麼？
 
-NoSQL（Not Only SQL 的缩写）泛指非关系型的数据库，主要针对的是键值、文档以及图形类型数据存储。并且，NoSQL 数据库天生支持分布式，数据冗余和数据分片等特性，旨在提供可扩展的高可用高性能数据存储解决方案。
+NoSQL（Not Only SQL 的縮寫）泛指非關係型的數據庫，主要針對的是鍵值、文檔以及圖形類型數據存儲。並且，NoSQL 數據庫天生支持分佈式，數據冗餘和數據分片等特性，旨在提供可擴展的高可用高性能數據存儲解決方案。
 
-一个常见的误解是 NoSQL 数据库或非关系型数据库不能很好地存储关系型数据。NoSQL 数据库可以存储关系型数据—它们与关系型数据库的存储方式不同。
+一個常見的誤解是 NoSQL 數據庫或非關係型數據庫不能很好地存儲關係型數據。NoSQL 數據庫可以存儲關係型數據—它們與關係型數據庫的存儲方式不同。
 
-NoSQL 数据库代表：HBase、Cassandra、MongoDB、Redis。
+NoSQL 數據庫代表：HBase、Cassandra、MongoDB、Redis。
 
 ![](https://oss.javaguide.cn/github/javaguide/database/mongodb/sql-nosql-tushi.png)
 
-## SQL 和 NoSQL 有什么区别？
+## SQL 和 NoSQL 有什麼區別？
 
-|              | SQL 数据库                                                                 | NoSQL 数据库                                                                                                                            |
+|              | SQL 數據庫                                                                 | NoSQL 數據庫                                                                                                                            |
 | :----------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| 数据存储模型 | 结构化存储，具有固定行和列的表格                                           | 非结构化存储。文档：JSON 文档，键值：键值对，宽列：包含行和动态列的表，图：节点和边                                                     |
-| 发展历程     | 开发于 1970 年代，重点是减少数据重复                                       | 开发于 2000 年代后期，重点是提升可扩展性，减少大规模数据的存储成本                                                                      |
-| 例子         | Oracle、MySQL、Microsoft SQL Server、PostgreSQL                            | 文档：MongoDB、CouchDB，键值：Redis、DynamoDB，宽列：Cassandra、 HBase，图表：Neo4j、 Amazon Neptune、Giraph                            |
-| ACID 属性    | 提供原子性、一致性、隔离性和持久性 (ACID) 属性                             | 通常不支持 ACID 事务，为了可扩展、高性能进行了权衡，少部分支持比如 MongoDB 。不过，MongoDB 对 ACID 事务 的支持和 MySQL 还是有所区别的。 |
-| 性能         | 性能通常取决于磁盘子系统。要获得最佳性能，通常需要优化查询、索引和表结构。 | 性能通常由底层硬件集群大小、网络延迟以及调用应用程序来决定。                                                                            |
-| 扩展         | 垂直（使用性能更强大的服务器进行扩展）、读写分离、分库分表                 | 横向（增加服务器的方式横向扩展，通常是基于分片机制）                                                                                    |
-| 用途         | 普通企业级的项目的数据存储                                                 | 用途广泛比如图数据库支持分析和遍历连接数据之间的关系、键值数据库可以处理大量数据扩展和极高的状态变化                                    |
-| 查询语法     | 结构化查询语言 (SQL)                                                       | 数据访问语法可能因数据库而异                                                                                                            |
+| 數據存儲模型 | 結構化存儲，具有固定行和列的表格                                           | 非結構化存儲。文檔：JSON 文檔，鍵值：鍵值對，寬列：包含行和動態列的表，圖：節點和邊                                                     |
+| 發展歷程     | 開發於 1970 年代，重點是減少數據重複                                       | 開發於 2000 年代後期，重點是提升可擴展性，減少大規模數據的存儲成本                                                                      |
+| 例子         | Oracle、MySQL、Microsoft SQL Server、PostgreSQL                            | 文檔：MongoDB、CouchDB，鍵值：Redis、DynamoDB，寬列：Cassandra、 HBase，圖表：Neo4j、 Amazon Neptune、Giraph                            |
+| ACID 屬性    | 提供原子性、一致性、隔離性和持久性 (ACID) 屬性                             | 通常不支持 ACID 事務，爲了可擴展、高性能進行了權衡，少部分支持比如 MongoDB 。不過，MongoDB 對 ACID 事務 的支持和 MySQL 還是有所區別的。 |
+| 性能         | 性能通常取決於磁盤子系統。要獲得最佳性能，通常需要優化查詢、索引和表結構。 | 性能通常由底層硬件集羣大小、網絡延遲以及調用應用程序來決定。                                                                            |
+| 擴展         | 垂直（使用性能更強大的服務器進行擴展）、讀寫分離、分庫分表                 | 橫向（增加服務器的方式橫向擴展，通常是基於分片機制）                                                                                    |
+| 用途         | 普通企業級的項目的數據存儲                                                 | 用途廣泛比如圖數據庫支持分析和遍歷連接數據之間的關係、鍵值數據庫可以處理大量數據擴展和極高的狀態變化                                    |
+| 查詢語法     | 結構化查詢語言 (SQL)                                                       | 數據訪問語法可能因數據庫而異                                                                                                            |
 
-## NoSQL 数据库有什么优势？
+## NoSQL 數據庫有什麼優勢？
 
-NoSQL 数据库非常适合许多现代应用程序，例如移动、Web 和游戏等应用程序，它们需要灵活、可扩展、高性能和功能强大的数据库以提供卓越的用户体验。
+NoSQL 數據庫非常適合許多現代應用程序，例如移動、Web 和遊戲等應用程序，它們需要靈活、可擴展、高性能和功能強大的數據庫以提供卓越的用戶體驗。
 
-- **灵活性：** NoSQL 数据库通常提供灵活的架构，以实现更快速、更多的迭代开发。灵活的数据模型使 NoSQL 数据库成为半结构化和非结构化数据的理想之选。
-- **可扩展性：** NoSQL 数据库通常被设计为通过使用分布式硬件集群来横向扩展，而不是通过添加昂贵和强大的服务器来纵向扩展。
-- **高性能：** NoSQL 数据库针对特定的数据模型和访问模式进行了优化，这与尝试使用关系数据库完成类似功能相比可实现更高的性能。
-- **强大的功能：** NoSQL 数据库提供功能强大的 API 和数据类型，专门针对其各自的数据模型而构建。
+- **靈活性：** NoSQL 數據庫通常提供靈活的架構，以實現更快速、更多的迭代開發。靈活的數據模型使 NoSQL 數據庫成爲半結構化和非結構化數據的理想之選。
+- **可擴展性：** NoSQL 數據庫通常被設計爲通過使用分佈式硬件集羣來橫向擴展，而不是通過添加昂貴和強大的服務器來縱向擴展。
+- **高性能：** NoSQL 數據庫針對特定的數據模型和訪問模式進行了優化，這與嘗試使用關係數據庫完成類似功能相比可實現更高的性能。
+- **強大的功能：** NoSQL 數據庫提供功能強大的 API 和數據類型，專門針對其各自的數據模型而構建。
 
-## NoSQL 数据库有哪些类型？
+## NoSQL 數據庫有哪些類型？
 
-NoSQL 数据库主要可以分为下面四种类型：
+NoSQL 數據庫主要可以分爲下面四種類型：
 
-- **键值**：键值数据库是一种较简单的数据库，其中每个项目都包含键和值。这是极为灵活的 NoSQL 数据库类型，因为应用可以完全控制 value 字段中存储的内容，没有任何限制。Redis 和 DynanoDB 是两款非常流行的键值数据库。
-- **文档**：文档数据库中的数据被存储在类似于 JSON（JavaScript 对象表示法）对象的文档中，非常清晰直观。每个文档包含成对的字段和值。这些值通常可以是各种类型，包括字符串、数字、布尔值、数组或对象等，并且它们的结构通常与开发者在代码中使用的对象保持一致。MongoDB 就是一款非常流行的文档数据库。
-- **图形**：图形数据库旨在轻松构建和运行与高度连接的数据集一起使用的应用程序。图形数据库的典型使用案例包括社交网络、推荐引擎、欺诈检测和知识图形。Neo4j 和 Giraph 是两款非常流行的图形数据库。
-- **宽列**：宽列存储数据库非常适合需要存储大量的数据。Cassandra 和 HBase 是两款非常流行的宽列存储数据库。
+- **鍵值**：鍵值數據庫是一種較簡單的數據庫，其中每個項目都包含鍵和值。這是極爲靈活的 NoSQL 數據庫類型，因爲應用可以完全控制 value 字段中存儲的內容，沒有任何限制。Redis 和 DynanoDB 是兩款非常流行的鍵值數據庫。
+- **文檔**：文檔數據庫中的數據被存儲在類似於 JSON（JavaScript 對象表示法）對象的文檔中，非常清晰直觀。每個文檔包含成對的字段和值。這些值通常可以是各種類型，包括字符串、數字、布爾值、數組或對象等，並且它們的結構通常與開發者在代碼中使用的對象保持一致。MongoDB 就是一款非常流行的文檔數據庫。
+- **圖形**：圖形數據庫旨在輕鬆構建和運行與高度連接的數據集一起使用的應用程序。圖形數據庫的典型使用案例包括社交網絡、推薦引擎、欺詐檢測和知識圖形。Neo4j 和 Giraph 是兩款非常流行的圖形數據庫。
+- **寬列**：寬列存儲數據庫非常適合需要存儲大量的數據。Cassandra 和 HBase 是兩款非常流行的寬列存儲數據庫。
 
-下面这张图片来源于 [微软的官方文档 | 关系数据与 NoSQL 数据](https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/relational-vs-nosql-data)。
+下面這張圖片來源於 [微軟的官方文檔 | 關係數據與 NoSQL 數據](https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/relational-vs-nosql-data)。
 
-![NoSQL 数据模型](https://oss.javaguide.cn/github/javaguide/database/mongodb/types-of-nosql-datastores.png)
+![NoSQL 數據模型](https://oss.javaguide.cn/github/javaguide/database/mongodb/types-of-nosql-datastores.png)
 
-## 参考
+## 參考
 
-- NoSQL 是什么？- MongoDB 官方文档：<https://www.mongodb.com/zh-cn/nosql-explained>
-- 什么是 NoSQL? - AWS：<https://aws.amazon.com/cn/nosql/>
-- NoSQL vs. SQL Databases - MongoDB 官方文档：<https://www.mongodb.com/zh-cn/nosql-explained/nosql-vs-sql>
+- NoSQL 是什麼？- MongoDB 官方文檔：<https://www.mongodb.com/zh-cn/nosql-explained>
+- 什麼是 NoSQL? - AWS：<https://aws.amazon.com/cn/nosql/>
+- NoSQL vs. SQL Databases - MongoDB 官方文檔：<https://www.mongodb.com/zh-cn/nosql-explained/nosql-vs-sql>
 
 <!-- @include: @article-footer.snippet.md -->

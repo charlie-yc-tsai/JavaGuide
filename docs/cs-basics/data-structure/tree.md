@@ -1,142 +1,142 @@
 ---
-title: 树
-category: 计算机基础
+title: 樹
+category: 計算機基礎
 tag:
-  - 数据结构
+  - 數據結構
 head:
   - - meta
     - name: keywords
-      content: 树,二叉树,二叉搜索树,平衡树,遍历,前序,中序,后序,层序,高度,深度
+      content: 樹,二叉樹,二叉搜索樹,平衡樹,遍歷,前序,中序,後序,層序,高度,深度
   - - meta
     - name: description
-      content: 系统讲解树与二叉树的核心概念与遍历方法，结合高度/深度等指标，夯实数据结构基础与算法思维。
+      content: 系統講解樹與二叉樹的核心概念與遍歷方法，結合高度/深度等指標，夯實數據結構基礎與算法思維。
 ---
 
-树就是一种类似现实生活中的树的数据结构（倒置的树）。任何一颗非空树只有一个根节点。
+樹就是一種類似現實生活中的樹的數據結構（倒置的樹）。任何一顆非空樹只有一個根節點。
 
-一棵树具有以下特点：
+一棵樹具有以下特點：
 
-1. 一棵树中的任意两个结点有且仅有唯一的一条路径连通。
-2. 一棵树如果有 n 个结点，那么它一定恰好有 n-1 条边。
-3. 一棵树不包含回路。
+1. 一棵樹中的任意兩個結點有且僅有唯一的一條路徑連通。
+2. 一棵樹如果有 n 個結點，那麼它一定恰好有 n-1 條邊。
+3. 一棵樹不包含迴路。
 
-下图就是一颗树，并且是一颗二叉树。
+下圖就是一顆樹，並且是一顆二叉樹。
 
-![二叉树](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/%E4%BA%8C%E5%8F%89%E6%A0%91-2.png)
+![二叉樹](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/%E4%BA%8C%E5%8F%89%E6%A0%91-2.png)
 
-如上图所示，通过上面这张图说明一下树中的常用概念：
+如上圖所示，通過上面這張圖說明一下樹中的常用概念：
 
-- **节点**：树中的每个元素都可以统称为节点。
-- **根节点**：顶层节点或者说没有父节点的节点。上图中 A 节点就是根节点。
-- **父节点**：若一个节点含有子节点，则这个节点称为其子节点的父节点。上图中的 B 节点是 D 节点、E 节点的父节点。
-- **子节点**：一个节点含有的子树的根节点称为该节点的子节点。上图中 D 节点、E 节点是 B 节点的子节点。
-- **兄弟节点**：具有相同父节点的节点互称为兄弟节点。上图中 D 节点、E 节点的共同父节点是 B 节点，故 D 和 E 为兄弟节点。
-- **叶子节点**：没有子节点的节点。上图中的 D、F、H、I 都是叶子节点。
-- **节点的高度**：该节点到叶子节点的最长路径所包含的边数。
-- **节点的深度**：根节点到该节点的路径所包含的边数
-- **节点的层数**：节点的深度+1。
-- **树的高度**：根节点的高度。
+- **節點**：樹中的每個元素都可以統稱爲節點。
+- **根節點**：頂層節點或者說沒有父節點的節點。上圖中 A 節點就是根節點。
+- **父節點**：若一個節點含有子節點，則這個節點稱爲其子節點的父節點。上圖中的 B 節點是 D 節點、E 節點的父節點。
+- **子節點**：一個節點含有的子樹的根節點稱爲該節點的子節點。上圖中 D 節點、E 節點是 B 節點的子節點。
+- **兄弟節點**：具有相同父節點的節點互稱爲兄弟節點。上圖中 D 節點、E 節點的共同父節點是 B 節點，故 D 和 E 爲兄弟節點。
+- **葉子節點**：沒有子節點的節點。上圖中的 D、F、H、I 都是葉子節點。
+- **節點的高度**：該節點到葉子節點的最長路徑所包含的邊數。
+- **節點的深度**：根節點到該節點的路徑所包含的邊數
+- **節點的層數**：節點的深度+1。
+- **樹的高度**：根節點的高度。
 
-> 关于树的深度和高度的定义可以看 stackoverflow 上的这个问题：[What is the difference between tree depth and height?](https://stackoverflow.com/questions/2603692/what-is-the-difference-between-tree-depth-and-height) 。
+> 關於樹的深度和高度的定義可以看 stackoverflow 上的這個問題：[What is the difference between tree depth and height?](https://stackoverflow.com/questions/2603692/what-is-the-difference-between-tree-depth-and-height) 。
 
-## 二叉树的分类
+## 二叉樹的分類
 
-**二叉树**（Binary tree）是每个节点最多只有两个分支（即不存在分支度大于 2 的节点）的树结构。
+**二叉樹**（Binary tree）是每個節點最多隻有兩個分支（即不存在分支度大於 2 的節點）的樹結構。
 
-**二叉树** 的分支通常被称作“**左子树**”或“**右子树**”。并且，**二叉树** 的分支具有左右次序，不能随意颠倒。
+**二叉樹** 的分支通常被稱作“**左子樹**”或“**右子樹**”。並且，**二叉樹** 的分支具有左右次序，不能隨意顛倒。
 
-**二叉树** 的第 i 层至多拥有 `2^(i-1)` 个节点，深度为 k 的二叉树至多总共有 `2^(k+1)-1` 个节点（满二叉树的情况），至少有 2^(k) 个节点（关于节点的深度的定义国内争议比较多，我个人比较认可维基百科对[节点深度的定义](<https://zh.wikipedia.org/wiki/%E6%A0%91_(%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)#/%E6%9C%AF%E8%AF%AD>)）。
+**二叉樹** 的第 i 層至多擁有 `2^(i-1)` 個節點，深度爲 k 的二叉樹至多總共有 `2^(k+1)-1` 個節點（滿二叉樹的情況），至少有 2^(k) 個節點（關於節點的深度的定義國內爭議比較多，我個人比較認可維基百科對[節點深度的定義](<https://zh.wikipedia.org/wiki/%E6%A0%91_(%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)#/%E6%9C%AF%E8%AF%AD>)）。
 
-![危机百科对节点深度的定义](https://oss.javaguide.cn/github/javaguide/image-20220119112736158.png)
+![危機百科對節點深度的定義](https://oss.javaguide.cn/github/javaguide/image-20220119112736158.png)
 
-### 满二叉树
+### 滿二叉樹
 
-一个二叉树，如果每一个层的结点数都达到最大值，则这个二叉树就是 **满二叉树**。也就是说，如果一个二叉树的层数为 K，且结点总数是(2^k) -1 ，则它就是 **满二叉树**。如下图所示：
+一個二叉樹，如果每一個層的結點數都達到最大值，則這個二叉樹就是 **滿二叉樹**。也就是說，如果一個二叉樹的層數爲 K，且結點總數是(2^k) -1 ，則它就是 **滿二叉樹**。如下圖所示：
 
-![满二叉树](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/full-binary-tree.png)
+![滿二叉樹](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/full-binary-tree.png)
 
-### 完全二叉树
+### 完全二叉樹
 
-除最后一层外，若其余层都是满的，并且最后一层是满的或者是在右边缺少连续若干节点，则这个二叉树就是 **完全二叉树** 。
+除最後一層外，若其餘層都是滿的，並且最後一層是滿的或者是在右邊缺少連續若干節點，則這個二叉樹就是 **完全二叉樹** 。
 
-大家可以想象为一棵树从根结点开始扩展，扩展完左子节点才能开始扩展右子节点，每扩展完一层，才能继续扩展下一层。如下图所示：
+大家可以想象爲一棵樹從根結點開始擴展，擴展完左子節點才能開始擴展右子節點，每擴展完一層，才能繼續擴展下一層。如下圖所示：
 
-![完全二叉树](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/complete-binary-tree.png)
+![完全二叉樹](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/complete-binary-tree.png)
 
-完全二叉树有一个很好的性质：**父结点和子节点的序号有着对应关系。**
+完全二叉樹有一個很好的性質：**父結點和子節點的序號有着對應關係。**
 
-细心的小伙伴可能发现了，当根节点的值为 1 的情况下，若父结点的序号是 i，那么左子节点的序号就是 2i，右子节点的序号是 2i+1。这个性质使得完全二叉树利用数组存储时可以极大地节省空间，以及利用序号找到某个节点的父结点和子节点，后续二叉树的存储会详细介绍。
+細心的小夥伴可能發現了，當根節點的值爲 1 的情況下，若父結點的序號是 i，那麼左子節點的序號就是 2i，右子節點的序號是 2i+1。這個性質使得完全二叉樹利用數組存儲時可以極大地節省空間，以及利用序號找到某個節點的父結點和子節點，後續二叉樹的存儲會詳細介紹。
 
-### 平衡二叉树
+### 平衡二叉樹
 
-**平衡二叉树** 是一棵二叉排序树，且具有以下性质：
+**平衡二叉樹** 是一棵二叉排序樹，且具有以下性質：
 
-1. 可以是一棵空树
-2. 如果不是空树，它的左右两个子树的高度差的绝对值不超过 1，并且左右两个子树都是一棵平衡二叉树。
+1. 可以是一棵空樹
+2. 如果不是空樹，它的左右兩個子樹的高度差的絕對值不超過 1，並且左右兩個子樹都是一棵平衡二叉樹。
 
-平衡二叉树的常用实现方法有 **红黑树**、**AVL 树**、**替罪羊树**、**加权平衡树**、**伸展树** 等。
+平衡二叉樹的常用實現方法有 **紅黑樹**、**AVL 樹**、**替罪羊樹**、**加權平衡樹**、**伸展樹** 等。
 
-在给大家展示平衡二叉树之前，先给大家看一棵树：
+在給大家展示平衡二叉樹之前，先給大家看一棵樹：
 
-![斜树](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/oblique-tree.png)
+![斜樹](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/oblique-tree.png)
 
-**你管这玩意儿叫树？？？**
+**你管這玩意兒叫樹？？？**
 
-没错，这玩意儿还真叫树，只不过这棵树已经退化为一个链表了，我们管它叫 **斜树**。
+沒錯，這玩意兒還真叫樹，只不過這棵樹已經退化爲一個鏈表了，我們管它叫 **斜樹**。
 
-**如果这样，那我为啥不直接用链表呢?**
+**如果這樣，那我爲啥不直接用鏈表呢?**
 
-谁说不是呢？
+誰說不是呢？
 
-二叉树相比于链表，由于父子节点以及兄弟节点之间往往具有某种特殊的关系，这种关系使得我们在树中对数据进行**搜索**和**修改**时，相对于链表更加快捷便利。
+二叉樹相比於鏈表，由於父子節點以及兄弟節點之間往往具有某種特殊的關係，這種關係使得我們在樹中對數據進行**搜索**和**修改**時，相對於鏈表更加快捷便利。
 
-但是，如果二叉树退化为一个链表了，那么那么树所具有的优秀性质就难以表现出来，效率也会大打折，为了避免这样的情况，我们希望每个做 “家长”（父结点） 的，都 **一碗水端平**，分给左儿子和分给右儿子的尽可能一样多，相差最多不超过一层，如下图所示：
+但是，如果二叉樹退化爲一個鏈表了，那麼那麼樹所具有的優秀性質就難以表現出來，效率也會大打折，爲了避免這樣的情況，我們希望每個做 “家長”（父結點） 的，都 **一碗水端平**，分給左兒子和分給右兒子的儘可能一樣多，相差最多不超過一層，如下圖所示：
 
-![平衡二叉树](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/balanced-binary-tree.png)
+![平衡二叉樹](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/balanced-binary-tree.png)
 
-## 二叉树的存储
+## 二叉樹的存儲
 
-二叉树的存储主要分为 **链式存储** 和 **顺序存储** 两种：
+二叉樹的存儲主要分爲 **鏈式存儲** 和 **順序存儲** 兩種：
 
-### 链式存储
+### 鏈式存儲
 
-和链表类似，二叉树的链式存储依靠指针将各个节点串联起来，不需要连续的存储空间。
+和鏈表類似，二叉樹的鏈式存儲依靠指針將各個節點串聯起來，不需要連續的存儲空間。
 
-每个节点包括三个属性：
+每個節點包括三個屬性：
 
-- 数据 data。data 不一定是单一的数据，根据不同情况，可以是多个具有不同类型的数据。
-- 左节点指针 left
-- 右节点指针 right。
+- 數據 data。data 不一定是單一的數據，根據不同情況，可以是多個具有不同類型的數據。
+- 左節點指針 left
+- 右節點指針 right。
 
-可是 JAVA 没有指针啊！
+可是 JAVA 沒有指針啊！
 
-那就直接引用对象呗（别问我对象哪里找）
+那就直接引用對象唄（別問我對象哪裏找）
 
-![链式存储二叉树](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/chain-store-binary-tree.png)
+![鏈式存儲二叉樹](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/chain-store-binary-tree.png)
 
-### 顺序存储
+### 順序存儲
 
-顺序存储就是利用数组进行存储，数组中的每一个位置仅存储节点的 data，不存储左右子节点的指针，子节点的索引通过数组下标完成。根结点的序号为 1，对于每个节点 Node，假设它存储在数组中下标为 i 的位置，那么它的左子节点就存储在 2i 的位置，它的右子节点存储在下标为 2i+1 的位置。
+順序存儲就是利用數組進行存儲，數組中的每一個位置僅存儲節點的 data，不存儲左右子節點的指針，子節點的索引通過數組下標完成。根結點的序號爲 1，對於每個節點 Node，假設它存儲在數組中下標爲 i 的位置，那麼它的左子節點就存儲在 2i 的位置，它的右子節點存儲在下標爲 2i+1 的位置。
 
-一棵完全二叉树的数组顺序存储如下图所示：
+一棵完全二叉樹的數組順序存儲如下圖所示：
 
-![完全二叉树的数组顺序存储](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/sequential-storage.png)
+![完全二叉樹的數組順序存儲](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/sequential-storage.png)
 
-大家可以试着填写一下存储如下二叉树的数组，比较一下和完全二叉树的顺序存储有何区别：
+大家可以試着填寫一下存儲如下二叉樹的數組，比較一下和完全二叉樹的順序存儲有何區別：
 
-![非完全二叉树的数组顺序存储](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/sequential-storage2.png)
+![非完全二叉樹的數組順序存儲](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/sequential-storage2.png)
 
-可以看到，如果我们要存储的二叉树不是完全二叉树，在数组中就会出现空隙，导致内存利用率降低
+可以看到，如果我們要存儲的二叉樹不是完全二叉樹，在數組中就會出現空隙，導致內存利用率降低
 
-## 二叉树的遍历
+## 二叉樹的遍歷
 
-### 先序遍历
+### 先序遍歷
 
-![先序遍历](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/preorder-traversal.png)
+![先序遍歷](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/preorder-traversal.png)
 
-二叉树的先序遍历，就是先输出根结点，再遍历左子树，最后遍历右子树，遍历左子树和右子树的时候，同样遵循先序遍历的规则，也就是说，我们可以递归实现先序遍历。
+二叉樹的先序遍歷，就是先輸出根結點，再遍歷左子樹，最後遍歷右子樹，遍歷左子樹和右子樹的時候，同樣遵循先序遍歷的規則，也就是說，我們可以遞歸實現先序遍歷。
 
-代码如下：
+代碼如下：
 
 ```java
 public void preOrder(TreeNode root){
@@ -149,15 +149,15 @@ public void preOrder(TreeNode root){
 }
 ```
 
-### 中序遍历
+### 中序遍歷
 
-![中序遍历](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/inorder-traversal.png)
+![中序遍歷](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/inorder-traversal.png)
 
-二叉树的中序遍历，就是先递归中序遍历左子树，再输出根结点的值，再递归中序遍历右子树，大家可以想象成一巴掌把树压扁，父结点被拍到了左子节点和右子节点的中间，如下图所示：
+二叉樹的中序遍歷，就是先遞歸中序遍歷左子樹，再輸出根結點的值，再遞歸中序遍歷右子樹，大家可以想象成一巴掌把樹壓扁，父結點被拍到了左子節點和右子節點的中間，如下圖所示：
 
-![中序遍历](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/inorder-traversal2.png)
+![中序遍歷](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/inorder-traversal2.png)
 
-代码如下：
+代碼如下：
 
 ```java
 public void inOrder(TreeNode root){
@@ -170,13 +170,13 @@ public void inOrder(TreeNode root){
 }
 ```
 
-### 后序遍历
+### 後序遍歷
 
-![后序遍历](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/postorder-traversal.png)
+![後序遍歷](https://oss.javaguide.cn/github/javaguide/cs-basics/data-structure/postorder-traversal.png)
 
-二叉树的后序遍历，就是先递归后序遍历左子树，再递归后序遍历右子树，最后输出根结点的值
+二叉樹的後序遍歷，就是先遞歸後序遍歷左子樹，再遞歸後序遍歷右子樹，最後輸出根結點的值
 
-代码如下：
+代碼如下：
 
 ```java
 public void postOrder(TreeNode root){

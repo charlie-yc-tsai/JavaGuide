@@ -1,85 +1,85 @@
 ---
-title: Java基础常见面试题总结(下)
+title: Java基礎常見面試題總結(下)
 category: Java
 tag:
-  - Java基础
+  - Java基礎
 head:
   - - meta
     - name: keywords
-      content: Java异常处理, Java泛型, Java反射, Java注解, Java SPI机制, Java序列化, Java反序列化, Java IO流, Java语法糖, Java基础面试题, Checked Exception, Unchecked Exception, try-with-resources, 反射应用场景, 序列化协议, BIO, NIO, AIO, IO模型
+      content: Java異常處理, Java泛型, Java反射, Java註解, Java SPI機制, Java序列化, Java反序列化, Java IO流, Java語法糖, Java基礎面試題, Checked Exception, Unchecked Exception, try-with-resources, 反射應用場景, 序列化協議, BIO, NIO, AIO, IO模型
   - - meta
     - name: description
-      content: 全网质量最高的Java基础常见知识点和面试题总结，希望对你有帮助！
+      content: 全網質量最高的Java基礎常見知識點和麪試題總結，希望對你有幫助！
 ---
 
 <!-- @include: @article-header.snippet.md -->
 
-## 异常
+## 異常
 
-**Java 异常类层次结构图概览**：
+**Java 異常類層次結構圖概覽**：
 
-![Java 异常类层次结构图](https://oss.javaguide.cn/github/javaguide/java/basis/types-of-exceptions-in-java.png)
+![Java 異常類層次結構圖](https://oss.javaguide.cn/github/javaguide/java/basis/types-of-exceptions-in-java.png)
 
-### Exception 和 Error 有什么区别？
+### Exception 和 Error 有什麼區別？
 
-在 Java 中，所有的异常都有一个共同的祖先 `java.lang` 包中的 `Throwable` 类。`Throwable` 类有两个重要的子类:
+在 Java 中，所有的異常都有一個共同的祖先 `java.lang` 包中的 `Throwable` 類。`Throwable` 類有兩個重要的子類:
 
-- **`Exception`** :程序本身可以处理的异常，可以通过 `catch` 来进行捕获。`Exception` 又可以分为 Checked Exception (受检查异常，必须处理) 和 Unchecked Exception (不受检查异常，可以不处理)。
-- **`Error`** ：`Error` 属于程序无法处理的错误 ，~~我们没办法通过 `catch` 来进行捕获~~不建议通过`catch`捕获 。例如 Java 虚拟机运行错误（`Virtual MachineError`）、虚拟机内存不够错误(`OutOfMemoryError`)、类定义错误（`NoClassDefFoundError`）等 。这些异常发生时，Java 虚拟机（JVM）一般会选择线程终止。
+- **`Exception`** :程序本身可以處理的異常，可以通過 `catch` 來進行捕獲。`Exception` 又可以分爲 Checked Exception (受檢查異常，必須處理) 和 Unchecked Exception (不受檢查異常，可以不處理)。
+- **`Error`** ：`Error` 屬於程序無法處理的錯誤 ，~~我們沒辦法通過 `catch` 來進行捕獲~~不建議通過`catch`捕獲 。例如 Java 虛擬機運行錯誤（`Virtual MachineError`）、虛擬機內存不夠錯誤(`OutOfMemoryError`)、類定義錯誤（`NoClassDefFoundError`）等 。這些異常發生時，Java 虛擬機（JVM）一般會選擇線程終止。
 
-### ClassNotFoundException 和 NoClassDefFoundError 的区别
+### ClassNotFoundException 和 NoClassDefFoundError 的區別
 
-- `ClassNotFoundException` 是Exception，发生在使用反射等动态加载时找不到类，是可预期的，可以捕获处理。
-- `NoClassDefFoundError` 是Error，是编译时存在的类，在运行时链接不到了（比如 jar 包缺失），是环境问题，导致 JVM 无法继续。
+- `ClassNotFoundException` 是Exception，發生在使用反射等動態加載時找不到類，是可預期的，可以捕獲處理。
+- `NoClassDefFoundError` 是Error，是編譯時存在的類，在運行時鏈接不到了（比如 jar 包缺失），是環境問題，導致 JVM 無法繼續。
 
-### ⭐️Checked Exception 和 Unchecked Exception 有什么区别？
+### ⭐️Checked Exception 和 Unchecked Exception 有什麼區別？
 
-**Checked Exception** 即 受检查异常 ，Java 代码在编译过程中，如果受检查异常没有被 `catch`或者`throws` 关键字处理的话，就没办法通过编译。
+**Checked Exception** 即 受檢查異常 ，Java 代碼在編譯過程中，如果受檢查異常沒有被 `catch`或者`throws` 關鍵字處理的話，就沒辦法通過編譯。
 
-比如下面这段 IO 操作的代码：
+比如下面這段 IO 操作的代碼：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/basis/checked-exception.png)
 
-除了`RuntimeException`及其子类以外，其他的`Exception`类及其子类都属于受检查异常 。常见的受检查异常有：IO 相关的异常、`ClassNotFoundException`、`SQLException`...。
+除了`RuntimeException`及其子類以外，其他的`Exception`類及其子類都屬於受檢查異常 。常見的受檢查異常有：IO 相關的異常、`ClassNotFoundException`、`SQLException`...。
 
-**Unchecked Exception** 即 **不受检查异常** ，Java 代码在编译过程中 ，我们即使不处理不受检查异常也可以正常通过编译。
+**Unchecked Exception** 即 **不受檢查異常** ，Java 代碼在編譯過程中 ，我們即使不處理不受檢查異常也可以正常通過編譯。
 
-`RuntimeException` 及其子类都统称为非受检查异常，常见的有（建议记下来，日常开发中会经常用到）：
+`RuntimeException` 及其子類都統稱爲非受檢查異常，常見的有（建議記下來，日常開發中會經常用到）：
 
-- `NullPointerException`(空指针错误)
-- `IllegalArgumentException`(参数错误比如方法入参类型错误)
-- `NumberFormatException`（字符串转换为数字格式错误，`IllegalArgumentException`的子类）
-- `ArrayIndexOutOfBoundsException`（数组越界错误）
-- `ClassCastException`（类型转换错误）
-- `ArithmeticException`（算术错误）
-- `SecurityException` （安全错误比如权限不够）
-- `UnsupportedOperationException`(不支持的操作错误比如重复创建同一用户)
+- `NullPointerException`(空指針錯誤)
+- `IllegalArgumentException`(參數錯誤比如方法入參類型錯誤)
+- `NumberFormatException`（字符串轉換爲數字格式錯誤，`IllegalArgumentException`的子類）
+- `ArrayIndexOutOfBoundsException`（數組越界錯誤）
+- `ClassCastException`（類型轉換錯誤）
+- `ArithmeticException`（算術錯誤）
+- `SecurityException` （安全錯誤比如權限不夠）
+- `UnsupportedOperationException`(不支持的操作錯誤比如重複創建同一用戶)
 - ……
 
 ![](https://oss.javaguide.cn/github/javaguide/java/basis/unchecked-exception.png)
 
-### 你更倾向于使用 Checked Exception 还是 Unchecked Exception？
+### 你更傾向於使用 Checked Exception 還是 Unchecked Exception？
 
-默认使用 Unchecked Exception，只在必要时才用 Checked Exception。
+默認使用 Unchecked Exception，只在必要時才用 Checked Exception。
 
-我们可以把 Unchecked Exception（比如 `NullPointerException`）看作是代码 Bug。对待 Bug，最好的方式是让它暴露出来然后去修复代码，而不是用 `try-catch` 去掩盖它。
+我們可以把 Unchecked Exception（比如 `NullPointerException`）看作是代碼 Bug。對待 Bug，最好的方式是讓它暴露出來然後去修復代碼，而不是用 `try-catch` 去掩蓋它。
 
-一般来说，只在一种情况下使用 Checked Exception：当这个异常是业务逻辑的一部分，并且调用方必须处理它时。比如说，一个余额不足异常。这不是 bug，而是一个正常的业务分支，我需要用 Checked Exception 来强制调用者去处理这种情况，比如提示用户去充值。这样就能在保证关键业务逻辑完整性的同时，让代码尽可能保持简洁。
+一般來說，只在一種情況下使用 Checked Exception：當這個異常是業務邏輯的一部分，並且調用方必須處理它時。比如說，一個餘額不足異常。這不是 bug，而是一個正常的業務分支，我需要用 Checked Exception 來強制調用者去處理這種情況，比如提示用戶去充值。這樣就能在保證關鍵業務邏輯完整性的同時，讓代碼儘可能保持簡潔。
 
-### Throwable 类常用方法有哪些？
+### Throwable 類常用方法有哪些？
 
-- `String getMessage()`: 返回异常发生时的详细信息
-- `String toString()`: 返回异常发生时的简要描述
-- `String getLocalizedMessage()`: 返回异常对象的本地化信息。使用 `Throwable` 的子类覆盖这个方法，可以生成本地化信息。如果子类没有覆盖该方法，则该方法返回的信息与 `getMessage()`返回的结果相同
-- `void printStackTrace()`: 在控制台上打印 `Throwable` 对象封装的异常信息
+- `String getMessage()`: 返回異常發生時的詳細信息
+- `String toString()`: 返回異常發生時的簡要描述
+- `String getLocalizedMessage()`: 返回異常對象的本地化信息。使用 `Throwable` 的子類覆蓋這個方法，可以生成本地化信息。如果子類沒有覆蓋該方法，則該方法返回的信息與 `getMessage()`返回的結果相同
+- `void printStackTrace()`: 在控制檯上打印 `Throwable` 對象封裝的異常信息
 
 ### try-catch-finally 如何使用？
 
-- `try`块：用于捕获异常。其后可接零个或多个 `catch` 块，如果没有 `catch` 块，则必须跟一个 `finally` 块。
-- `catch`块：用于处理 try 捕获到的异常。
-- `finally` 块：无论是否捕获或处理异常，`finally` 块里的语句都会被执行。当在 `try` 块或 `catch` 块中遇到 `return` 语句时，`finally` 语句块将在方法返回之前被执行。
+- `try`塊：用於捕獲異常。其後可接零個或多個 `catch` 塊，如果沒有 `catch` 塊，則必須跟一個 `finally` 塊。
+- `catch`塊：用於處理 try 捕獲到的異常。
+- `finally` 塊：無論是否捕獲或處理異常，`finally` 塊裏的語句都會被執行。當在 `try` 塊或 `catch` 塊中遇到 `return` 語句時，`finally` 語句塊將在方法返回之前被執行。
 
-代码示例：
+代碼示例：
 
 ```java
 try {
@@ -92,7 +92,7 @@ try {
 }
 ```
 
-输出：
+輸出：
 
 ```plain
 Try to do something
@@ -100,9 +100,9 @@ Catch Exception -> RuntimeException
 Finally
 ```
 
-**注意：不要在 finally 语句块中使用 return!** 当 try 语句和 finally 语句中都有 return 语句时，try 语句块中的 return 语句会被忽略。这是因为 try 语句中的 return 返回值会先被暂存在一个本地变量中，当执行到 finally 语句中的 return 之后，这个本地变量的值就变为了 finally 语句中的 return 返回值。
+**注意：不要在 finally 語句塊中使用 return!** 當 try 語句和 finally 語句中都有 return 語句時，try 語句塊中的 return 語句會被忽略。這是因爲 try 語句中的 return 返回值會先被暫存在一個本地變量中，當執行到 finally 語句中的 return 之後，這個本地變量的值就變爲了 finally 語句中的 return 返回值。
 
-代码示例：
+代碼示例：
 
 ```java
 public static void main(String[] args) {
@@ -120,17 +120,17 @@ public static int f(int value) {
 }
 ```
 
-输出：
+輸出：
 
 ```plain
 0
 ```
 
-### finally 中的代码一定会执行吗？
+### finally 中的代碼一定會執行嗎？
 
-不一定的！在某些情况下，finally 中的代码不会被执行。
+不一定的！在某些情況下，finally 中的代碼不會被執行。
 
-就比如说 finally 之前虚拟机被终止运行的话，finally 中的代码就不会被执行。
+就比如說 finally 之前虛擬機被終止運行的話，finally 中的代碼就不會被執行。
 
 ```java
 try {
@@ -138,42 +138,42 @@ try {
     throw new RuntimeException("RuntimeException");
 } catch (Exception e) {
     System.out.println("Catch Exception -> " + e.getMessage());
-    // 终止当前正在运行的Java虚拟机
+    // 終止當前正在運行的Java虛擬機
     System.exit(1);
 } finally {
     System.out.println("Finally");
 }
 ```
 
-输出：
+輸出：
 
 ```plain
 Try to do something
 Catch Exception -> RuntimeException
 ```
 
-另外，在以下 2 种特殊情况下，`finally` 块的代码也不会被执行：
+另外，在以下 2 種特殊情況下，`finally` 塊的代碼也不會被執行：
 
-1. 程序所在的线程死亡。
-2. 关闭 CPU。
+1. 程序所在的線程死亡。
+2. 關閉 CPU。
 
-相关 issue：<https://github.com/Snailclimb/JavaGuide/issues/190>。
+相關 issue：<https://github.com/Snailclimb/JavaGuide/issues/190>。
 
-🧗🏻 进阶一下：从字节码角度分析`try catch finally`这个语法糖背后的实现原理。
+🧗🏻 進階一下：從字節碼角度分析`try catch finally`這個語法糖背後的實現原理。
 
 ### 如何使用 `try-with-resources` 代替`try-catch-finally`？
 
-1. **适用范围（资源的定义）：** 任何实现 `java.lang.AutoCloseable`或者 `java.io.Closeable` 的对象
-2. **关闭资源和 finally 块的执行顺序：** 在 `try-with-resources` 语句中，任何 catch 或 finally 块在声明的资源关闭后运行
+1. **適用範圍（資源的定義）：** 任何實現 `java.lang.AutoCloseable`或者 `java.io.Closeable` 的對象
+2. **關閉資源和 finally 塊的執行順序：** 在 `try-with-resources` 語句中，任何 catch 或 finally 塊在聲明的資源關閉後運行
 
-《Effective Java》中明确指出：
+《Effective Java》中明確指出：
 
-> 面对必须要关闭的资源，我们总是应该优先使用 `try-with-resources` 而不是`try-finally`。随之产生的代码更简短，更清晰，产生的异常对我们也更有用。`try-with-resources`语句让我们更容易编写必须要关闭的资源的代码，若采用`try-finally`则几乎做不到这点。
+> 面對必須要關閉的資源，我們總是應該優先使用 `try-with-resources` 而不是`try-finally`。隨之產生的代碼更簡短，更清晰，產生的異常對我們也更有用。`try-with-resources`語句讓我們更容易編寫必須要關閉的資源的代碼，若採用`try-finally`則幾乎做不到這點。
 
-Java 中类似于`InputStream`、`OutputStream`、`Scanner`、`PrintWriter`等的资源都需要我们调用`close()`方法来手动关闭，一般情况下我们都是通过`try-catch-finally`语句来实现这个需求，如下：
+Java 中類似於`InputStream`、`OutputStream`、`Scanner`、`PrintWriter`等的資源都需要我們調用`close()`方法來手動關閉，一般情況下我們都是通過`try-catch-finally`語句來實現這個需求，如下：
 
 ```java
-//读取文本文件的内容
+//讀取文本文件的內容
 Scanner scanner = null;
 try {
     scanner = new Scanner(new File("D://read.txt"));
@@ -189,7 +189,7 @@ try {
 }
 ```
 
-使用 Java 7 之后的 `try-with-resources` 语句改造上面的代码:
+使用 Java 7 之後的 `try-with-resources` 語句改造上面的代碼:
 
 ```java
 try (Scanner scanner = new Scanner(new File("test.txt"))) {
@@ -201,9 +201,9 @@ try (Scanner scanner = new Scanner(new File("test.txt"))) {
 }
 ```
 
-当然多个资源需要关闭的时候，使用 `try-with-resources` 实现起来也非常简单，如果你还是用`try-catch-finally`可能会带来很多问题。
+當然多個資源需要關閉的時候，使用 `try-with-resources` 實現起來也非常簡單，如果你還是用`try-catch-finally`可能會帶來很多問題。
 
-通过使用分号分隔，可以在`try-with-resources`块中声明多个资源。
+通過使用分號分隔，可以在`try-with-resources`塊中聲明多個資源。
 
 ```java
 try (BufferedInputStream bin = new BufferedInputStream(new FileInputStream(new File("test.txt")));
@@ -218,37 +218,37 @@ catch (IOException e) {
 }
 ```
 
-### ⭐️异常使用有哪些需要注意的地方？
+### ⭐️異常使用有哪些需要注意的地方？
 
-- 不要把异常定义为静态变量，因为这样会导致异常栈信息错乱。每次手动抛出异常，我们都需要手动 new 一个异常对象抛出。
-- 抛出的异常信息一定要有意义。
-- 建议抛出更加具体的异常，比如字符串转换为数字格式错误的时候应该抛出`NumberFormatException`而不是其父类`IllegalArgumentException`。
-- 避免重复记录日志：如果在捕获异常的地方已经记录了足够的信息（包括异常类型、错误信息和堆栈跟踪等），那么在业务代码中再次抛出这个异常时，就不应该再次记录相同的错误信息。重复记录日志会使得日志文件膨胀，并且可能会掩盖问题的实际原因，使得问题更难以追踪和解决。
+- 不要把異常定義爲靜態變量，因爲這樣會導致異常棧信息錯亂。每次手動拋出異常，我們都需要手動 new 一個異常對象拋出。
+- 拋出的異常信息一定要有意義。
+- 建議拋出更加具體的異常，比如字符串轉換爲數字格式錯誤的時候應該拋出`NumberFormatException`而不是其父類`IllegalArgumentException`。
+- 避免重複記錄日誌：如果在捕獲異常的地方已經記錄了足夠的信息（包括異常類型、錯誤信息和堆棧跟蹤等），那麼在業務代碼中再次拋出這個異常時，就不應該再次記錄相同的錯誤信息。重複記錄日誌會使得日誌文件膨脹，並且可能會掩蓋問題的實際原因，使得問題更難以追蹤和解決。
 - ……
 
 ## 泛型
 
-### 什么是泛型？有什么作用？
+### 什麼是泛型？有什麼作用？
 
-**Java 泛型（Generics）** 是 JDK 5 中引入的一个新特性。使用泛型参数，可以增强代码的可读性以及稳定性。
+**Java 泛型（Generics）** 是 JDK 5 中引入的一個新特性。使用泛型參數，可以增強代碼的可讀性以及穩定性。
 
-编译器可以对泛型参数进行检测，并且通过泛型参数可以指定传入的对象类型。比如 `ArrayList<Person> persons = new ArrayList<Person>()` 这行代码就指明了该 `ArrayList` 对象只能传入 `Person` 对象，如果传入其他类型的对象就会报错。
+編譯器可以對泛型參數進行檢測，並且通過泛型參數可以指定傳入的對象類型。比如 `ArrayList<Person> persons = new ArrayList<Person>()` 這行代碼就指明瞭該 `ArrayList` 對象只能傳入 `Person` 對象，如果傳入其他類型的對象就會報錯。
 
 ```java
 ArrayList<E> extends AbstractList<E>
 ```
 
-并且，原生 `List` 返回类型是 `Object` ，需要手动转换类型才能使用，使用泛型后编译器自动转换。
+並且，原生 `List` 返回類型是 `Object` ，需要手動轉換類型才能使用，使用泛型後編譯器自動轉換。
 
-### 泛型的使用方式有哪几种？
+### 泛型的使用方式有哪幾種？
 
-泛型一般有三种使用方式:**泛型类**、**泛型接口**、**泛型方法**。
+泛型一般有三種使用方式:**泛型類**、**泛型接口**、**泛型方法**。
 
-**1.泛型类**：
+**1.泛型類**：
 
 ```java
-//此处T可以随便写为任意标识，常见的如T、E、K、V等形式的参数常用于表示泛型
-//在实例化泛型类时，必须指定T的具体类型
+//此處T可以隨便寫爲任意標識，常見的如T、E、K、V等形式的參數常用於表示泛型
+//在實例化泛型類時，必須指定T的具體類型
 public class Generic<T>{
 
     private T key;
@@ -263,7 +263,7 @@ public class Generic<T>{
 }
 ```
 
-如何实例化泛型类：
+如何實例化泛型類：
 
 ```java
 Generic<Integer> genericInteger = new Generic<Integer>(123456);
@@ -277,7 +277,7 @@ public interface Generator<T> {
 }
 ```
 
-实现泛型接口，不指定类型：
+實現泛型接口，不指定類型：
 
 ```java
 class GeneratorImpl<T> implements Generator<T>{
@@ -288,7 +288,7 @@ class GeneratorImpl<T> implements Generator<T>{
 }
 ```
 
-实现泛型接口，指定类型：
+實現泛型接口，指定類型：
 
 ```java
 class GeneratorImpl implements Generator<String> {
@@ -314,146 +314,146 @@ class GeneratorImpl implements Generator<String> {
 使用：
 
 ```java
-// 创建不同类型数组：Integer, Double 和 Character
+// 創建不同類型數組：Integer, Double 和 Character
 Integer[] intArray = { 1, 2, 3 };
 String[] stringArray = { "Hello", "World" };
 printArray( intArray  );
 printArray( stringArray  );
 ```
 
-> 注意: `public static < E > void printArray( E[] inputArray )` 一般被称为静态泛型方法;在 java 中泛型只是一个占位符，必须在传递类型后才能使用。类在实例化时才能真正的传递类型参数，由于静态方法的加载先于类的实例化，也就是说类中的泛型还没有传递真正的类型参数，静态的方法的加载就已经完成了，所以静态泛型方法是没有办法使用类上声明的泛型的。只能使用自己声明的 `<E>`
+> 注意: `public static < E > void printArray( E[] inputArray )` 一般被稱爲靜態泛型方法;在 java 中泛型只是一個佔位符，必須在傳遞類型後才能使用。類在實例化時才能真正的傳遞類型參數，由於靜態方法的加載先於類的實例化，也就是說類中的泛型還沒有傳遞真正的類型參數，靜態的方法的加載就已經完成了，所以靜態泛型方法是沒有辦法使用類上聲明的泛型的。只能使用自己聲明的 `<E>`
 
-### 项目中哪里用到了泛型？
+### 項目中哪裏用到了泛型？
 
-- 自定义接口通用返回结果 `CommonResult<T>` 通过参数 `T` 可根据具体的返回类型动态指定结果的数据类型
-- 定义 `Excel` 处理类 `ExcelUtil<T>` 用于动态指定 `Excel` 导出的数据类型
-- 构建集合工具类（参考 `Collections` 中的 `sort`, `binarySearch` 方法）。
+- 自定義接口通用返回結果 `CommonResult<T>` 通過參數 `T` 可根據具體的返回類型動態指定結果的數據類型
+- 定義 `Excel` 處理類 `ExcelUtil<T>` 用於動態指定 `Excel` 導出的數據類型
+- 構建集合工具類（參考 `Collections` 中的 `sort`, `binarySearch` 方法）。
 - ……
 
 ## ⭐️反射
 
-关于反射的详细解读，请看这篇文章 [Java 反射机制详解](https://javaguide.cn/java/basis/reflection.html) 。
+關於反射的詳細解讀，請看這篇文章 [Java 反射機制詳解](https://javaguide.cn/java/basis/reflection.html) 。
 
-### 什么是反射？
+### 什麼是反射？
 
-简单来说，Java 反射 (Reflection) 是一种**在程序运行时，动态地获取类的信息并操作类或对象（方法、属性）的能力**。
+簡單來說，Java 反射 (Reflection) 是一種**在程序運行時，動態地獲取類的信息並操作類或對象（方法、屬性）的能力**。
 
-通常情况下，我们写的代码在编译时类型就已经确定了，要调用哪个方法、访问哪个字段都是明确的。但反射允许我们在**运行时**才去探知一个类有哪些方法、哪些属性、它的构造函数是怎样的，甚至可以动态地创建对象、调用方法或修改属性，哪怕这些方法或属性是私有的。
+通常情況下，我們寫的代碼在編譯時類型就已經確定了，要調用哪個方法、訪問哪個字段都是明確的。但反射允許我們在**運行時**纔去探知一個類有哪些方法、哪些屬性、它的構造函數是怎樣的，甚至可以動態地創建對象、調用方法或修改屬性，哪怕這些方法或屬性是私有的。
 
-正是这种在运行时“反观自身”并进行操作的能力，使得反射成为许多**通用框架和库的基石**。它让代码更加灵活，能够处理在编译时未知的类型。
+正是這種在運行時“反觀自身”並進行操作的能力，使得反射成爲許多**通用框架和庫的基石**。它讓代碼更加靈活，能夠處理在編譯時未知的類型。
 
-### 反射有什么优缺点？
+### 反射有什麼優缺點？
 
-**优点：**
+**優點：**
 
-1. **灵活性和动态性**：反射允许程序在运行时动态地加载类、创建对象、调用方法和访问字段。这样可以根据实际需求（如配置文件、用户输入、注解等）动态地适应和扩展程序的行为，显著提高了系统的灵活性和适应性。
-2. **框架开发的基础**：许多现代 Java 框架（如 Spring、Hibernate、MyBatis）都大量使用反射来实现依赖注入（DI）、面向切面编程（AOP）、对象关系映射（ORM）、注解处理等核心功能。反射是实现这些“魔法”功能不可或缺的基础工具。
-3. **解耦合和通用性**：通过反射，可以编写更通用、可重用和高度解耦的代码，降低模块之间的依赖。例如，可以通过反射实现通用的对象拷贝、序列化、Bean 工具等。
+1. **靈活性和動態性**：反射允許程序在運行時動態地加載類、創建對象、調用方法和訪問字段。這樣可以根據實際需求（如配置文件、用戶輸入、註解等）動態地適應和擴展程序的行爲，顯著提高了系統的靈活性和適應性。
+2. **框架開發的基礎**：許多現代 Java 框架（如 Spring、Hibernate、MyBatis）都大量使用反射來實現依賴注入（DI）、面向切面編程（AOP）、對象關係映射（ORM）、註解處理等核心功能。反射是實現這些“魔法”功能不可或缺的基礎工具。
+3. **解耦合和通用性**：通過反射，可以編寫更通用、可重用和高度解耦的代碼，降低模塊之間的依賴。例如，可以通過反射實現通用的對象拷貝、序列化、Bean 工具等。
 
-**缺点：**
+**缺點：**
 
-1. **性能开销**：反射操作通常比直接代码调用要慢。因为涉及到动态类型解析、方法查找以及 JIT 编译器的优化受限等因素。不过，对于大多数框架场景，这种性能损耗通常是可以接受的，或者框架本身会做一些缓存优化。
-2. **安全性问题**：反射可以绕过 Java 语言的访问控制机制（如访问 `private` 字段和方法），破坏了封装性，可能导致数据泄露或程序被恶意篡改。此外，还可以绕过泛型检查，带来类型安全隐患。
-3. **代码可读性和维护性**：过度使用反射会使代码变得复杂、难以理解和调试。错误通常在运行时才会暴露，不像编译期错误那样容易发现。
+1. **性能開銷**：反射操作通常比直接代碼調用要慢。因爲涉及到動態類型解析、方法查找以及 JIT 編譯器的優化受限等因素。不過，對於大多數框架場景，這種性能損耗通常是可以接受的，或者框架本身會做一些緩存優化。
+2. **安全性問題**：反射可以繞過 Java 語言的訪問控制機制（如訪問 `private` 字段和方法），破壞了封裝性，可能導致數據泄露或程序被惡意篡改。此外，還可以繞過泛型檢查，帶來類型安全隱患。
+3. **代碼可讀性和維護性**：過度使用反射會使代碼變得複雜、難以理解和調試。錯誤通常在運行時纔會暴露，不像編譯期錯誤那樣容易發現。
 
-相关阅读：[Java Reflection: Why is it so slow?](https://stackoverflow.com/questions/1392351/java-reflection-why-is-it-so-slow) 。
+相關閱讀：[Java Reflection: Why is it so slow?](https://stackoverflow.com/questions/1392351/java-reflection-why-is-it-so-slow) 。
 
-### 反射的应用场景？
+### 反射的應用場景？
 
-我们平时写业务代码可能很少直接跟 Java 的反射（Reflection）打交道。但你可能没意识到，你天天都在享受反射带来的便利！**很多流行的框架，比如 Spring/Spring Boot、MyBatis 等，底层都大量运用了反射机制**，这才让它们能够那么灵活和强大。
+我們平時寫業務代碼可能很少直接跟 Java 的反射（Reflection）打交道。但你可能沒意識到，你天天都在享受反射帶來的便利！**很多流行的框架，比如 Spring/Spring Boot、MyBatis 等，底層都大量運用了反射機制**，這才讓它們能夠那麼靈活和強大。
 
-下面简单列举几个最场景的场景帮助大家理解。
+下面簡單列舉幾個最場景的場景幫助大家理解。
 
-**1.依赖注入与控制反转（IoC）**
+**1.依賴注入與控制反轉（IoC）**
 
-以 Spring/Spring Boot 为代表的 IoC 框架，会在启动时扫描带有特定注解（如 `@Component`, `@Service`, `@Repository`, `@Controller`）的类，利用反射实例化对象（Bean），并通过反射注入依赖（如 `@Autowired`、构造器注入等）。
+以 Spring/Spring Boot 爲代表的 IoC 框架，會在啓動時掃描帶有特定註解（如 `@Component`, `@Service`, `@Repository`, `@Controller`）的類，利用反射實例化對象（Bean），並通過反射注入依賴（如 `@Autowired`、構造器注入等）。
 
-**2.注解处理**
+**2.註解處理**
 
-注解本身只是个“标记”，得有人去读这个标记才知道要做什么。反射就是那个“读取器”。框架通过反射检查类、方法、字段上有没有特定的注解，然后根据注解信息执行相应的逻辑。比如，看到 `@Value`，就用反射读取注解内容，去配置文件找对应的值，再用反射把值设置给字段。
+註解本身只是個“標記”，得有人去讀這個標記才知道要做什麼。反射就是那個“讀取器”。框架通過反射檢查類、方法、字段上有沒有特定的註解，然後根據註解信息執行相應的邏輯。比如，看到 `@Value`，就用反射讀取註解內容，去配置文件找對應的值，再用反射把值設置給字段。
 
-**3.动态代理与 AOP**
+**3.動態代理與 AOP**
 
-想在调用某个方法前后自动加点料（比如打日志、开事务、做权限检查）？AOP（面向切面编程）就是干这个的，而动态代理是实现 AOP 的常用手段。JDK 自带的动态代理（Proxy 和 InvocationHandler）就离不开反射。代理对象在内部调用真实对象的方法时，就是通过反射的 `Method.invoke` 来完成的。
+想在調用某個方法前後自動加點料（比如打日誌、開事務、做權限檢查）？AOP（面向切面編程）就是幹這個的，而動態代理是實現 AOP 的常用手段。JDK 自帶的動態代理（Proxy 和 InvocationHandler）就離不開反射。代理對象在內部調用真實對象的方法時，就是通過反射的 `Method.invoke` 來完成的。
 
 ```java
 public class DebugInvocationHandler implements InvocationHandler {
-    private final Object target; // 真实对象
+    private final Object target; // 真實對象
 
     public DebugInvocationHandler(Object target) { this.target = target; }
 
-    // proxy: 代理对象, method: 被调用的方法, args: 方法参数
+    // proxy: 代理對象, method: 被調用的方法, args: 方法參數
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-        System.out.println("切面逻辑：调用方法 " + method.getName() + " 之前");
-        // 通过反射调用真实对象的同名方法
+        System.out.println("切面邏輯：調用方法 " + method.getName() + " 之前");
+        // 通過反射調用真實對象的同名方法
         Object result = method.invoke(target, args);
-        System.out.println("切面逻辑：调用方法 " + method.getName() + " 之后");
+        System.out.println("切面邏輯：調用方法 " + method.getName() + " 之後");
         return result;
     }
 }
 ```
 
-**4.对象关系映射（ORM）**
+**4.對象關係映射（ORM）**
 
-像 MyBatis、Hibernate 这种框架，能帮你把数据库查出来的一行行数据，自动变成一个个 Java 对象。它是怎么知道数据库字段对应哪个 Java 属性的？还是靠反射。它通过反射获取 Java 类的属性列表，然后把查询结果按名字或配置对应起来，再用反射调用 setter 或直接修改字段值。反过来，保存对象到数据库时，也是用反射读取属性值来拼 SQL。
+像 MyBatis、Hibernate 這種框架，能幫你把數據庫查出來的一行行數據，自動變成一個個 Java 對象。它是怎麼知道數據庫字段對應哪個 Java 屬性的？還是靠反射。它通過反射獲取 Java 類的屬性列表，然後把查詢結果按名字或配置對應起來，再用反射調用 setter 或直接修改字段值。反過來，保存對象到數據庫時，也是用反射讀取屬性值來拼 SQL。
 
 ## 代理
 
-关于 Java 代理的详细介绍，可以看看笔者写的 [Java 代理模式详解](https://javaguide.cn/java/basis/proxy.html "Java 代理模式详解")这篇文章。
+關於 Java 代理的詳細介紹，可以看看筆者寫的 [Java 代理模式詳解](https://javaguide.cn/java/basis/proxy.html "Java 代理模式詳解")這篇文章。
 
-### 如何实现动态代理？
+### 如何實現動態代理？
 
-动态代理是一种非常强大的设计模式，它允许我们在**不修改源代码**的情况下，对一个类或对象的方法进行**功能增强（Enhancement）**。
+動態代理是一種非常強大的設計模式，它允許我們在**不修改源代碼**的情況下，對一個類或對象的方法進行**功能增強（Enhancement）**。
 
-在 Java 中，实现动态代理最主流的方式有两种：**JDK 动态代理** 和 **CGLIB 动态代理**。
+在 Java 中，實現動態代理最主流的方式有兩種：**JDK 動態代理** 和 **CGLIB 動態代理**。
 
-**第一种：JDK 动态代理**
+**第一種：JDK 動態代理**
 
-Java 官方提供的，其核心要求是目标类必须实现一个或多个接口。JDK 动态代理在运行时，会利用 `Proxy.newProxyInstance()` 方法，动态地创建一个实现了这些接口的代理类的实例。这个代理类在内存中生成，你看不到它的 `.java` 或 `.class` 文件。
+Java 官方提供的，其核心要求是目標類必須實現一個或多個接口。JDK 動態代理在運行時，會利用 `Proxy.newProxyInstance()` 方法，動態地創建一個實現了這些接口的代理類的實例。這個代理類在內存中生成，你看不到它的 `.java` 或 `.class` 文件。
 
-当你调用代理对象的任何一个方法时，这个调用都会被转发到我们提供的一个 `InvocationHandler` 接口的 `invoke` 方法中。在 `invoke` 方法里，我们就可以在调用原始方法（目标方法）之前或之后，加入我们自己的增强逻辑。
+當你調用代理對象的任何一個方法時，這個調用都會被轉發到我們提供的一個 `InvocationHandler` 接口的 `invoke` 方法中。在 `invoke` 方法裏，我們就可以在調用原始方法（目標方法）之前或之後，加入我們自己的增強邏輯。
 
-**第二种：CGLIB 动态代理**
+**第二種：CGLIB 動態代理**
 
-CGLIB 是一个第三方的代码生成库。它的原理与 JDK 完全不同，它不要求被代理的类实现接口。它在运行时，动态生成目标类的子类作为代理类（通过 ASM 字节码操作技术）。然后，它会重写父类（也就是被代理类）中所有非 `final`、`private` 和 `static` 的方法。
+CGLIB 是一個第三方的代碼生成庫。它的原理與 JDK 完全不同，它不要求被代理的類實現接口。它在運行時，動態生成目標類的子類作爲代理類（通過 ASM 字節碼操作技術）。然後，它會重寫父類（也就是被代理類）中所有非 `final`、`private` 和 `static` 的方法。
 
-当你调用代理对象的任何一个方法时，这个调用会被 CGLIB 的 `MethodInterceptor` 接口的 `intercept` 方法拦截。和 `InvocationHandler` 的 `invoke` 方法一样，我们可以在 `intercept` 方法里，在调用原始的父类方法之前或之后，加入我们的增强逻辑。
+當你調用代理對象的任何一個方法時，這個調用會被 CGLIB 的 `MethodInterceptor` 接口的 `intercept` 方法攔截。和 `InvocationHandler` 的 `invoke` 方法一樣，我們可以在 `intercept` 方法裏，在調用原始的父類方法之前或之後，加入我們的增強邏輯。
 
-### 静态代理和动态代理有什么区别？
+### 靜態代理和動態代理有什麼區別？
 
-静态代理和动态代理的核心差异在于 **代理关系的确定时机、实现灵活性及维护成本** 。
+靜態代理和動態代理的核心差異在於 **代理關係的確定時機、實現靈活性及維護成本** 。
 
-| 对比维度         | 静态代理 (Static Proxy)                                                                  | 动态代理 (Dynamic Proxy)                                                       |
+| 對比維度         | 靜態代理 (Static Proxy)                                                                  | 動態代理 (Dynamic Proxy)                                                       |
 | ---------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 代理关系确定时机 | 编译期（编译后生成固定的 `.class` 字节码文件）                                           | 运行时（动态生成代理类字节码并加载到 JVM）                                     |
-| 实现方式         | 手动编写代理类，需与目标类实现同一接口，一对一绑定                                       | 无需手动编写代理类，通过 `Handler`/`Interceptor` 封装增强逻辑，一对多复用      |
-| 接口依赖         | 必须实现接口（代理类与目标类遵循同一接口规范）                                           | 支持代理接口或直接代理实现类                                                   |
-| 代码量与维护性   | 代码量大（目标类越多，代理类越多），维护成本高；接口新增方法时，目标类与代理类需同步修改 | 代码量极少（通用增强逻辑可复用），维护性好；与接口解耦，接口变更不影响代理逻辑 |
-| 核心优势         | 实现简单、逻辑直观，无额外框架依赖                                                       | 灵活性强、复用性高，降低重复编码，适配复杂场景                                 |
-| 典型应用场景     | 简单的装饰器模式、少量固定类的增强需求                                                   | Spring AOP、RPC 框架（如 Dubbo）、ORM 框架                                     |
+| 代理關係確定時機 | 編譯期（編譯後生成固定的 `.class` 字節碼文件）                                           | 運行時（動態生成代理類字節碼並加載到 JVM）                                     |
+| 實現方式         | 手動編寫代理類，需與目標類實現同一接口，一對一綁定                                       | 無需手動編寫代理類，通過 `Handler`/`Interceptor` 封裝增強邏輯，一對多複用      |
+| 接口依賴         | 必須實現接口（代理類與目標類遵循同一接口規範）                                           | 支持代理接口或直接代理實現類                                                   |
+| 代碼量與維護性   | 代碼量大（目標類越多，代理類越多），維護成本高；接口新增方法時，目標類與代理類需同步修改 | 代碼量極少（通用增強邏輯可複用），維護性好；與接口解耦，接口變更不影響代理邏輯 |
+| 核心優勢         | 實現簡單、邏輯直觀，無額外框架依賴                                                       | 靈活性強、複用性高，降低重複編碼，適配複雜場景                                 |
+| 典型應用場景     | 簡單的裝飾器模式、少量固定類的增強需求                                                   | Spring AOP、RPC 框架（如 Dubbo）、ORM 框架                                     |
 
-### ⭐️JDK 动态代理和 CGLIB 动态代理有什么区别？
+### ⭐️JDK 動態代理和 CGLIB 動態代理有什麼區別？
 
-1. JDK 动态代理是官方的，它要求被代理的类必须实现接口。它的原理是动态生成一个接口的实现类来作为代理。CGLIB 是第三方的，它不需要接口。它的原理是动态生成一个被代理类的子类来作为代理。但也正因为是继承，所以它不能代理 `final` 的类，被代理的方法也不能是 `final` 或 `private` 。
-2. 就二者的效率来说，大部分情况都是 JDK 动态代理更优秀，随着 JDK 版本的升级，这个优势更加明显。
+1. JDK 動態代理是官方的，它要求被代理的類必須實現接口。它的原理是動態生成一個接口的實現類來作爲代理。CGLIB 是第三方的，它不需要接口。它的原理是動態生成一個被代理類的子類來作爲代理。但也正因爲是繼承，所以它不能代理 `final` 的類，被代理的方法也不能是 `final` 或 `private` 。
+2. 就二者的效率來說，大部分情況都是 JDK 動態代理更優秀，隨着 JDK 版本的升級，這個優勢更加明顯。
 
-### ⭐️介绍一下动态代理在框架中的实际应用场景
+### ⭐️介紹一下動態代理在框架中的實際應用場景
 
-动态代理最典型的应用场景就是**Spring AOP**。
+動態代理最典型的應用場景就是**Spring AOP**。
 
-AOP(Aspect-Oriented Programming:面向切面编程)能够将那些与业务无关，却为业务模块所共同调用的逻辑或责任（例如事务处理、日志管理、权限控制等）封装起来，便于减少系统的重复代码，降低模块间的耦合度，并有利于未来的可拓展性和可维护性。
+AOP(Aspect-Oriented Programming:面向切面編程)能夠將那些與業務無關，卻爲業務模塊所共同調用的邏輯或責任（例如事務處理、日誌管理、權限控制等）封裝起來，便於減少系統的重複代碼，降低模塊間的耦合度，並有利於未來的可拓展性和可維護性。
 
-Spring AOP 就是基于动态代理的，如果要代理的对象，实现了某个接口，那么 Spring AOP 会使用 **JDK Proxy**，去创建代理对象，而对于没有实现接口的对象，就无法使用 JDK Proxy 去进行代理了，这时候 Spring AOP 会使用 **Cglib** 生成一个被代理对象的子类来作为代理，如下图所示：
+Spring AOP 就是基於動態代理的，如果要代理的對象，實現了某個接口，那麼 Spring AOP 會使用 **JDK Proxy**，去創建代理對象，而對於沒有實現接口的對象，就無法使用 JDK Proxy 去進行代理了，這時候 Spring AOP 會使用 **Cglib** 生成一個被代理對象的子類來作爲代理，如下圖所示：
 
 ![SpringAOPProcess](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/230ae587a322d6e4d09510161987d346.jpeg)
 
-## 注解
+## 註解
 
-### 何谓注解？
+### 何謂註解？
 
-`Annotation` （注解） 是 Java5 开始引入的新特性，可以看作是一种特殊的注释，主要用于修饰类、方法或者变量，提供某些信息供程序在编译或者运行时使用。
+`Annotation` （註解） 是 Java5 開始引入的新特性，可以看作是一種特殊的註釋，主要用於修飾類、方法或者變量，提供某些信息供程序在編譯或者運行時使用。
 
-注解本质是一个继承了`Annotation` 的特殊接口：
+註解本質是一個繼承了`Annotation` 的特殊接口：
 
 ```java
 @Target(ElementType.METHOD)
@@ -467,179 +467,179 @@ public interface Override extends Annotation{
 }
 ```
 
-JDK 提供了很多内置的注解（比如 `@Override`、`@Deprecated`），同时，我们还可以自定义注解。
+JDK 提供了很多內置的註解（比如 `@Override`、`@Deprecated`），同時，我們還可以自定義註解。
 
-### 注解的解析方法有哪几种？
+### 註解的解析方法有哪幾種？
 
-注解只有被解析之后才会生效，常见的解析方法有两种：
+註解只有被解析之後纔會生效，常見的解析方法有兩種：
 
-- **编译期直接扫描**：编译器在编译 Java 代码的时候扫描对应的注解并处理，比如某个方法使用`@Override` 注解，编译器在编译的时候就会检测当前的方法是否重写了父类对应的方法。
-- **运行期通过反射处理**：像框架中自带的注解(比如 Spring 框架的 `@Value`、`@Component`)都是通过反射来进行处理的。
+- **編譯期直接掃描**：編譯器在編譯 Java 代碼的時候掃描對應的註解並處理，比如某個方法使用`@Override` 註解，編譯器在編譯的時候就會檢測當前的方法是否重寫了父類對應的方法。
+- **運行期通過反射處理**：像框架中自帶的註解(比如 Spring 框架的 `@Value`、`@Component`)都是通過反射來進行處理的。
 
 ## ⭐️SPI
 
-关于 SPI 的详细解读，请看这篇文章 [Java SPI 机制详解](https://javaguide.cn/java/basis/spi.html) 。
+關於 SPI 的詳細解讀，請看這篇文章 [Java SPI 機制詳解](https://javaguide.cn/java/basis/spi.html) 。
 
-### 何谓 SPI?
+### 何謂 SPI?
 
-SPI 即 Service Provider Interface ，字面意思就是：“服务提供者的接口”，我的理解是：专门提供给服务提供者或者扩展框架功能的开发者去使用的一个接口。
+SPI 即 Service Provider Interface ，字面意思就是：“服務提供者的接口”，我的理解是：專門提供給服務提供者或者擴展框架功能的開發者去使用的一個接口。
 
-SPI 将服务接口和具体的服务实现分离开来，将服务调用方和服务实现者解耦，能够提升程序的扩展性、可维护性。修改或者替换服务实现并不需要修改调用方。
+SPI 將服務接口和具體的服務實現分離開來，將服務調用方和服務實現者解耦，能夠提升程序的擴展性、可維護性。修改或者替換服務實現並不需要修改調用方。
 
-很多框架都使用了 Java 的 SPI 机制，比如：Spring 框架、数据库加载驱动、日志接口、以及 Dubbo 的扩展实现等等。
+很多框架都使用了 Java 的 SPI 機制，比如：Spring 框架、數據庫加載驅動、日誌接口、以及 Dubbo 的擴展實現等等。
 
 <img src="https://oss.javaguide.cn/github/javaguide/java/basis/spi/22e1830e0b0e4115a882751f6c417857tplv-k3u1fbpfcp-zoom-1.jpeg" style="zoom:50%;" />
 
-### SPI 和 API 有什么区别？
+### SPI 和 API 有什麼區別？
 
-**那 SPI 和 API 有啥区别？**
+**那 SPI 和 API 有啥區別？**
 
-说到 SPI 就不得不说一下 API（Application Programming Interface） 了，从广义上来说它们都属于接口，而且很容易混淆。下面先用一张图说明一下：
+說到 SPI 就不得不說一下 API（Application Programming Interface） 了，從廣義上來說它們都屬於接口，而且很容易混淆。下面先用一張圖說明一下：
 
 ![SPI VS API](https://oss.javaguide.cn/github/javaguide/java/basis/spi-vs-api.png)
 
-一般模块之间都是通过接口进行通讯，因此我们在服务调用方和服务实现方（也称服务提供者）之间引入一个“接口”。
+一般模塊之間都是通過接口進行通訊，因此我們在服務調用方和服務實現方（也稱服務提供者）之間引入一個“接口”。
 
-- 当实现方提供了接口和实现，我们可以通过调用实现方的接口从而拥有实现方给我们提供的能力，这就是 **API**。这种情况下，接口和实现都是放在实现方的包中。调用方通过接口调用实现方的功能，而不需要关心具体的实现细节。
-- 当接口存在于调用方这边时，这就是 **SPI** 。由接口调用方确定接口规则，然后由不同的厂商根据这个规则对这个接口进行实现，从而提供服务。
+- 當實現方提供了接口和實現，我們可以通過調用實現方的接口從而擁有實現方給我們提供的能力，這就是 **API**。這種情況下，接口和實現都是放在實現方的包中。調用方通過接口調用實現方的功能，而不需要關心具體的實現細節。
+- 當接口存在於調用方這邊時，這就是 **SPI** 。由接口調用方確定接口規則，然後由不同的廠商根據這個規則對這個接口進行實現，從而提供服務。
 
-举个通俗易懂的例子：公司 H 是一家科技公司，新设计了一款芯片，然后现在需要量产了，而市面上有好几家芯片制造业公司，这个时候，只要 H 公司指定好了这芯片生产的标准（定义好了接口标准），那么这些合作的芯片公司（服务提供者）就按照标准交付自家特色的芯片（提供不同方案的实现，但是给出来的结果是一样的）。
+舉個通俗易懂的例子：公司 H 是一家科技公司，新設計了一款芯片，然後現在需要量產了，而市面上有好幾家芯片製造業公司，這個時候，只要 H 公司指定好了這芯片生產的標準（定義好了接口標準），那麼這些合作的芯片公司（服務提供者）就按照標準交付自家特色的芯片（提供不同方案的實現，但是給出來的結果是一樣的）。
 
-### SPI 的优缺点？
+### SPI 的優缺點？
 
-通过 SPI 机制能够大大地提高接口设计的灵活性，但是 SPI 机制也存在一些缺点，比如：
+通過 SPI 機制能夠大大地提高接口設計的靈活性，但是 SPI 機制也存在一些缺點，比如：
 
-- 需要遍历加载所有的实现类，不能做到按需加载，这样效率还是相对较低的。
-- 当多个 `ServiceLoader` 同时 `load` 时，会有并发问题。
+- 需要遍歷加載所有的實現類，不能做到按需加載，這樣效率還是相對較低的。
+- 當多個 `ServiceLoader` 同時 `load` 時，會有併發問題。
 
 ## ⭐️序列化和反序列化
 
-关于序列化和反序列化的详细解读，请看这篇文章 [Java 序列化详解](https://javaguide.cn/java/basis/serialization.html) ，里面涉及到的知识点和面试题更全面。
+關於序列化和反序列化的詳細解讀，請看這篇文章 [Java 序列化詳解](https://javaguide.cn/java/basis/serialization.html) ，裏面涉及到的知識點和麪試題更全面。
 
-### 什么是序列化?什么是反序列化?
+### 什麼是序列化?什麼是反序列化?
 
-如果我们需要持久化 Java 对象比如将 Java 对象保存在文件中，或者在网络传输 Java 对象，这些场景都需要用到序列化。
+如果我們需要持久化 Java 對象比如將 Java 對象保存在文件中，或者在網絡傳輸 Java 對象，這些場景都需要用到序列化。
 
-简单来说：
+簡單來說：
 
-- **序列化**：将数据结构或对象转换成可以存储或传输的形式，通常是二进制字节流，也可以是 JSON, XML 等文本格式
-- **反序列化**：将在序列化过程中所生成的数据转换为原始数据结构或者对象的过程
+- **序列化**：將數據結構或對象轉換成可以存儲或傳輸的形式，通常是二進制字節流，也可以是 JSON, XML 等文本格式
+- **反序列化**：將在序列化過程中所生成的數據轉換爲原始數據結構或者對象的過程
 
-对于 Java 这种面向对象编程语言来说，我们序列化的都是对象（Object）也就是实例化后的类(Class)，但是在 C++这种半面向对象的语言中，struct(结构体)定义的是数据结构类型，而 class 对应的是对象类型。
+對於 Java 這種面向對象編程語言來說，我們序列化的都是對象（Object）也就是實例化後的類(Class)，但是在 C++這種半面向對象的語言中，struct(結構體)定義的是數據結構類型，而 class 對應的是對象類型。
 
-下面是序列化和反序列化常见应用场景：
+下面是序列化和反序列化常見應用場景：
 
-- 对象在进行网络传输（比如远程方法调用 RPC 的时候）之前需要先被序列化，接收到序列化的对象之后需要再进行反序列化；
-- 将对象存储到文件之前需要进行序列化，将对象从文件中读取出来需要进行反序列化；
-- 将对象存储到数据库（如 Redis）之前需要用到序列化，将对象从缓存数据库中读取出来需要反序列化；
-- 将对象存储到内存之前需要进行序列化，从内存中读取出来之后需要进行反序列化。
+- 對象在進行網絡傳輸（比如遠程方法調用 RPC 的時候）之前需要先被序列化，接收到序列化的對象之後需要再進行反序列化；
+- 將對象存儲到文件之前需要進行序列化，將對象從文件中讀取出來需要進行反序列化；
+- 將對象存儲到數據庫（如 Redis）之前需要用到序列化，將對象從緩存數據庫中讀取出來需要反序列化；
+- 將對象存儲到內存之前需要進行序列化，從內存中讀取出來之後需要進行反序列化。
 
-维基百科是如是介绍序列化的：
+維基百科是如是介紹序列化的：
 
-> **序列化**（serialization）在计算机科学的数据处理中，是指将数据结构或对象状态转换成可取用格式（例如存成文件，存于缓冲，或经由网络中发送），以留待后续在相同或另一台计算机环境中，能恢复原先状态的过程。依照序列化格式重新获取字节的结果时，可以利用它来产生与原始对象相同语义的副本。对于许多对象，像是使用大量引用的复杂对象，这种序列化重建的过程并不容易。面向对象中的对象序列化，并不概括之前原始对象所关系的函数。这种过程也称为对象编组（marshalling）。从一系列字节提取数据结构的反向操作，是反序列化（也称为解编组、deserialization、unmarshalling）。
+> **序列化**（serialization）在計算機科學的數據處理中，是指將數據結構或對象狀態轉換成可取用格式（例如存成文件，存於緩衝，或經由網絡中發送），以留待後續在相同或另一臺計算機環境中，能恢復原先狀態的過程。依照序列化格式重新獲取字節的結果時，可以利用它來產生與原始對象相同語義的副本。對於許多對象，像是使用大量引用的複雜對象，這種序列化重建的過程並不容易。面向對象中的對象序列化，並不概括之前原始對象所關係的函數。這種過程也稱爲對象編組（marshalling）。從一系列字節提取數據結構的反向操作，是反序列化（也稱爲解編組、deserialization、unmarshalling）。
 
-综上：**序列化的主要目的是通过网络传输对象或者说是将对象存储到文件系统、数据库、内存中。**
+綜上：**序列化的主要目的是通過網絡傳輸對象或者說是將對象存儲到文件系統、數據庫、內存中。**
 
 ![](https://oss.javaguide.cn/github/javaguide/a478c74d-2c48-40ae-9374-87aacf05188c.png)
 
 <p style="text-align:right;font-size:13px;color:gray">https://www.corejavaguru.com/java/serialization/interview-questions-1</p>
 
-**序列化协议对应于 TCP/IP 4 层模型的哪一层？**
+**序列化協議對應於 TCP/IP 4 層模型的哪一層？**
 
-我们知道网络通信的双方必须要采用和遵守相同的协议。TCP/IP 四层模型是下面这样的，序列化协议属于哪一层呢？
+我們知道網絡通信的雙方必須要採用和遵守相同的協議。TCP/IP 四層模型是下面這樣的，序列化協議屬於哪一層呢？
 
-1. 应用层
-2. 传输层
-3. 网络层
-4. 网络接口层
+1. 應用層
+2. 傳輸層
+3. 網絡層
+4. 網絡接口層
 
-![TCP/IP 四层模型](https://oss.javaguide.cn/github/javaguide/cs-basics/network/tcp-ip-4-model.png)
+![TCP/IP 四層模型](https://oss.javaguide.cn/github/javaguide/cs-basics/network/tcp-ip-4-model.png)
 
-如上图所示，OSI 七层协议模型中，表示层做的事情主要就是对应用层的用户数据进行处理转换为二进制流。反过来的话，就是将二进制流转换成应用层的用户数据。这不就对应的是序列化和反序列化么？
+如上圖所示，OSI 七層協議模型中，表示層做的事情主要就是對應用層的用戶數據進行處理轉換爲二進制流。反過來的話，就是將二進制流轉換成應用層的用戶數據。這不就對應的是序列化和反序列化麼？
 
-因为，OSI 七层协议模型中的应用层、表示层和会话层对应的都是 TCP/IP 四层模型中的应用层，所以序列化协议属于 TCP/IP 协议应用层的一部分。
+因爲，OSI 七層協議模型中的應用層、表示層和會話層對應的都是 TCP/IP 四層模型中的應用層，所以序列化協議屬於 TCP/IP 協議應用層的一部分。
 
-### 如果有些字段不想进行序列化怎么办？
+### 如果有些字段不想進行序列化怎麼辦？
 
-对于不想进行序列化的变量，使用 `transient` 关键字修饰。
+對於不想進行序列化的變量，使用 `transient` 關鍵字修飾。
 
-`transient` 关键字的作用是：阻止实例中那些用此关键字修饰的变量序列化；当对象被反序列化时，被 `transient` 修饰的变量值不会被持久化和恢复。
+`transient` 關鍵字的作用是：阻止實例中那些用此關鍵字修飾的變量序列化；當對象被反序列化時，被 `transient` 修飾的變量值不會被持久化和恢復。
 
-关于 `transient` 还有几点注意：
+關於 `transient` 還有幾點注意：
 
-- `transient` 只能修饰变量，不能修饰类和方法。
-- `transient` 修饰的变量，在反序列化后变量值将会被置成类型的默认值。例如，如果是修饰 `int` 类型，那么反序列后结果就是 `0`。
-- `static` 变量因为不属于任何对象(Object)，所以无论有没有 `transient` 关键字修饰，均不会被序列化。
+- `transient` 只能修飾變量，不能修飾類和方法。
+- `transient` 修飾的變量，在反序列化後變量值將會被置成類型的默認值。例如，如果是修飾 `int` 類型，那麼反序列後結果就是 `0`。
+- `static` 變量因爲不屬於任何對象(Object)，所以無論有沒有 `transient` 關鍵字修飾，均不會被序列化。
 
-### 常见序列化协议有哪些？
+### 常見序列化協議有哪些？
 
-JDK 自带的序列化方式一般不会用 ，因为序列化效率低并且存在安全问题。比较常用的序列化协议有 Hessian、Kryo、Protobuf、ProtoStuff，这些都是基于二进制的序列化协议。
+JDK 自帶的序列化方式一般不會用 ，因爲序列化效率低並且存在安全問題。比較常用的序列化協議有 Hessian、Kryo、Protobuf、ProtoStuff，這些都是基於二進制的序列化協議。
 
-像 JSON 和 XML 这种属于文本类序列化方式。虽然可读性比较好，但是性能较差，一般不会选择。
+像 JSON 和 XML 這種屬於文本類序列化方式。雖然可讀性比較好，但是性能較差，一般不會選擇。
 
-### 为什么不推荐使用 JDK 自带的序列化？
+### 爲什麼不推薦使用 JDK 自帶的序列化？
 
-我们很少或者说几乎不会直接使用 JDK 自带的序列化方式，主要原因有下面这些原因：
+我們很少或者說幾乎不會直接使用 JDK 自帶的序列化方式，主要原因有下面這些原因：
 
-- **不支持跨语言调用** : 如果调用的是其他语言开发的服务的时候就不支持了。
-- **性能差**：相比于其他序列化框架性能更低，主要原因是序列化之后的字节数组体积较大，导致传输成本加大。
-- **存在安全问题**：序列化和反序列化本身并不存在问题。但当输入的反序列化的数据可被用户控制，那么攻击者即可通过构造恶意输入，让反序列化产生非预期的对象，在此过程中执行构造的任意代码。相关阅读：[应用安全：JAVA 反序列化漏洞之殇](https://cryin.github.io/blog/secure-development-java-deserialization-vulnerability/) 。
+- **不支持跨語言調用** : 如果調用的是其他語言開發的服務的時候就不支持了。
+- **性能差**：相比於其他序列化框架性能更低，主要原因是序列化之後的字節數組體積較大，導致傳輸成本加大。
+- **存在安全問題**：序列化和反序列化本身並不存在問題。但當輸入的反序列化的數據可被用戶控制，那麼攻擊者即可通過構造惡意輸入，讓反序列化產生非預期的對象，在此過程中執行構造的任意代碼。相關閱讀：[應用安全：JAVA 反序列化漏洞之殤](https://cryin.github.io/blog/secure-development-java-deserialization-vulnerability/) 。
 
 ## I/O
 
-关于 I/O 的详细解读，请看下面这几篇文章，里面涉及到的知识点和面试题更全面。
+關於 I/O 的詳細解讀，請看下面這幾篇文章，裏面涉及到的知識點和麪試題更全面。
 
-- [Java IO 基础知识总结](https://javaguide.cn/java/io/io-basis.html)
-- [Java IO 设计模式总结](https://javaguide.cn/java/io/io-design-patterns.html)
-- [Java IO 模型详解](https://javaguide.cn/java/io/io-model.html)
+- [Java IO 基礎知識總結](https://javaguide.cn/java/io/io-basis.html)
+- [Java IO 設計模式總結](https://javaguide.cn/java/io/io-design-patterns.html)
+- [Java IO 模型詳解](https://javaguide.cn/java/io/io-model.html)
 
-### Java IO 流了解吗？
+### Java IO 流了解嗎？
 
-IO 即 `Input/Output`，输入和输出。数据输入到计算机内存的过程即输入，反之输出到外部存储（比如数据库，文件，远程主机）的过程即输出。数据传输过程类似于水流，因此称为 IO 流。IO 流在 Java 中分为输入流和输出流，而根据数据的处理方式又分为字节流和字符流。
+IO 即 `Input/Output`，輸入和輸出。數據輸入到計算機內存的過程即輸入，反之輸出到外部存儲（比如數據庫，文件，遠程主機）的過程即輸出。數據傳輸過程類似於水流，因此稱爲 IO 流。IO 流在 Java 中分爲輸入流和輸出流，而根據數據的處理方式又分爲字節流和字符流。
 
-Java IO 流的 40 多个类都是从如下 4 个抽象类基类中派生出来的。
+Java IO 流的 40 多個類都是從如下 4 個抽象類基類中派生出來的。
 
-- `InputStream`/`Reader`: 所有的输入流的基类，前者是字节输入流，后者是字符输入流。
-- `OutputStream`/`Writer`: 所有输出流的基类，前者是字节输出流，后者是字符输出流。
+- `InputStream`/`Reader`: 所有的輸入流的基類，前者是字節輸入流，後者是字符輸入流。
+- `OutputStream`/`Writer`: 所有輸出流的基類，前者是字節輸出流，後者是字符輸出流。
 
-### I/O 流为什么要分为字节流和字符流呢?
+### I/O 流爲什麼要分爲字節流和字符流呢?
 
-问题本质想问：**不管是文件读写还是网络发送接收，信息的最小存储单元都是字节，那为什么 I/O 流操作要分为字节流操作和字符流操作呢？**
+問題本質想問：**不管是文件讀寫還是網絡發送接收，信息的最小存儲單元都是字節，那爲什麼 I/O 流操作要分爲字節流操作和字符流操作呢？**
 
-个人认为主要有两点原因：
+個人認爲主要有兩點原因：
 
-- 字符流是由 Java 虚拟机将字节转换得到的，这个过程还算是比较耗时；
-- 如果我们不知道编码类型的话，使用字节流的过程中很容易出现乱码问题。
+- 字符流是由 Java 虛擬機將字節轉換得到的，這個過程還算是比較耗時；
+- 如果我們不知道編碼類型的話，使用字節流的過程中很容易出現亂碼問題。
 
-### Java IO 中的设计模式有哪些？
+### Java IO 中的設計模式有哪些？
 
-参考答案：[Java IO 设计模式总结](https://javaguide.cn/java/io/io-design-patterns.html)
+參考答案：[Java IO 設計模式總結](https://javaguide.cn/java/io/io-design-patterns.html)
 
-### ⭐️BIO、NIO 和 AIO 的区别？
+### ⭐️BIO、NIO 和 AIO 的區別？
 
-参考答案：[Java IO 模型详解](https://javaguide.cn/java/io/io-model.html)
+參考答案：[Java IO 模型詳解](https://javaguide.cn/java/io/io-model.html)
 
-## 语法糖
+## 語法糖
 
-### 什么是语法糖？
+### 什麼是語法糖？
 
-**语法糖（Syntactic sugar）** 代指的是编程语言为了方便程序员开发程序而设计的一种特殊语法，这种语法对编程语言的功能并没有影响。实现相同的功能，基于语法糖写出来的代码往往更简单简洁且更易阅读。
+**語法糖（Syntactic sugar）** 代指的是編程語言爲了方便程序員開發程序而設計的一種特殊語法，這種語法對編程語言的功能並沒有影響。實現相同的功能，基於語法糖寫出來的代碼往往更簡單簡潔且更易閱讀。
 
-举个例子，Java 中的 `for-each` 就是一个常用的语法糖，其原理其实就是基于普通的 for 循环和迭代器。
+舉個例子，Java 中的 `for-each` 就是一個常用的語法糖，其原理其實就是基於普通的 for 循環和迭代器。
 
 ```java
-String[] strs = {"JavaGuide", "公众号：JavaGuide", "博客：https://javaguide.cn/"};
+String[] strs = {"JavaGuide", "公衆號：JavaGuide", "博客：https://javaguide.cn/"};
 for (String s : strs) {
     System.out.println(s);
 }
 ```
 
-不过，JVM 其实并不能识别语法糖，Java 语法糖要想被正确执行，需要先通过编译器进行解糖，也就是在程序编译阶段将其转换成 JVM 认识的基本语法。这也侧面说明，Java 中真正支持语法糖的是 Java 编译器而不是 JVM。如果你去看`com.sun.tools.javac.main.JavaCompiler`的源码，你会发现在`compile()`中有一个步骤就是调用`desugar()`，这个方法就是负责解语法糖的实现的。
+不過，JVM 其實並不能識別語法糖，Java 語法糖要想被正確執行，需要先通過編譯器進行解糖，也就是在程序編譯階段將其轉換成 JVM 認識的基本語法。這也側面說明，Java 中真正支持語法糖的是 Java 編譯器而不是 JVM。如果你去看`com.sun.tools.javac.main.JavaCompiler`的源碼，你會發現在`compile()`中有一個步驟就是調用`desugar()`，這個方法就是負責解語法糖的實現的。
 
-### Java 中有哪些常见的语法糖？
+### Java 中有哪些常見的語法糖？
 
-Java 中最常用的语法糖主要有泛型、自动拆装箱、变长参数、枚举、内部类、增强 for 循环、try-with-resources 语法、lambda 表达式等。
+Java 中最常用的語法糖主要有泛型、自動拆裝箱、變長參數、枚舉、內部類、增強 for 循環、try-with-resources 語法、lambda 表達式等。
 
-关于这些语法糖的详细解读，请看这篇文章 [Java 语法糖详解](./syntactic-sugar.md) 。
+關於這些語法糖的詳細解讀，請看這篇文章 [Java 語法糖詳解](./syntactic-sugar.md) 。
 
 <!-- @include: @article-footer.snippet.md -->
