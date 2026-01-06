@@ -76,7 +76,7 @@ public class ThreadLocalTest {
 size: 0
 ```
 
-`ThreadLocal`對象可以提供線程局部變量，每個線程`Thread`擁有一份自己的**副本變量**，多個線程互不干擾。
+`ThreadLocal`對象可以提供線程局部變量，每個線程`Thread`擁有一份自己的**副本變量**，多個線程互不幹擾。
 
 ### `ThreadLocal`的數據結構
 

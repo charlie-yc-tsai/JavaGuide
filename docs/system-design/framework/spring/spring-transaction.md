@@ -55,7 +55,7 @@ public class OrdersService {
 }
 ```
 
-另外，數據庫事務的 ACID 四大特性是事務的基礎，下面簡單來了解一下。
+另外，數據庫事務的 ACID 四大特性是事務的基礎，下面簡單來瞭解一下。
 
 ## 事務的特性（ACID）瞭解麼?
 
@@ -365,7 +365,7 @@ public enum Propagation {
 
 使用的最多的一個事務傳播行爲，我們平時經常使用的`@Transactional`註解默認使用就是這個事務傳播行爲。如果當前存在事務，則加入該事務；如果當前沒有事務，則創建一個新的事務。也就是說：
 
-- 如果外部方法沒有開啓事務的話，`Propagation.REQUIRED`修飾的內部方法會新開啓自己的事務，且開啓的事務相互獨立，互不干擾。
+- 如果外部方法沒有開啓事務的話，`Propagation.REQUIRED`修飾的內部方法會新開啓自己的事務，且開啓的事務相互獨立，互不幹擾。
 - 如果外部方法開啓事務並且被`Propagation.REQUIRED`的話，所有`Propagation.REQUIRED`修飾的內部方法和外部方法均屬於同一事務 ，只要一個方法回滾，整個事務均回滾。
 
 舉個例子：如果我們上面的`aMethod()`和`bMethod()`使用的都是`PROPAGATION_REQUIRED`傳播行爲的話，兩者使用的就是同一個事務，只要其中一個方法回滾，整個事務均回滾。
@@ -392,7 +392,7 @@ Class B {
 
 **`2.TransactionDefinition.PROPAGATION_REQUIRES_NEW`**
 
-創建一個新的事務，如果當前存在事務，則把當前事務掛起。也就是說不管外部方法是否開啓事務，`Propagation.REQUIRES_NEW`修飾的內部方法會新開啓自己的事務，且開啓的事務相互獨立，互不干擾。
+創建一個新的事務，如果當前存在事務，則把當前事務掛起。也就是說不管外部方法是否開啓事務，`Propagation.REQUIRES_NEW`修飾的內部方法會新開啓自己的事務，且開啓的事務相互獨立，互不幹擾。
 
 舉個例子：如果我們上面的`bMethod()`使用`PROPAGATION_REQUIRES_NEW`事務傳播行爲修飾，`aMethod`還是用`PROPAGATION_REQUIRED`修飾的話。如果`aMethod()`發生異常回滾，`bMethod()`不會跟着回滾，因爲 `bMethod()`開啓了獨立的事務。但是，如果 `bMethod()`拋出了未被捕獲的異常並且這個異常滿足事務回滾規則的話,`aMethod()`同樣也會回滾，因爲這個異常被 `aMethod()`的事務管理機制檢測到了。
 
@@ -544,7 +544,7 @@ public enum Isolation {
 - **`TransactionDefinition.ISOLATION_READ_UNCOMMITTED`** :最低的隔離級別，使用這個隔離級別很少，因爲它允許讀取尚未提交的數據變更，**可能會導致髒讀、幻讀或不可重複讀**
 - **`TransactionDefinition.ISOLATION_READ_COMMITTED`** : 允許讀取併發事務已經提交的數據，**可以阻止髒讀，但是幻讀或不可重複讀仍有可能發生**
 - **`TransactionDefinition.ISOLATION_REPEATABLE_READ`** : 對同一字段的多次讀取結果都是一致的，除非數據是被本身事務自己所修改，**可以阻止髒讀和不可重複讀，但幻讀仍有可能發生。**
-- **`TransactionDefinition.ISOLATION_SERIALIZABLE`** : 最高的隔離級別，完全服從 ACID 的隔離級別。所有的事務依次逐個執行，這樣事務之間就完全不可能產生干擾，也就是說，**該級別可以防止髒讀、不可重複讀以及幻讀**。但是這將嚴重影響程序的性能。通常情況下也不會用到該級別。
+- **`TransactionDefinition.ISOLATION_SERIALIZABLE`** : 最高的隔離級別，完全服從 ACID 的隔離級別。所有的事務依次逐個執行，這樣事務之間就完全不可能產生幹擾，也就是說，**該級別可以防止髒讀、不可重複讀以及幻讀**。但是這將嚴重影響程序的性能。通常情況下也不會用到該級別。
 
 相關閱讀：[MySQL 事務隔離級別詳解](https://javaguide.cn/database/mysql/transaction-isolation-level.html)。
 
@@ -606,7 +606,7 @@ public interface TransactionDefinition {
 
 #### `@Transactional` 的常用配置參數
 
-`@Transactional`註解源碼如下，裏面包含了基本事務屬性的配置：
+`@Transactional`註解源碼如下，裏麪包含了基本事務屬性的配置：
 
 ```java
 @Target({ElementType.TYPE, ElementType.METHOD})

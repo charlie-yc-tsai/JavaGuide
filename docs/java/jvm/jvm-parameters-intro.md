@@ -239,7 +239,7 @@ JVM 提供了多種 GC 實現，適用於不同的場景：
 1. **堆內存配置：** 建議顯式設置初始與最大堆內存 (`-Xms`, -`Xmx`，通常設爲一致) 和新生代大小 (`-Xmn` 或 `-XX:NewSize/-XX:MaxNewSize`)，這對 GC 性能至關重要。
 2. **元空間管理 (Java 8+)：** 澄清了 `-XX:MetaspaceSize` 的實際作用（首次觸發 Full GC 的閾值，而非初始容量），並強烈建議設置 `-XX:MaxMetaspaceSize` 以防止潛在的本地內存耗盡。
 3. **垃圾收集器選擇與日誌：**介紹了不同 GC 算法的適用場景，並強調在生產和測試環境中開啓詳細 GC 日誌 (`-Xloggc`, `-XX:+PrintGCDetails` 等) 對於問題排查的必要性。
-4. **OOM 故障排查：** 說明了如何通過 `-XX:+HeapDumpOnOutOfMemoryError` 等參數在發生 OOM 時自動生成堆轉儲文件，以便進行後續的內存泄漏分析。
+4. **OOM 故障排查：** 說明瞭如何通過 `-XX:+HeapDumpOnOutOfMemoryError` 等參數在發生 OOM 時自動生成堆轉儲文件，以便進行後續的內存泄漏分析。
 5. **其他參數：** 簡要介紹瞭如字符串去重等其他有用參數，並指出了部分舊參數的現狀。
 
 具體的問題排查和調優案例，可以參考筆者整理的這篇文章：[JVM 線上問題排查和性能調優案例](https://javaguide.cn/java/jvm/jvm-in-action.html)。

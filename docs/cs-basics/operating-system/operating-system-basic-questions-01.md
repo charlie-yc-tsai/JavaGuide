@@ -43,7 +43,7 @@ head:
 1. 操作系統的內核（Kernel）屬於操作系統層面，而 CPU 屬於硬件。
 2. CPU 主要提供運算，處理各種指令的能力。內核（Kernel）主要負責系統管理比如內存管理，它屏蔽了對硬件的操作。
 
-下圖清晰說明了應用程序、內核、CPU 這三者的關係。
+下圖清晰說明瞭應用程序、內核、CPU 這三者的關係。
 
 ![Kernel_Layout](https://oss.javaguide.cn/2020-8/Kernel_Layout.png)
 

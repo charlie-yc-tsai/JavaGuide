@@ -183,7 +183,7 @@ waitStatus 有下面幾個枚舉值：
 
 #### 2.1.2 同步狀態 State
 
-在瞭解數據結構後，接下來了解一下 AQS 的同步狀態——State。AQS 中維護了一個名爲 state 的字段，意爲同步狀態，是由 Volatile 修飾的，用於展示當前臨界資源的獲鎖情況。
+在瞭解數據結構後，接下來瞭解一下 AQS 的同步狀態——State。AQS 中維護了一個名爲 state 的字段，意爲同步狀態，是由 Volatile 修飾的，用於展示當前臨界資源的獲鎖情況。
 
 ```java
 // java.util.concurrent.locks.AbstractQueuedSynchronizer
@@ -783,7 +783,7 @@ private Node addWaiter(Node mode) {
 }
 ```
 
-我們從這裏可以看到，節點入隊並不是原子操作，也就是說，node.prev = pred; compareAndSetTail(pred, node) 這兩個地方可以看作 Tail 入隊的原子操作，但是此時 pred.next = node;還沒執行，如果這個時候執行了 unparkSuccessor 方法，就沒辦法從前往後找了，所以需要從後往前找。還有一點原因，在產生 CANCELLED 狀態節點的時候，先斷開的是 Next 指針，Prev 指針並未斷開，因此也是必須要從後往前遍歷才能夠遍歷完全部的 Node。
+我們從這裏可以看到，節點入隊並不是原子操作，也就是說，node.prev = pred; compareAndSetTail(pred, node) 這兩個地方可以看作 Tail 入隊的原子操作，但是此時 pred.next = node;還沒執行，如果這個時候執行了 unparkSuccessor 方法，就沒辦法從前往後找了，所以需要從後往前找。還有一點原因，在產生 CANCELLED 狀態節點的時候，先斷開的是 Next 指針，Prev 指針並未斷開，因此也是必須要從後往前遍歷纔能夠遍歷完全部的 Node。
 
 綜上所述，如果是從前往後找，由於極端情況下入隊的非原子操作和 CANCELLED 節點產生過程中斷開 Next 指針的操作，可能會導致無法遍歷所有的節點。所以，喚醒對應的線程後，對應的線程就會繼續往下執行。繼續執行 acquireQueued 方法以後，中斷如何處理？
 

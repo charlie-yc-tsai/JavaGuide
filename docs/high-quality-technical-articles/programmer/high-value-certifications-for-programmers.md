@@ -76,7 +76,7 @@ AWS 雲認證考試是 AWS 雲計算服務的官方認證考試，旨在驗證 I
 AWS 認證分爲多個級別，包括基礎級、從業者級、助理級、專業級和專家級（Specialty），涵蓋多個角色和技能：
 
 - **基礎級別**：AWS Certified Cloud Practitioner，適合初學者，驗證對 AWS 基礎知識的理解，是最簡單的入門認證。
-- **助理級別**：包括 AWS Certified Solutions Architect – Associate、AWS Certified Developer – Associate 和 AWS Certified SysOps Administrator – Associate，適合中級專業人士，驗證其設計、開發和管理 AWS 應用的能力。
+- **助理級別**：包括 AWS Certified Solutions Architect – Associate、AWS Certified Developer – Associate 和 AWS Certified SysOps Administrator – Associate，適閤中級專業人士，驗證其設計、開發和管理 AWS 應用的能力。
 - **專業級別**：包括 AWS Certified Solutions Architect – Professional 和 AWS Certified DevOps Engineer – Professional，適合高級專業人士，驗證其在複雜和大規模 AWS 環境中的能力。
 - **專家級別**：包括 AWS Certified Advanced Networking – Specialty、AWS Certified Big Data – Specialty 等，專注於特定技術領域的深度知識和技能。
 

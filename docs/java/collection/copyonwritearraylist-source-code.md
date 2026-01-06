@@ -137,7 +137,7 @@ public boolean add(E e) {
 從上面的源碼可以看出：
 
 - `add`方法內部用到了 `ReentrantLock` 加鎖，保證了同步，避免了多線程寫的時候會複製出多個副本出來。鎖被修飾保證了鎖的內存地址肯定不會被修改，並且，釋放鎖的邏輯放在 `finally` 中，可以保證鎖能被釋放。
-- `CopyOnWriteArrayList` 通過複製底層數組的方式實現寫操作，即先創建一個新的數組來容納新添加的元素，然後在新數組中進行寫操作，最後將新數組賦值給底層數組的引用，替換掉舊的數組。這也就證明了我們前面說的：`CopyOnWriteArrayList` 線程安全的核心在於其採用了 **寫時複製（Copy-On-Write）** 的策略。
+- `CopyOnWriteArrayList` 通過複製底層數組的方式實現寫操作，即先創建一個新的數組來容納新添加的元素，然後在新數組中進行寫操作，最後將新數組賦值給底層數組的引用，替換掉舊的數組。這也就證明瞭我們前面說的：`CopyOnWriteArrayList` 線程安全的核心在於其採用了 **寫時複製（Copy-On-Write）** 的策略。
 - 每次寫操作都需要通過 `Arrays.copyOf` 複製底層數組，時間複雜度是 O(n) 的，且會佔用額外的內存空間。因此，`CopyOnWriteArrayList` 適用於讀多寫少的場景，在寫操作不頻繁且內存資源充足的情況下，可以提升系統的性能表現。
 - `CopyOnWriteArrayList` 中並沒有類似於 `ArrayList` 的 `grow()` 方法擴容的操作。
 

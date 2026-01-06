@@ -36,7 +36,7 @@ icon: jianli
 
 下面是我收集的一些還不錯的簡歷模板：
 
-- 適合中文的簡歷模板收集（推薦，開源免費）：<https://github.com/dyweb/awesome-resume-for-chinese>
+- 適閤中文的簡歷模板收集（推薦，開源免費）：<https://github.com/dyweb/awesome-resume-for-chinese>
 - 木及簡歷（推薦，部分免費） ： <https://www.mujicv.com/>
 - 簡單簡歷（推薦，部分免費）：<https://easycv.cn/>
 - 極簡簡歷（免費）： <https://www.polebrief.com/index>
@@ -224,7 +224,7 @@ icon: jianli
 
 ### STAR 法則（Situation Task Action Result）
 
-相信大家一定聽說過 STAR 法則。對於面試，你可以將這個法則用在自己的簡歷以及和面試官溝通交流的過程中。
+相信大家一定聽說過 STAR 法則。對於面試，你可以將這個法則用在自己的簡歷以及和麪試官溝通交流的過程中。
 
 STAR 法則由下面 4 個單詞組成（STAR 法則的名字就是由它們的首字母組成）：
 

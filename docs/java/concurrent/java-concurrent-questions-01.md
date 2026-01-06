@@ -153,7 +153,7 @@ Java 線程狀態變遷圖(圖源：[挑錯 |《Java 併發編程的藝術》中
 
 ![RUNNABLE-VS-RUNNING](https://oss.javaguide.cn/github/javaguide/java/RUNNABLE-VS-RUNNING.png)
 
-- 當線程執行 `wait()`方法之後，線程進入 **WAITING（等待）** 狀態。進入等待狀態的線程需要依靠其他線程的通知才能夠返回到運行狀態。
+- 當線程執行 `wait()`方法之後，線程進入 **WAITING（等待）** 狀態。進入等待狀態的線程需要依靠其他線程的通知纔能夠返回到運行狀態。
 - **TIMED_WAITING(超時等待)** 狀態相當於在等待狀態的基礎上增加了超時限制，比如通過 `sleep（long millis）`方法或 `wait（long millis）`方法可以將線程置於 TIMED_WAITING 狀態。當超時時間結束後，線程將會返回到 RUNNABLE 狀態。
 - 當線程進入 `synchronized` 方法/塊或者調用 `wait` 後（被 `notify`）重新進入 `synchronized` 方法/塊，但是鎖被其它線程佔有，這個時候線程就會進入 **BLOCKED（阻塞）** 狀態。
 - 線程在執行完了 `run()`方法之後將會進入到 **TERMINATED（終止）** 狀態。

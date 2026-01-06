@@ -600,7 +600,7 @@ Java 中常用的阻塞隊列實現類有以下幾種：
 2. `LinkedBlockingQueue`：使用單向鏈表實現的可選有界阻塞隊列。在創建時可以指定容量大小，如果不指定則默認爲`Integer.MAX_VALUE`。和`ArrayBlockingQueue`不同的是， 它僅支持非公平的鎖訪問機制。
 3. `PriorityBlockingQueue`：支持優先級排序的無界阻塞隊列。元素必須實現`Comparable`接口或者在構造函數中傳入`Comparator`對象，並且不能插入 null 元素。
 4. `SynchronousQueue`：同步隊列，是一種不存儲元素的阻塞隊列。每個插入操作都必須等待對應的刪除操作，反之刪除操作也必須等待插入操作。因此，`SynchronousQueue`通常用於線程之間的直接傳遞數據。
-5. `DelayQueue`：延遲隊列，其中的元素只有到了其指定的延遲時間，才能夠從隊列中出隊。
+5. `DelayQueue`：延遲隊列，其中的元素只有到了其指定的延遲時間，纔能夠從隊列中出隊。
 6. ……
 
 日常開發中，這些隊列使用的其實都不多，瞭解即可。

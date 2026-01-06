@@ -566,7 +566,7 @@ public class PersonController {
 
 介紹一下我們 Spring 項目必備的全局處理 Controller 層異常。
 
-**相關注解：**
+**相關註解：**
 
 1. `@ControllerAdvice` :註解定義全局異常處理類
 2. `@ExceptionHandler` :註解聲明異常處理方法

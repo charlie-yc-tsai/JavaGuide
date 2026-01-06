@@ -54,7 +54,7 @@ Java 虛擬機（Java Virtual Machine, JVM）是運行 Java 字節碼的虛擬�
 
 ![運行在 Java 虛擬機之上的編程語言](https://oss.javaguide.cn/github/javaguide/java/basis/java-virtual-machine-program-language-os.png)
 
-**JVM 並不是只有一種！只要滿足 JVM 規範，每個公司、組織或者個人都可以開發自己的專屬 JVM。** 也就是說我們平時接觸到的 HotSpot VM 僅僅是是 JVM 規範的一種實現而已。
+**JVM 並不是隻有一種！只要滿足 JVM 規範，每個公司、組織或者個人都可以開發自己的專屬 JVM。** 也就是說我們平時接觸到的 HotSpot VM 僅僅是是 JVM 規範的一種實現而已。
 
 除了我們平時最常用的 HotSpot VM 外，還有 J9 VM、Zing VM、JRockit VM 等 JVM 。維基百科上就有常見 JVM 的對比：[Comparison of Java virtual machines](https://en.wikipedia.org/wiki/Comparison_of_Java_virtual_machines) ，感興趣的可以去看看。並且，你可以在 [Java SE Specifications](https://docs.oracle.com/javase/specs/index.html) 上找到各個版本的 JDK 對應的 JVM 規範。
 
@@ -750,7 +750,7 @@ System.out.println(l + 1 == Long.MIN_VALUE); // true
 成員變量和局部變量在這個規則上不同，主要是因爲它們的**生命週期**不一樣，導致了編譯器對它們的“控制力”也不同。
 
 - **局部變量**只活在一個方法裏，編譯器能清楚地看到它是否在使用前被賦值，所以編譯器會強制你必須手動賦值，否則就報錯。
-- **成員變量**是跟着對象走的，它的值可能在構造函數里賦，也可能在後面的某個 `setter` 方法裏賦。編譯器在編譯時**無法預測**它到底什麼時候會被賦值。
+- **成員變量**是跟着對象走的，它的值可能在構造函數裏賦，也可能在後面的某個 `setter` 方法裏賦。編譯器在編譯時**無法預測**它到底什麼時候會被賦值。
 
 並且，如果一個變量沒有被初始化，它的內存裏存放的就是“垃圾值”——之前那塊內存遺留下的任意數據。如果程序讀取並使用了這個垃圾值，就會產生完全不可預測的結果，比如一個數字變成了隨機數，一個對象引用變成了非法地址，這會直接導致程序崩潰或出現詭異的 bug。
 

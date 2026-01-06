@@ -990,7 +990,7 @@ SpringBoot 2.6.x 以後，如果你不想重構循環依賴的代碼的話，也
 
 **`2.TransactionDefinition.PROPAGATION_REQUIRES_NEW`**
 
-創建一個新的事務，如果當前存在事務，則把當前事務掛起。也就是說不管外部方法是否開啓事務，`Propagation.REQUIRES_NEW`修飾的內部方法會新開啓自己的事務，且開啓的事務相互獨立，互不干擾。
+創建一個新的事務，如果當前存在事務，則把當前事務掛起。也就是說不管外部方法是否開啓事務，`Propagation.REQUIRES_NEW`修飾的內部方法會新開啓自己的事務，且開啓的事務相互獨立，互不幹擾。
 
 **3.`TransactionDefinition.PROPAGATION_NESTED`**
 
@@ -1040,7 +1040,7 @@ public enum Isolation {
 - **`TransactionDefinition.ISOLATION_READ_UNCOMMITTED`** :最低的隔離級別，使用這個隔離級別很少，因爲它允許讀取尚未提交的數據變更，**可能會導致髒讀、幻讀或不可重複讀**
 - **`TransactionDefinition.ISOLATION_READ_COMMITTED`** : 允許讀取併發事務已經提交的數據，**可以阻止髒讀，但是幻讀或不可重複讀仍有可能發生**
 - **`TransactionDefinition.ISOLATION_REPEATABLE_READ`** : 對同一字段的多次讀取結果都是一致的，除非數據是被本身事務自己所修改，**可以阻止髒讀和不可重複讀，但幻讀仍有可能發生。**
-- **`TransactionDefinition.ISOLATION_SERIALIZABLE`** : 最高的隔離級別，完全服從 ACID 的隔離級別。所有的事務依次逐個執行，這樣事務之間就完全不可能產生干擾，也就是說，**該級別可以防止髒讀、不可重複讀以及幻讀**。但是這將嚴重影響程序的性能。通常情況下也不會用到該級別。
+- **`TransactionDefinition.ISOLATION_SERIALIZABLE`** : 最高的隔離級別，完全服從 ACID 的隔離級別。所有的事務依次逐個執行，這樣事務之間就完全不可能產生幹擾，也就是說，**該級別可以防止髒讀、不可重複讀以及幻讀**。但是這將嚴重影響程序的性能。通常情況下也不會用到該級別。
 
 ### @Transactional(rollbackFor = Exception.class)註解瞭解嗎？
 

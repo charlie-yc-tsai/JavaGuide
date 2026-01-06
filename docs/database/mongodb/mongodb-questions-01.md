@@ -57,7 +57,7 @@ MongoDB 中的記錄就是一個 BSON 文檔，它是由鍵值對組成的數據
 - `.` 和 `$` 有特別的意義，只有在特定環境下才能使用。
 - 以下劃線`_`開頭的鍵是保留的(不是嚴格要求的)。
 
-**BSON [bee·sahn]** 是 Binary [JSON](http://json.org/)的簡稱，是 JSON 文檔的二進制表示，支持將文檔和數組嵌入到其他文檔和數組中，還包含允許表示不屬於 JSON 規範的數據類型的擴展。有關 BSON 規範的內容，可以參考 [bsonspec.org](http://bsonspec.org/)，另見[BSON 類型](https://www.mongodb.com/docs/manual/reference/bson-types/)。
+**BSON [bee·sahn]** 是 Binary [JSON](http://json.org/)的簡稱，是 JSON 文檔的二進製表示，支持將文檔和數組嵌入到其他文檔和數組中，還包含允許表示不屬於 JSON 規範的數據類型的擴展。有關 BSON 規範的內容，可以參考 [bsonspec.org](http://bsonspec.org/)，另見[BSON 類型](https://www.mongodb.com/docs/manual/reference/bson-types/)。
 
 根據維基百科對 BJSON 的介紹，BJSON 的遍歷速度優於 JSON，這也是 MongoDB 選擇 BSON 的主要原因，但 BJSON 需要更多的存儲空間。
 

@@ -73,7 +73,7 @@ Exception in thread "main" java.lang.SecurityException: Unsafe
 
 **爲什麼 `public static` 方法無法被直接調用呢？**
 
-這是因爲在`getUnsafe`方法中，會對調用者的`classLoader`進行檢查，判斷當前類是否由`Bootstrap classLoader`加載，如果不是的話那麼就會拋出一個`SecurityException`異常。也就是說，只有啓動類加載器加載的類才能夠調用 Unsafe 類中的方法，來防止這些方法在不可信的代碼中被調用。
+這是因爲在`getUnsafe`方法中，會對調用者的`classLoader`進行檢查，判斷當前類是否由`Bootstrap classLoader`加載，如果不是的話那麼就會拋出一個`SecurityException`異常。也就是說，只有啓動類加載器加載的類纔能夠調用 Unsafe 類中的方法，來防止這些方法在不可信的代碼中被調用。
 
 **爲什麼要對 Unsafe 類進行這麼謹慎的使用限制呢?**
 
@@ -193,7 +193,7 @@ Value at newAddr (full 8 bytes): 144680345659310337
 **第一步：初始分配與寫入**
 
 - `unsafe.allocateMemory(size)` 分配了 4 字節的堆外內存，地址爲 `140467048086752`。
-- `unsafe.putInt(oldAddr, 16843009)` 向該地址寫入了 int 值 `16843009`，其十六進制表示爲 `0x01010101`。`getInt` 讀取正確，證明寫入成功。
+- `unsafe.putInt(oldAddr, 16843009)` 向該地址寫入了 int 值 `16843009`，其十六進製表示爲 `0x01010101`。`getInt` 讀取正確，證明寫入成功。
 
 **第二步：原地內存擴容**
 
@@ -204,7 +204,7 @@ Value at newAddr (full 8 bytes): 144680345659310337
 **第三步：驗證數據與寫入新數據**
 
 - `unsafe.getInt(newAddr)` 再次讀取前 4 個字節，結果仍是 `16843009`，驗證了原數據完好無損。
-- `unsafe.putInt(newAddr + size, 33686018)` 在擴容出的後 4 個字節（偏移量爲 4）寫入了新的 int 值 `33686018`（十六進制爲 `0x02020202`）。
+- `unsafe.putInt(newAddr + size, 33686018)` 在擴容出的後 4 個字節（偏移量爲 4）寫入了新的 int 值 `33686018`（十六進製爲 `0x02020202`）。
 
 **第四步：讀取完整數據**
 
