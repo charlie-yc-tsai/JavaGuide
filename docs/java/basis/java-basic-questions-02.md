@@ -1,130 +1,130 @@
 ---
-title: Java基础常见面试题总结(中)
+title: Java基礎常見面試題總結(中)
 category: Java
 tag:
-  - Java基础
+  - Java基礎
 head:
   - - meta
     - name: keywords
-      content: 面向对象, 面向过程, OOP, POP, Java对象, 构造方法, 封装, 继承, 多态, 接口, 抽象类, 默认方法, 静态方法, 私有方法, 深拷贝, 浅拷贝, 引用拷贝, Object类, equals, hashCode, ==, 字符串, String, StringBuffer, StringBuilder, 不可变性, 字符串常量池, intern, 字符串拼接, Java基础, 面试题
+      content: 面向對象, 面向過程, OOP, POP, Java對象, 構造方法, 封裝, 繼承, 多態, 接口, 抽象類, 默認方法, 靜態方法, 私有方法, 深拷貝, 淺拷貝, 引用拷貝, Object類, equals, hashCode, ==, 字符串, String, StringBuffer, StringBuilder, 不可變性, 字符串常量池, intern, 字符串拼接, Java基礎, 面試題
   - - meta
     - name: description
-      content: 全网质量最高的Java基础常见知识点和面试题总结，希望对你有帮助！
+      content: 全網質量最高的Java基礎常見知識點和麪試題總結，希望對你有幫助！
 ---
 
 <!-- @include: @article-header.snippet.md -->
 
-## 面向对象基础
+## 面向對象基礎
 
-### ⭐️面向对象和面向过程的区别
+### ⭐️面向對象和麪向過程的區別
 
-面向过程编程（Procedural-Oriented Programming，POP）和面向对象编程（Object-Oriented Programming，OOP）是两种常见的编程范式，两者的主要区别在于解决问题的方式不同：
+面向過程編程（Procedural-Oriented Programming，POP）和麪向對象編程（Object-Oriented Programming，OOP）是兩種常見的編程範式，兩者的主要區別在於解決問題的方式不同：
 
-- **面向过程编程（POP）**：面向过程把解决问题的过程拆成一个个方法，通过一个个方法的执行解决问题。
-- **面向对象编程（OOP）**：面向对象会先抽象出对象，然后用对象执行方法的方式解决问题。
+- **面向過程編程（POP）**：面向過程把解決問題的過程拆成一個個方法，通過一個個方法的執行解決問題。
+- **面向對象編程（OOP）**：面向對象會先抽象出對象，然後用對象執行方法的方式解決問題。
 
-相比较于 POP，OOP 开发的程序一般具有下面这些优点：
+相比較於 POP，OOP 開發的程序一般具有下面這些優點：
 
-- **易维护**：由于良好的结构和封装性，OOP 程序通常更容易维护。
-- **易复用**：通过继承和多态，OOP 设计使得代码更具复用性，方便扩展功能。
-- **易扩展**：模块化设计使得系统扩展变得更加容易和灵活。
+- **易維護**：由於良好的結構和封裝性，OOP 程序通常更容易維護。
+- **易複用**：通過繼承和多態，OOP 設計使得代碼更具複用性，方便擴展功能。
+- **易擴展**：模塊化設計使得系統擴展變得更加容易和靈活。
 
-POP 的编程方式通常更为简单和直接，适合处理一些较简单的任务。
+POP 的編程方式通常更爲簡單和直接，適合處理一些較簡單的任務。
 
-POP 和 OOP 的性能差异主要取决于它们的运行机制，而不仅仅是编程范式本身。因此，简单地比较两者的性能是一个常见的误区（相关 issue : [面向过程：面向过程性能比面向对象高？？](https://github.com/Snailclimb/JavaGuide/issues/431) ）。
+POP 和 OOP 的性能差異主要取決於它們的運行機制，而不僅僅是編程範式本身。因此，簡單地比較兩者的性能是一個常見的誤區（相關 issue : [面向過程：面向過程性能比面向對象高？？](https://github.com/Snailclimb/JavaGuide/issues/431) ）。
 
-![ POP 和 OOP  性能比较不合适](https://oss.javaguide.cn/github/javaguide/java/basis/pop-vs-oop-performance.png)
+![ POP 和 OOP  性能比較不合適](https://oss.javaguide.cn/github/javaguide/java/basis/pop-vs-oop-performance.png)
 
-在选择编程范式时，性能并不是唯一的考虑因素。代码的可维护性、可扩展性和开发效率同样重要。
+在選擇編程範式時，性能並不是唯一的考慮因素。代碼的可維護性、可擴展性和開發效率同樣重要。
 
-现代编程语言基本都支持多种编程范式，既可以用来进行面向过程编程，也可以进行面向对象编程。
+現代編程語言基本都支持多種編程範式，既可以用來進行面向過程編程，也可以進行面向對象編程。
 
-下面是一个求圆的面积和周长的示例，简单分别展示了面向对象和面向过程两种不同的解决方案。
+下面是一個求圓的面積和周長的示例，簡單分別展示了面向對象和麪向過程兩種不同的解決方案。
 
-**面向对象**：
+**面向對象**：
 
 ```java
 public class Circle {
-    // 定义圆的半径
+    // 定義圓的半徑
     private double radius;
 
-    // 构造函数
+    // 構造函數
     public Circle(double radius) {
         this.radius = radius;
     }
 
-    // 计算圆的面积
+    // 計算圓的面積
     public double getArea() {
         return Math.PI * radius * radius;
     }
 
-    // 计算圆的周长
+    // 計算圓的周長
     public double getPerimeter() {
         return 2 * Math.PI * radius;
     }
 
     public static void main(String[] args) {
-        // 创建一个半径为3的圆
+        // 創建一個半徑爲3的圓
         Circle circle = new Circle(3.0);
 
-        // 输出圆的面积和周长
-        System.out.println("圆的面积为：" + circle.getArea());
-        System.out.println("圆的周长为：" + circle.getPerimeter());
+        // 輸出圓的面積和周長
+        System.out.println("圓的面積爲：" + circle.getArea());
+        System.out.println("圓的周長爲：" + circle.getPerimeter());
     }
 }
 ```
 
-我们定义了一个 `Circle` 类来表示圆，该类包含了圆的半径属性和计算面积、周长的方法。
+我們定義了一個 `Circle` 類來表示圓，該類包含了圓的半徑屬性和計算面積、周長的方法。
 
-**面向过程**：
+**面向過程**：
 
 ```java
 public class Main {
     public static void main(String[] args) {
-        // 定义圆的半径
+        // 定義圓的半徑
         double radius = 3.0;
 
-        // 计算圆的面积和周长
+        // 計算圓的面積和周長
         double area = Math.PI * radius * radius;
         double perimeter = 2 * Math.PI * radius;
 
-        // 输出圆的面积和周长
-        System.out.println("圆的面积为：" + area);
-        System.out.println("圆的周长为：" + perimeter);
+        // 輸出圓的面積和周長
+        System.out.println("圓的面積爲：" + area);
+        System.out.println("圓的周長爲：" + perimeter);
     }
 }
 ```
 
-我们直接定义了圆的半径，并使用该半径直接计算出圆的面积和周长。
+我們直接定義了圓的半徑，並使用該半徑直接計算出圓的面積和周長。
 
-### 创建一个对象用什么运算符?对象实体与对象引用有何不同?
+### 創建一個對象用什麼運算符?對象實體與對象引用有何不同?
 
-new 运算符，new 创建对象实例（对象实例在堆内存中），对象引用指向对象实例（对象引用存放在栈内存中）。
+new 運算符，new 創建對象實例（對象實例在堆內存中），對象引用指向對象實例（對象引用存放在棧內存中）。
 
-- 一个对象引用可以指向 0 个或 1 个对象（一根绳子可以不系气球，也可以系一个气球）；
-- 一个对象可以有 n 个引用指向它（可以用 n 条绳子系住一个气球）。
+- 一個對象引用可以指向 0 個或 1 個對象（一根繩子可以不繫氣球，也可以系一個氣球）；
+- 一個對象可以有 n 個引用指向它（可以用 n 條繩子繫住一個氣球）。
 
-### ⭐️对象的相等和引用相等的区别
+### ⭐️對象的相等和引用相等的區別
 
-- 对象的相等一般比较的是内存中存放的内容是否相等。
-- 引用相等一般比较的是他们指向的内存地址是否相等。
+- 對象的相等一般比較的是內存中存放的內容是否相等。
+- 引用相等一般比較的是他們指向的內存地址是否相等。
 
-这里举一个例子：
+這裏舉一個例子：
 
 ```java
 String str1 = "hello";
 String str2 = new String("hello");
 String str3 = "hello";
-// 使用 == 比较字符串的引用相等
+// 使用 == 比較字符串的引用相等
 System.out.println(str1 == str2);
 System.out.println(str1 == str3);
-// 使用 equals 方法比较字符串的相等
+// 使用 equals 方法比較字符串的相等
 System.out.println(str1.equals(str2));
 System.out.println(str1.equals(str3));
 
 ```
 
-输出结果：
+輸出結果：
 
 ```plain
 false
@@ -133,102 +133,102 @@ true
 true
 ```
 
-从上面的代码输出结果可以看出：
+從上面的代碼輸出結果可以看出：
 
-- `str1` 和 `str2` 不相等，而 `str1` 和 `str3` 相等。这是因为 `==` 运算符比较的是字符串的引用是否相等。
-- `str1`、 `str2`、`str3` 三者的内容都相等。这是因为`equals` 方法比较的是字符串的内容，即使这些字符串的对象引用不同，只要它们的内容相等，就认为它们是相等的。
+- `str1` 和 `str2` 不相等，而 `str1` 和 `str3` 相等。這是因爲 `==` 運算符比較的是字符串的引用是否相等。
+- `str1`、 `str2`、`str3` 三者的內容都相等。這是因爲`equals` 方法比較的是字符串的內容，即使這些字符串的對象引用不同，只要它們的內容相等，就認爲它們是相等的。
 
-### 如果一个类没有声明构造方法，该程序能正确执行吗?
+### 如果一個類沒有聲明構造方法，該程序能正確執行嗎?
 
-构造方法是一种特殊的方法，主要作用是完成对象的初始化工作。
+構造方法是一種特殊的方法，主要作用是完成對象的初始化工作。
 
-如果一个类没有声明构造方法，也可以执行！因为一个类即使没有声明构造方法也会有默认的不带参数的构造方法。如果我们自己添加了类的构造方法（无论是否有参），Java 就不会添加默认的无参数的构造方法了。
+如果一個類沒有聲明構造方法，也可以執行！因爲一個類即使沒有聲明構造方法也會有默認的不帶參數的構造方法。如果我們自己添加了類的構造方法（無論是否有參），Java 就不會添加默認的無參數的構造方法了。
 
-我们一直在不知不觉地使用构造方法，这也是为什么我们在创建对象的时候后面要加一个括号（因为要调用无参的构造方法）。如果我们重载了有参的构造方法，记得都要把无参的构造方法也写出来（无论是否用到），因为这可以帮助我们在创建对象的时候少踩坑。
+我們一直在不知不覺地使用構造方法，這也是爲什麼我們在創建對象的時候後面要加一個括號（因爲要調用無參的構造方法）。如果我們重載了有參的構造方法，記得都要把無參的構造方法也寫出來（無論是否用到），因爲這可以幫助我們在創建對象的時候少踩坑。
 
-### 构造方法有哪些特点？是否可被 override?
+### 構造方法有哪些特點？是否可被 override?
 
-构造方法具有以下特点：
+構造方法具有以下特點：
 
-- **名称与类名相同**：构造方法的名称必须与类名完全一致。
-- **没有返回值**：构造方法没有返回类型，且不能使用 `void` 声明。
-- **自动执行**：在生成类的对象时，构造方法会自动执行，无需显式调用。
+- **名稱與類名相同**：構造方法的名稱必須與類名完全一致。
+- **沒有返回值**：構造方法沒有返回類型，且不能使用 `void` 聲明。
+- **自動執行**：在生成類的對象時，構造方法會自動執行，無需顯式調用。
 
-构造方法**不能被重写（override）**，但**可以被重载（overload）**。因此，一个类中可以有多个构造方法，这些构造方法可以具有不同的参数列表，以提供不同的对象初始化方式。
+構造方法**不能被重寫（override）**，但**可以被重載（overload）**。因此，一個類中可以有多個構造方法，這些構造方法可以具有不同的參數列表，以提供不同的對象初始化方式。
 
-### ⭐️面向对象三大特征
+### ⭐️面向對象三大特徵
 
-#### 封装
+#### 封裝
 
-封装是指把一个对象的状态信息（也就是属性）隐藏在对象内部，不允许外部对象直接访问对象的内部信息。但是可以提供一些可以被外界访问的方法来操作属性。就好像我们看不到挂在墙上的空调的内部的零件信息（也就是属性），但是可以通过遥控器（方法）来控制空调。如果属性不想被外界访问，我们大可不必提供方法给外界访问。但是如果一个类没有提供给外界访问的方法，那么这个类也没有什么意义了。就好像如果没有空调遥控器，那么我们就无法操控空凋制冷，空调本身就没有意义了（当然现在还有很多其他方法 ，这里只是为了举例子）。
+封裝是指把一個對象的狀態信息（也就是屬性）隱藏在對象內部，不允許外部對象直接訪問對象的內部信息。但是可以提供一些可以被外界訪問的方法來操作屬性。就好像我們看不到掛在牆上的空調的內部的零件信息（也就是屬性），但是可以通過遙控器（方法）來控制空調。如果屬性不想被外界訪問，我們大可不必提供方法給外界訪問。但是如果一個類沒有提供給外界訪問的方法，那麼這個類也沒有什麼意義了。就好像如果沒有空調遙控器，那麼我們就無法操控空凋製冷，空調本身就沒有意義了（當然現在還有很多其他方法 ，這裏只是爲了舉例子）。
 
 ```java
 public class Student {
-    private int id;//id属性私有化
-    private String name;//name属性私有化
+    private int id;//id屬性私有化
+    private String name;//name屬性私有化
 
-    //获取id的方法
+    //獲取id的方法
     public int getId() {
         return id;
     }
 
-    //设置id的方法
+    //設置id的方法
     public void setId(int id) {
         this.id = id;
     }
 
-    //获取name的方法
+    //獲取name的方法
     public String getName() {
         return name;
     }
 
-    //设置name的方法
+    //設置name的方法
     public void setName(String name) {
         this.name = name;
     }
 }
 ```
 
-#### 继承
+#### 繼承
 
-不同类型的对象，相互之间经常有一定数量的共同点。例如，小明同学、小红同学、小李同学，都共享学生的特性（班级、学号等）。同时，每一个对象还定义了额外的特性使得他们与众不同。例如小明的数学比较好，小红的性格惹人喜爱；小李的力气比较大。继承是使用已存在的类的定义作为基础建立新类的技术，新类的定义可以增加新的数据或新的功能，也可以用父类的功能，但不能选择性地继承父类。通过使用继承，可以快速地创建新的类，可以提高代码的重用，程序的可维护性，节省大量创建新类的时间 ，提高我们的开发效率。
+不同類型的對象，相互之間經常有一定數量的共同點。例如，小明同學、小紅同學、小李同學，都共享學生的特性（班級、學號等）。同時，每一個對象還定義了額外的特性使得他們與衆不同。例如小明的數學比較好，小紅的性格惹人喜愛；小李的力氣比較大。繼承是使用已存在的類的定義作爲基礎建立新類的技術，新類的定義可以增加新的數據或新的功能，也可以用父類的功能，但不能選擇性地繼承父類。通過使用繼承，可以快速地創建新的類，可以提高代碼的重用，程序的可維護性，節省大量創建新類的時間 ，提高我們的開發效率。
 
-**关于继承如下 3 点请记住：**
+**關於繼承如下 3 點請記住：**
 
-1. 子类拥有父类对象所有的属性和方法（包括私有属性和私有方法），但是父类中的私有属性和方法子类是无法访问，**只是拥有**。
-2. 子类可以拥有自己属性和方法，即子类可以对父类进行扩展。
-3. 子类可以用自己的方式实现父类的方法。（以后介绍）。
+1. 子類擁有父類對象所有的屬性和方法（包括私有屬性和私有方法），但是父類中的私有屬性和方法子類是無法訪問，**只是擁有**。
+2. 子類可以擁有自己屬性和方法，即子類可以對父類進行擴展。
+3. 子類可以用自己的方式實現父類的方法。（以後介紹）。
 
-#### 多态
+#### 多態
 
-多态，顾名思义，表示一个对象具有多种的状态，具体表现为父类的引用指向子类的实例。
+多態，顧名思義，表示一個對象具有多種的狀態，具體表現爲父類的引用指向子類的實例。
 
-**多态的特点:**
+**多態的特點:**
 
-- 对象类型和引用类型之间具有继承（类）/实现（接口）的关系；
-- 引用类型变量发出的方法调用的到底是哪个类中的方法，必须在程序运行期间才能确定；
-- 多态不能调用“只在子类存在但在父类不存在”的方法；
-- 如果子类重写了父类的方法，真正执行的是子类重写的方法，如果子类没有重写父类的方法，执行的是父类的方法。
+- 對象類型和引用類型之間具有繼承（類）/實現（接口）的關係；
+- 引用類型變量發出的方法調用的到底是哪個類中的方法，必須在程序運行期間才能確定；
+- 多態不能調用“只在子類存在但在父類不存在”的方法；
+- 如果子類重寫了父類的方法，真正執行的是子類重寫的方法，如果子類沒有重寫父類的方法，執行的是父類的方法。
 
-### ⭐️接口和抽象类有什么共同点和区别？
+### ⭐️接口和抽象類有什麼共同點和區別？
 
-#### 接口和抽象类的共同点
+#### 接口和抽象類的共同點
 
-- **实例化**：接口和抽象类都不能直接实例化，只能被实现（接口）或继承（抽象类）后才能创建具体的对象。
-- **抽象方法**：接口和抽象类都可以包含抽象方法。抽象方法没有方法体，必须在子类或实现类中实现。
+- **實例化**：接口和抽象類都不能直接實例化，只能被實現（接口）或繼承（抽象類）後才能創建具體的對象。
+- **抽象方法**：接口和抽象類都可以包含抽象方法。抽象方法沒有方法體，必須在子類或實現類中實現。
 
-#### 接口和抽象类的区别
+#### 接口和抽象類的區別
 
-- **设计目的**：接口主要用于对类的行为进行约束，你实现了某个接口就具有了对应的行为。抽象类主要用于代码复用，强调的是所属关系。
-- **继承和实现**：一个类只能继承一个类（包括抽象类），因为 Java 不支持多继承。但一个类可以实现多个接口，一个接口也可以继承多个其他接口。
-- **成员变量**：接口中的成员变量只能是 `public static final` 类型的，不能被修改且必须有初始值。抽象类的成员变量可以有任何修饰符（`private`, `protected`, `public`），可以在子类中被重新定义或赋值。
+- **設計目的**：接口主要用於對類的行爲進行約束，你實現了某個接口就具有了對應的行爲。抽象類主要用於代碼複用，強調的是所屬關係。
+- **繼承和實現**：一個類只能繼承一個類（包括抽象類），因爲 Java 不支持多繼承。但一個類可以實現多個接口，一個接口也可以繼承多個其他接口。
+- **成員變量**：接口中的成員變量只能是 `public static final` 類型的，不能被修改且必須有初始值。抽象類的成員變量可以有任何修飾符（`private`, `protected`, `public`），可以在子類中被重新定義或賦值。
 - **方法**：
-  - Java 8 之前，接口中的方法默认是 `public abstract` ，也就是只能有方法声明。自 Java 8 起，可以在接口中定义 `default`（默认） 方法和 `static` （静态）方法。 自 Java 9 起，接口可以包含 `private` 方法。
-  - 抽象类可以包含抽象方法和非抽象方法。抽象方法没有方法体，必须在子类中实现。非抽象方法有具体实现，可以直接在抽象类中使用或在子类中重写。
+  - Java 8 之前，接口中的方法默認是 `public abstract` ，也就是只能有方法聲明。自 Java 8 起，可以在接口中定義 `default`（默認） 方法和 `static` （靜態）方法。 自 Java 9 起，接口可以包含 `private` 方法。
+  - 抽象類可以包含抽象方法和非抽象方法。抽象方法沒有方法體，必須在子類中實現。非抽象方法有具體實現，可以直接在抽象類中使用或在子類中重寫。
 
-在 Java 8 及以上版本中，接口引入了新的方法类型：`default` 方法、`static` 方法和 `private` 方法。这些方法让接口的使用更加灵活。
+在 Java 8 及以上版本中，接口引入了新的方法類型：`default` 方法、`static` 方法和 `private` 方法。這些方法讓接口的使用更加靈活。
 
-Java 8 引入的`default` 方法用于提供接口方法的默认实现，可以在实现类中被覆盖。这样就可以在不修改实现类的情况下向现有接口添加新功能，从而增强接口的扩展性和向后兼容性。
+Java 8 引入的`default` 方法用於提供接口方法的默認實現，可以在實現類中被覆蓋。這樣就可以在不修改實現類的情況下向現有接口添加新功能，從而增強接口的擴展性和向後兼容性。
 
 ```java
 public interface MyInterface {
@@ -238,7 +238,7 @@ public interface MyInterface {
 }
 ```
 
-Java 8 引入的`static` 方法无法在实现类中被覆盖，只能通过接口名直接调用（ `MyInterface.staticMethod()`），类似于类中的静态方法。`static` 方法通常用于定义一些通用的、与接口相关的工具方法，一般很少用。
+Java 8 引入的`static` 方法無法在實現類中被覆蓋，只能通過接口名直接調用（ `MyInterface.staticMethod()`），類似於類中的靜態方法。`static` 方法通常用於定義一些通用的、與接口相關的工具方法，一般很少用。
 
 ```java
 public interface MyInterface {
@@ -248,7 +248,7 @@ public interface MyInterface {
 }
 ```
 
-Java 9 允许在接口中使用 `private` 方法。`private`方法可以用于在接口内部共享代码，不对外暴露。
+Java 9 允許在接口中使用 `private` 方法。`private`方法可以用於在接口內部共享代碼，不對外暴露。
 
 ```java
 public interface MyInterface {
@@ -262,37 +262,37 @@ public interface MyInterface {
         commonMethod();
     }
 
-    // 私有静态方法，可以被 static 和 default 方法调用
+    // 私有靜態方法，可以被 static 和 default 方法調用
     private static void commonMethod() {
         System.out.println("This is a private method used internally.");
     }
 
-      // 实例私有方法，只能被 default 方法调用。
+      // 實例私有方法，只能被 default 方法調用。
     private void instanceCommonMethod() {
         System.out.println("This is a private instance method used internally.");
     }
 }
 ```
 
-### 深拷贝和浅拷贝区别了解吗？什么是引用拷贝？
+### 深拷貝和淺拷貝區別瞭解嗎？什麼是引用拷貝？
 
-关于深拷贝和浅拷贝区别，我这里先给结论：
+關於深拷貝和淺拷貝區別，我這裏先給結論：
 
-- **浅拷贝**：浅拷贝会在堆上创建一个新的对象（区别于引用拷贝的一点），不过，如果原对象内部的属性是引用类型的话，浅拷贝会直接复制内部对象的引用地址，也就是说拷贝对象和原对象共用同一个内部对象。
-- **深拷贝**：深拷贝会完全复制整个对象，包括这个对象所包含的内部对象。
+- **淺拷貝**：淺拷貝會在堆上創建一個新的對象（區別於引用拷貝的一點），不過，如果原對象內部的屬性是引用類型的話，淺拷貝會直接複製內部對象的引用地址，也就是說拷貝對象和原對象共用同一個內部對象。
+- **深拷貝**：深拷貝會完全複製整個對象，包括這個對象所包含的內部對象。
 
-上面的结论没有完全理解的话也没关系，我们来看一个具体的案例！
+上面的結論沒有完全理解的話也沒關係，我們來看一個具體的案例！
 
-#### 浅拷贝
+#### 淺拷貝
 
-浅拷贝的示例代码如下，我们这里实现了 `Cloneable` 接口，并重写了 `clone()` 方法。
+淺拷貝的示例代碼如下，我們這裏實現了 `Cloneable` 接口，並重寫了 `clone()` 方法。
 
-`clone()` 方法的实现很简单，直接调用的是父类 `Object` 的 `clone()` 方法。
+`clone()` 方法的實現很簡單，直接調用的是父類 `Object` 的 `clone()` 方法。
 
 ```java
 public class Address implements Cloneable{
     private String name;
-    // 省略构造函数、Getter&Setter方法
+    // 省略構造函數、Getter&Setter方法
     @Override
     public Address clone() {
         try {
@@ -305,7 +305,7 @@ public class Address implements Cloneable{
 
 public class Person implements Cloneable {
     private Address address;
-    // 省略构造函数、Getter&Setter方法
+    // 省略構造函數、Getter&Setter方法
     @Override
     public Person clone() {
         try {
@@ -318,20 +318,20 @@ public class Person implements Cloneable {
 }
 ```
 
-测试：
+測試：
 
 ```java
-Person person1 = new Person(new Address("武汉"));
+Person person1 = new Person(new Address("武漢"));
 Person person1Copy = person1.clone();
 // true
 System.out.println(person1.getAddress() == person1Copy.getAddress());
 ```
 
-从输出结构就可以看出， `person1` 的克隆对象和 `person1` 使用的仍然是同一个 `Address` 对象。
+從輸出結構就可以看出， `person1` 的克隆對象和 `person1` 使用的仍然是同一個 `Address` 對象。
 
-#### 深拷贝
+#### 深拷貝
 
-这里我们简单对 `Person` 类的 `clone()` 方法进行修改，连带着要把 `Person` 对象内部的 `Address` 对象一起复制。
+這裏我們簡單對 `Person` 類的 `clone()` 方法進行修改，連帶着要把 `Person` 對象內部的 `Address` 對象一起復制。
 
 ```java
 @Override
@@ -346,88 +346,88 @@ public Person clone() {
 }
 ```
 
-测试：
+測試：
 
 ```java
-Person person1 = new Person(new Address("武汉"));
+Person person1 = new Person(new Address("武漢"));
 Person person1Copy = person1.clone();
 // false
 System.out.println(person1.getAddress() == person1Copy.getAddress());
 ```
 
-从输出结构就可以看出，显然 `person1` 的克隆对象和 `person1` 包含的 `Address` 对象已经是不同的了。
+從輸出結構就可以看出，顯然 `person1` 的克隆對象和 `person1` 包含的 `Address` 對象已經是不同的了。
 
-**那什么是引用拷贝呢？** 简单来说，引用拷贝就是两个不同的引用指向同一个对象。
+**那什麼是引用拷貝呢？** 簡單來說，引用拷貝就是兩個不同的引用指向同一個對象。
 
-我专门画了一张图来描述浅拷贝、深拷贝、引用拷贝：
+我專門畫了一張圖來描述淺拷貝、深拷貝、引用拷貝：
 
 ![shallow&deep-copy](https://oss.javaguide.cn/github/javaguide/java/basis/shallow&deep-copy.png)
 
 ## ⭐️Object
 
-### Object 类的常见方法有哪些？
+### Object 類的常見方法有哪些？
 
-Object 类是一个特殊的类，是所有类的父类，主要提供了以下 11 个方法：
+Object 類是一個特殊的類，是所有類的父類，主要提供了以下 11 個方法：
 
 ```java
 /**
- * native 方法，用于返回当前运行时对象的 Class 对象，使用了 final 关键字修饰，故不允许子类重写。
+ * native 方法，用於返回當前運行時對象的 Class 對象，使用了 final 關鍵字修飾，故不允許子類重寫。
  */
 public final native Class<?> getClass()
 /**
- * native 方法，用于返回对象的哈希码，主要使用在哈希表中，比如 JDK 中的HashMap。
+ * native 方法，用於返回對象的哈希碼，主要使用在哈希表中，比如 JDK 中的HashMap。
  */
 public native int hashCode()
 /**
- * 用于比较 2 个对象的内存地址是否相等，String 类对该方法进行了重写以用于比较字符串的值是否相等。
+ * 用於比較 2 個對象的內存地址是否相等，String 類對該方法進行了重寫以用於比較字符串的值是否相等。
  */
 public boolean equals(Object obj)
 /**
- * native 方法，用于创建并返回当前对象的一份拷贝。
+ * native 方法，用於創建並返回當前對象的一份拷貝。
  */
 protected native Object clone() throws CloneNotSupportedException
 /**
- * 返回类的名字实例的哈希码的 16 进制的字符串。建议 Object 所有的子类都重写这个方法。
+ * 返回類的名字實例的哈希碼的 16 進制的字符串。建議 Object 所有的子類都重寫這個方法。
  */
 public String toString()
 /**
- * native 方法，并且不能重写。唤醒一个在此对象监视器上等待的线程(监视器相当于就是锁的概念)。如果有多个线程在等待只会任意唤醒一个。
+ * native 方法，並且不能重寫。喚醒一個在此對象監視器上等待的線程(監視器相當於就是鎖的概念)。如果有多個線程在等待只會任意喚醒一個。
  */
 public final native void notify()
 /**
- * native 方法，并且不能重写。跟 notify 一样，唯一的区别就是会唤醒在此对象监视器上等待的所有线程，而不是一个线程。
+ * native 方法，並且不能重寫。跟 notify 一樣，唯一的區別就是會喚醒在此對象監視器上等待的所有線程，而不是一個線程。
  */
 public final native void notifyAll()
 /**
- * native方法，并且不能重写。暂停线程的执行。注意：sleep 方法没有释放锁，而 wait 方法释放了锁 ，timeout 是等待时间。
+ * native方法，並且不能重寫。暫停線程的執行。注意：sleep 方法沒有釋放鎖，而 wait 方法釋放了鎖 ，timeout 是等待時間。
  */
 public final native void wait(long timeout) throws InterruptedException
 /**
- * 多了 nanos 参数，这个参数表示额外时间（以纳秒为单位，范围是 0-999999）。 所以超时的时间还需要加上 nanos 纳秒。。
+ * 多了 nanos 參數，這個參數表示額外時間（以納秒爲單位，範圍是 0-999999）。 所以超時的時間還需要加上 nanos 納秒。。
  */
 public final void wait(long timeout, int nanos) throws InterruptedException
 /**
- * 跟之前的2个wait方法一样，只不过该方法一直等待，没有超时时间这个概念
+ * 跟之前的2個wait方法一樣，只不過該方法一直等待，沒有超時時間這個概念
  */
 public final void wait() throws InterruptedException
 /**
- * 实例被垃圾回收器回收的时候触发的操作
+ * 實例被垃圾回收器回收的時候觸發的操作
  */
 protected void finalize() throws Throwable { }
 ```
 
-### == 和 equals() 的区别
+### == 和 equals() 的區別
 
-**`==`** 对于基本类型和引用类型的作用效果是不同的：
+**`==`** 對於基本類型和引用類型的作用效果是不同的：
 
-- 对于基本数据类型来说，`==` 比较的是值。
-- 对于引用数据类型来说，`==` 比较的是对象的内存地址。
+- 對於基本數據類型來說，`==` 比較的是值。
+- 對於引用數據類型來說，`==` 比較的是對象的內存地址。
 
-> 因为 Java 只有值传递，所以，对于 == 来说，不管是比较基本数据类型，还是引用数据类型的变量，其本质比较的都是值，只是引用类型变量存的值是对象的地址。
+> 因爲 Java 只有值傳遞，所以，對於 == 來說，不管是比較基本數據類型，還是引用數據類型的變量，其本質比較的都是值，只是引用類型變量存的值是對象的地址。
 
-**`equals()`** 不能用于判断基本数据类型的变量，只能用来判断两个对象是否相等。`equals()`方法存在于`Object`类中，而`Object`类是所有类的直接或间接父类，因此所有的类都有`equals()`方法。
+**`equals()`** 不能用於判斷基本數據類型的變量，只能用來判斷兩個對象是否相等。`equals()`方法存在於`Object`類中，而`Object`類是所有類的直接或間接父類，因此所有的類都有`equals()`方法。
 
-`Object` 类 `equals()` 方法：
+`Object` 類 `equals()` 方法：
 
 ```java
 public boolean equals(Object obj) {
@@ -435,29 +435,29 @@ public boolean equals(Object obj) {
 }
 ```
 
-`equals()` 方法存在两种使用情况：
+`equals()` 方法存在兩種使用情況：
 
-- **类没有重写 `equals()`方法**：通过`equals()`比较该类的两个对象时，等价于通过“==”比较这两个对象，使用的默认是 `Object`类`equals()`方法。
-- **类重写了 `equals()`方法**：一般我们都重写 `equals()`方法来比较两个对象中的属性是否相等；若它们的属性相等，则返回 true(即，认为这两个对象相等)。
+- **類沒有重寫 `equals()`方法**：通過`equals()`比較該類的兩個對象時，等價於通過“==”比較這兩個對象，使用的默認是 `Object`類`equals()`方法。
+- **類重寫了 `equals()`方法**：一般我們都重寫 `equals()`方法來比較兩個對象中的屬性是否相等；若它們的屬性相等，則返回 true(即，認爲這兩個對象相等)。
 
-举个例子（这里只是为了举例。实际上，你按照下面这种写法的话，像 IDEA 这种比较智能的 IDE 都会提示你将 `==` 换成 `equals()` ）：
+舉個例子（這裏只是爲了舉例。實際上，你按照下面這種寫法的話，像 IDEA 這種比較智能的 IDE 都會提示你將 `==` 換成 `equals()` ）：
 
 ```java
-String a = new String("ab"); // a 为一个引用
-String b = new String("ab"); // b为另一个引用,对象的内容一样
+String a = new String("ab"); // a 爲一個引用
+String b = new String("ab"); // b爲另一個引用,對象的內容一樣
 String aa = "ab"; // 放在常量池中
-String bb = "ab"; // 从常量池中查找
+String bb = "ab"; // 從常量池中查找
 System.out.println(aa == bb);// true
 System.out.println(a == b);// false
 System.out.println(a.equals(b));// true
 System.out.println(42 == 42.0);// true
 ```
 
-`String` 中的 `equals` 方法是被重写过的，因为 `Object` 的 `equals` 方法是比较的对象的内存地址，而 `String` 的 `equals` 方法比较的是对象的值。
+`String` 中的 `equals` 方法是被重寫過的，因爲 `Object` 的 `equals` 方法是比較的對象的內存地址，而 `String` 的 `equals` 方法比較的是對象的值。
 
-当使用字符串字面量创建 `String` 类型的对象（如`String aa = "ab"`）时，虚拟机会在常量池中查找有没有已经存在的值和要创建的值相同的对象，如果有就把它赋给当前引用；如果没有，就在常量池中创建一个 `String` 对象并赋给当前引用。但当使用`new`关键字创建对象（如`String a = new String("ab")`）时，虚拟机总是会在堆内存中**创建一个新的对象**并使用常量池中的值（如果没有，会先在字符串常量池中创建字符串对象 "ab"）进行初始化，然后赋给当前引用。
+當使用字符串字面量創建 `String` 類型的對象（如`String aa = "ab"`）時，虛擬機會在常量池中查找有沒有已經存在的值和要創建的值相同的對象，如果有就把它賦給當前引用；如果沒有，就在常量池中創建一個 `String` 對象並賦給當前引用。但當使用`new`關鍵字創建對象（如`String a = new String("ab")`）時，虛擬機總是會在堆內存中**創建一個新的對象**並使用常量池中的值（如果沒有，會先在字符串常量池中創建字符串對象 "ab"）進行初始化，然後賦給當前引用。
 
-`String`类`equals()`方法：
+`String`類`equals()`方法：
 
 ```java
 public boolean equals(Object anObject) {
@@ -483,86 +483,86 @@ public boolean equals(Object anObject) {
 }
 ```
 
-### hashCode() 有什么用？
+### hashCode() 有什麼用？
 
-`hashCode()` 的作用是获取哈希码（`int` 整数），也称为散列码。这个哈希码的作用是确定该对象在哈希表中的索引位置。
+`hashCode()` 的作用是獲取哈希碼（`int` 整數），也稱爲散列碼。這個哈希碼的作用是確定該對象在哈希表中的索引位置。
 
 ![hashCode() 方法](https://oss.javaguide.cn/github/javaguide/java/basis/java-hashcode-method.png)
 
-`hashCode()` 定义在 JDK 的 `Object` 类中，这就意味着 Java 中的任何类都包含有 `hashCode()` 函数。另外需要注意的是：`Object` 的 `hashCode()` 方法是本地方法，也就是用 C 语言或 C++ 实现的。
+`hashCode()` 定義在 JDK 的 `Object` 類中，這就意味着 Java 中的任何類都包含有 `hashCode()` 函數。另外需要注意的是：`Object` 的 `hashCode()` 方法是本地方法，也就是用 C 語言或 C++ 實現的。
 
-> ⚠️ 注意：该方法在 **Oracle OpenJDK8** 中默认是 "使用线程局部状态来实现 Marsaglia's xor-shift 随机数生成", 并不是 "地址" 或者 "地址转换而来", 不同 JDK/VM 可能不同。在 **Oracle OpenJDK8** 中有六种生成方式 (其中第五种是返回地址), 通过添加 VM 参数: -XX:hashCode=4 启用第五种。参考源码:
+> ⚠️ 注意：該方法在 **Oracle OpenJDK8** 中默認是 "使用線程局部狀態來實現 Marsaglia's xor-shift 隨機數生成", 並不是 "地址" 或者 "地址轉換而來", 不同 JDK/VM 可能不同。在 **Oracle OpenJDK8** 中有六種生成方式 (其中第五種是返回地址), 通過添加 VM 參數: -XX:hashCode=4 啓用第五種。參考源碼:
 >
 > - <https://hg.openjdk.org/jdk8u/jdk8u/hotspot/file/87ee5ee27509/src/share/vm/runtime/globals.hpp>（1127 行）
-> - <https://hg.openjdk.org/jdk8u/jdk8u/hotspot/file/87ee5ee27509/src/share/vm/runtime/synchronizer.cpp>（537 行开始）
+> - <https://hg.openjdk.org/jdk8u/jdk8u/hotspot/file/87ee5ee27509/src/share/vm/runtime/synchronizer.cpp>（537 行開始）
 
 ```java
 public native int hashCode();
 ```
 
-散列表存储的是键值对(key-value)，它的特点是：**能根据“键”快速的检索出对应的“值”。这其中就利用到了散列码！（可以快速找到所需要的对象）**
+散列表存儲的是鍵值對(key-value)，它的特點是：**能根據“鍵”快速的檢索出對應的“值”。這其中就利用到了散列碼！（可以快速找到所需要的對象）**
 
-### 为什么要有 hashCode？
+### 爲什麼要有 hashCode？
 
-我们以“HashSet 如何检查重复”为例子来说明为什么要有 hashCode？
+我們以“HashSet 如何檢查重複”爲例子來說明爲什麼要有 hashCode？
 
-当我们把对象加入 HashSet 时，HashSet 会先调用对象的 `hashCode()` 方法，得到一个“哈希值”，并通过内部散列函数对这个哈希值再做一次简单的转换（比如取余），决定这条数据应该放进底层数组的哪一个桶（bucket，对应到底层数组的某个位置）：
+當我們把對象加入 HashSet 時，HashSet 會先調用對象的 `hashCode()` 方法，得到一個“哈希值”，並通過內部散列函數對這個哈希值再做一次簡單的轉換（比如取餘），決定這條數據應該放進底層數組的哪一個桶（bucket，對應到底層數組的某個位置）：
 
-1. 如果该桶当前是空的，就直接将对象对应的节点插入到这个桶中。
-2. 如果该桶中已经有其他元素，HashSet 会在这个桶对应的链表或红黑树中逐个比较：
-   - 对于**哈希值不同**的节点，直接跳过；
-   - 对于**哈希值相同**的节点，则会进一步调用 equals() 方法来检查这两个对象是否“相等”：
-     – 如果 `equals()` 返回 true，说明集合中已经存在与当前对象等价的元素，`HashSet` 就不会再次加入它；
-     – 如果返回 false， 则认为是新元素，会将该对象作为一个新节点加入到**同一个桶**的链表或红黑树中。
+1. 如果該桶當前是空的，就直接將對象對應的節點插入到這個桶中。
+2. 如果該桶中已經有其他元素，HashSet 會在這個桶對應的鏈表或紅黑樹中逐個比較：
+   - 對於**哈希值不同**的節點，直接跳過；
+   - 對於**哈希值相同**的節點，則會進一步調用 equals() 方法來檢查這兩個對象是否“相等”：
+     – 如果 `equals()` 返回 true，說明集合中已經存在與當前對象等價的元素，`HashSet` 就不會再次加入它；
+     – 如果返回 false， 則認爲是新元素，會將該對象作爲一個新節點加入到**同一個桶**的鏈表或紅黑樹中。
 
-通过先利用 `hashCode()` 将候选范围缩小到同一个桶内，再在桶内少量元素上调用 `equals()` 做精确判断，`HashSet` 大大减少了 `equals()` 的调用次数，从而提高了查找和插入的执行效率。
+通過先利用 `hashCode()` 將候選範圍縮小到同一個桶內，再在桶內少量元素上調用 `equals()` 做精確判斷，`HashSet` 大大減少了 `equals()` 的調用次數，從而提高了查找和插入的執行效率。
 
-**那为什么 JDK 还要同时提供这两个方法呢？**
+**那爲什麼 JDK 還要同時提供這兩個方法呢？**
 
-这是因为在一些容器（比如 `HashMap`、`HashSet`）中，有了 `hashCode()` 之后，判断元素是否在对应容器中的效率会更高（参考添加元素进`HashSet`的过程）！
+這是因爲在一些容器（比如 `HashMap`、`HashSet`）中，有了 `hashCode()` 之後，判斷元素是否在對應容器中的效率會更高（參考添加元素進`HashSet`的過程）！
 
-我们在前面也提到了添加元素进`HashSet`的过程，如果 `HashSet` 在对比的时候，同样的 `hashCode` 有多个对象，它会继续使用 `equals()` 来判断是否真的相同。也就是说 `hashCode` 帮助我们大大缩小了查找成本。
+我們在前面也提到了添加元素進`HashSet`的過程，如果 `HashSet` 在對比的時候，同樣的 `hashCode` 有多個對象，它會繼續使用 `equals()` 來判斷是否真的相同。也就是說 `hashCode` 幫助我們大大縮小了查找成本。
 
-**那为什么不只提供 `hashCode()` 方法呢？**
+**那爲什麼不只提供 `hashCode()` 方法呢？**
 
-这是因为两个对象的`hashCode` 值相等并不代表两个对象就相等。
+這是因爲兩個對象的`hashCode` 值相等並不代表兩個對象就相等。
 
-**那为什么两个对象有相同的 `hashCode` 值，它们也不一定是相等的？**
+**那爲什麼兩個對象有相同的 `hashCode` 值，它們也不一定是相等的？**
 
-因为 `hashCode()` 所使用的哈希算法也许刚好会让多个对象传回相同的哈希值。越糟糕的哈希算法越容易碰撞，但这也与数据值域分布的特性有关（所谓哈希碰撞也就是指的是不同的对象得到相同的 `hashCode` )。
+因爲 `hashCode()` 所使用的哈希算法也許剛好會讓多個對象傳回相同的哈希值。越糟糕的哈希算法越容易碰撞，但這也與數據值域分佈的特性有關（所謂哈希碰撞也就是指的是不同的對象得到相同的 `hashCode` )。
 
-总结下来就是：
+總結下來就是：
 
-- 如果两个对象的`hashCode` 值相等，那这两个对象不一定相等（哈希碰撞）。
-- 如果两个对象的`hashCode` 值相等并且`equals()`方法也返回 `true`，我们才认为这两个对象相等。
-- 如果两个对象的`hashCode` 值不相等，我们就可以直接认为这两个对象不相等。
+- 如果兩個對象的`hashCode` 值相等，那這兩個對象不一定相等（哈希碰撞）。
+- 如果兩個對象的`hashCode` 值相等並且`equals()`方法也返回 `true`，我們才認爲這兩個對象相等。
+- 如果兩個對象的`hashCode` 值不相等，我們就可以直接認爲這兩個對象不相等。
 
-相信大家看了我前面对 `hashCode()` 和 `equals()` 的介绍之后，下面这个问题已经难不倒你们了。
+相信大家看了我前面對 `hashCode()` 和 `equals()` 的介紹之後，下面這個問題已經難不倒你們了。
 
-### 为什么重写 equals() 时必须重写 hashCode() 方法？
+### 爲什麼重寫 equals() 時必須重寫 hashCode() 方法？
 
-因为两个相等的对象的 `hashCode` 值必须是相等。也就是说如果 `equals` 方法判断两个对象是相等的，那这两个对象的 `hashCode` 值也要相等。
+因爲兩個相等的對象的 `hashCode` 值必須是相等。也就是說如果 `equals` 方法判斷兩個對象是相等的，那這兩個對象的 `hashCode` 值也要相等。
 
-如果重写 `equals()` 时没有重写 `hashCode()` 方法的话就可能会导致 `equals` 方法判断是相等的两个对象，`hashCode` 值却不相等。
+如果重寫 `equals()` 時沒有重寫 `hashCode()` 方法的話就可能會導致 `equals` 方法判斷是相等的兩個對象，`hashCode` 值卻不相等。
 
-**思考**：重写 `equals()` 时没有重写 `hashCode()` 方法的话，使用 `HashMap` 可能会出现什么问题。
+**思考**：重寫 `equals()` 時沒有重寫 `hashCode()` 方法的話，使用 `HashMap` 可能會出現什麼問題。
 
-**总结**：
+**總結**：
 
-- `equals` 方法判断两个对象是相等的，那这两个对象的 `hashCode` 值也要相等。
-- 两个对象有相同的 `hashCode` 值，他们也不一定是相等的（哈希碰撞）。
+- `equals` 方法判斷兩個對象是相等的，那這兩個對象的 `hashCode` 值也要相等。
+- 兩個對象有相同的 `hashCode` 值，他們也不一定是相等的（哈希碰撞）。
 
-更多关于 `hashCode()` 和 `equals()` 的内容可以查看：[Java hashCode() 和 equals()的若干问题解答](https://www.cnblogs.com/skywang12345/p/3324958.html)
+更多關於 `hashCode()` 和 `equals()` 的內容可以查看：[Java hashCode() 和 equals()的若干問題解答](https://www.cnblogs.com/skywang12345/p/3324958.html)
 
 ## String
 
-### ⭐️String、StringBuffer、StringBuilder 的区别？
+### ⭐️String、StringBuffer、StringBuilder 的區別？
 
-**可变性**
+**可變性**
 
-`String` 是不可变的（后面会详细分析原因）。
+`String` 是不可變的（後面會詳細分析原因）。
 
-`StringBuilder` 与 `StringBuffer` 都继承自 `AbstractStringBuilder` 类，在 `AbstractStringBuilder` 中也是使用字符数组保存字符串，不过没有使用 `final` 和 `private` 关键字修饰，最关键的是这个 `AbstractStringBuilder` 类还提供了很多修改字符串的方法比如 `append` 方法。
+`StringBuilder` 與 `StringBuffer` 都繼承自 `AbstractStringBuilder` 類，在 `AbstractStringBuilder` 中也是使用字符數組保存字符串，不過沒有使用 `final` 和 `private` 關鍵字修飾，最關鍵的是這個 `AbstractStringBuilder` 類還提供了很多修改字符串的方法比如 `append` 方法。
 
 ```java
 abstract class AbstractStringBuilder implements Appendable, CharSequence {
@@ -580,25 +580,25 @@ abstract class AbstractStringBuilder implements Appendable, CharSequence {
 }
 ```
 
-**线程安全性**
+**線程安全性**
 
-`String` 中的对象是不可变的，也就可以理解为常量，线程安全。`AbstractStringBuilder` 是 `StringBuilder` 与 `StringBuffer` 的公共父类，定义了一些字符串的基本操作，如 `expandCapacity`、`append`、`insert`、`indexOf` 等公共方法。`StringBuffer` 对方法加了同步锁或者对调用的方法加了同步锁，所以是线程安全的。`StringBuilder` 并没有对方法进行加同步锁，所以是非线程安全的。
+`String` 中的對象是不可變的，也就可以理解爲常量，線程安全。`AbstractStringBuilder` 是 `StringBuilder` 與 `StringBuffer` 的公共父類，定義了一些字符串的基本操作，如 `expandCapacity`、`append`、`insert`、`indexOf` 等公共方法。`StringBuffer` 對方法加了同步鎖或者對調用的方法加了同步鎖，所以是線程安全的。`StringBuilder` 並沒有對方法進行加同步鎖，所以是非線程安全的。
 
 <img src="https://oss.javaguide.cn/github/javaguide/java/basis/stringbuffer-methods.png" style="zoom:50%;" />
 
 **性能**
 
-每次对 `String` 类型进行改变的时候，都会生成一个新的 `String` 对象，然后将指针指向新的 `String` 对象。`StringBuffer` 每次都会对 `StringBuffer` 对象本身进行操作，而不是生成新的对象并改变对象引用。相同情况下使用 `StringBuilder` 相比使用 `StringBuffer` 仅能获得 10%~15% 左右的性能提升，但却要冒多线程不安全的风险。
+每次對 `String` 類型進行改變的時候，都會生成一個新的 `String` 對象，然後將指針指向新的 `String` 對象。`StringBuffer` 每次都會對 `StringBuffer` 對象本身進行操作，而不是生成新的對象並改變對象引用。相同情況下使用 `StringBuilder` 相比使用 `StringBuffer` 僅能獲得 10%~15% 左右的性能提升，但卻要冒多線程不安全的風險。
 
-**对于三者使用的总结：**
+**對於三者使用的總結：**
 
-- 操作少量的数据: 适用 `String`
-- 单线程操作字符串缓冲区下操作大量数据: 适用 `StringBuilder`
-- 多线程操作字符串缓冲区下操作大量数据: 适用 `StringBuffer`
+- 操作少量的數據: 適用 `String`
+- 單線程操作字符串緩衝區下操作大量數據: 適用 `StringBuilder`
+- 多線程操作字符串緩衝區下操作大量數據: 適用 `StringBuffer`
 
-### ⭐️String 为什么是不可变的?
+### ⭐️String 爲什麼是不可變的?
 
-`String` 类中使用 `final` 关键字修饰字符数组来保存字符串，~~所以`String` 对象是不可变的。~~
+`String` 類中使用 `final` 關鍵字修飾字符數組來保存字符串，~~所以`String` 對象是不可變的。~~
 
 ```java
 public final class String implements java.io.Serializable, Comparable<String>, CharSequence {
@@ -607,20 +607,20 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 }
 ```
 
-> 🐛 修正：我们知道被 `final` 关键字修饰的类不能被继承，修饰的方法不能被重写，修饰的变量是基本数据类型则值不能改变，修饰的变量是引用类型则不能再指向其他对象。因此，`final` 关键字修饰的数组保存字符串并不是 `String` 不可变的根本原因，因为这个数组保存的字符串是可变的（`final` 修饰引用类型变量的情况）。
+> 🐛 修正：我們知道被 `final` 關鍵字修飾的類不能被繼承，修飾的方法不能被重寫，修飾的變量是基本數據類型則值不能改變，修飾的變量是引用類型則不能再指向其他對象。因此，`final` 關鍵字修飾的數組保存字符串並不是 `String` 不可變的根本原因，因爲這個數組保存的字符串是可變的（`final` 修飾引用類型變量的情況）。
 >
-> `String` 真正不可变有下面几点原因：
+> `String` 真正不可變有下面幾點原因：
 >
-> 1. 保存字符串的数组被 `final` 修饰且为私有的，并且`String` 类没有提供/暴露修改这个字符串的方法。
-> 2. `String` 类被 `final` 修饰导致其不能被继承，进而避免了子类破坏 `String` 不可变。
+> 1. 保存字符串的數組被 `final` 修飾且爲私有的，並且`String` 類沒有提供/暴露修改這個字符串的方法。
+> 2. `String` 類被 `final` 修飾導致其不能被繼承，進而避免了子類破壞 `String` 不可變。
 >
-> 相关阅读：[如何理解 String 类型值的不可变？ - 知乎提问](https://www.zhihu.com/question/20618891/answer/114125846)
+> 相關閱讀：[如何理解 String 類型值的不可變？ - 知乎提問](https://www.zhihu.com/question/20618891/answer/114125846)
 >
-> 补充（来自[issue 675](https://github.com/Snailclimb/JavaGuide/issues/675)）：在 Java 9 之后，`String`、`StringBuilder` 与 `StringBuffer` 的实现改用 `byte` 数组存储字符串。
+> 補充（來自[issue 675](https://github.com/Snailclimb/JavaGuide/issues/675)）：在 Java 9 之後，`String`、`StringBuilder` 與 `StringBuffer` 的實現改用 `byte` 數組存儲字符串。
 >
 > ```java
 > public final class String implements java.io.Serializable,Comparable<String>, CharSequence {
->     // @Stable 注解表示变量最多被修改一次，称为“稳定的”。
+>     // @Stable 註解表示變量最多被修改一次，稱爲“穩定的”。
 >     @Stable
 >     private final byte[] value;
 > }
@@ -631,21 +631,21 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 > }
 > ```
 >
-> **Java 9 为何要将 `String` 的底层实现由 `char[]` 改成了 `byte[]` ?**
+> **Java 9 爲何要將 `String` 的底層實現由 `char[]` 改成了 `byte[]` ?**
 >
-> 新版的 String 其实支持两个编码方案：Latin-1 和 UTF-16。如果字符串中包含的汉字没有超过 Latin-1 可表示范围内的字符，那就会使用 Latin-1 作为编码方案。Latin-1 编码方案下，`byte` 占一个字节(8 位)，`char` 占用 2 个字节（16），`byte` 相较 `char` 节省一半的内存空间。
+> 新版的 String 其實支持兩個編碼方案：Latin-1 和 UTF-16。如果字符串中包含的漢字沒有超過 Latin-1 可表示範圍內的字符，那就會使用 Latin-1 作爲編碼方案。Latin-1 編碼方案下，`byte` 佔一個字節(8 位)，`char` 佔用 2 個字節（16），`byte` 相較 `char` 節省一半的內存空間。
 >
-> JDK 官方就说了绝大部分字符串对象只包含 Latin-1 可表示的字符。
+> JDK 官方就說了絕大部分字符串對象只包含 Latin-1 可表示的字符。
 >
 > ![](https://oss.javaguide.cn/github/javaguide/jdk9-string-latin1.png)
 >
-> 如果字符串中包含的汉字超过 Latin-1 可表示范围内的字符，`byte` 和 `char` 所占用的空间是一样的。
+> 如果字符串中包含的漢字超過 Latin-1 可表示範圍內的字符，`byte` 和 `char` 所佔用的空間是一樣的。
 >
-> 这是官方的介绍：<https://openjdk.java.net/jeps/254> 。
+> 這是官方的介紹：<https://openjdk.java.net/jeps/254> 。
 
-### ⭐️字符串拼接用“+” 还是 StringBuilder?
+### ⭐️字符串拼接用“+” 還是 StringBuilder?
 
-Java 语言本身并不支持运算符重载，“+”和“+=”是专门为 String 类重载过的运算符，也是 Java 中仅有的两个重载过的运算符。
+Java 語言本身並不支持運算符重載，“+”和“+=”是專門爲 String 類重載過的運算符，也是 Java 中僅有的兩個重載過的運算符。
 
 ```java
 String str1 = "he";
@@ -654,13 +654,13 @@ String str3 = "world";
 String str4 = str1 + str2 + str3;
 ```
 
-上面的代码对应的字节码如下：
+上面的代碼對應的字節碼如下：
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220422161637929.png)
 
-可以看出，字符串对象通过“+”的字符串拼接方式，实际上是通过 `StringBuilder` 调用 `append()` 方法实现的，拼接完成之后调用 `toString()` 得到一个 `String` 对象 。
+可以看出，字符串對象通過“+”的字符串拼接方式，實際上是通過 `StringBuilder` 調用 `append()` 方法實現的，拼接完成之後調用 `toString()` 得到一個 `String` 對象 。
 
-不过，在循环内使用“+”进行字符串的拼接的话，存在比较明显的缺陷：**编译器不会创建单个 `StringBuilder` 以复用，会导致创建过多的 `StringBuilder` 对象**。
+不過，在循環內使用“+”進行字符串的拼接的話，存在比較明顯的缺陷：**編譯器不會創建單個 `StringBuilder` 以複用，會導致創建過多的 `StringBuilder` 對象**。
 
 ```java
 String[] arr = {"he", "llo", "world"};
@@ -671,11 +671,11 @@ for (int i = 0; i < arr.length; i++) {
 System.out.println(s);
 ```
 
-`StringBuilder` 对象是在循环内部被创建的，这意味着每循环一次就会创建一个 `StringBuilder` 对象。
+`StringBuilder` 對象是在循環內部被創建的，這意味着每循環一次就會創建一個 `StringBuilder` 對象。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220422161320823.png)
 
-如果直接使用 `StringBuilder` 对象进行字符串拼接的话，就不会存在这个问题了。
+如果直接使用 `StringBuilder` 對象進行字符串拼接的話，就不會存在這個問題了。
 
 ```java
 String[] arr = {"he", "llo", "world"};
@@ -688,88 +688,88 @@ System.out.println(s);
 
 ![](https://oss.javaguide.cn/github/javaguide/java/image-20220422162327415.png)
 
-如果你使用 IDEA 的话，IDEA 自带的代码检查机制也会提示你修改代码。
+如果你使用 IDEA 的話，IDEA 自帶的代碼檢查機制也會提示你修改代碼。
 
-在 JDK 9 中，字符串相加“+”改为用动态方法 `makeConcatWithConstants()` 来实现，通过提前分配空间从而减少了部分临时对象的创建。然而这种优化主要针对简单的字符串拼接，如： `a+b+c` 。对于循环中的大量拼接操作，仍然会逐个动态分配内存（类似于两个两个 append 的概念），并不如手动使用 StringBuilder 来进行拼接效率高。这个改进是 JDK9 的 [JEP 280](https://openjdk.org/jeps/280) 提出的，关于这部分改进的详细介绍，推荐阅读这篇文章：还在无脑用 [StringBuilder？来重温一下字符串拼接吧](https://juejin.cn/post/7182872058743750715) 以及参考 [issue#2442](https://github.com/Snailclimb/JavaGuide/issues/2442)。
+在 JDK 9 中，字符串相加“+”改爲用動態方法 `makeConcatWithConstants()` 來實現，通過提前分配空間從而減少了部分臨時對象的創建。然而這種優化主要針對簡單的字符串拼接，如： `a+b+c` 。對於循環中的大量拼接操作，仍然會逐個動態分配內存（類似於兩個兩個 append 的概念），並不如手動使用 StringBuilder 來進行拼接效率高。這個改進是 JDK9 的 [JEP 280](https://openjdk.org/jeps/280) 提出的，關於這部分改進的詳細介紹，推薦閱讀這篇文章：還在無腦用 [StringBuilder？來重溫一下字符串拼接吧](https://juejin.cn/post/7182872058743750715) 以及參考 [issue#2442](https://github.com/Snailclimb/JavaGuide/issues/2442)。
 
-### String#equals() 和 Object#equals() 有何区别？
+### String#equals() 和 Object#equals() 有何區別？
 
-`String` 中的 `equals` 方法是被重写过的，比较的是 String 字符串的值是否相等。 `Object` 的 `equals` 方法是比较的对象的内存地址。
+`String` 中的 `equals` 方法是被重寫過的，比較的是 String 字符串的值是否相等。 `Object` 的 `equals` 方法是比較的對象的內存地址。
 
-### ⭐️字符串常量池的作用了解吗？
+### ⭐️字符串常量池的作用瞭解嗎？
 
-**字符串常量池** 是 JVM 为了提升性能和减少内存消耗针对字符串（String 类）专门开辟的一块区域，主要目的是为了避免字符串的重复创建。
+**字符串常量池** 是 JVM 爲了提升性能和減少內存消耗針對字符串（String 類）專門開闢的一塊區域，主要目的是爲了避免字符串的重複創建。
 
 ```java
-// 1.在字符串常量池中查询字符串对象 "ab"，如果没有则创建"ab"并放入字符串常量池
-// 2.将字符串对象 "ab" 的引用赋值给 aa
+// 1.在字符串常量池中查詢字符串對象 "ab"，如果沒有則創建"ab"並放入字符串常量池
+// 2.將字符串對象 "ab" 的引用賦值給 aa
 String aa = "ab";
-// 直接返回字符串常量池中字符串对象 "ab"，赋值给引用 bb
+// 直接返回字符串常量池中字符串對象 "ab"，賦值給引用 bb
 String bb = "ab";
 System.out.println(aa==bb); // true
 ```
 
-更多关于字符串常量池的介绍可以看一下 [Java 内存区域详解](https://javaguide.cn/java/jvm/memory-area.html) 这篇文章。
+更多關於字符串常量池的介紹可以看一下 [Java 內存區域詳解](https://javaguide.cn/java/jvm/memory-area.html) 這篇文章。
 
-### ⭐️String s1 = new String("abc");这句话创建了几个字符串对象？
+### ⭐️String s1 = new String("abc");這句話創建了幾個字符串對象？
 
-先说答案：会创建 1 或 2 个字符串对象。
+先說答案：會創建 1 或 2 個字符串對象。
 
-1. 字符串常量池中不存在 "abc"：会创建 2 个 字符串对象。一个在字符串常量池中，由 `ldc` 指令触发创建。一个在堆中，由 `new String()` 创建，并使用常量池中的 "abc" 进行初始化。
-2. 字符串常量池中已存在 "abc"：会创建 1 个 字符串对象。该对象在堆中，由 `new String()` 创建，并使用常量池中的 "abc" 进行初始化。
+1. 字符串常量池中不存在 "abc"：會創建 2 個 字符串對象。一個在字符串常量池中，由 `ldc` 指令觸發創建。一個在堆中，由 `new String()` 創建，並使用常量池中的 "abc" 進行初始化。
+2. 字符串常量池中已存在 "abc"：會創建 1 個 字符串對象。該對象在堆中，由 `new String()` 創建，並使用常量池中的 "abc" 進行初始化。
 
-下面开始详细分析。
+下面開始詳細分析。
 
-1、如果字符串常量池中不存在字符串对象 “abc”，那么它首先会在字符串常量池中创建字符串对象 "abc"，然后在堆内存中再创建其中一个字符串对象 "abc"。
+1、如果字符串常量池中不存在字符串對象 “abc”，那麼它首先會在字符串常量池中創建字符串對象 "abc"，然後在堆內存中再創建其中一個字符串對象 "abc"。
 
-示例代码（JDK 1.8）：
+示例代碼（JDK 1.8）：
 
 ```java
 String s1 = new String("abc");
 ```
 
-对应的字节码：
+對應的字節碼：
 
 ```java
-// 在堆内存中分配一个尚未初始化的 String 对象。
-// #2 是常量池中的一个符号引用，指向 java/lang/String 类。
-// 在类加载的解析阶段，这个符号引用会被解析成直接引用，即指向实际的 java/lang/String 类。
+// 在堆內存中分配一個尚未初始化的 String 對象。
+// #2 是常量池中的一個符號引用，指向 java/lang/String 類。
+// 在類加載的解析階段，這個符號引用會被解析成直接引用，即指向實際的 java/lang/String 類。
 0 new #2 <java/lang/String>
-// 复制栈顶的 String 对象引用，为后续的构造函数调用做准备。
-// 此时操作数栈中有两个相同的对象引用：一个用于传递给构造函数，另一个用于保持对新对象的引用，后续将其存储到局部变量表。
+// 複製棧頂的 String 對象引用，爲後續的構造函數調用做準備。
+// 此時操作數棧中有兩個相同的對象引用：一個用於傳遞給構造函數，另一個用於保持對新對象的引用，後續將其存儲到局部變量表。
 3 dup
-// JVM 先检查字符串常量池中是否存在 "abc"。
-// 如果常量池中已存在 "abc"，则直接返回该字符串的引用；
-// 如果常量池中不存在 "abc"，则 JVM 会在常量池中创建该字符串字面量并返回它的引用。
-// 这个引用被压入操作数栈，用作构造函数的参数。
+// JVM 先檢查字符串常量池中是否存在 "abc"。
+// 如果常量池中已存在 "abc"，則直接返回該字符串的引用；
+// 如果常量池中不存在 "abc"，則 JVM 會在常量池中創建該字符串字面量並返回它的引用。
+// 這個引用被壓入操作數棧，用作構造函數的參數。
 4 ldc #3 <abc>
-// 调用构造方法，使用从常量池中加载的 "abc" 初始化堆中的 String 对象
-// 新的 String 对象将包含与常量池中的 "abc" 相同的内容，但它是一个独立的对象，存储于堆中。
+// 調用構造方法，使用從常量池中加載的 "abc" 初始化堆中的 String 對象
+// 新的 String 對象將包含與常量池中的 "abc" 相同的內容，但它是一個獨立的對象，存儲於堆中。
 6 invokespecial #4 <java/lang/String.<init> : (Ljava/lang/String;)V>
-// 将堆中的 String 对象引用存储到局部变量表
+// 將堆中的 String 對象引用存儲到局部變量表
 9 astore_1
-// 返回，结束方法
+// 返回，結束方法
 10 return
 ```
 
-`ldc (load constant)` 指令的确是从常量池中加载各种类型的常量，包括字符串常量、整数常量、浮点数常量，甚至类引用等。对于字符串常量，`ldc` 指令的行为如下：
+`ldc (load constant)` 指令的確是從常量池中加載各種類型的常量，包括字符串常量、整數常量、浮點數常量，甚至類引用等。對於字符串常量，`ldc` 指令的行爲如下：
 
-1. **从常量池加载字符串**：`ldc` 首先检查字符串常量池中是否已经有内容相同的字符串对象。
-2. **复用已有字符串对象**：如果字符串常量池中已经存在内容相同的字符串对象，`ldc` 会将该对象的引用加载到操作数栈上。
-3. **没有则创建新对象并加入常量池**：如果字符串常量池中没有相同内容的字符串对象，JVM 会在常量池中创建一个新的字符串对象，并将其引用加载到操作数栈中。
+1. **從常量池加載字符串**：`ldc` 首先檢查字符串常量池中是否已經有內容相同的字符串對象。
+2. **複用已有字符串對象**：如果字符串常量池中已經存在內容相同的字符串對象，`ldc` 會將該對象的引用加載到操作數棧上。
+3. **沒有則創建新對象並加入常量池**：如果字符串常量池中沒有相同內容的字符串對象，JVM 會在常量池中創建一個新的字符串對象，並將其引用加載到操作數棧中。
 
-2、如果字符串常量池中已存在字符串对象“abc”，则只会在堆中创建 1 个字符串对象“abc”。
+2、如果字符串常量池中已存在字符串對象“abc”，則只會在堆中創建 1 個字符串對象“abc”。
 
-示例代码（JDK 1.8）：
+示例代碼（JDK 1.8）：
 
 ```java
-// 字符串常量池中已存在字符串对象“abc”
+// 字符串常量池中已存在字符串對象“abc”
 String s1 = "abc";
-// 下面这段代码只会在堆中创建 1 个字符串对象“abc”
+// 下面這段代碼只會在堆中創建 1 個字符串對象“abc”
 String s2 = new String("abc");
 ```
 
-对应的字节码：
+對應的字節碼：
 
 ```java
 0 ldc #2 <abc>
@@ -782,42 +782,42 @@ String s2 = new String("abc");
 13 return
 ```
 
-这里就不对上面的字节码进行详细注释了，7 这个位置的 `ldc` 命令不会在堆中创建新的字符串对象“abc”，这是因为 0 这个位置已经执行了一次 `ldc` 命令，已经在堆中创建过一次字符串对象“abc”了。7 这个位置执行 `ldc` 命令会直接返回字符串常量池中字符串对象“abc”对应的引用。
+這裏就不對上面的字節碼進行詳細註釋了，7 這個位置的 `ldc` 命令不會在堆中創建新的字符串對象“abc”，這是因爲 0 這個位置已經執行了一次 `ldc` 命令，已經在堆中創建過一次字符串對象“abc”了。7 這個位置執行 `ldc` 命令會直接返回字符串常量池中字符串對象“abc”對應的引用。
 
-### String#intern 方法有什么作用?
+### String#intern 方法有什麼作用?
 
-`String.intern()` 是一个 `native` (本地) 方法，用来处理字符串常量池中的字符串对象引用。它的工作流程可以概括为以下两种情况：
+`String.intern()` 是一個 `native` (本地) 方法，用來處理字符串常量池中的字符串對象引用。它的工作流程可以概括爲以下兩種情況：
 
-1. **常量池中已有相同内容的字符串对象**：如果字符串常量池中已经有一个与调用 `intern()` 方法的字符串内容相同的 `String` 对象，`intern()` 方法会直接返回常量池中该对象的引用。
-2. **常量池中没有相同内容的字符串对象**：如果字符串常量池中还没有一个与调用 `intern()` 方法的字符串内容相同的对象，`intern()` 方法会将当前字符串对象的引用添加到字符串常量池中，并返回该引用。
+1. **常量池中已有相同內容的字符串對象**：如果字符串常量池中已經有一個與調用 `intern()` 方法的字符串內容相同的 `String` 對象，`intern()` 方法會直接返回常量池中該對象的引用。
+2. **常量池中沒有相同內容的字符串對象**：如果字符串常量池中還沒有一個與調用 `intern()` 方法的字符串內容相同的對象，`intern()` 方法會將當前字符串對象的引用添加到字符串常量池中，並返回該引用。
 
-总结：
+總結：
 
-- `intern()` 方法的主要作用是确保字符串引用在常量池中的唯一性。
-- 当调用 `intern()` 时，如果常量池中已经存在相同内容的字符串，则返回常量池中已有对象的引用；否则，将该字符串添加到常量池并返回其引用。
+- `intern()` 方法的主要作用是確保字符串引用在常量池中的唯一性。
+- 當調用 `intern()` 時，如果常量池中已經存在相同內容的字符串，則返回常量池中已有對象的引用；否則，將該字符串添加到常量池並返回其引用。
 
-示例代码（JDK 1.8） :
+示例代碼（JDK 1.8） :
 
 ```java
-// s1 指向字符串常量池中的 "Java" 对象
+// s1 指向字符串常量池中的 "Java" 對象
 String s1 = "Java";
-// s2 也指向字符串常量池中的 "Java" 对象，和 s1 是同一个对象
+// s2 也指向字符串常量池中的 "Java" 對象，和 s1 是同一個對象
 String s2 = s1.intern();
-// 在堆中创建一个新的 "Java" 对象，s3 指向它
+// 在堆中創建一個新的 "Java" 對象，s3 指向它
 String s3 = new String("Java");
-// s4 指向字符串常量池中的 "Java" 对象，和 s1 是同一个对象
+// s4 指向字符串常量池中的 "Java" 對象，和 s1 是同一個對象
 String s4 = s3.intern();
-// s1 和 s2 指向的是同一个常量池中的对象
+// s1 和 s2 指向的是同一個常量池中的對象
 System.out.println(s1 == s2); // true
-// s3 指向堆中的对象，s4 指向常量池中的对象，所以不同
+// s3 指向堆中的對象，s4 指向常量池中的對象，所以不同
 System.out.println(s3 == s4); // false
-// s1 和 s4 都指向常量池中的同一个对象
+// s1 和 s4 都指向常量池中的同一個對象
 System.out.println(s1 == s4); // true
 ```
 
-### String 类型的变量和常量做“+”运算时发生了什么？
+### String 類型的變量和常量做“+”運算時發生了什麼？
 
-先来看字符串不加 `final` 关键字拼接的情况（JDK1.8）：
+先來看字符串不加 `final` 關鍵字拼接的情況（JDK1.8）：
 
 ```java
 String str1 = "str";
@@ -830,70 +830,70 @@ System.out.println(str3 == str5);//true
 System.out.println(str4 == str5);//false
 ```
 
-> **注意**：比较 String 字符串的值是否相等，可以使用 `equals()` 方法。 `String` 中的 `equals` 方法是被重写过的。 `Object` 的 `equals` 方法是比较的对象的内存地址，而 `String` 的 `equals` 方法比较的是字符串的值是否相等。如果你使用 `==` 比较两个字符串是否相等的话，IDEA 还是提示你使用 `equals()` 方法替换。
+> **注意**：比較 String 字符串的值是否相等，可以使用 `equals()` 方法。 `String` 中的 `equals` 方法是被重寫過的。 `Object` 的 `equals` 方法是比較的對象的內存地址，而 `String` 的 `equals` 方法比較的是字符串的值是否相等。如果你使用 `==` 比較兩個字符串是否相等的話，IDEA 還是提示你使用 `equals()` 方法替換。
 
 ![](https://oss.javaguide.cn/java-guide-blog/image-20210817123252441.png)
 
-**对于编译期可以确定值的字符串，也就是常量字符串 ，jvm 会将其存入字符串常量池。并且，字符串常量拼接得到的字符串常量在编译阶段就已经被存放字符串常量池，这个得益于编译器的优化。**
+**對於編譯期可以確定值的字符串，也就是常量字符串 ，jvm 會將其存入字符串常量池。並且，字符串常量拼接得到的字符串常量在編譯階段就已經被存放字符串常量池，這個得益於編譯器的優化。**
 
-在编译过程中，Javac 编译器（下文中统称为编译器）会进行一个叫做 **常量折叠(Constant Folding)** 的代码优化。《深入理解 Java 虚拟机》中是也有介绍到：
+在編譯過程中，Javac 編譯器（下文中統稱爲編譯器）會進行一個叫做 **常量摺疊(Constant Folding)** 的代碼優化。《深入理解 Java 虛擬機》中是也有介紹到：
 
 ![](https://oss.javaguide.cn/javaguide/image-20210817142715396.png)
 
-常量折叠会把常量表达式的值求出来作为常量嵌在最终生成的代码中，这是 Javac 编译器会对源代码做的极少量优化措施之一(代码优化几乎都在即时编译器中进行)。
+常量摺疊會把常量表達式的值求出來作爲常量嵌在最終生成的代碼中，這是 Javac 編譯器會對源代碼做的極少量優化措施之一(代碼優化幾乎都在即時編譯器中進行)。
 
-对于 `String str3 = "str" + "ing";` 编译器会给你优化成 `String str3 = "string";` 。
+對於 `String str3 = "str" + "ing";` 編譯器會給你優化成 `String str3 = "string";` 。
 
-并不是所有的常量都会进行折叠，只有编译器在程序编译期就可以确定值的常量才可以：
+並不是所有的常量都會進行摺疊，只有編譯器在程序編譯期就可以確定值的常量纔可以：
 
-- 基本数据类型( `byte`、`boolean`、`short`、`char`、`int`、`float`、`long`、`double`)以及字符串常量。
-- `final` 修饰的基本数据类型和字符串变量
-- 字符串通过 “+”拼接得到的字符串、基本数据类型之间算数运算（加减乘除）、基本数据类型的位运算（<<、\>>、\>>> ）
+- 基本數據類型( `byte`、`boolean`、`short`、`char`、`int`、`float`、`long`、`double`)以及字符串常量。
+- `final` 修飾的基本數據類型和字符串變量
+- 字符串通過 “+”拼接得到的字符串、基本數據類型之間算數運算（加減乘除）、基本數據類型的位運算（<<、\>>、\>>> ）
 
-**引用的值在程序编译期是无法确定的，编译器无法对其进行优化。**
+**引用的值在程序編譯期是無法確定的，編譯器無法對其進行優化。**
 
-对象引用和“+”的字符串拼接方式，实际上是通过 `StringBuilder` 调用 `append()` 方法实现的，拼接完成之后调用 `toString()` 得到一个 `String` 对象 。
+對象引用和“+”的字符串拼接方式，實際上是通過 `StringBuilder` 調用 `append()` 方法實現的，拼接完成之後調用 `toString()` 得到一個 `String` 對象 。
 
 ```java
 String str4 = new StringBuilder().append(str1).append(str2).toString();
 ```
 
-我们在平时写代码的时候，尽量避免多个字符串对象拼接，因为这样会重新创建对象。如果需要改变字符串的话，可以使用 `StringBuilder` 或者 `StringBuffer`。
+我們在平時寫代碼的時候，儘量避免多個字符串對象拼接，因爲這樣會重新創建對象。如果需要改變字符串的話，可以使用 `StringBuilder` 或者 `StringBuffer`。
 
-不过，字符串使用 `final` 关键字声明之后，可以让编译器当做常量来处理。
+不過，字符串使用 `final` 關鍵字聲明之後，可以讓編譯器當做常量來處理。
 
-示例代码：
+示例代碼：
 
 ```java
 final String str1 = "str";
 final String str2 = "ing";
-// 下面两个表达式其实是等价的
-String c = "str" + "ing";// 常量池中的对象
-String d = str1 + str2; // 常量池中的对象
+// 下面兩個表達式其實是等價的
+String c = "str" + "ing";// 常量池中的對象
+String d = str1 + str2; // 常量池中的對象
 System.out.println(c == d);// true
 ```
 
-被 `final` 关键字修饰之后的 `String` 会被编译器当做常量来处理，编译器在程序编译期就可以确定它的值，其效果就相当于访问常量。
+被 `final` 關鍵字修飾之後的 `String` 會被編譯器當做常量來處理，編譯器在程序編譯期就可以確定它的值，其效果就相當於訪問常量。
 
-如果 ，编译器在运行时才能知道其确切值的话，就无法对其优化。
+如果 ，編譯器在運行時才能知道其確切值的話，就無法對其優化。
 
-示例代码（`str2` 在运行时才能确定其值）：
+示例代碼（`str2` 在運行時才能確定其值）：
 
 ```java
 final String str1 = "str";
 final String str2 = getStr();
-String c = "str" + "ing";// 常量池中的对象
-String d = str1 + str2; // 在堆上创建的新的对象
+String c = "str" + "ing";// 常量池中的對象
+String d = str1 + str2; // 在堆上創建的新的對象
 System.out.println(c == d);// false
 public static String getStr() {
       return "ing";
 }
 ```
 
-## 参考
+## 參考
 
 - 深入解析 String#intern：<https://tech.meituan.com/2014/03/06/in-depth-understanding-string-intern.html>
-- Java String 源码解读：<http://keaper.cn/2020/09/08/java-string-mian-mian-guan/>
-- R 大（RednaxelaFX）关于常量折叠的回答：<https://www.zhihu.com/question/55976094/answer/147302764>
+- Java String 源碼解讀：<http://keaper.cn/2020/09/08/java-string-mian-mian-guan/>
+- R 大（RednaxelaFX）關於常量摺疊的回答：<https://www.zhihu.com/question/55976094/answer/147302764>
 
 <!-- @include: @article-footer.snippet.md -->

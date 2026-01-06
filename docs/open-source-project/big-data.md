@@ -1,11 +1,11 @@
 ---
-title: Java 优质开源大数据项目
-category: 开源项目
+title: Java 優質開源大數據項目
+category: 開源項目
 icon: big-data
 ---
 
-- **[Spark](https://github.com/apache/spark)** :Spark 是用于大规模数据处理的统一分析引擎。
-- **[Flink](https://github.com/apache/flink "flink")**：Apache Flink 是一个框架和分布式处理引擎，用于在*无边界和有边界*数据流上进行有状态的计算。Flink 能在所有常见集群环境中运行，并能以内存速度和任意规模进行计算。
-- **[HBase](https://hbase.apache.org/)**：HBase – Hadoop Database，是一个高可靠性、高性能、面向列、可伸缩的分布式存储系统，利用 HBase 技术可在廉价 PC Server 上搭建起大规模结构化存储集群。
-- **[Flume](https://flume.apache.org/)** :Apache Flume 是一个分布式的、可靠的、可用的，从多种不同的源收集、聚集、移动大量日志数据到集中数据存储的系统。
-- **[Storm](https://storm.apache.org/)** : 一个分布式，高容错的实时计算系统。
+- **[Spark](https://github.com/apache/spark)** :Spark 是用於大規模數據處理的統一分析引擎。
+- **[Flink](https://github.com/apache/flink "flink")**：Apache Flink 是一個框架和分佈式處理引擎，用於在*無邊界和有邊界*數據流上進行有狀態的計算。Flink 能在所有常見集羣環境中運行，並能以內存速度和任意規模進行計算。
+- **[HBase](https://hbase.apache.org/)**：HBase – Hadoop Database，是一個高可靠性、高性能、面向列、可伸縮的分佈式存儲系統，利用 HBase 技術可在廉價 PC Server 上搭建起大規模結構化存儲集羣。
+- **[Flume](https://flume.apache.org/)** :Apache Flume 是一個分佈式的、可靠的、可用的，從多種不同的源收集、聚集、移動大量日誌數據到集中數據存儲的系統。
+- **[Storm](https://storm.apache.org/)** : 一個分佈式，高容錯的實時計算系統。

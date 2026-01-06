@@ -1,21 +1,21 @@
 ---
-title: 技术书籍精选
-category: 计算机书籍
+title: 技術書籍精選
+category: 計算機書籍
 ---
 
 <!-- @include: @small-advertisement.snippet.md -->
 
-精选优质计算机书籍。
+精選優質計算機書籍。
 
-开源的目的是为了大家能一起完善，如果你觉得内容有任何需要完善/补充的地方，欢迎大家在项目 [issues 区](https://github.com/CodingDocs/awesome-cs/issues) 推荐自己认可的技术书籍，让我们共同维护一个优质的技术书籍精选集！
+開源的目的是爲了大家能一起完善，如果你覺得內容有任何需要完善/補充的地方，歡迎大家在項目 [issues 區](https://github.com/CodingDocs/awesome-cs/issues) 推薦自己認可的技術書籍，讓我們共同維護一個優質的技術書籍精選集！
 
 - GitHub 地址：[https://github.com/CodingDocs/awesome-cs](https://github.com/CodingDocs/awesome-cs)
 - Gitee 地址：[https://gitee.com/SnailClimb/awesome-cs](https://gitee.com/SnailClimb/awesome-cs)
 
-如果内容对你有帮助的话，欢迎给本项目点个 Star。我会用我的业余时间持续完善这份书单，感谢！
+如果內容對你有幫助的話，歡迎給本項目點個 Star。我會用我的業餘時間持續完善這份書單，感謝！
 
-## 公众号
+## 公衆號
 
-最新更新会第一时间同步在公众号，推荐关注！另外，公众号上有很多干货不会同步在线阅读网站。
+最新更新會第一時間同步在公衆號，推薦關注！另外，公衆號上有很多幹貨不會同步在線閱讀網站。
 
-![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
+![JavaGuide 官方公衆號](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)

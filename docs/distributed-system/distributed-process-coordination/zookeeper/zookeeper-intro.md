@@ -1,115 +1,115 @@
 ---
-title: ZooKeeper相关概念总结(入门)
-category: 分布式
+title: ZooKeeper相關概念總結(入門)
+category: 分佈式
 tag:
   - ZooKeeper
 ---
 
-相信大家对 ZooKeeper 应该不算陌生。但是你真的了解 ZooKeeper 到底有啥用不？如果别人/面试官让你给他讲讲对于 ZooKeeper 的认识，你能回答到什么地步呢？
+相信大家對 ZooKeeper 應該不算陌生。但是你真的瞭解 ZooKeeper 到底有啥用不？如果別人/面試官讓你給他講講對於 ZooKeeper 的認識，你能回答到什麼地步呢？
 
-拿我自己来说吧！我本人在大学曾经使用 Dubbo 来做分布式项目的时候，使用了 ZooKeeper 作为注册中心。为了保证分布式系统能够同步访问某个资源，我还使用 ZooKeeper 做过分布式锁。另外，我在学习 Kafka 的时候，知道 Kafka 很多功能的实现依赖了 ZooKeeper。
+拿我自己來說吧！我本人在大學曾經使用 Dubbo 來做分佈式項目的時候，使用了 ZooKeeper 作爲註冊中心。爲了保證分佈式系統能夠同步訪問某個資源，我還使用 ZooKeeper 做過分佈式鎖。另外，我在學習 Kafka 的時候，知道 Kafka 很多功能的實現依賴了 ZooKeeper。
 
-前几天，总结项目经验的时候，我突然问自己 ZooKeeper 到底是个什么东西？想了半天，脑海中只是简单的能浮现出几句话：
+前幾天，總結項目經驗的時候，我突然問自己 ZooKeeper 到底是個什麼東西？想了半天，腦海中只是簡單的能浮現出幾句話：
 
-1. ZooKeeper 可以被用作注册中心、分布式锁；
-2. ZooKeeper 是 Hadoop 生态系统的一员；
-3. 构建 ZooKeeper 集群的时候，使用的服务器最好是奇数台。
+1. ZooKeeper 可以被用作註冊中心、分佈式鎖；
+2. ZooKeeper 是 Hadoop 生態系統的一員；
+3. 構建 ZooKeeper 集羣的時候，使用的服務器最好是奇數臺。
 
-由此可见，我对于 ZooKeeper 的理解仅仅是停留在了表面。
+由此可見，我對於 ZooKeeper 的理解僅僅是停留在了表面。
 
-所以，通过本文，希望带大家稍微详细的了解一下 ZooKeeper 。如果没有学过 ZooKeeper ，那么本文将会是你进入 ZooKeeper 大门的垫脚砖。如果你已经接触过 ZooKeeper ，那么本文将带你回顾一下 ZooKeeper 的一些基础概念。
+所以，通過本文，希望帶大家稍微詳細的瞭解一下 ZooKeeper 。如果沒有學過 ZooKeeper ，那麼本文將會是你進入 ZooKeeper 大門的墊腳磚。如果你已經接觸過 ZooKeeper ，那麼本文將帶你回顧一下 ZooKeeper 的一些基礎概念。
 
-另外，本文不光会涉及到 ZooKeeper 的一些概念，后面的文章会介绍到 ZooKeeper 常见命令的使用以及使用 Apache Curator 作为 ZooKeeper 的客户端。
+另外，本文不光會涉及到 ZooKeeper 的一些概念，後面的文章會介紹到 ZooKeeper 常見命令的使用以及使用 Apache Curator 作爲 ZooKeeper 的客戶端。
 
-_如果文章有任何需要改善和完善的地方，欢迎在评论区指出，共同进步！_
+_如果文章有任何需要改善和完善的地方，歡迎在評論區指出，共同進步！_
 
-## ZooKeeper 介绍
+## ZooKeeper 介紹
 
-### ZooKeeper 由来
+### ZooKeeper 由來
 
-正式介绍 ZooKeeper 之前，我们先来看看 ZooKeeper 的由来，还挺有意思的。
+正式介紹 ZooKeeper 之前，我們先來看看 ZooKeeper 的由來，還挺有意思的。
 
-下面这段内容摘自《从 Paxos 到 ZooKeeper》第四章第一节，推荐大家阅读一下：
+下面這段內容摘自《從 Paxos 到 ZooKeeper》第四章第一節，推薦大家閱讀一下：
 
-> ZooKeeper 最早起源于雅虎研究院的一个研究小组。在当时，研究人员发现，在雅虎内部很多大型系统基本都需要依赖一个类似的系统来进行分布式协调，但是这些系统往往都存在分布式单点问题。所以，雅虎的开发人员就试图开发一个通用的无单点问题的分布式协调框架，以便让开发人员将精力集中在处理业务逻辑上。
+> ZooKeeper 最早起源於雅虎研究院的一個研究小組。在當時，研究人員發現，在雅虎內部很多大型系統基本都需要依賴一個類似的系統來進行分佈式協調，但是這些系統往往都存在分佈式單點問題。所以，雅虎的開發人員就試圖開發一個通用的無單點問題的分佈式協調框架，以便讓開發人員將精力集中在處理業務邏輯上。
 >
-> 关于“ZooKeeper”这个项目的名字，其实也有一段趣闻。在立项初期，考虑到之前内部很多项目都是使用动物的名字来命名的（例如著名的 Pig 项目),雅虎的工程师希望给这个项目也取一个动物的名字。时任研究院的首席科学家 RaghuRamakrishnan 开玩笑地说：“在这样下去，我们这儿就变成动物园了！”此话一出，大家纷纷表示就叫动物园管理员吧一一一因为各个以动物命名的分布式组件放在一起，雅虎的整个分布式系统看上去就像一个大型的动物园了，而 ZooKeeper 正好要用来进行分布式环境的协调一一于是，ZooKeeper 的名字也就由此诞生了。
+> 關於“ZooKeeper”這個項目的名字，其實也有一段趣聞。在立項初期，考慮到之前內部很多項目都是使用動物的名字來命名的（例如著名的 Pig 項目),雅虎的工程師希望給這個項目也取一個動物的名字。時任研究院的首席科學家 RaghuRamakrishnan 開玩笑地說：“在這樣下去，我們這兒就變成動物園了！”此話一出，大家紛紛表示就叫動物園管理員吧一一一因爲各個以動物命名的分佈式組件放在一起，雅虎的整個分佈式系統看上去就像一個大型的動物園了，而 ZooKeeper 正好要用來進行分佈式環境的協調一一於是，ZooKeeper 的名字也就由此誕生了。
 
-### ZooKeeper 概览
+### ZooKeeper 概覽
 
-ZooKeeper 是一个开源的**分布式协调服务**，它的设计目标是将那些复杂且容易出错的分布式一致性服务封装起来，构成一个高效可靠的原语集，并以一系列简单易用的接口提供给用户使用。
+ZooKeeper 是一個開源的**分佈式協調服務**，它的設計目標是將那些複雜且容易出錯的分佈式一致性服務封裝起來，構成一個高效可靠的原語集，並以一系列簡單易用的接口提供給用戶使用。
 
-> **原语：** 操作系统或计算机网络用语范畴。是由若干条指令组成的，用于完成一定功能的一个过程。具有不可分割性，即原语的执行必须是连续的，在执行过程中不允许被中断。
+> **原語：** 操作系統或計算機網絡用語範疇。是由若干條指令組成的，用於完成一定功能的一個過程。具有不可分割性，即原語的執行必須是連續的，在執行過程中不允許被中斷。
 
-ZooKeeper 为我们提供了高可用、高性能、稳定的分布式数据一致性解决方案，通常被用于实现诸如数据发布/订阅、负载均衡、命名服务、分布式协调/通知、集群管理、Master 选举、分布式锁和分布式队列等功能。这些功能的实现主要依赖于 ZooKeeper 提供的 **数据存储+事件监听** 功能（后文会详细介绍到） 。
+ZooKeeper 爲我們提供了高可用、高性能、穩定的分佈式數據一致性解決方案，通常被用於實現諸如數據發佈/訂閱、負載均衡、命名服務、分佈式協調/通知、集羣管理、Master 選舉、分佈式鎖和分佈式隊列等功能。這些功能的實現主要依賴於 ZooKeeper 提供的 **數據存儲+事件監聽** 功能（後文會詳細介紹到） 。
 
-ZooKeeper 将数据保存在内存中，性能是不错的。 在“读”多于“写”的应用程序中尤其地高性能，因为“写”会导致所有的服务器间同步状态。（“读”多于“写”是协调服务的典型场景）。
+ZooKeeper 將數據保存在內存中，性能是不錯的。 在“讀”多於“寫”的應用程序中尤其地高性能，因爲“寫”會導致所有的服務器間同步狀態。（“讀”多於“寫”是協調服務的典型場景）。
 
-另外，很多顶级的开源项目都用到了 ZooKeeper，比如：
+另外，很多頂級的開源項目都用到了 ZooKeeper，比如：
 
-- **Kafka** : ZooKeeper 主要为 Kafka 提供 Broker 和 Topic 的注册以及多个 Partition 的负载均衡等功能。不过，在 Kafka 2.8 之后，引入了基于 Raft 协议的 KRaft 模式，不再依赖 Zookeeper，大大简化了 Kafka 的架构。
-- **Hbase** : ZooKeeper 为 Hbase 提供确保整个集群只有一个 Master 以及保存和提供 regionserver 状态信息（是否在线）等功能。
-- **Hadoop** : ZooKeeper 为 Namenode 提供高可用支持。
+- **Kafka** : ZooKeeper 主要爲 Kafka 提供 Broker 和 Topic 的註冊以及多個 Partition 的負載均衡等功能。不過，在 Kafka 2.8 之後，引入了基於 Raft 協議的 KRaft 模式，不再依賴 Zookeeper，大大簡化了 Kafka 的架構。
+- **Hbase** : ZooKeeper 爲 Hbase 提供確保整個集羣只有一個 Master 以及保存和提供 regionserver 狀態信息（是否在線）等功能。
+- **Hadoop** : ZooKeeper 爲 Namenode 提供高可用支持。
 
-### ZooKeeper 特点
+### ZooKeeper 特點
 
-- **顺序一致性：** 从同一客户端发起的事务请求，最终将会严格地按照顺序被应用到 ZooKeeper 中去。
-- **原子性：** 所有事务请求的处理结果在整个集群中所有机器上的应用情况是一致的，也就是说，要么整个集群中所有的机器都成功应用了某一个事务，要么都没有应用。
-- **单一系统映像：** 无论客户端连到哪一个 ZooKeeper 服务器上，其看到的服务端数据模型都是一致的。
-- **可靠性：** 一旦一次更改请求被应用，更改的结果就会被持久化，直到被下一次更改覆盖。
-- **实时性：** 一旦数据发生变更，其他节点会实时感知到。每个客户端的系统视图都是最新的。
-- **集群部署**：3~5 台（最好奇数台）机器就可以组成一个集群，每台机器都在内存保存了 ZooKeeper 的全部数据，机器之间互相通信同步数据，客户端连接任何一台机器都可以。
-- **高可用：**如果某台机器宕机，会保证数据不丢失。集群中挂掉不超过一半的机器，都能保证集群可用。比如 3 台机器可以挂 1 台，5 台机器可以挂 2 台。
+- **順序一致性：** 從同一客戶端發起的事務請求，最終將會嚴格地按照順序被應用到 ZooKeeper 中去。
+- **原子性：** 所有事務請求的處理結果在整個集羣中所有機器上的應用情況是一致的，也就是說，要麼整個集羣中所有的機器都成功應用了某一個事務，要麼都沒有應用。
+- **單一系統映像：** 無論客戶端連到哪一個 ZooKeeper 服務器上，其看到的服務端數據模型都是一致的。
+- **可靠性：** 一旦一次更改請求被應用，更改的結果就會被持久化，直到被下一次更改覆蓋。
+- **實時性：** 一旦數據發生變更，其他節點會實時感知到。每個客戶端的系統視圖都是最新的。
+- **集羣部署**：3~5 臺（最好奇數臺）機器就可以組成一個集羣，每臺機器都在內存保存了 ZooKeeper 的全部數據，機器之間互相通信同步數據，客戶端連接任何一臺機器都可以。
+- **高可用：**如果某臺機器宕機，會保證數據不丟失。集羣中掛掉不超過一半的機器，都能保證集羣可用。比如 3 臺機器可以掛 1 臺，5 臺機器可以掛 2 臺。
 
-### ZooKeeper 应用场景
+### ZooKeeper 應用場景
 
-ZooKeeper 概览中，我们介绍到使用其通常被用于实现诸如数据发布/订阅、负载均衡、命名服务、分布式协调/通知、集群管理、Master 选举、分布式锁和分布式队列等功能。
+ZooKeeper 概覽中，我們介紹到使用其通常被用於實現諸如數據發佈/訂閱、負載均衡、命名服務、分佈式協調/通知、集羣管理、Master 選舉、分佈式鎖和分佈式隊列等功能。
 
-下面选 3 个典型的应用场景来专门说说：
+下面選 3 個典型的應用場景來專門說說：
 
-1. **命名服务**：可以通过 ZooKeeper 的顺序节点生成全局唯一 ID。
-2. **数据发布/订阅**：通过 **Watcher 机制** 可以很方便地实现数据发布/订阅。当你将数据发布到 ZooKeeper 被监听的节点上，其他机器可通过监听 ZooKeeper 上节点的变化来实现配置的动态更新。
-3. **分布式锁**：通过创建唯一节点获得分布式锁，当获得锁的一方执行完相关代码或者是挂掉之后就释放锁。分布式锁的实现也需要用到 **Watcher 机制** ，我在 [分布式锁详解](https://javaguide.cn/distributed-system/distributed-lock.html) 这篇文章中有详细介绍到如何基于 ZooKeeper 实现分布式锁。
+1. **命名服務**：可以通過 ZooKeeper 的順序節點生成全局唯一 ID。
+2. **數據發佈/訂閱**：通過 **Watcher 機制** 可以很方便地實現數據發佈/訂閱。當你將數據發佈到 ZooKeeper 被監聽的節點上，其他機器可通過監聽 ZooKeeper 上節點的變化來實現配置的動態更新。
+3. **分佈式鎖**：通過創建唯一節點獲得分佈式鎖，當獲得鎖的一方執行完相關代碼或者是掛掉之後就釋放鎖。分佈式鎖的實現也需要用到 **Watcher 機制** ，我在 [分佈式鎖詳解](https://javaguide.cn/distributed-system/distributed-lock.html) 這篇文章中有詳細介紹到如何基於 ZooKeeper 實現分佈式鎖。
 
-实际上，这些功能的实现基本都得益于 ZooKeeper 可以保存数据的功能，但是 ZooKeeper 不适合保存大量数据，这一点需要注意。
+實際上，這些功能的實現基本都得益於 ZooKeeper 可以保存數據的功能，但是 ZooKeeper 不適合保存大量數據，這一點需要注意。
 
 ## ZooKeeper 重要概念
 
-_破音：拿出小本本，下面的内容非常重要哦！_
+_破音：拿出小本本，下面的內容非常重要哦！_
 
-### Data model（数据模型）
+### Data model（數據模型）
 
-ZooKeeper 数据模型采用层次化的多叉树形结构，每个节点上都可以存储数据，这些数据可以是数字、字符串或者是二进制序列。并且。每个节点还可以拥有 N 个子节点，最上层是根节点以“/”来代表。每个数据节点在 ZooKeeper 中被称为 **znode**，它是 ZooKeeper 中数据的最小单元。并且，每个 znode 都有一个唯一的路径标识。
+ZooKeeper 數據模型採用層次化的多叉樹形結構，每個節點上都可以存儲數據，這些數據可以是數字、字符串或者是二進制序列。並且。每個節點還可以擁有 N 個子節點，最上層是根節點以“/”來代表。每個數據節點在 ZooKeeper 中被稱爲 **znode**，它是 ZooKeeper 中數據的最小單元。並且，每個 znode 都有一個唯一的路徑標識。
 
-强调一句：**ZooKeeper 主要是用来协调服务的，而不是用来存储业务数据的，所以不要放比较大的数据在 znode 上，ZooKeeper 给出的每个节点的数据大小上限是 1M 。**
+強調一句：**ZooKeeper 主要是用來協調服務的，而不是用來存儲業務數據的，所以不要放比較大的數據在 znode 上，ZooKeeper 給出的每個節點的數據大小上限是 1M 。**
 
-从下图可以更直观地看出：ZooKeeper 节点路径标识方式和 Unix 文件系统路径非常相似，都是由一系列使用斜杠"/"进行分割的路径表示，开发人员可以向这个节点中写入数据，也可以在节点下面创建子节点。这些操作我们后面都会介绍到。
+從下圖可以更直觀地看出：ZooKeeper 節點路徑標識方式和 Unix 文件系統路徑非常相似，都是由一系列使用斜槓"/"進行分割的路徑表示，開發人員可以向這個節點中寫入數據，也可以在節點下面創建子節點。這些操作我們後面都會介紹到。
 
-![ZooKeeper 数据模型](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/znode-structure.png)
+![ZooKeeper 數據模型](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/znode-structure.png)
 
-### znode（数据节点）
+### znode（數據節點）
 
-介绍了 ZooKeeper 树形数据模型之后，我们知道每个数据节点在 ZooKeeper 中被称为 **znode**，它是 ZooKeeper 中数据的最小单元。你要存放的数据就放在上面，是你使用 ZooKeeper 过程中经常需要接触到的一个概念。
+介紹了 ZooKeeper 樹形數據模型之後，我們知道每個數據節點在 ZooKeeper 中被稱爲 **znode**，它是 ZooKeeper 中數據的最小單元。你要存放的數據就放在上面，是你使用 ZooKeeper 過程中經常需要接觸到的一個概念。
 
-我们通常是将 znode 分为 4 大类：
+我們通常是將 znode 分爲 4 大類：
 
-- **持久（PERSISTENT）节点**：一旦创建就一直存在即使 ZooKeeper 集群宕机，直到将其删除。
-- **临时（EPHEMERAL）节点**：临时节点的生命周期是与 **客户端会话（session）** 绑定的，**会话消失则节点消失**。并且，**临时节点只能做叶子节点** ，不能创建子节点。
-- **持久顺序（PERSISTENT_SEQUENTIAL）节点**：除了具有持久（PERSISTENT）节点的特性之外， 子节点的名称还具有顺序性。比如 `/node1/app0000000001`、`/node1/app0000000002` 。
-- **临时顺序（EPHEMERAL_SEQUENTIAL）节点**：除了具备临时（EPHEMERAL）节点的特性之外，子节点的名称还具有顺序性
+- **持久（PERSISTENT）節點**：一旦創建就一直存在即使 ZooKeeper 集羣宕機，直到將其刪除。
+- **臨時（EPHEMERAL）節點**：臨時節點的生命週期是與 **客戶端會話（session）** 綁定的，**會話消失則節點消失**。並且，**臨時節點只能做葉子節點** ，不能創建子節點。
+- **持久順序（PERSISTENT_SEQUENTIAL）節點**：除了具有持久（PERSISTENT）節點的特性之外， 子節點的名稱還具有順序性。比如 `/node1/app0000000001`、`/node1/app0000000002` 。
+- **臨時順序（EPHEMERAL_SEQUENTIAL）節點**：除了具備臨時（EPHEMERAL）節點的特性之外，子節點的名稱還具有順序性
 
-每个 znode 由 2 部分组成:
+每個 znode 由 2 部分組成:
 
-- **stat**：状态信息
-- **data**：节点存放的数据的具体内容
+- **stat**：狀態信息
+- **data**：節點存放的數據的具體內容
 
-如下所示，我通过 get 命令来获取 根目录下的 dubbo 节点的内容。（get 命令在下面会介绍到）。
+如下所示，我通過 get 命令來獲取 根目錄下的 dubbo 節點的內容。（get 命令在下面會介紹到）。
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 6] get /dubbo
-# 该数据节点关联的数据内容为空
+# 該數據節點關聯的數據內容爲空
 null
-# 下面是该数据节点的一些状态信息，其实就是 Stat 对象的格式化输出
+# 下面是該數據節點的一些狀態信息，其實就是 Stat 對象的格式化輸出
 cZxid = 0x2
 ctime = Tue Nov 27 11:05:34 CST 2018
 mZxid = 0x2
@@ -123,194 +123,194 @@ dataLength = 0
 numChildren = 1
 ```
 
-Stat 类中包含了一个数据节点的所有状态信息的字段，包括事务 ID（cZxid）、节点创建时间（ctime） 和子节点个数（numChildren） 等等。
+Stat 類中包含了一個數據節點的所有狀態信息的字段，包括事務 ID（cZxid）、節點創建時間（ctime） 和子節點個數（numChildren） 等等。
 
-下面我们来看一下每个 znode 状态信息究竟代表的是什么吧！（下面的内容来源于《从 Paxos 到 ZooKeeper 分布式一致性原理与实践》，因为 Guide 确实也不是特别清楚，要学会参考资料的嘛！ ）：
+下面我們來看一下每個 znode 狀態信息究竟代表的是什麼吧！（下面的內容來源於《從 Paxos 到 ZooKeeper 分佈式一致性原理與實踐》，因爲 Guide 確實也不是特別清楚，要學會參考資料的嘛！ ）：
 
-| znode 状态信息 | 解释                                                                                                |
+| znode 狀態信息 | 解釋                                                                                                |
 | -------------- | --------------------------------------------------------------------------------------------------- |
-| cZxid          | create ZXID，即该数据节点被创建时的事务 id                                                          |
-| ctime          | create time，即该节点的创建时间                                                                     |
-| mZxid          | modified ZXID，即该节点最终一次更新时的事务 id                                                      |
-| mtime          | modified time，即该节点最后一次的更新时间                                                           |
-| pZxid          | 该节点的子节点列表最后一次修改时的事务 id，只有子节点列表变更才会更新 pZxid，子节点内容变更不会更新 |
-| cversion       | 子节点版本号，当前节点的子节点每次变化时值增加 1                                                    |
-| dataVersion    | 数据节点内容版本号，节点创建时为 0，每更新一次节点内容(不管内容有无变化)该版本号的值增加 1          |
-| aclVersion     | 节点的 ACL 版本号，表示该节点 ACL 信息变更次数                                                      |
-| ephemeralOwner | 创建该临时节点的会话的 sessionId；如果当前节点为持久节点，则 ephemeralOwner=0                       |
-| dataLength     | 数据节点内容长度                                                                                    |
-| numChildren    | 当前节点的子节点个数                                                                                |
+| cZxid          | create ZXID，即該數據節點被創建時的事務 id                                                          |
+| ctime          | create time，即該節點的創建時間                                                                     |
+| mZxid          | modified ZXID，即該節點最終一次更新時的事務 id                                                      |
+| mtime          | modified time，即該節點最後一次的更新時間                                                           |
+| pZxid          | 該節點的子節點列表最後一次修改時的事務 id，只有子節點列表變更纔會更新 pZxid，子節點內容變更不會更新 |
+| cversion       | 子節點版本號，當前節點的子節點每次變化時值增加 1                                                    |
+| dataVersion    | 數據節點內容版本號，節點創建時爲 0，每更新一次節點內容(不管內容有無變化)該版本號的值增加 1          |
+| aclVersion     | 節點的 ACL 版本號，表示該節點 ACL 信息變更次數                                                      |
+| ephemeralOwner | 創建該臨時節點的會話的 sessionId；如果當前節點爲持久節點，則 ephemeralOwner=0                       |
+| dataLength     | 數據節點內容長度                                                                                    |
+| numChildren    | 當前節點的子節點個數                                                                                |
 
 ### 版本（version）
 
-在前面我们已经提到，对应于每个 znode，ZooKeeper 都会为其维护一个叫作 **Stat** 的数据结构，Stat 中记录了这个 znode 的三个相关的版本：
+在前面我們已經提到，對應於每個 znode，ZooKeeper 都會爲其維護一個叫作 **Stat** 的數據結構，Stat 中記錄了這個 znode 的三個相關的版本：
 
-- **dataVersion**：当前 znode 节点的版本号
-- **cversion**：当前 znode 子节点的版本
-- **aclVersion**：当前 znode 的 ACL 的版本。
+- **dataVersion**：當前 znode 節點的版本號
+- **cversion**：當前 znode 子節點的版本
+- **aclVersion**：當前 znode 的 ACL 的版本。
 
-### ACL（权限控制）
+### ACL（權限控制）
 
-ZooKeeper 采用 ACL（AccessControlLists）策略来进行权限控制，类似于 UNIX 文件系统的权限控制。
+ZooKeeper 採用 ACL（AccessControlLists）策略來進行權限控制，類似於 UNIX 文件系統的權限控制。
 
-对于 znode 操作的权限，ZooKeeper 提供了以下 5 种：
+對於 znode 操作的權限，ZooKeeper 提供了以下 5 種：
 
-- **CREATE** : 能创建子节点
-- **READ**：能获取节点数据和列出其子节点
-- **WRITE** : 能设置/更新节点数据
-- **DELETE** : 能删除子节点
-- **ADMIN** : 能设置节点 ACL 的权限
+- **CREATE** : 能創建子節點
+- **READ**：能獲取節點數據和列出其子節點
+- **WRITE** : 能設置/更新節點數據
+- **DELETE** : 能刪除子節點
+- **ADMIN** : 能設置節點 ACL 的權限
 
-其中尤其需要注意的是，**CREATE** 和 **DELETE** 这两种权限都是针对 **子节点** 的权限控制。
+其中尤其需要注意的是，**CREATE** 和 **DELETE** 這兩種權限都是針對 **子節點** 的權限控制。
 
-对于身份认证，提供了以下几种方式：
+對於身份認證，提供了以下幾種方式：
 
-- **world**：默认方式，所有用户都可无条件访问。
-- **auth** :不使用任何 id，代表任何已认证的用户。
-- **digest** :用户名:密码认证方式：_username:password_ 。
-- **ip** : 对指定 ip 进行限制。
+- **world**：默認方式，所有用戶都可無條件訪問。
+- **auth** :不使用任何 id，代表任何已認證的用戶。
+- **digest** :用戶名:密碼認證方式：_username:password_ 。
+- **ip** : 對指定 ip 進行限制。
 
-### Watcher（事件监听器）
+### Watcher（事件監聽器）
 
-Watcher（事件监听器），是 ZooKeeper 中的一个很重要的特性。ZooKeeper 允许用户在指定节点上注册一些 Watcher，并且在一些特定事件触发的时候，ZooKeeper 服务端会将事件通知到感兴趣的客户端上去，该机制是 ZooKeeper 实现分布式协调服务的重要特性。
+Watcher（事件監聽器），是 ZooKeeper 中的一個很重要的特性。ZooKeeper 允許用戶在指定節點上註冊一些 Watcher，並且在一些特定事件觸發的時候，ZooKeeper 服務端會將事件通知到感興趣的客戶端上去，該機制是 ZooKeeper 實現分佈式協調服務的重要特性。
 
-![ZooKeeper Watcher 机制](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/zookeeper-watcher.png)
+![ZooKeeper Watcher 機制](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/zookeeper-watcher.png)
 
-_破音：非常有用的一个特性，都拿出小本本记好了，后面用到 ZooKeeper 基本离不开 Watcher（事件监听器）机制。_
+_破音：非常有用的一個特性，都拿出小本本記好了，後面用到 ZooKeeper 基本離不開 Watcher（事件監聽器）機制。_
 
-### 会话（Session）
+### 會話（Session）
 
-Session 可以看作是 ZooKeeper 服务器与客户端的之间的一个 TCP 长连接，通过这个连接，客户端能够通过心跳检测与服务器保持有效的会话，也能够向 ZooKeeper 服务器发送请求并接受响应，同时还能够通过该连接接收来自服务器的 Watcher 事件通知。
+Session 可以看作是 ZooKeeper 服務器與客戶端的之間的一個 TCP 長連接，通過這個連接，客戶端能夠通過心跳檢測與服務器保持有效的會話，也能夠向 ZooKeeper 服務器發送請求並接受響應，同時還能夠通過該連接接收來自服務器的 Watcher 事件通知。
 
-Session 有一个属性叫做：`sessionTimeout` ，`sessionTimeout` 代表会话的超时时间。当由于服务器压力太大、网络故障或是客户端主动断开连接等各种原因导致客户端连接断开时，只要在`sessionTimeout`规定的时间内能够重新连接上集群中任意一台服务器，那么之前创建的会话仍然有效。
+Session 有一個屬性叫做：`sessionTimeout` ，`sessionTimeout` 代表會話的超時時間。當由於服務器壓力太大、網絡故障或是客戶端主動斷開連接等各種原因導致客戶端連接斷開時，只要在`sessionTimeout`規定的時間內能夠重新連接上集羣中任意一臺服務器，那麼之前創建的會話仍然有效。
 
-另外，在为客户端创建会话之前，服务端首先会为每个客户端都分配一个 `sessionID`。由于 `sessionID`是 ZooKeeper 会话的一个重要标识，许多与会话相关的运行机制都是基于这个 `sessionID` 的，因此，无论是哪台服务器为客户端分配的 `sessionID`，都务必保证全局唯一。
+另外，在爲客戶端創建會話之前，服務端首先會爲每個客戶端都分配一個 `sessionID`。由於 `sessionID`是 ZooKeeper 會話的一個重要標識，許多與會話相關的運行機制都是基於這個 `sessionID` 的，因此，無論是哪臺服務器爲客戶端分配的 `sessionID`，都務必保證全局唯一。
 
-## ZooKeeper 集群
+## ZooKeeper 集羣
 
-为了保证高可用，最好是以集群形态来部署 ZooKeeper，这样只要集群中大部分机器是可用的（能够容忍一定的机器故障），那么 ZooKeeper 本身仍然是可用的。通常 3 台服务器就可以构成一个 ZooKeeper 集群了。ZooKeeper 官方提供的架构图就是一个 ZooKeeper 集群整体对外提供服务。
+爲了保證高可用，最好是以集羣形態來部署 ZooKeeper，這樣只要集羣中大部分機器是可用的（能夠容忍一定的機器故障），那麼 ZooKeeper 本身仍然是可用的。通常 3 臺服務器就可以構成一個 ZooKeeper 集羣了。ZooKeeper 官方提供的架構圖就是一個 ZooKeeper 集羣整體對外提供服務。
 
-![ZooKeeper 集群架构](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/zookeeper-cluster.png)
+![ZooKeeper 集羣架構](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/zookeeper-cluster.png)
 
-上图中每一个 Server 代表一个安装 ZooKeeper 服务的服务器。组成 ZooKeeper 服务的服务器都会在内存中维护当前的服务器状态，并且每台服务器之间都互相保持着通信。集群间通过 ZAB 协议（ZooKeeper Atomic Broadcast）来保持数据的一致性。
+上圖中每一個 Server 代表一個安裝 ZooKeeper 服務的服務器。組成 ZooKeeper 服務的服務器都會在內存中維護當前的服務器狀態，並且每臺服務器之間都互相保持着通信。集羣間通過 ZAB 協議（ZooKeeper Atomic Broadcast）來保持數據的一致性。
 
-**最典型集群模式：Master/Slave 模式（主备模式）**。在这种模式中，通常 Master 服务器作为主服务器提供写服务，其他的 Slave 服务器从服务器通过异步复制的方式获取 Master 服务器最新的数据提供读服务。
+**最典型集羣模式：Master/Slave 模式（主備模式）**。在這種模式中，通常 Master 服務器作爲主服務器提供寫服務，其他的 Slave 服務器從服務器通過異步複製的方式獲取 Master 服務器最新的數據提供讀服務。
 
-### ZooKeeper 集群角色
+### ZooKeeper 集羣角色
 
-但是，在 ZooKeeper 中没有选择传统的 Master/Slave 概念，而是引入了 Leader、Follower 和 Observer 三种角色。如下图所示
+但是，在 ZooKeeper 中沒有選擇傳統的 Master/Slave 概念，而是引入了 Leader、Follower 和 Observer 三種角色。如下圖所示
 
-![ZooKeeper 集群中角色](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/zookeeper-cluser-roles.png)
+![ZooKeeper 集羣中角色](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/zookeeper-cluser-roles.png)
 
-ZooKeeper 集群中的所有机器通过一个 **Leader 选举过程** 来选定一台称为 “**Leader**” 的机器，Leader 既可以为客户端提供写服务又能提供读服务。除了 Leader 外，**Follower** 和 **Observer** 都只能提供读服务。Follower 和 Observer 唯一的区别在于 Observer 机器不参与 Leader 的选举过程，也不参与写操作的“过半写成功”策略，因此 Observer 机器可以在不影响写性能的情况下提升集群的读性能。
+ZooKeeper 集羣中的所有機器通過一個 **Leader 選舉過程** 來選定一臺稱爲 “**Leader**” 的機器，Leader 既可以爲客戶端提供寫服務又能提供讀服務。除了 Leader 外，**Follower** 和 **Observer** 都只能提供讀服務。Follower 和 Observer 唯一的區別在於 Observer 機器不參與 Leader 的選舉過程，也不參與寫操作的“過半寫成功”策略，因此 Observer 機器可以在不影響寫性能的情況下提升集羣的讀性能。
 
-| 角色     | 说明                                                                                                                                                                              |
+| 角色     | 說明                                                                                                                                                                              |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Leader   | 为客户端提供读和写的服务，负责投票的发起和决议，更新系统状态。                                                                                                                    |
-| Follower | 为客户端提供读服务，如果是写服务则转发给 Leader。参与选举过程中的投票。                                                                                                           |
-| Observer | 为客户端提供读服务，如果是写服务则转发给 Leader。不参与选举过程中的投票，也不参与“过半写成功”策略。在不影响写性能的情况下提升集群的读性能。此角色于 ZooKeeper3.3 系列新增的角色。 |
+| Leader   | 爲客戶端提供讀和寫的服務，負責投票的發起和決議，更新系統狀態。                                                                                                                    |
+| Follower | 爲客戶端提供讀服務，如果是寫服務則轉發給 Leader。參與選舉過程中的投票。                                                                                                           |
+| Observer | 爲客戶端提供讀服務，如果是寫服務則轉發給 Leader。不參與選舉過程中的投票，也不參與“過半寫成功”策略。在不影響寫性能的情況下提升集羣的讀性能。此角色於 ZooKeeper3.3 系列新增的角色。 |
 
-### ZooKeeper 集群 Leader 选举过程
+### ZooKeeper 集羣 Leader 選舉過程
 
-当 Leader 服务器出现网络中断、崩溃退出与重启等异常情况时，就会进入 Leader 选举过程，这个过程会选举产生新的 Leader 服务器。
+當 Leader 服務器出現網絡中斷、崩潰退出與重啓等異常情況時，就會進入 Leader 選舉過程，這個過程會選舉產生新的 Leader 服務器。
 
-这个过程大致是这样的：
+這個過程大致是這樣的：
 
-1. **Leader election（选举阶段）**：节点在一开始都处于选举阶段，只要有一个节点得到超半数节点的票数，它就可以当选准 leader。
-2. **Discovery（发现阶段）**：在这个阶段，followers 跟准 leader 进行通信，同步 followers 最近接收的事务提议。
-3. **Synchronization（同步阶段）**：同步阶段主要是利用 leader 前一阶段获得的最新提议历史，同步集群中所有的副本。同步完成之后准 leader 才会成为真正的 leader。
-4. **Broadcast（广播阶段）**：到了这个阶段，ZooKeeper 集群才能正式对外提供事务服务，并且 leader 可以进行消息广播。同时如果有新的节点加入，还需要对新节点进行同步。
+1. **Leader election（選舉階段）**：節點在一開始都處於選舉階段，只要有一個節點得到超半數節點的票數，它就可以當選準 leader。
+2. **Discovery（發現階段）**：在這個階段，followers 跟準 leader 進行通信，同步 followers 最近接收的事務提議。
+3. **Synchronization（同步階段）**：同步階段主要是利用 leader 前一階段獲得的最新提議歷史，同步集羣中所有的副本。同步完成之後準 leader 纔會成爲真正的 leader。
+4. **Broadcast（廣播階段）**：到了這個階段，ZooKeeper 集羣才能正式對外提供事務服務，並且 leader 可以進行消息廣播。同時如果有新的節點加入，還需要對新節點進行同步。
 
-ZooKeeper 集群中的服务器状态有下面几种：
+ZooKeeper 集羣中的服務器狀態有下面幾種：
 
-- **LOOKING**：寻找 Leader。
-- **LEADING**：Leader 状态，对应的节点为 Leader。
-- **FOLLOWING**：Follower 状态，对应的节点为 Follower。
-- **OBSERVING**：Observer 状态，对应节点为 Observer，该节点不参与 Leader 选举。
+- **LOOKING**：尋找 Leader。
+- **LEADING**：Leader 狀態，對應的節點爲 Leader。
+- **FOLLOWING**：Follower 狀態，對應的節點爲 Follower。
+- **OBSERVING**：Observer 狀態，對應節點爲 Observer，該節點不參與 Leader 選舉。
 
-### ZooKeeper 集群为啥最好奇数台？
+### ZooKeeper 集羣爲啥最好奇數臺？
 
-ZooKeeper 集群在宕掉几个 ZooKeeper 服务器之后，如果剩下的 ZooKeeper 服务器个数大于宕掉的个数的话整个 ZooKeeper 才依然可用。假如我们的集群中有 n 台 ZooKeeper 服务器，那么也就是剩下的服务数必须大于 n/2。先说一下结论，2n 和 2n-1 的容忍度是一样的，都是 n-1，大家可以先自己仔细想一想，这应该是一个很简单的数学问题了。
+ZooKeeper 集羣在宕掉幾個 ZooKeeper 服務器之後，如果剩下的 ZooKeeper 服務器個數大於宕掉的個數的話整個 ZooKeeper 才依然可用。假如我們的集羣中有 n 臺 ZooKeeper 服務器，那麼也就是剩下的服務數必須大於 n/2。先說一下結論，2n 和 2n-1 的容忍度是一樣的，都是 n-1，大家可以先自己仔細想一想，這應該是一個很簡單的數學問題了。
 
-比如假如我们有 3 台，那么最大允许宕掉 1 台 ZooKeeper 服务器，如果我们有 4 台的时候也同样只允许宕掉 1 台。
-假如我们有 5 台，那么最大允许宕掉 2 台 ZooKeeper 服务器，如果我们有 6 台的时候也同样只允许宕掉 2 台。
+比如假如我們有 3 臺，那麼最大允許宕掉 1 臺 ZooKeeper 服務器，如果我們有 4 臺的時候也同樣只允許宕掉 1 臺。
+假如我們有 5 臺，那麼最大允許宕掉 2 臺 ZooKeeper 服務器，如果我們有 6 臺的時候也同樣只允許宕掉 2 臺。
 
-综上，何必增加那一个不必要的 ZooKeeper 呢？
+綜上，何必增加那一個不必要的 ZooKeeper 呢？
 
-### ZooKeeper 选举的过半机制防止脑裂
+### ZooKeeper 選舉的過半機制防止腦裂
 
-**何为集群脑裂？**
+**何爲集羣腦裂？**
 
-对于一个集群，通常多台机器会部署在不同机房，来提高这个集群的可用性。保证可用性的同时，会发生一种机房间网络线路故障，导致机房间网络不通，而集群被割裂成几个小集群。这时候子集群各自选主导致“脑裂”的情况。
+對於一個集羣，通常多臺機器會部署在不同機房，來提高這個集羣的可用性。保證可用性的同時，會發生一種機房間網絡線路故障，導致機房間網絡不通，而集羣被割裂成幾個小集羣。這時候子集羣各自選主導致“腦裂”的情況。
 
-举例说明：比如现在有一个由 6 台服务器所组成的一个集群，部署在了 2 个机房，每个机房 3 台。正常情况下只有 1 个 leader，但是当两个机房中间网络断开的时候，每个机房的 3 台服务器都会认为另一个机房的 3 台服务器下线，而选出自己的 leader 并对外提供服务。若没有过半机制，当网络恢复的时候会发现有 2 个 leader。仿佛是 1 个大脑（leader）分散成了 2 个大脑，这就发生了脑裂现象。脑裂期间 2 个大脑都可能对外提供了服务，这将会带来数据一致性等问题。
+舉例說明：比如現在有一個由 6 臺服務器所組成的一個集羣，部署在了 2 個機房，每個機房 3 臺。正常情況下只有 1 個 leader，但是當兩個機房中間網絡斷開的時候，每個機房的 3 臺服務器都會認爲另一個機房的 3 臺服務器下線，而選出自己的 leader 並對外提供服務。若沒有過半機制，當網絡恢復的時候會發現有 2 個 leader。彷彿是 1 個大腦（leader）分散成了 2 個大腦，這就發生了腦裂現象。腦裂期間 2 個大腦都可能對外提供了服務，這將會帶來數據一致性等問題。
 
-**过半机制是如何防止脑裂现象产生的？**
+**過半機制是如何防止腦裂現象產生的？**
 
-ZooKeeper 的过半机制导致不可能产生 2 个 leader，因为少于等于一半是不可能产生 leader 的，这就使得不论机房的机器如何分配都不可能发生脑裂。
+ZooKeeper 的過半機制導致不可能產生 2 個 leader，因爲少於等於一半是不可能產生 leader 的，這就使得不論機房的機器如何分配都不可能發生腦裂。
 
-## ZAB 协议和 Paxos 算法
+## ZAB 協議和 Paxos 算法
 
-Paxos 算法应该可以说是 ZooKeeper 的灵魂了。但是，ZooKeeper 并没有完全采用 Paxos 算法 ，而是使用 ZAB 协议作为其保证数据一致性的核心算法。另外，在 ZooKeeper 的官方文档中也指出，ZAB 协议并不像 Paxos 算法那样，是一种通用的分布式一致性算法，它是一种特别为 Zookeeper 设计的崩溃可恢复的原子消息广播算法。
+Paxos 算法應該可以說是 ZooKeeper 的靈魂了。但是，ZooKeeper 並沒有完全採用 Paxos 算法 ，而是使用 ZAB 協議作爲其保證數據一致性的核心算法。另外，在 ZooKeeper 的官方文檔中也指出，ZAB 協議並不像 Paxos 算法那樣，是一種通用的分佈式一致性算法，它是一種特別爲 Zookeeper 設計的崩潰可恢復的原子消息廣播算法。
 
-### ZAB 协议介绍
+### ZAB 協議介紹
 
-ZAB（ZooKeeper Atomic Broadcast，原子广播） 协议是为分布式协调服务 ZooKeeper 专门设计的一种支持崩溃恢复的原子广播协议。 在 ZooKeeper 中，主要依赖 ZAB 协议来实现分布式数据一致性，基于该协议，ZooKeeper 实现了一种主备模式的系统架构来保持集群中各个副本之间的数据一致性。
+ZAB（ZooKeeper Atomic Broadcast，原子廣播） 協議是爲分佈式協調服務 ZooKeeper 專門設計的一種支持崩潰恢復的原子廣播協議。 在 ZooKeeper 中，主要依賴 ZAB 協議來實現分佈式數據一致性，基於該協議，ZooKeeper 實現了一種主備模式的系統架構來保持集羣中各個副本之間的數據一致性。
 
-### ZAB 协议两种基本的模式：崩溃恢复和消息广播
+### ZAB 協議兩種基本的模式：崩潰恢復和消息廣播
 
-ZAB 协议包括两种基本的模式，分别是
+ZAB 協議包括兩種基本的模式，分別是
 
-- **崩溃恢复**：当整个服务框架在启动过程中，或是当 Leader 服务器出现网络中断、崩溃退出与重启等异常情况时，ZAB 协议就会进入恢复模式并选举产生新的 Leader 服务器。当选举产生了新的 Leader 服务器，同时集群中已经有过半的机器与该 Leader 服务器完成了状态同步之后，ZAB 协议就会退出恢复模式。其中，**所谓的状态同步是指数据同步，用来保证集群中存在过半的机器能够和 Leader 服务器的数据状态保持一致**。
-- **消息广播**：**当集群中已经有过半的 Follower 服务器完成了和 Leader 服务器的状态同步，那么整个服务框架就可以进入消息广播模式了。** 当一台同样遵守 ZAB 协议的服务器启动后加入到集群中时，如果此时集群中已经存在一个 Leader 服务器在负责进行消息广播，那么新加入的服务器就会自觉地进入数据恢复模式：找到 Leader 所在的服务器，并与其进行数据同步，然后一起参与到消息广播流程中去。
+- **崩潰恢復**：當整個服務框架在啓動過程中，或是當 Leader 服務器出現網絡中斷、崩潰退出與重啓等異常情況時，ZAB 協議就會進入恢復模式並選舉產生新的 Leader 服務器。當選舉產生了新的 Leader 服務器，同時集羣中已經有過半的機器與該 Leader 服務器完成了狀態同步之後，ZAB 協議就會退出恢復模式。其中，**所謂的狀態同步是指數據同步，用來保證集羣中存在過半的機器能夠和 Leader 服務器的數據狀態保持一致**。
+- **消息廣播**：**當集羣中已經有過半的 Follower 服務器完成了和 Leader 服務器的狀態同步，那麼整個服務框架就可以進入消息廣播模式了。** 當一臺同樣遵守 ZAB 協議的服務器啓動後加入到集羣中時，如果此時集羣中已經存在一個 Leader 服務器在負責進行消息廣播，那麼新加入的服務器就會自覺地進入數據恢復模式：找到 Leader 所在的服務器，並與其進行數據同步，然後一起參與到消息廣播流程中去。
 
-### ZAB 协议&Paxos 算法文章推荐
+### ZAB 協議&Paxos 算法文章推薦
 
-关于 **ZAB 协议&Paxos 算法** 需要讲和理解的东西太多了，具体可以看下面这几篇文章：
+關於 **ZAB 協議&Paxos 算法** 需要講和理解的東西太多了，具體可以看下面這幾篇文章：
 
-- [Paxos 算法详解](https://javaguide.cn/distributed-system/protocol/paxos-algorithm.html)
-- [ZooKeeper 与 Zab 协议 · Analyze](https://wingsxdu.com/posts/database/zookeeper/)
-- [Raft 算法详解](https://javaguide.cn/distributed-system/protocol/raft-algorithm.html)
+- [Paxos 算法詳解](https://javaguide.cn/distributed-system/protocol/paxos-algorithm.html)
+- [ZooKeeper 與 Zab 協議 · Analyze](https://wingsxdu.com/posts/database/zookeeper/)
+- [Raft 算法詳解](https://javaguide.cn/distributed-system/protocol/raft-algorithm.html)
 
 ## ZooKeeper VS ETCD
 
-[ETCD](https://etcd.io/) 是一种强一致性的分布式键值存储，它提供了一种可靠的方式来存储需要由分布式系统或机器集群访问的数据。ETCD 内部采用 [Raft 算法](https://javaguide.cn/distributed-system/protocol/raft-algorithm.html)作为一致性算法，基于 Go 语言实现。
+[ETCD](https://etcd.io/) 是一種強一致性的分佈式鍵值存儲，它提供了一種可靠的方式來存儲需要由分佈式系統或機器集羣訪問的數據。ETCD 內部採用 [Raft 算法](https://javaguide.cn/distributed-system/protocol/raft-algorithm.html)作爲一致性算法，基於 Go 語言實現。
 
-与 ZooKeeper 类似，ETCD 也可用于数据发布/订阅、负载均衡、命名服务、分布式协调/通知、分布式锁等场景。那二者如何选择呢？
+與 ZooKeeper 類似，ETCD 也可用於數據發佈/訂閱、負載均衡、命名服務、分佈式協調/通知、分佈式鎖等場景。那二者如何選擇呢？
 
-得物技术的[浅析如何基于 ZooKeeper 实现高可用架构](https://mp.weixin.qq.com/s/pBI3rjv5NdS1124Z7HQ-JA)这篇文章给出了如下的对比表格（我进一步做了优化），可以作为参考：
+得物技術的[淺析如何基於 ZooKeeper 實現高可用架構](https://mp.weixin.qq.com/s/pBI3rjv5NdS1124Z7HQ-JA)這篇文章給出瞭如下的對比表格（我進一步做了優化），可以作爲參考：
 
 |                  | ZooKeeper                                                             | ETCD                                                   |
 | ---------------- | --------------------------------------------------------------------- | ------------------------------------------------------ |
-| **语言**         | Java                                                                  | Go                                                     |
-| **协议**         | TCP                                                                   | Grpc                                                   |
-| **接口调用**     | 必须要使用自己的 client 进行调用                                      | 可通过 HTTP 传输，即可通过 CURL 等命令实现调用         |
-| **一致性算法**   | Zab 协议                                                              | Raft 算法                                              |
-| **Watcher 机制** | 较局限，一次性触发器                                                  | 一次 Watch 可以监听所有的事件                          |
-| **数据模型**     | 基于目录的层次模式                                                    | 参考了 zk 的数据模型，是个扁平的 kv 模型               |
-| **存储**         | kv 存储，使用的是 ConcurrentHashMap，内存存储，一般不建议存储较多数据 | kv 存储，使用 bbolt 存储引擎，可以处理几个 GB 的数据。 |
-| **MVCC**         | 不支持                                                                | 支持，通过两个 B+ Tree 进行版本控制                    |
-| **全局 Session** | 存在缺陷                                                              | 实现更灵活，避免了安全性问题                           |
-| **权限校验**     | ACL                                                                   | RBAC                                                   |
-| **事务能力**     | 提供了简易的事务能力                                                  | 只提供了版本号的检查能力                               |
-| **部署维护**     | 复杂                                                                  | 简单                                                   |
+| **語言**         | Java                                                                  | Go                                                     |
+| **協議**         | TCP                                                                   | Grpc                                                   |
+| **接口調用**     | 必須要使用自己的 client 進行調用                                      | 可通過 HTTP 傳輸，即可通過 CURL 等命令實現調用         |
+| **一致性算法**   | Zab 協議                                                              | Raft 算法                                              |
+| **Watcher 機制** | 較侷限，一次性觸發器                                                  | 一次 Watch 可以監聽所有的事件                          |
+| **數據模型**     | 基於目錄的層次模式                                                    | 參考了 zk 的數據模型，是個扁平的 kv 模型               |
+| **存儲**         | kv 存儲，使用的是 ConcurrentHashMap，內存存儲，一般不建議存儲較多數據 | kv 存儲，使用 bbolt 存儲引擎，可以處理幾個 GB 的數據。 |
+| **MVCC**         | 不支持                                                                | 支持，通過兩個 B+ Tree 進行版本控制                    |
+| **全局 Session** | 存在缺陷                                                              | 實現更靈活，避免了安全性問題                           |
+| **權限校驗**     | ACL                                                                   | RBAC                                                   |
+| **事務能力**     | 提供了簡易的事務能力                                                  | 只提供了版本號的檢查能力                               |
+| **部署維護**     | 複雜                                                                  | 簡單                                                   |
 
-ZooKeeper 在存储性能、全局 Session、Watcher 机制等方面存在一定局限性，越来越多的开源项目在替换 ZooKeeper 为 Raft 实现或其它分布式协调服务，例如：[Kafka Needs No Keeper - Removing ZooKeeper Dependency (confluent.io)](https://www.confluent.io/blog/removing-zookeeper-dependency-in-kafka/)、[Moving Toward a ZooKeeper-Less Apache Pulsar (streamnative.io)](https://streamnative.io/blog/moving-toward-zookeeper-less-apache-pulsar)。
+ZooKeeper 在存儲性能、全局 Session、Watcher 機制等方面存在一定侷限性，越來越多的開源項目在替換 ZooKeeper 爲 Raft 實現或其它分佈式協調服務，例如：[Kafka Needs No Keeper - Removing ZooKeeper Dependency (confluent.io)](https://www.confluent.io/blog/removing-zookeeper-dependency-in-kafka/)、[Moving Toward a ZooKeeper-Less Apache Pulsar (streamnative.io)](https://streamnative.io/blog/moving-toward-zookeeper-less-apache-pulsar)。
 
-ETCD 相对来说更优秀一些，提供了更稳定的高负载读写能力，对 ZooKeeper 暴露的许多问题进行了改进优化。并且，ETCD 基本能够覆盖 ZooKeeper 的所有应用场景，实现对其的替代。
+ETCD 相對來說更優秀一些，提供了更穩定的高負載讀寫能力，對 ZooKeeper 暴露的許多問題進行了改進優化。並且，ETCD 基本能夠覆蓋 ZooKeeper 的所有應用場景，實現對其的替代。
 
-## 总结
+## 總結
 
-1. ZooKeeper 本身就是一个分布式程序（只要半数以上节点存活，ZooKeeper 就能正常服务）。
-2. 为了保证高可用，最好是以集群形态来部署 ZooKeeper，这样只要集群中大部分机器是可用的（能够容忍一定的机器故障），那么 ZooKeeper 本身仍然是可用的。
-3. ZooKeeper 将数据保存在内存中，这也就保证了 高吞吐量和低延迟（但是内存限制了能够存储的容量不太大，此限制也是保持 znode 中存储的数据量较小的进一步原因）。
-4. ZooKeeper 是高性能的。 在“读”多于“写”的应用程序中尤其地明显，因为“写”会导致所有的服务器间同步状态。（“读”多于“写”是协调服务的典型场景。）
-5. ZooKeeper 有临时节点的概念。 当创建临时节点的客户端会话一直保持活动，瞬时节点就一直存在。而当会话终结时，瞬时节点被删除。持久节点是指一旦这个 znode 被创建了，除非主动进行 znode 的移除操作，否则这个 znode 将一直保存在 ZooKeeper 上。
-6. ZooKeeper 底层其实只提供了两个功能：① 管理（存储、读取）用户程序提交的数据；② 为用户程序提供数据节点监听服务。
+1. ZooKeeper 本身就是一個分佈式程序（只要半數以上節點存活，ZooKeeper 就能正常服務）。
+2. 爲了保證高可用，最好是以集羣形態來部署 ZooKeeper，這樣只要集羣中大部分機器是可用的（能夠容忍一定的機器故障），那麼 ZooKeeper 本身仍然是可用的。
+3. ZooKeeper 將數據保存在內存中，這也就保證了 高吞吐量和低延遲（但是內存限制了能夠存儲的容量不太大，此限制也是保持 znode 中存儲的數據量較小的進一步原因）。
+4. ZooKeeper 是高性能的。 在“讀”多於“寫”的應用程序中尤其地明顯，因爲“寫”會導致所有的服務器間同步狀態。（“讀”多於“寫”是協調服務的典型場景。）
+5. ZooKeeper 有臨時節點的概念。 當創建臨時節點的客戶端會話一直保持活動，瞬時節點就一直存在。而當會話終結時，瞬時節點被刪除。持久節點是指一旦這個 znode 被創建了，除非主動進行 znode 的移除操作，否則這個 znode 將一直保存在 ZooKeeper 上。
+6. ZooKeeper 底層其實只提供了兩個功能：① 管理（存儲、讀取）用戶程序提交的數據；② 爲用戶程序提供數據節點監聽服務。
 
-## 参考
+## 參考
 
-- 《从 Paxos 到 ZooKeeper 分布式一致性原理与实践》
-- 谈谈 ZooKeeper 的局限性：<https://wingsxdu.com/posts/database/zookeeper-limitations/>
+- 《從 Paxos 到 ZooKeeper 分佈式一致性原理與實踐》
+- 談談 ZooKeeper 的侷限性：<https://wingsxdu.com/posts/database/zookeeper-limitations/>
 
 <!-- @include: @article-footer.snippet.md -->

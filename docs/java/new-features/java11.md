@@ -1,35 +1,35 @@
 ---
-title: Java 11 新特性概览
+title: Java 11 新特性概覽
 category: Java
 tag:
   - Java新特性
 head:
   - - meta
     - name: keywords
-      content: Java 11,JDK11,LTS,HTTP 客户端,字符串 API,移除特性
+      content: Java 11,JDK11,LTS,HTTP 客戶端,字符串 API,移除特性
   - - meta
     - name: description
-      content: 总结 JDK 11 的更新，关注新 HTTP 客户端与字符串增强等实用特性。
+      content: 總結 JDK 11 的更新，關注新 HTTP 客戶端與字符串增強等實用特性。
 ---
 
-**Java 11** 于 2018 年 9 月 25 日正式发布，这是很重要的一个版本！Java 11 和 2017 年 9 月份发布的 Java 9 以及 2018 年 3 月份发布的 Java 10 相比，其最大的区别就是：在长期支持(Long-Term-Support)方面，**Oracle 表示会对 Java 11 提供大力支持，这一支持将会持续至 2026 年 9 月。这是据 Java 8 以后支持的首个长期版本。**
+**Java 11** 於 2018 年 9 月 25 日正式發佈，這是很重要的一個版本！Java 11 和 2017 年 9 月份發佈的 Java 9 以及 2018 年 3 月份發佈的 Java 10 相比，其最大的區別就是：在長期支持(Long-Term-Support)方面，**Oracle 表示會對 Java 11 提供大力支持，這一支持將會持續至 2026 年 9 月。這是據 Java 8 以後支持的首個長期版本。**
 
-下面这张图是 Oracle 官方给出的 Oracle JDK 支持的时间线。
+下面這張圖是 Oracle 官方給出的 Oracle JDK 支持的時間線。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/new-features/4c1611fad59449edbbd6e233690e9fa7.png)
 
-**概览（精选了一部分）**：
+**概覽（精選了一部分）**：
 
-- [JEP 321：HTTP Client 标准化](https://openjdk.java.net/jeps/321)
-- [JEP 333：ZGC(可伸缩低延迟垃圾收集器)](https://openjdk.java.net/jeps/333)
-- [JEP 323：Lambda 参数的局部变量语法](https://openjdk.java.net/jeps/323)
-- [JEP 330：启动单文件源代码程序](https://openjdk.java.net/jeps/330)
+- [JEP 321：HTTP Client 標準化](https://openjdk.java.net/jeps/321)
+- [JEP 333：ZGC(可伸縮低延遲垃圾收集器)](https://openjdk.java.net/jeps/333)
+- [JEP 323：Lambda 參數的局部變量語法](https://openjdk.java.net/jeps/323)
+- [JEP 330：啓動單文件源代碼程序](https://openjdk.java.net/jeps/330)
 
-## HTTP Client 标准化
+## HTTP Client 標準化
 
-Java 11 对 Java 9 中引入并在 Java 10 中进行了更新的 Http Client API 进行了标准化，在前两个版本中进行孵化的同时，Http Client 几乎被完全重写，并且现在完全支持异步非阻塞。
+Java 11 對 Java 9 中引入並在 Java 10 中進行了更新的 Http Client API 進行了標準化，在前兩個版本中進行孵化的同時，Http Client 幾乎被完全重寫，並且現在完全支持異步非阻塞。
 
-并且，Java 11 中，Http Client 的包名由 `jdk.incubator.http` 改为`java.net.http`，该 API 通过 `CompleteableFuture` 提供非阻塞请求和响应语义。使用起来也很简单，如下：
+並且，Java 11 中，Http Client 的包名由 `jdk.incubator.http` 改爲`java.net.http`，該 API 通過 `CompleteableFuture` 提供非阻塞請求和響應語義。使用起來也很簡單，如下：
 
 ```java
 var request = HttpRequest.newBuilder()
@@ -42,18 +42,18 @@ var client = HttpClient.newHttpClient();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());
 
-// 异步
+// 異步
 client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
     .thenApply(HttpResponse::body)
     .thenAccept(System.out::println);
 ```
 
-## String 增强
+## String 增強
 
-Java 11 增加了一系列的字符串处理方法：
+Java 11 增加了一系列的字符串處理方法：
 
 ```java
-//判断字符串是否为空
+//判斷字符串是否爲空
 " ".isBlank();//true
 //去除字符串首尾空格
 " Java ".strip();// "Java"
@@ -61,76 +61,76 @@ Java 11 增加了一系列的字符串处理方法：
 " Java ".stripLeading();   // "Java "
 //去除字符串尾部空格
 " Java ".stripTrailing();  // " Java"
-//重复字符串多少次
+//重複字符串多少次
 "Java".repeat(3);             // "JavaJavaJava"
-//返回由行终止符分隔的字符串集合。
+//返回由行終止符分隔的字符串集合。
 "A\nB\nC".lines().count();    // 3
 "A\nB\nC".lines().collect(Collectors.toList());
 ```
 
-## Optional 增强
+## Optional 增強
 
-新增了`isEmpty()`方法来判断指定的 `Optional` 对象是否为空。
+新增了`isEmpty()`方法來判斷指定的 `Optional` 對象是否爲空。
 
 ```java
 var op = Optional.empty();
-System.out.println(op.isEmpty());//判断指定的 Optional 对象是否为空
+System.out.println(op.isEmpty());//判斷指定的 Optional 對象是否爲空
 ```
 
-## ZGC(可伸缩低延迟垃圾收集器)
+## ZGC(可伸縮低延遲垃圾收集器)
 
-**ZGC 即 Z Garbage Collector**，是一个可伸缩的、低延迟的垃圾收集器。
+**ZGC 即 Z Garbage Collector**，是一個可伸縮的、低延遲的垃圾收集器。
 
-ZGC 主要为了满足如下目标进行设计：
+ZGC 主要爲了滿足如下目標進行設計：
 
-- GC 停顿时间不超过 10ms
-- 既能处理几百 MB 的小堆，也能处理几个 TB 的大堆
-- 应用吞吐能力不会下降超过 15%（与 G1 回收算法相比）
-- 方便在此基础上引入新的 GC 特性和利用 colored 针以及 Load barriers 优化奠定基础
-- 当前只支持 Linux/x64 位平台
+- GC 停頓時間不超過 10ms
+- 既能處理幾百 MB 的小堆，也能處理幾個 TB 的大堆
+- 應用吞吐能力不會下降超過 15%（與 G1 回收算法相比）
+- 方便在此基礎上引入新的 GC 特性和利用 colored 針以及 Load barriers 優化奠定基礎
+- 當前只支持 Linux/x64 位平臺
 
-ZGC 目前 **处在实验阶段**，只支持 Linux/x64 平台。
+ZGC 目前 **處在實驗階段**，只支持 Linux/x64 平臺。
 
-与 CMS 中的 ParNew 和 G1 类似，ZGC 也采用标记-复制算法，不过 ZGC 对该算法做了重大改进。
+與 CMS 中的 ParNew 和 G1 類似，ZGC 也採用標記-複製算法，不過 ZGC 對該算法做了重大改進。
 
-在 ZGC 中出现 Stop The World 的情况会更少！
+在 ZGC 中出現 Stop The World 的情況會更少！
 
-详情可以看：[《新一代垃圾回收器 ZGC 的探索与实践》](https://tech.meituan.com/2020/08/06/new-zgc-practice-in-meituan.html)
+詳情可以看：[《新一代垃圾回收器 ZGC 的探索與實踐》](https://tech.meituan.com/2020/08/06/new-zgc-practice-in-meituan.html)
 
-## Lambda 参数的局部变量语法
+## Lambda 參數的局部變量語法
 
-从 Java 10 开始，便引入了局部变量类型推断这一关键特性。类型推断允许使用关键字 var 作为局部变量的类型而不是实际类型，编译器根据分配给变量的值推断出类型。
+從 Java 10 開始，便引入了局部變量類型推斷這一關鍵特性。類型推斷允許使用關鍵字 var 作爲局部變量的類型而不是實際類型，編譯器根據分配給變量的值推斷出類型。
 
-Java 10 中对 var 关键字存在几个限制
+Java 10 中對 var 關鍵字存在幾個限制
 
-- 只能用于局部变量上
-- 声明时必须初始化
-- 不能用作方法参数
-- 不能在 Lambda 表达式中使用
+- 只能用於局部變量上
+- 聲明時必須初始化
+- 不能用作方法參數
+- 不能在 Lambda 表達式中使用
 
-Java11 开始允许开发者在 Lambda 表达式中使用 var 进行参数声明。
+Java11 開始允許開發者在 Lambda 表達式中使用 var 進行參數聲明。
 
 ```java
-// 下面两者是等价的
+// 下面兩者是等價的
 Consumer<String> consumer = (var i) -> System.out.println(i);
 Consumer<String> consumer = (String i) -> System.out.println(i);
 ```
 
-## 启动单文件源代码程序
+## 啓動單文件源代碼程序
 
-这意味着我们可以运行单一文件的 Java 源代码。此功能允许使用 Java 解释器直接执行 Java 源代码。源代码在内存中编译，然后由解释器执行，不需要在磁盘上生成 `.class` 文件了。唯一的约束在于所有相关的类必须定义在同一个 Java 文件中。
+這意味着我們可以運行單一文件的 Java 源代碼。此功能允許使用 Java 解釋器直接執行 Java 源代碼。源代碼在內存中編譯，然後由解釋器執行，不需要在磁盤上生成 `.class` 文件了。唯一的約束在於所有相關的類必須定義在同一個 Java 文件中。
 
-对于 Java 初学者并希望尝试简单程序的人特别有用，并且能和 jshell 一起使用。一定能程度上增强了使用 Java 来写脚本程序的能力。
+對於 Java 初學者並希望嘗試簡單程序的人特別有用，並且能和 jshell 一起使用。一定能程度上增強了使用 Java 來寫腳本程序的能力。
 
 ## 其他新特性
 
-- **新的垃圾回收器 Epsilon**：一个完全消极的 GC 实现，分配有限的内存资源，最大限度的降低内存占用和内存吞吐延迟时间
-- **低开销的 Heap Profiling**：Java 11 中提供一种低开销的 Java 堆分配采样方法，能够得到堆分配的 Java 对象信息，并且能够通过 JVMTI 访问堆信息
-- **TLS1.3 协议**：Java 11 中包含了传输层安全性（TLS）1.3 规范（RFC 8446）的实现，替换了之前版本中包含的 TLS，包括 TLS 1.2，同时还改进了其他 TLS 功能，例如 OCSP 装订扩展（RFC 6066，RFC 6961），以及会话散列和扩展主密钥扩展（RFC 7627），在安全性和性能方面也做了很多提升
-- **飞行记录器(Java Flight Recorder)**：飞行记录器之前是商业版 JDK 的一项分析工具，但在 Java 11 中，其代码被包含到公开代码库中，这样所有人都能使用该功能了。
+- **新的垃圾回收器 Epsilon**：一個完全消極的 GC 實現，分配有限的內存資源，最大限度的降低內存佔用和內存吞吐延遲時間
+- **低開銷的 Heap Profiling**：Java 11 中提供一種低開銷的 Java 堆分配採樣方法，能夠得到堆分配的 Java 對象信息，並且能夠通過 JVMTI 訪問堆信息
+- **TLS1.3 協議**：Java 11 中包含了傳輸層安全性（TLS）1.3 規範（RFC 8446）的實現，替換了之前版本中包含的 TLS，包括 TLS 1.2，同時還改進了其他 TLS 功能，例如 OCSP 裝訂擴展（RFC 6066，RFC 6961），以及會話散列和擴展主密鑰擴展（RFC 7627），在安全性和性能方面也做了很多提升
+- **飛行記錄器(Java Flight Recorder)**：飛行記錄器之前是商業版 JDK 的一項分析工具，但在 Java 11 中，其代碼被包含到公開代碼庫中，這樣所有人都能使用該功能了。
 - ……
 
-## 参考
+## 參考
 
 - JDK 11 Release Notes：<https://www.oracle.com/java/technologies/javase/11-relnote-issues.html>
 - Java 11 – Features and Comparison：<https://www.geeksforgeeks.org/java-11-features-and-comparison/>

@@ -1,45 +1,45 @@
 ---
-title: Java8 新特性实战
+title: Java8 新特性實戰
 category: Java
 tag:
   - Java新特性
 head:
   - - meta
     - name: keywords
-      content: Java 8,Lambda,Stream API,Optional,Date/Time API,默认方法,函数式接口
+      content: Java 8,Lambda,Stream API,Optional,Date/Time API,默認方法,函數式接口
   - - meta
     - name: description
-      content: 实战讲解 Java 8 的核心新特性，包括 Lambda、Stream、Optional、日期时间 API 与接口默认方法等。
+      content: 實戰講解 Java 8 的核心新特性，包括 Lambda、Stream、Optional、日期時間 API 與接口默認方法等。
 ---
 
-> 本文来自[cowbi](https://github.com/cowbi)的投稿~
+> 本文來自[cowbi](https://github.com/cowbi)的投稿~
 
 <!-- markdownlint-disable MD024 -->
 
-Oracle 于 2014 发布了 Java8（jdk1.8），诸多原因使它成为目前市场上使用最多的 jdk 版本。虽然发布距今已将近 7 年，但很多程序员对其新特性还是不够了解，尤其是用惯了 Java8 之前版本的老程序员，比如我。
+Oracle 於 2014 發佈了 Java8（jdk1.8），諸多原因使它成爲目前市場上使用最多的 jdk 版本。雖然發佈距今已將近 7 年，但很多程序員對其新特性還是不夠瞭解，尤其是用慣了 Java8 之前版本的老程序員，比如我。
 
-为了不脱离队伍太远，还是有必要对这些新特性做一些总结梳理。它较 jdk.7 有很多变化或者说是优化，比如 interface 里可以有静态方法，并且可以有方法体，这一点就颠覆了之前的认知；`java.util.HashMap` 数据结构里增加了红黑树；还有众所周知的 Lambda 表达式等等。本文不能把所有的新特性都给大家一一分享，只列出比较常用的新特性给大家做详细讲解。更多相关内容请看[官网关于 Java8 的新特性的介绍](https://www.oracle.com/java/technologies/javase/8-whats-new.html)。
+爲了不脫離隊伍太遠，還是有必要對這些新特性做一些總結梳理。它較 jdk.7 有很多變化或者說是優化，比如 interface 裏可以有靜態方法，並且可以有方法體，這一點就顛覆了之前的認知；`java.util.HashMap` 數據結構裏增加了紅黑樹；還有衆所周知的 Lambda 表達式等等。本文不能把所有的新特性都給大家一一分享，只列出比較常用的新特性給大家做詳細講解。更多相關內容請看[官網關於 Java8 的新特性的介紹](https://www.oracle.com/java/technologies/javase/8-whats-new.html)。
 
 ## Interface
 
-interface 的设计初衷是面向抽象，提高扩展性。这也留有一点遗憾，Interface 修改的时候，实现它的类也必须跟着改。
+interface 的設計初衷是面向抽象，提高擴展性。這也留有一點遺憾，Interface 修改的時候，實現它的類也必須跟着改。
 
-为了解决接口的修改与现有的实现不兼容的问题。新 interface 的方法可以用`default` 或 `static`修饰，这样就可以有方法体，实现类也不必重写此方法。
+爲了解決接口的修改與現有的實現不兼容的問題。新 interface 的方法可以用`default` 或 `static`修飾，這樣就可以有方法體，實現類也不必重寫此方法。
 
-一个 interface 中可以有多个方法被它们修饰，这 2 个修饰符的区别主要也是普通方法和静态方法的区别。
+一個 interface 中可以有多個方法被它們修飾，這 2 個修飾符的區別主要也是普通方法和靜態方法的區別。
 
-1. `default`修饰的方法，是普通实例方法，可以用`this`调用，可以被子类继承、重写。
-2. `static`修饰的方法，使用上和一般类静态方法一样。但它不能被子类继承，只能用`Interface`调用。
+1. `default`修飾的方法，是普通實例方法，可以用`this`調用，可以被子類繼承、重寫。
+2. `static`修飾的方法，使用上和一般類靜態方法一樣。但它不能被子類繼承，只能用`Interface`調用。
 
-我们来看一个实际的例子。
+我們來看一個實際的例子。
 
 ```java
 public interface InterfaceNew {
     static void sm() {
-        System.out.println("interface提供的方式实现");
+        System.out.println("interface提供的方式實現");
     }
     static void sm2() {
-        System.out.println("interface提供的方式实现");
+        System.out.println("interface提供的方式實現");
     }
 
     default void def() {
@@ -48,7 +48,7 @@ public interface InterfaceNew {
     default void def2() {
         System.out.println("interface default2方法");
     }
-    //须要实现类重写
+    //須要實現類重寫
     void f();
 }
 
@@ -59,7 +59,7 @@ public interface InterfaceNew1 {
 }
 ```
 
-如果有一个类既实现了 `InterfaceNew` 接口又实现了 `InterfaceNew1`接口，它们都有`def()`，并且 `InterfaceNew` 接口和 `InterfaceNew1`接口没有继承关系的话，这时就必须重写`def()`。不然的话，编译的时候就会报错。
+如果有一個類既實現了 `InterfaceNew` 接口又實現了 `InterfaceNew1`接口，它們都有`def()`，並且 `InterfaceNew` 接口和 `InterfaceNew1`接口沒有繼承關係的話，這時就必須重寫`def()`。不然的話，編譯的時候就會報錯。
 
 ```java
 public class InterfaceNewImpl implements InterfaceNew , InterfaceNew1{
@@ -79,53 +79,53 @@ public class InterfaceNewImpl implements InterfaceNew , InterfaceNew1{
 }
 ```
 
-**在 Java 8 ，接口和抽象类有什么区别的？**
+**在 Java 8 ，接口和抽象類有什麼區別的？**
 
-很多小伙伴认为：“既然 interface 也可以有自己的方法实现，似乎和 abstract class 没多大区别了。”
+很多小夥伴認爲：“既然 interface 也可以有自己的方法實現，似乎和 abstract class 沒多大區別了。”
 
-其实它们还是有区别的
+其實它們還是有區別的
 
-1. interface 和 class 的区别，好像是废话，主要有：
+1. interface 和 class 的區別，好像是廢話，主要有：
 
-   - 接口多实现，类单继承
-   - 接口的方法是 public abstract 修饰，变量是 public static final 修饰。 abstract class 可以用其他修饰符
+   - 接口多實現，類單繼承
+   - 接口的方法是 public abstract 修飾，變量是 public static final 修飾。 abstract class 可以用其他修飾符
 
-2. interface 的方法是更像是一个扩展插件。而 abstract class 的方法是要继承的。
+2. interface 的方法是更像是一個擴展插件。而 abstract class 的方法是要繼承的。
 
-开始我们也提到，interface 新增`default`和`static`修饰的方法，为了解决接口的修改与现有的实现不兼容的问题，并不是为了要替代`abstract class`。在使用上，该用 abstract class 的地方还是要用 abstract class，不要因为 interface 的新特性而将之替换。
+開始我們也提到，interface 新增`default`和`static`修飾的方法，爲了解決接口的修改與現有的實現不兼容的問題，並不是爲了要替代`abstract class`。在使用上，該用 abstract class 的地方還是要用 abstract class，不要因爲 interface 的新特性而將之替換。
 
-**记住接口永远和类不一样。**
+**記住接口永遠和類不一樣。**
 
-## functional interface 函数式接口
+## functional interface 函數式接口
 
-**定义**：也称 SAM 接口，即 Single Abstract Method interfaces，有且只有一个抽象方法，但可以有多个非抽象方法的接口。
+**定義**：也稱 SAM 接口，即 Single Abstract Method interfaces，有且只有一個抽象方法，但可以有多個非抽象方法的接口。
 
-在 java 8 中专门有一个包放函数式接口`java.util.function`，该包下的所有接口都有 `@FunctionalInterface` 注解，提供函数式编程。
+在 java 8 中專門有一個包放函數式接口`java.util.function`，該包下的所有接口都有 `@FunctionalInterface` 註解，提供函數式編程。
 
-在其他包中也有函数式接口，其中一些没有`@FunctionalInterface` 注解，但是只要符合函数式接口的定义就是函数式接口，与是否有`@FunctionalInterface`注解无关，注解只是在编译时起到强制规范定义的作用。其在 Lambda 表达式中有广泛的应用。
+在其他包中也有函數式接口，其中一些沒有`@FunctionalInterface` 註解，但是隻要符合函數式接口的定義就是函數式接口，與是否有`@FunctionalInterface`註解無關，註解只是在編譯時起到強制規範定義的作用。其在 Lambda 表達式中有廣泛的應用。
 
-## Lambda 表达式
+## Lambda 表達式
 
-接下来谈众所周知的 Lambda 表达式。它是推动 Java 8 发布的最重要新特性。是继泛型(`Generics`)和注解(`Annotation`)以来最大的变化。
+接下來談衆所周知的 Lambda 表達式。它是推動 Java 8 發佈的最重要新特性。是繼泛型(`Generics`)和註解(`Annotation`)以來最大的變化。
 
-使用 Lambda 表达式可以使代码变的更加简洁紧凑。让 java 也能支持简单的*函数式编程*。
+使用 Lambda 表達式可以使代碼變的更加簡潔緊湊。讓 java 也能支持簡單的*函數式編程*。
 
-> Lambda 表达式是一个匿名函数，java 8 允许把函数作为参数传递进方法中。
+> Lambda 表達式是一個匿名函數，java 8 允許把函數作爲參數傳遞進方法中。
 
-### 语法格式
+### 語法格式
 
 ```java
 (parameters) -> expression 或
 (parameters) ->{ statements; }
 ```
 
-### Lambda 实战
+### Lambda 實戰
 
-我们用常用的实例来感受 Lambda 带来的便利
+我們用常用的實例來感受 Lambda 帶來的便利
 
-#### 替代匿名内部类
+#### 替代匿名內部類
 
-过去给方法传动态参数的唯一方法是使用内部类。比如
+過去給方法傳動態參數的唯一方法是使用內部類。比如
 
 **1.`Runnable` 接口**
 
@@ -153,7 +153,7 @@ public int compare(Integer o1, Integer o2) {
 
 //Lambda
 Collections.sort(strings, (Integer o1, Integer o2) -> o1 - o2);
-//分解开
+//分解開
 Comparator<Integer> comparator = (Integer o1, Integer o2) -> o1 - o2;
 Collections.sort(strings, comparator);
 ```
@@ -172,9 +172,9 @@ public void itemStateChanged(ItemEvent e) {
 button.addItemListener(e -> e.getItem());
 ```
 
-**4.自定义接口**
+**4.自定義接口**
 
-上面的 3 个例子是我们在开发过程中最常见的，从中也能体会到 Lambda 带来的便捷与清爽。它只保留实际用到的代码，把无用代码全部省略。那它对接口有没有要求呢？我们发现这些匿名内部类只重写了接口的一个方法，当然也只有一个方法须要重写。这就是我们上文提到的**函数式接口**，也就是说只要方法的参数是函数式接口都可以用 Lambda 表达式。
+上面的 3 個例子是我們在開發過程中最常見的，從中也能體會到 Lambda 帶來的便捷與清爽。它只保留實際用到的代碼，把無用代碼全部省略。那它對接口有沒有要求呢？我們發現這些匿名內部類只重寫了接口的一個方法，當然也只有一個方法須要重寫。這就是我們上文提到的**函數式接口**，也就是說只要方法的參數是函數式接口都可以用 Lambda 表達式。
 
 ```java
 @FunctionalInterface
@@ -184,7 +184,7 @@ public interface Comparator<T>{}
 public interface Runnable{}
 ```
 
-我们自定义一个函数式接口
+我們自定義一個函數式接口
 
 ```java
 @FunctionalInterface
@@ -194,9 +194,9 @@ public interface LambdaInterface {
 //使用
 public class LambdaClass {
     public static void forEg() {
-        lambdaInterfaceDemo(()-> System.out.println("自定义函数式接口"));
+        lambdaInterfaceDemo(()-> System.out.println("自定義函數式接口"));
     }
-    //函数式接口参数
+    //函數式接口參數
     static void lambdaInterfaceDemo(LambdaInterface i){
         i.f();
     }
@@ -208,7 +208,7 @@ public class LambdaClass {
 ```java
 void lamndaFor() {
         List<String> strings = Arrays.asList("1", "2", "3");
-        //传统foreach
+        //傳統foreach
         for (String s : strings) {
             System.out.println(s);
         }
@@ -224,7 +224,7 @@ void lamndaFor() {
 
 #### 方法的引用
 
-Java 8 允许使用 `::` 关键字来传递方法或者构造函数引用，无论如何，表达式返回的类型必须是 functional-interface。
+Java 8 允許使用 `::` 關鍵字來傳遞方法或者構造函數引用，無論如何，表達式返回的類型必須是 functional-interface。
 
 ```java
 public class LambdaClassSuper {
@@ -243,23 +243,23 @@ public class LambdaClass extends LambdaClassSuper {
     }
 
     void show() {
-        //1.调用静态函数，返回类型必须是functional-interface
+        //1.調用靜態函數，返回類型必須是functional-interface
         LambdaInterface t = LambdaClass::staticF;
 
-        //2.实例方法调用
+        //2.實例方法調用
         LambdaClass lambdaClass = new LambdaClass();
         LambdaInterface lambdaInterface = lambdaClass::f;
 
-        //3.超类上的方法调用
+        //3.超類上的方法調用
         LambdaInterface superf = super::sf;
 
-        //4. 构造方法调用
+        //4. 構造方法調用
         LambdaInterface tt = LambdaClassSuper::new;
     }
 }
 ```
 
-#### 访问变量
+#### 訪問變量
 
 ```java
 int i = 0;
@@ -267,33 +267,33 @@ Collections.sort(strings, (Integer o1, Integer o2) -> o1 - i);
 //i =3;
 ```
 
-lambda 表达式可以引用外边变量，但是该变量默认拥有 final 属性，不能被修改，如果修改，编译时就报错。
+lambda 表達式可以引用外邊變量，但是該變量默認擁有 final 屬性，不能被修改，如果修改，編譯時就報錯。
 
 ## Stream
 
-java 新增了 `java.util.stream` 包，它和之前的流大同小异。之前接触最多的是资源流，比如`java.io.FileInputStream`，通过流把文件从一个地方输入到另一个地方，它只是内容搬运工，对文件内容不做任何*CRUD*。
+java 新增了 `java.util.stream` 包，它和之前的流大同小異。之前接觸最多的是資源流，比如`java.io.FileInputStream`，通過流把文件從一個地方輸入到另一個地方，它只是內容搬運工，對文件內容不做任何*CRUD*。
 
-`Stream`依然不存储数据，不同的是它可以检索(Retrieve)和逻辑处理集合数据、包括筛选、排序、统计、计数等。可以想象成是 Sql 语句。
+`Stream`依然不存儲數據，不同的是它可以檢索(Retrieve)和邏輯處理集合數據、包括篩選、排序、統計、計數等。可以想象成是 Sql 語句。
 
-它的源数据可以是 `Collection`、`Array` 等。由于它的方法参数都是函数式接口类型，所以一般和 Lambda 配合使用。
+它的源數據可以是 `Collection`、`Array` 等。由於它的方法參數都是函數式接口類型，所以一般和 Lambda 配合使用。
 
-### 流类型
+### 流類型
 
 1. stream 串行流
-2. parallelStream 并行流，可多线程执行
+2. parallelStream 並行流，可多線程執行
 
 ### 常用方法
 
-接下来我们看`java.util.stream.Stream`常用方法
+接下來我們看`java.util.stream.Stream`常用方法
 
 ```java
 /**
-* 返回一个串行流
+* 返回一個串行流
 */
 default Stream<E> stream()
 
 /**
-* 返回一个并行流
+* 返回一個並行流
 */
 default Stream<E> parallelStream()
 
@@ -303,7 +303,7 @@ default Stream<E> parallelStream()
 public static<T> Stream<T> of(T t)
 
 /**
-* 返回其元素是指定值的顺序流。
+* 返回其元素是指定值的順序流。
 */
 public static<T> Stream<T> of(T... values) {
     return Arrays.stream(values);
@@ -311,144 +311,144 @@ public static<T> Stream<T> of(T... values) {
 
 
 /**
-* 过滤，返回由与给定predicate匹配的该流的元素组成的流
+* 過濾，返回由與給定predicate匹配的該流的元素組成的流
 */
 Stream<T> filter(Predicate<? super T> predicate);
 
 /**
-* 此流的所有元素是否与提供的predicate匹配。
+* 此流的所有元素是否與提供的predicate匹配。
 */
 boolean allMatch(Predicate<? super T> predicate)
 
 /**
-* 此流任意元素是否有与提供的predicate匹配。
+* 此流任意元素是否有與提供的predicate匹配。
 */
 boolean anyMatch(Predicate<? super T> predicate);
 
 /**
-* 返回一个 Stream的构建器。
+* 返回一個 Stream的構建器。
 */
 public static<T> Builder<T> builder();
 
 /**
-* 使用 Collector对此流的元素进行归纳
+* 使用 Collector對此流的元素進行歸納
 */
 <R, A> R collect(Collector<? super T, A, R> collector);
 
 /**
- * 返回此流中的元素数。
+ * 返回此流中的元素數。
 */
 long count();
 
 /**
-* 返回由该流的不同元素（根据 Object.equals(Object) ）组成的流。
+* 返回由該流的不同元素（根據 Object.equals(Object) ）組成的流。
 */
 Stream<T> distinct();
 
 /**
- * 遍历
+ * 遍歷
 */
 void forEach(Consumer<? super T> action);
 
 /**
-* 用于获取指定数量的流，截短长度不能超过 maxSize 。
+* 用於獲取指定數量的流，截短長度不能超過 maxSize 。
 */
 Stream<T> limit(long maxSize);
 
 /**
-* 用于映射每个元素到对应的结果
+* 用於映射每個元素到對應的結果
 */
 <R> Stream<R> map(Function<? super T, ? extends R> mapper);
 
 /**
-* 根据提供的 Comparator进行排序。
+* 根據提供的 Comparator進行排序。
 */
 Stream<T> sorted(Comparator<? super T> comparator);
 
 /**
-* 丢弃此流中的前 n 个元素，返回由剩余元素组成的新流。
+* 丟棄此流中的前 n 個元素，返回由剩餘元素組成的新流。
 */
 Stream<T> skip(long n);
 
 /**
-* 返回一个包含此流的元素的数组。
+* 返回一個包含此流的元素的數組。
 */
 Object[] toArray();
 
 /**
-* 使用提供的 generator函数返回一个包含此流的元素的数组，以分配返回的数组，以及分区执行或调整大小可能需要的任何其他数组。
+* 使用提供的 generator函數返回一個包含此流的元素的數組，以分配返回的數組，以及分區執行或調整大小可能需要的任何其他數組。
 */
 <A> A[] toArray(IntFunction<A[]> generator);
 
 /**
-* 合并流
+* 合併流
 */
 public static <T> Stream<T> concat(Stream<? extends T> a, Stream<? extends T> b)
 ```
 
-### 实战
+### 實戰
 
-本文列出 `Stream` 具有代表性的方法之使用，更多的使用方法还是要看 Api。
+本文列出 `Stream` 具有代表性的方法之使用，更多的使用方法還是要看 Api。
 
 ```java
 @Test
 public void test() {
   List<String> strings = Arrays.asList("abc", "def", "gkh", "abc");
-    //返回符合条件的stream
+    //返回符合條件的stream
     Stream<String> stringStream = strings.stream().filter(s -> "abc".equals(s));
-    //计算流符合条件的流的数量
+    //計算流符合條件的流的數量
     long count = stringStream.count();
 
-    //forEach遍历->打印元素
+    //forEach遍歷->打印元素
     strings.stream().forEach(System.out::println);
 
-    //limit 获取到1个元素的stream
+    //limit 獲取到1個元素的stream
     Stream<String> limit = strings.stream().limit(1);
-    //toArray 比如我们想看这个limitStream里面是什么，比如转换成String[],比如循环
+    //toArray 比如我們想看這個limitStream裏面是什麼，比如轉換成String[],比如循環
     String[] array = limit.toArray(String[]::new);
 
-    //map 对每个元素进行操作返回新流
+    //map 對每個元素進行操作返回新流
     Stream<String> map = strings.stream().map(s -> s + "22");
 
-    //sorted 排序并打印
+    //sorted 排序並打印
     strings.stream().sorted().forEach(System.out::println);
 
     //Collectors collect 把abc放入容器中
     List<String> collect = strings.stream().filter(string -> "abc".equals(string)).collect(Collectors.toList());
-    //把list转为string，各元素用，号隔开
+    //把list轉爲string，各元素用，號隔開
     String mergedString = strings.stream().filter(string -> !string.isEmpty()).collect(Collectors.joining(","));
 
-    //对数组的统计，比如用
+    //對數組的統計，比如用
     List<Integer> number = Arrays.asList(1, 2, 5, 4);
 
     IntSummaryStatistics statistics = number.stream().mapToInt((x) -> x).summaryStatistics();
-    System.out.println("列表中最大的数 : "+statistics.getMax());
-    System.out.println("列表中最小的数 : "+statistics.getMin());
-    System.out.println("平均数 : "+statistics.getAverage());
-    System.out.println("所有数之和 : "+statistics.getSum());
+    System.out.println("列表中最大的數 : "+statistics.getMax());
+    System.out.println("列表中最小的數 : "+statistics.getMin());
+    System.out.println("平均數 : "+statistics.getAverage());
+    System.out.println("所有數之和 : "+statistics.getSum());
 
-    //concat 合并流
+    //concat 合併流
     List<String> strings2 = Arrays.asList("xyz", "jqx");
     Stream.concat(strings2.stream(),strings.stream()).count();
 
-    //注意 一个Stream只能操作一次，不能断开，否则会报错。
+    //注意 一個Stream只能操作一次，不能斷開，否則會報錯。
     Stream stream = strings.stream();
     //第一次使用
     stream.limit(2);
     //第二次使用
     stream.forEach(System.out::println);
-    //报错 java.lang.IllegalStateException: stream has already been operated upon or closed
+    //報錯 java.lang.IllegalStateException: stream has already been operated upon or closed
 
-    //但是可以这样, 连续使用
+    //但是可以這樣, 連續使用
     stream.limit(2).forEach(System.out::println);
 }
 ```
 
-### 延迟执行
+### 延遲執行
 
-在执行返回 `Stream` 的方法时，并不立刻执行，而是等返回一个非 `Stream` 的方法后才执行。因为拿到 `Stream` 并不能直接用，而是需要处理成一个常规类型。这里的 `Stream` 可以想象成是二进制流（2 个完全不一样的东东），拿到也看不懂。
+在執行返回 `Stream` 的方法時，並不立刻執行，而是等返回一個非 `Stream` 的方法後才執行。因爲拿到 `Stream` 並不能直接用，而是需要處理成一個常規類型。這裏的 `Stream` 可以想象成是二進制流（2 個完全不一樣的東東），拿到也看不懂。
 
-我们下面分解一下 `filter` 方法。
+我們下面分解一下 `filter` 方法。
 
 ```java
 @Test
@@ -457,25 +457,25 @@ public void laziness(){
   Stream<Integer> stream = strings.stream().filter(new Predicate() {
       @Override
       public boolean test(Object o) {
-        System.out.println("Predicate.test 执行");
+        System.out.println("Predicate.test 執行");
         return true;
         }
       });
 
-   System.out.println("count 执行");
+   System.out.println("count 執行");
    stream.count();
 }
-/*-------执行结果--------*/
-count 执行
-Predicate.test 执行
-Predicate.test 执行
-Predicate.test 执行
-Predicate.test 执行
+/*-------執行結果--------*/
+count 執行
+Predicate.test 執行
+Predicate.test 執行
+Predicate.test 執行
+Predicate.test 執行
 ```
 
-按执行顺序应该是先打印 4 次「`Predicate.test` 执行」，再打印「`count` 执行」。实际结果恰恰相反。说明 filter 中的方法并没有立刻执行，而是等调用`count()`方法后才执行。
+按執行順序應該是先打印 4 次「`Predicate.test` 執行」，再打印「`count` 執行」。實際結果恰恰相反。說明 filter 中的方法並沒有立刻執行，而是等調用`count()`方法後才執行。
 
-上面都是串行 `Stream` 的实例。并行 `parallelStream` 在使用方法上和串行一样。主要区别是 `parallelStream` 可多线程执行，是基于 ForkJoin 框架实现的，有时间大家可以了解一下 `ForkJoin` 框架和 `ForkJoinPool`。这里可以简单的理解它是通过线程池来实现的，这样就会涉及到线程安全，线程消耗等问题。下面我们通过代码来体验一下并行流的多线程执行。
+上面都是串行 `Stream` 的實例。並行 `parallelStream` 在使用方法上和串行一樣。主要區別是 `parallelStream` 可多線程執行，是基於 ForkJoin 框架實現的，有時間大家可以瞭解一下 `ForkJoin` 框架和 `ForkJoinPool`。這裏可以簡單的理解它是通過線程池來實現的，這樣就會涉及到線程安全，線程消耗等問題。下面我們通過代碼來體驗一下並行流的多線程執行。
 
 ```java
 @Test
@@ -483,49 +483,49 @@ public void parallelStreamTest(){
    List<Integer> numbers = Arrays.asList(1, 2, 5, 4);
    numbers.parallelStream() .forEach(num->System.out.println(Thread.currentThread().getName()+">>"+num));
 }
-//执行结果
+//執行結果
 main>>5
 ForkJoinPool.commonPool-worker-2>>4
 ForkJoinPool.commonPool-worker-11>>1
 ForkJoinPool.commonPool-worker-9>>2
 ```
 
-从结果中我们看到，for-each 用到的是多线程。
+從結果中我們看到，for-each 用到的是多線程。
 
-### 小结
+### 小結
 
-从源码和实例中我们可以总结出一些 stream 的特点
+從源碼和實例中我們可以總結出一些 stream 的特點
 
-1. 通过简单的链式编程，使得它可以方便地对遍历处理后的数据进行再处理。
-2. 方法参数都是函数式接口类型
-3. 一个 Stream 只能操作一次，操作完就关闭了，继续使用这个 stream 会报错。
-4. Stream 不保存数据，不改变数据源
+1. 通過簡單的鏈式編程，使得它可以方便地對遍歷處理後的數據進行再處理。
+2. 方法參數都是函數式接口類型
+3. 一個 Stream 只能操作一次，操作完就關閉了，繼續使用這個 stream 會報錯。
+4. Stream 不保存數據，不改變數據源
 
 ## Optional
 
-在[阿里巴巴开发手册关于 Optional 的介绍](https://share.weiyun.com/ThuqEbD5)中这样写到：
+在[阿里巴巴開發手冊關於 Optional 的介紹](https://share.weiyun.com/ThuqEbD5)中這樣寫到：
 
-> 防止 NPE，是程序员的基本修养，注意 NPE 产生的场景：
+> 防止 NPE，是程序員的基本修養，注意 NPE 產生的場景：
 >
-> 1） 返回类型为基本数据类型，return 包装数据类型的对象时，自动拆箱有可能产生 NPE。
+> 1） 返回類型爲基本數據類型，return 包裝數據類型的對象時，自動拆箱有可能產生 NPE。
 >
-> 反例：public int f() { return Integer 对象}， 如果为 null，自动解箱抛 NPE。
+> 反例：public int f() { return Integer 對象}， 如果爲 null，自動解箱拋 NPE。
 >
-> 2） 数据库的查询结果可能为 null。
+> 2） 數據庫的查詢結果可能爲 null。
 >
-> 3） 集合里的元素即使 isNotEmpty，取出的数据元素也可能为 null。
+> 3） 集合裏的元素即使 isNotEmpty，取出的數據元素也可能爲 null。
 >
-> 4） 远程调用返回对象时，一律要求进行空指针判断，防止 NPE。
+> 4） 遠程調用返回對象時，一律要求進行空指針判斷，防止 NPE。
 >
-> 5） 对于 Session 中获取的数据，建议进行 NPE 检查，避免空指针。
+> 5） 對於 Session 中獲取的數據，建議進行 NPE 檢查，避免空指針。
 >
-> 6） 级联调用 obj.getA().getB().getC()；一连串调用，易产生 NPE。
+> 6） 級聯調用 obj.getA().getB().getC()；一連串調用，易產生 NPE。
 >
-> 正例：使用 JDK8 的 Optional 类来防止 NPE 问题。
+> 正例：使用 JDK8 的 Optional 類來防止 NPE 問題。
 
-他建议使用 `Optional` 解决 NPE（`java.lang.NullPointerException`）问题，它就是为 NPE 而生的，其中可以包含空值或非空值。下面我们通过源码逐步揭开 `Optional` 的红盖头。
+他建議使用 `Optional` 解決 NPE（`java.lang.NullPointerException`）問題，它就是爲 NPE 而生的，其中可以包含空值或非空值。下面我們通過源碼逐步揭開 `Optional` 的紅蓋頭。
 
-假设有一个 `Zoo` 类，里面有个属性 `Dog`，需求要获取 `Dog` 的 `age`。
+假設有一個 `Zoo` 類，裏面有個屬性 `Dog`，需求要獲取 `Dog` 的 `age`。
 
 ```java
 class Zoo {
@@ -537,7 +537,7 @@ class Dog {
 }
 ```
 
-传统解决 NPE 的办法如下：
+傳統解決 NPE 的辦法如下：
 
 ```java
 Zoo zoo = getZoo();
@@ -550,9 +550,9 @@ if(zoo != null){
 }
 ```
 
-层层判断对象非空，有人说这种方式很丑陋不优雅，我并不这么认为。反而觉得很整洁，易读，易懂。你们觉得呢？
+層層判斷對象非空，有人說這種方式很醜陋不優雅，我並不這麼認爲。反而覺得很整潔，易讀，易懂。你們覺得呢？
 
-`Optional` 是这样的实现的：
+`Optional` 是這樣的實現的：
 
 ```java
 Optional.ofNullable(zoo).map(o -> o.getDog()).map(d -> d.getAge()).ifPresent(age ->
@@ -560,50 +560,50 @@ Optional.ofNullable(zoo).map(o -> o.getDog()).map(d -> d.getAge()).ifPresent(age
 );
 ```
 
-是不是简洁了很多呢？
+是不是簡潔了很多呢？
 
-### 如何创建一个 Optional
+### 如何創建一個 Optional
 
-上例中`Optional.ofNullable`是其中一种创建 Optional 的方式。我们先看一下它的含义和其他创建 Optional 的源码方法。
+上例中`Optional.ofNullable`是其中一種創建 Optional 的方式。我們先看一下它的含義和其他創建 Optional 的源碼方法。
 
 ```java
 /**
-* Common instance for {@code empty()}. 全局EMPTY对象
+* Common instance for {@code empty()}. 全局EMPTY對象
 */
 private static final Optional<?> EMPTY = new Optional<>();
 
 /**
-* Optional维护的值
+* Optional維護的值
 */
 private final T value;
 
 /**
-* 如果value是null就返回EMPTY，否则就返回of(T)
+* 如果value是null就返回EMPTY，否則就返回of(T)
 */
 public static <T> Optional<T> ofNullable(T value) {
    return value == null ? empty() : of(value);
 }
 /**
-* 返回 EMPTY 对象
+* 返回 EMPTY 對象
 */
 public static<T> Optional<T> empty() {
    Optional<T> t = (Optional<T>) EMPTY;
    return t;
 }
 /**
-* 返回Optional对象
+* 返回Optional對象
 */
 public static <T> Optional<T> of(T value) {
     return new Optional<>(value);
 }
 /**
-* 私有构造方法，给value赋值
+* 私有構造方法，給value賦值
 */
 private Optional(T value) {
   this.value = Objects.requireNonNull(value);
 }
 /**
-* 所以如果of(T value) 的value是null，会抛出NullPointerException异常，这样貌似就没处理NPE问题
+* 所以如果of(T value) 的value是null，會拋出NullPointerException異常，這樣貌似就沒處理NPE問題
 */
 public static <T> T requireNonNull(T obj) {
   if (obj == null)
@@ -612,13 +612,13 @@ public static <T> T requireNonNull(T obj) {
 }
 ```
 
-`ofNullable` 方法和`of`方法唯一区别就是当 value 为 null 时，`ofNullable` 返回的是`EMPTY`，of 会抛出 `NullPointerException` 异常。如果需要把 `NullPointerException` 暴漏出来就用 `of`，否则就用 `ofNullable`。
+`ofNullable` 方法和`of`方法唯一區別就是當 value 爲 null 時，`ofNullable` 返回的是`EMPTY`，of 會拋出 `NullPointerException` 異常。如果需要把 `NullPointerException` 暴漏出來就用 `of`，否則就用 `ofNullable`。
 
-**`map()` 和 `flatMap()` 有什么区别的？**
+**`map()` 和 `flatMap()` 有什麼區別的？**
 
-`map` 和 `flatMap` 都是将一个函数应用于集合中的每个元素，但不同的是`map`返回一个新的集合，`flatMap`是将每个元素都映射为一个集合，最后再将这个集合展平。
+`map` 和 `flatMap` 都是將一個函數應用於集合中的每個元素，但不同的是`map`返回一個新的集合，`flatMap`是將每個元素都映射爲一個集合，最後再將這個集合展平。
 
-在实际应用场景中，如果`map`返回的是数组，那么最后得到的是一个二维数组，使用`flatMap`就是为了将这个二维数组展平变成一个一维数组。
+在實際應用場景中，如果`map`返回的是數組，那麼最後得到的是一個二維數組，使用`flatMap`就是爲了將這個二維數組展平變成一個一維數組。
 
 ```java
 public class MapAndFlatMapExample {
@@ -647,7 +647,7 @@ public class MapAndFlatMapExample {
 
 ```
 
-运行结果:
+運行結果:
 
 ```plain
 Using map:
@@ -657,17 +657,17 @@ Using flatMap:
 [APPLE, BANANA, CHERRY, ORANGE, GRAPE, PEAR, KIWI, MELON, PINEAPPLE]
 ```
 
-最简单的理解就是`flatMap()`可以将`map()`的结果展开。
+最簡單的理解就是`flatMap()`可以將`map()`的結果展開。
 
-在`Optional`里面，当使用`map()`时，如果映射函数返回的是一个普通值，它会将这个值包装在一个新的`Optional`中。而使用`flatMap`时，如果映射函数返回的是一个`Optional`，它会将这个返回的`Optional`展平，不再包装成嵌套的`Optional`。
+在`Optional`裏面，當使用`map()`時，如果映射函數返回的是一個普通值，它會將這個值包裝在一個新的`Optional`中。而使用`flatMap`時，如果映射函數返回的是一個`Optional`，它會將這個返回的`Optional`展平，不再包裝成嵌套的`Optional`。
 
-下面是一个对比的示例代码：
+下面是一個對比的示例代碼：
 
 ```java
 public static void main(String[] args) {
         int userId = 1;
 
-        // 使用flatMap的代码
+        // 使用flatMap的代碼
         String cityUsingFlatMap = getUserById(userId)
                 .flatMap(OptionalExample::getAddressByUser)
                 .map(Address::getCity)
@@ -675,7 +675,7 @@ public static void main(String[] args) {
 
         System.out.println("User's city using flatMap: " + cityUsingFlatMap);
 
-        // 不使用flatMap的代码
+        // 不使用flatMap的代碼
         Optional<Optional<Address>> optionalAddress = getUserById(userId)
                 .map(OptionalExample::getAddressByUser);
 
@@ -696,19 +696,19 @@ public static void main(String[] args) {
     }
 ```
 
-在`Stream`和`Optional`中正确使用`flatMap`可以减少很多不必要的代码。
+在`Stream`和`Optional`中正確使用`flatMap`可以減少很多不必要的代碼。
 
-### 判断 value 是否为 null
+### 判斷 value 是否爲 null
 
 ```java
 /**
-* value是否为null
+* value是否爲null
 */
 public boolean isPresent() {
     return value != null;
 }
 /**
-* 如果value不为null执行consumer.accept
+* 如果value不爲null執行consumer.accept
 */
 public void ifPresent(Consumer<? super T> consumer) {
    if (value != null)
@@ -716,27 +716,27 @@ public void ifPresent(Consumer<? super T> consumer) {
 }
 ```
 
-### 获取 value
+### 獲取 value
 
 ```java
 /**
 * Return the value if present, otherwise invoke {@code other} and return
 * the result of that invocation.
-* 如果value != null 返回value，否则返回other的执行结果
+* 如果value != null 返回value，否則返回other的執行結果
 */
 public T orElseGet(Supplier<? extends T> other) {
     return value != null ? value : other.get();
 }
 
 /**
-* 如果value != null 返回value，否则返回T
+* 如果value != null 返回value，否則返回T
 */
 public T orElse(T other) {
     return value != null ? value : other;
 }
 
 /**
-* 如果value != null 返回value，否则抛出参数返回的异常
+* 如果value != null 返回value，否則拋出參數返回的異常
 */
 public <X extends Throwable> T orElseThrow(Supplier<? extends X> exceptionSupplier) throws X {
         if (value != null) {
@@ -746,7 +746,7 @@ public <X extends Throwable> T orElseThrow(Supplier<? extends X> exceptionSuppli
         }
 }
 /**
-* value为null抛出NoSuchElementException，不为空返回value。
+* value爲null拋出NoSuchElementException，不爲空返回value。
 */
 public T get() {
   if (value == null) {
@@ -756,12 +756,12 @@ public T get() {
 }
 ```
 
-### 过滤值
+### 過濾值
 
 ```java
 /**
 * 1. 如果是empty返回empty
-* 2. predicate.test(value)==true 返回this，否则返回empty
+* 2. predicate.test(value)==true 返回this，否則返回empty
 */
 public Optional<T> filter(Predicate<? super T> predicate) {
         Objects.requireNonNull(predicate);
@@ -772,9 +772,9 @@ public Optional<T> filter(Predicate<? super T> predicate) {
 }
 ```
 
-### 小结
+### 小結
 
-看完 `Optional` 源码，`Optional` 的方法真的非常简单，值得注意的是如果坚决不想看见 `NPE`，就不要用 `of()`、 `get()`、`flatMap(..)`。最后再综合用一下 `Optional` 的高频方法。
+看完 `Optional` 源碼，`Optional` 的方法真的非常簡單，值得注意的是如果堅決不想看見 `NPE`，就不要用 `of()`、 `get()`、`flatMap(..)`。最後再綜合用一下 `Optional` 的高頻方法。
 
 ```java
 Optional.ofNullable(zoo).map(o -> o.getDog()).map(d -> d.getAge()).filter(v->v==1).orElse(3);
@@ -782,23 +782,23 @@ Optional.ofNullable(zoo).map(o -> o.getDog()).map(d -> d.getAge()).filter(v->v==
 
 ## Date-Time API
 
-这是对`java.util.Date`强有力的补充，解决了 Date 类的大部分痛点：
+這是對`java.util.Date`強有力的補充，解決了 Date 類的大部分痛點：
 
-1. 非线程安全
-2. 时区处理麻烦
-3. 各种格式化、和时间计算繁琐
-4. 设计有缺陷，Date 类同时包含日期和时间；还有一个 java.sql.Date，容易混淆。
+1. 非線程安全
+2. 時區處理麻煩
+3. 各種格式化、和時間計算繁瑣
+4. 設計有缺陷，Date 類同時包含日期和時間；還有一個 java.sql.Date，容易混淆。
 
-我们从常用的时间实例来对比 java.util.Date 和新 Date 有什么区别。用`java.util.Date`的代码该改改了。
+我們從常用的時間實例來對比 java.util.Date 和新 Date 有什麼區別。用`java.util.Date`的代碼該改改了。
 
-### java.time 主要类
+### java.time 主要類
 
-`java.util.Date` 既包含日期又包含时间，而 `java.time` 把它们进行了分离
+`java.util.Date` 既包含日期又包含時間，而 `java.time` 把它們進行了分離
 
 ```java
-LocalDateTime.class //日期+时间 format: yyyy-MM-ddTHH:mm:ss.SSS
+LocalDateTime.class //日期+時間 format: yyyy-MM-ddTHH:mm:ss.SSS
 LocalDate.class //日期 format: yyyy-MM-dd
-LocalTime.class //时间 format: HH:mm:ss
+LocalTime.class //時間 format: HH:mm:ss
 ```
 
 ### 格式化
@@ -825,7 +825,7 @@ public void oldFormat(){
 }
 ```
 
-**Java 8 之后:**
+**Java 8 之後:**
 
 ```java
 public void newFormat(){
@@ -845,19 +845,19 @@ public void newFormat(){
 }
 ```
 
-### 字符串转日期格式
+### 字符串轉日期格式
 
 **Java 8 之前:**
 
 ```java
-//已弃用
+//已棄用
 Date date = new Date("2021-01-26");
-//替换为
+//替換爲
 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 Date date1 = sdf.parse("2021-01-26");
 ```
 
-**Java 8 之后:**
+**Java 8 之後:**
 
 ```java
 LocalDate date = LocalDate.of(2021, 1, 26);
@@ -870,25 +870,25 @@ LocalTime time = LocalTime.of(12, 12, 22);
 LocalTime.parse("12:12:22");
 ```
 
-**Java 8 之前** 转换都需要借助 `SimpleDateFormat` 类，而**Java 8 之后**只需要 `LocalDate`、`LocalTime`、`LocalDateTime`的 `of` 或 `parse` 方法。
+**Java 8 之前** 轉換都需要藉助 `SimpleDateFormat` 類，而**Java 8 之後**只需要 `LocalDate`、`LocalTime`、`LocalDateTime`的 `of` 或 `parse` 方法。
 
-### 日期计算
+### 日期計算
 
-下面仅以**一周后日期**为例，其他单位（年、月、日、1/2 日、时等等）大同小异。另外，这些单位都在 _java.time.temporal.ChronoUnit_ 枚举中定义。
+下面僅以**一週後日期**爲例，其他單位（年、月、日、1/2 日、時等等）大同小異。另外，這些單位都在 _java.time.temporal.ChronoUnit_ 枚舉中定義。
 
 **Java 8 之前:**
 
 ```java
 public void afterDay(){
-     //一周后的日期
+     //一週後的日期
      SimpleDateFormat formatDate = new SimpleDateFormat("yyyy-MM-dd");
      Calendar ca = Calendar.getInstance();
      ca.add(Calendar.DATE, 7);
      Date d = ca.getTime();
      String after = formatDate.format(d);
-     System.out.println("一周后日期：" + after);
+     System.out.println("一週後日期：" + after);
 
-   //算两个日期间隔多少天，计算间隔多少年，多少月方法类似
+   //算兩個日期間隔多少天，計算間隔多少年，多少月方法類似
      String dates1 = "2021-12-23";
    String dates2 = "2021-02-26";
      SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
@@ -896,23 +896,23 @@ public void afterDay(){
      Date date2 = format.parse(dates2);
      int day = (int) ((date1.getTime() - date2.getTime()) / (1000 * 3600 * 24));
      System.out.println(dates1 + "和" + dates2 + "相差" + day + "天");
-     //结果：2021-02-26和2021-12-23相差300天
+     //結果：2021-02-26和2021-12-23相差300天
 }
 ```
 
-**Java 8 之后:**
+**Java 8 之後:**
 
 ```java
 public void pushWeek(){
-     //一周后的日期
+     //一週後的日期
      LocalDate localDate = LocalDate.now();
      //方法1
      LocalDate after = localDate.plus(1, ChronoUnit.WEEKS);
      //方法2
      LocalDate after2 = localDate.plusWeeks(1);
-     System.out.println("一周后日期：" + after);
+     System.out.println("一週後日期：" + after);
 
-     //算两个日期间隔多少天，计算间隔多少年，多少月
+     //算兩個日期間隔多少天，計算間隔多少年，多少月
      LocalDate date1 = LocalDate.parse("2021-02-26");
      LocalDate date2 = LocalDate.parse("2021-12-23");
      Period period = Period.between(date1, date2);
@@ -920,18 +920,18 @@ public void pushWeek(){
                 + period.getYears() + "年"
                 + period.getMonths() + "月"
                 + period.getDays() + "天");
-   //打印结果是 “date1 到 date2 相隔：0年9月27天”
-     //这里period.getDays()得到的天是抛去年月以外的天数，并不是总天数
-     //如果要获取纯粹的总天数应该用下面的方法
+   //打印結果是 “date1 到 date2 相隔：0年9月27天”
+     //這裏period.getDays()得到的天是拋去年月以外的天數，並不是總天數
+     //如果要獲取純粹的總天數應該用下面的方法
      long day = date2.toEpochDay() - date1.toEpochDay();
      System.out.println(date1 + "和" + date2 + "相差" + day + "天");
-     //打印结果：2021-02-26和2021-12-23相差300天
+     //打印結果：2021-02-26和2021-12-23相差300天
 }
 ```
 
-### 获取指定日期
+### 獲取指定日期
 
-除了日期计算繁琐，获取特定一个日期也很麻烦，比如获取本月最后一天，第一天。
+除了日期計算繁瑣，獲取特定一個日期也很麻煩，比如獲取本月最後一天，第一天。
 
 **Java 8 之前:**
 
@@ -939,19 +939,19 @@ public void pushWeek(){
 public void getDay() {
 
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
-        //获取当前月第一天：
+        //獲取當前月第一天：
         Calendar c = Calendar.getInstance();
         c.set(Calendar.DAY_OF_MONTH, 1);
         String first = format.format(c.getTime());
         System.out.println("first day:" + first);
 
-        //获取当前月最后一天
+        //獲取當前月最後一天
         Calendar ca = Calendar.getInstance();
         ca.set(Calendar.DAY_OF_MONTH, ca.getActualMaximum(Calendar.DAY_OF_MONTH));
         String last = format.format(ca.getTime());
         System.out.println("last day:" + last);
 
-        //当年最后一天
+        //當年最後一天
         Calendar currCal = Calendar.getInstance();
         Calendar calendar = Calendar.getInstance();
         calendar.clear();
@@ -962,95 +962,95 @@ public void getDay() {
 }
 ```
 
-**Java 8 之后:**
+**Java 8 之後:**
 
 ```java
 public void getDayNew() {
     LocalDate today = LocalDate.now();
-    //获取当前月第一天：
+    //獲取當前月第一天：
     LocalDate firstDayOfThisMonth = today.with(TemporalAdjusters.firstDayOfMonth());
-    // 取本月最后一天
+    // 取本月最後一天
     LocalDate lastDayOfThisMonth = today.with(TemporalAdjusters.lastDayOfMonth());
     //取下一天：
     LocalDate nextDay = lastDayOfThisMonth.plusDays(1);
-    //当年最后一天
+    //當年最後一天
     LocalDate lastday = today.with(TemporalAdjusters.lastDayOfYear());
-    //2021年最后一个周日，如果用Calendar是不得烦死。
+    //2021年最後一個週日，如果用Calendar是不得煩死。
     LocalDate lastMondayOf2021 = LocalDate.parse("2021-12-31").with(TemporalAdjusters.lastInMonth(DayOfWeek.SUNDAY));
 }
 ```
 
-`java.time.temporal.TemporalAdjusters` 里面还有很多便捷的算法，这里就不带大家看 Api 了，都很简单，看了秒懂。
+`java.time.temporal.TemporalAdjusters` 裏面還有很多便捷的算法，這裏就不帶大家看 Api 了，都很簡單，看了秒懂。
 
 ### JDBC 和 java8
 
-现在 jdbc 时间类型和 java8 时间类型对应关系是
+現在 jdbc 時間類型和 java8 時間類型對應關係是
 
 1. `Date` ---> `LocalDate`
 2. `Time` ---> `LocalTime`
 3. `Timestamp` ---> `LocalDateTime`
 
-而之前统统对应 `Date`，也只有 `Date`。
+而之前統統對應 `Date`，也只有 `Date`。
 
-### 时区
+### 時區
 
-> 时区：正式的时区划分为每隔经度 15° 划分一个时区，全球共 24 个时区，每个时区相差 1 小时。但为了行政上的方便，常将 1 个国家或 1 个省份划在一起，比如我国幅员宽广，大概横跨 5 个时区，实际上只用东八时区的标准时即北京时间为准。
+> 時區：正式的時區劃分爲每隔經度 15° 劃分一個時區，全球共 24 個時區，每個時區相差 1 小時。但爲了行政上的方便，常將 1 個國家或 1 個省份劃在一起，比如我國幅員寬廣，大概橫跨 5 個時區，實際上只用東八時區的標準時即北京時間爲準。
 
-`java.util.Date` 对象实质上存的是 1970 年 1 月 1 日 0 点（ GMT）至 Date 对象所表示时刻所经过的毫秒数。也就是说不管在哪个时区 new Date，它记录的毫秒数都一样，和时区无关。但在使用上应该把它转换成当地时间，这就涉及到了时间的国际化。`java.util.Date` 本身并不支持国际化，需要借助 `TimeZone`。
+`java.util.Date` 對象實質上存的是 1970 年 1 月 1 日 0 點（ GMT）至 Date 對象所表示時刻所經過的毫秒數。也就是說不管在哪個時區 new Date，它記錄的毫秒數都一樣，和時區無關。但在使用上應該把它轉換成當地時間，這就涉及到了時間的國際化。`java.util.Date` 本身並不支持國際化，需要藉助 `TimeZone`。
 
 ```java
-//北京时间：Wed Jan 27 14:05:29 CST 2021
+//北京時間：Wed Jan 27 14:05:29 CST 2021
 Date date = new Date();
 
 SimpleDateFormat bjSdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-//北京时区
+//北京時區
 bjSdf.setTimeZone(TimeZone.getTimeZone("Asia/Shanghai"));
-System.out.println("毫秒数:" + date.getTime() + ", 北京时间:" + bjSdf.format(date));
+System.out.println("毫秒數:" + date.getTime() + ", 北京時間:" + bjSdf.format(date));
 
-//东京时区
+//東京時區
 SimpleDateFormat tokyoSdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-tokyoSdf.setTimeZone(TimeZone.getTimeZone("Asia/Tokyo"));  // 设置东京时区
-System.out.println("毫秒数:" + date.getTime() + ", 东京时间:" + tokyoSdf.format(date));
+tokyoSdf.setTimeZone(TimeZone.getTimeZone("Asia/Tokyo"));  // 設置東京時區
+System.out.println("毫秒數:" + date.getTime() + ", 東京時間:" + tokyoSdf.format(date));
 
-//如果直接print会自动转成当前时区的时间
+//如果直接print會自動轉成當前時區的時間
 System.out.println(date);
 //Wed Jan 27 14:05:29 CST 2021
 ```
 
-在新特性中引入了 `java.time.ZonedDateTime` 来表示带时区的时间。它可以看成是 `LocalDateTime + ZoneId`。
+在新特性中引入了 `java.time.ZonedDateTime` 來表示帶時區的時間。它可以看成是 `LocalDateTime + ZoneId`。
 
 ```java
-//当前时区时间
+//當前時區時間
 ZonedDateTime zonedDateTime = ZonedDateTime.now();
-System.out.println("当前时区时间: " + zonedDateTime);
+System.out.println("當前時區時間: " + zonedDateTime);
 
-//东京时间
+//東京時間
 ZoneId zoneId = ZoneId.of(ZoneId.SHORT_IDS.get("JST"));
 ZonedDateTime tokyoTime = zonedDateTime.withZoneSameInstant(zoneId);
-System.out.println("东京时间: " + tokyoTime);
+System.out.println("東京時間: " + tokyoTime);
 
-// ZonedDateTime 转 LocalDateTime
+// ZonedDateTime 轉 LocalDateTime
 LocalDateTime localDateTime = tokyoTime.toLocalDateTime();
-System.out.println("东京时间转当地时间: " + localDateTime);
+System.out.println("東京時間轉當地時間: " + localDateTime);
 
-//LocalDateTime 转 ZonedDateTime
+//LocalDateTime 轉 ZonedDateTime
 ZonedDateTime localZoned = localDateTime.atZone(ZoneId.systemDefault());
-System.out.println("本地时区时间: " + localZoned);
+System.out.println("本地時區時間: " + localZoned);
 
-//打印结果
-当前时区时间: 2021-01-27T14:43:58.735+08:00[Asia/Shanghai]
-东京时间: 2021-01-27T15:43:58.735+09:00[Asia/Tokyo]
-东京时间转当地时间: 2021-01-27T15:43:58.735
-当地时区时间: 2021-01-27T15:53:35.618+08:00[Asia/Shanghai]
+//打印結果
+當前時區時間: 2021-01-27T14:43:58.735+08:00[Asia/Shanghai]
+東京時間: 2021-01-27T15:43:58.735+09:00[Asia/Tokyo]
+東京時間轉當地時間: 2021-01-27T15:43:58.735
+當地時區時間: 2021-01-27T15:53:35.618+08:00[Asia/Shanghai]
 ```
 
-### 小结
+### 小結
 
-通过上面比较新老 `Date` 的不同，当然只列出部分功能上的区别，更多功能还得自己去挖掘。总之 date-time-api 给日期操作带来了福利。在日常工作中遇到 date 类型的操作，第一考虑的是 date-time-api，实在解决不了再考虑老的 Date。
+通過上面比較新老 `Date` 的不同，當然只列出部分功能上的區別，更多功能還得自己去挖掘。總之 date-time-api 給日期操作帶來了福利。在日常工作中遇到 date 類型的操作，第一考慮的是 date-time-api，實在解決不了再考慮老的 Date。
 
-## 总结
+## 總結
 
-我们梳理总结的 java 8 新特性有
+我們梳理總結的 java 8 新特性有
 
 - Interface & functional Interface
 - Lambda
@@ -1058,6 +1058,6 @@ System.out.println("本地时区时间: " + localZoned);
 - Optional
 - Date time-api
 
-这些都是开发当中比较常用的特性。梳理下来发现它们真香，而我却没有更早的应用。总觉得学习 java 8 新特性比较麻烦，一直使用老的实现方式。其实这些新特性几天就可以掌握，一但掌握，效率会有很大的提高。其实我们涨工资也是涨的学习的钱，不学习终究会被淘汰，35 岁危机会提前来临。
+這些都是開發當中比較常用的特性。梳理下來發現它們真香，而我卻沒有更早的應用。總覺得學習 java 8 新特性比較麻煩，一直使用老的實現方式。其實這些新特性幾天就可以掌握，一但掌握，效率會有很大的提高。其實我們漲工資也是漲的學習的錢，不學習終究會被淘汰，35 歲危機會提前來臨。
 
 <!-- @include: @article-footer.snippet.md -->

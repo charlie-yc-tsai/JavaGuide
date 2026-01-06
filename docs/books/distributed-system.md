@@ -1,85 +1,85 @@
 ---
-title: 分布式必读经典书籍
-category: 计算机书籍
+title: 分佈式必讀經典書籍
+category: 計算機書籍
 icon: "distributed-network"
 ---
 
-## 《深入理解分布式系统》
+## 《深入理解分佈式系統》
 
 ![](https://oss.javaguide.cn/github/javaguide/books/deep-understanding-of-distributed-system.png)
 
-**[《深入理解分布式系统》](https://book.douban.com/subject/35794814/)** 是 2022 年出版的一本分布式中文原创书籍，主要讲的是分布式领域的基本概念、常见挑战以及共识算法。
+**[《深入理解分佈式系統》](https://book.douban.com/subject/35794814/)** 是 2022 年出版的一本分佈式中文原創書籍，主要講的是分佈式領域的基本概念、常見挑戰以及共識算法。
 
-作者用了大量篇幅来介绍分布式领域中非常重要的共识算法，并且还会基于 Go 语言带着你从零实现了一个共识算法的鼻祖 Paxos 算法。
+作者用了大量篇幅來介紹分佈式領域中非常重要的共識算法，並且還會基於 Go 語言帶着你從零實現了一個共識算法的鼻祖 Paxos 算法。
 
-实话说，我还没有开始看这本书。但是！这本书的作者的博客上的分布式相关的文章我几乎每一篇都认真看过。作者从 2019 年开始构思《深入理解分布式系统》，2020 年开始动笔，花了接近两年的时间才最终交稿。
+實話說，我還沒有開始看這本書。但是！這本書的作者的博客上的分佈式相關的文章我幾乎每一篇都認真看過。作者從 2019 年開始構思《深入理解分佈式系統》，2020 年開始動筆，花了接近兩年的時間才最終交稿。
 
 ![](https://oss.javaguide.cn/github/javaguide/books/image-20220706121952258.png)
 
-作者专门写了一篇文章来介绍这本书的背后的故事，感兴趣的小伙伴可以自行查阅：<https://zhuanlan.zhihu.com/p/487534882> 。
+作者專門寫了一篇文章來介紹這本書的背後的故事，感興趣的小夥伴可以自行查閱：<https://zhuanlan.zhihu.com/p/487534882> 。
 
-最后，放上这本书的代码仓库和勘误地址：<https://github.com/tangwz/DistSysDeepDive> 。
+最後，放上這本書的代碼倉庫和勘誤地址：<https://github.com/tangwz/DistSysDeepDive> 。
 
-## 《数据密集型应用系统设计》
+## 《數據密集型應用系統設計》
 
 ![](https://oss.javaguide.cn/github/javaguide/books/ddia.png)
 
-强推一波 **[《Designing Data-Intensive Application》](https://book.douban.com/subject/30329536/)** （DDIA，数据密集型应用系统设计），值得读很多遍！豆瓣有接近 90% 的人看了这本书之后给了五星好评。
+強推一波 **[《Designing Data-Intensive Application》](https://book.douban.com/subject/30329536/)** （DDIA，數據密集型應用系統設計），值得讀很多遍！豆瓣有接近 90% 的人看了這本書之後給了五星好評。
 
-这本书主要讲了分布式数据库、数据分区、事务、分布式系统等内容。
+這本書主要講了分佈式數據庫、數據分區、事務、分佈式系統等內容。
 
-书中介绍的大部分概念你可能之前都听过，但是在看了书中的内容之后，你可能会豁然开朗：“哇塞！原来是这样的啊！这不是某技术的原理么？”。
+書中介紹的大部分概念你可能之前都聽過，但是在看了書中的內容之後，你可能會豁然開朗：“哇塞！原來是這樣的啊！這不是某技術的原理麼？”。
 
-这本书我之前专门写过知乎回答介绍和推荐，没看过的朋友可以看看：[有哪些你看了以后大呼过瘾的编程书？](https://www.zhihu.com/question/50408698/answer/2278198495) 。另外，如果你在阅读这本书的时候感觉难度比较大，很多地方读不懂的话，我这里推荐一下《深入理解分布式系统》作者写的[《DDIA 逐章精读》小册](https://ddia.qtmuniao.com)。
+這本書我之前專門寫過知乎回答介紹和推薦，沒看過的朋友可以看看：[有哪些你看了以後大呼過癮的編程書？](https://www.zhihu.com/question/50408698/answer/2278198495) 。另外，如果你在閱讀這本書的時候感覺難度比較大，很多地方讀不懂的話，我這裏推薦一下《深入理解分佈式系統》作者寫的[《DDIA 逐章精讀》小冊](https://ddia.qtmuniao.com)。
 
-## 《深入理解分布式事务》
+## 《深入理解分佈式事務》
 
 ![](https://oss.javaguide.cn/github/javaguide/books/In-depth-understanding-of-distributed-transactions-xiaoyu.png)
 
-**[《深入理解分布式事务》](https://book.douban.com/subject/35626925/)** 这本书的其中一位作者是 Apache ShenYu（incubating）网关创始人、Hmily、RainCat、Myth 等分布式事务框架的创始人。
+**[《深入理解分佈式事務》](https://book.douban.com/subject/35626925/)** 這本書的其中一位作者是 Apache ShenYu（incubating）網關創始人、Hmily、RainCat、Myth 等分佈式事務框架的創始人。
 
-学习分布式事务的时候，可以参考一下这本书。虽有一些小错误以及逻辑不通顺的地方，但对于各种分布式事务解决方案的介绍，总体来说还是不错的。
+學習分佈式事務的時候，可以參考一下這本書。雖有一些小錯誤以及邏輯不通順的地方，但對於各種分佈式事務解決方案的介紹，總體來說還是不錯的。
 
-## 《从 Paxos 到 Zookeeper》
+## 《從 Paxos 到 Zookeeper》
 
 ![](https://oss.javaguide.cn/github/javaguide/books/image-20211216161350118.png)
 
-**[《从 Paxos 到 Zookeeper》](https://book.douban.com/subject/26292004/)** 是一本带你入门分布式理论的好书。这本书主要介绍几种典型的分布式一致性协议，以及解决分布式一致性问题的思路，其中重点讲解了 Paxos 和 ZAB 协议。
+**[《從 Paxos 到 Zookeeper》](https://book.douban.com/subject/26292004/)** 是一本帶你入門分佈式理論的好書。這本書主要介紹幾種典型的分佈式一致性協議，以及解決分佈式一致性問題的思路，其中重點講解了 Paxos 和 ZAB 協議。
 
-PS：Zookeeper 现在用的不多，可以不用重点学习，但 Paxos 和 ZAB 协议还是非常值得深入研究的。
+PS：Zookeeper 現在用的不多，可以不用重點學習，但 Paxos 和 ZAB 協議還是非常值得深入研究的。
 
-## 《深入理解分布式共识算法》
+## 《深入理解分佈式共識算法》
 
 ![](https://oss.javaguide.cn/github/javaguide/books/deep-dive-into-distributed-consensus-algorithms.png)
 
-**[《深入理解分布式共识算法》](https://book.douban.com/subject/36335459/)** 详细剖析了 Paxos、Raft、Zab 等主流分布式共识算法的核心原理和实现细节。如果你想要了解分布式共识算法的话，不妨参考一下这本书的总结。
+**[《深入理解分佈式共識算法》](https://book.douban.com/subject/36335459/)** 詳細剖析了 Paxos、Raft、Zab 等主流分佈式共識算法的核心原理和實現細節。如果你想要了解分佈式共識算法的話，不妨參考一下這本書的總結。
 
-## 《微服务架构设计模式》
+## 《微服務架構設計模式》
 
 ![](https://oss.javaguide.cn/github/javaguide/books/microservices-patterns.png)
 
-**[《微服务架构设计模式》](https://book.douban.com/subject/33425123/)** 的作者 Chris Richardson 被评为世界十大软件架构师之一、微服务架构先驱。这本书汇集了 44 个经过实践验证的架构设计模式，这些模式用来解决诸如服务拆分、事务管理、查询和跨服务通信等难题。书中的内容不仅理论扎实，还通过丰富的 Java 代码示例，引导读者一步步掌握开发和部署生产级别的微服务架构应用。
+**[《微服務架構設計模式》](https://book.douban.com/subject/33425123/)** 的作者 Chris Richardson 被評爲世界十大軟件架構師之一、微服務架構先驅。這本書彙集了 44 個經過實踐驗證的架構設計模式，這些模式用來解決諸如服務拆分、事務管理、查詢和跨服務通信等難題。書中的內容不僅理論紮實，還通過豐富的 Java 代碼示例，引導讀者一步步掌握開發和部署生產級別的微服務架構應用。
 
-## 《凤凰架构》
+## 《鳳凰架構》
 
 ![](https://oss.javaguide.cn/github/javaguide/books/f5bec14d3b404ac4b041d723153658b5.png)
 
-**[《凤凰架构》](https://book.douban.com/subject/35492898/)** 这本书是周志明老师多年架构和研发经验的总结，内容非常干货，深度与广度并存，理论结合实践！
+**[《鳳凰架構》](https://book.douban.com/subject/35492898/)** 這本書是周志明老師多年架構和研發經驗的總結，內容非常乾貨，深度與廣度並存，理論結合實踐！
 
-正如书名的副标题“构建可靠的大型分布式系统”所说的那样，这本书的主要内容就是讲：“如何构建一套可靠的分布式大型软件系统” ，涵盖了下面这些方面的内容：
+正如書名的副標題“構建可靠的大型分佈式系統”所說的那樣，這本書的主要內容就是講：“如何構建一套可靠的分佈式大型軟件系統” ，涵蓋了下面這些方面的內容：
 
-- 软件架构从单体到微服务再到无服务的演进之路。
-- 架构师应该在架构设计时应该注意哪些问题，有哪些比较好的实践。
-- 分布式的基石比如常见的分布式共识算法 Paxos、Multi Paxos。
-- 不可变基础设施比如虚拟化容器、服务网格。
-- 向微服务迈进的避坑指南。
+- 軟件架構從單體到微服務再到無服務的演進之路。
+- 架構師應該在架構設計時應該注意哪些問題，有哪些比較好的實踐。
+- 分佈式的基石比如常見的分佈式共識算法 Paxos、Multi Paxos。
+- 不可變基礎設施比如虛擬化容器、服務網格。
+- 向微服務邁進的避坑指南。
 
-这本书我推荐过很多次了。详见历史文章：
+這本書我推薦過很多次了。詳見歷史文章：
 
-- [周志明老师的又一神书！发现宝藏！](https://mp.weixin.qq.com/s?__biz=Mzg2OTA0Njk0OA==&mid=2247505254&idx=1&sn=04faf3093d6002354f06fffbfc2954e0&chksm=cea19aadf9d613bbba7ed0e02ccc4a9ef3a30f4d83530e7ad319c2cc69cd1770e43d1d470046&scene=178&cur_album_id=1646812382221926401#rd)
-- [Java 领域的又一神书！周志明老师 YYDS！](https://mp.weixin.qq.com/s/9nbzfZGAWM9_qIMp1r6uUQ)
+- [周志明老師的又一神書！發現寶藏！](https://mp.weixin.qq.com/s?__biz=Mzg2OTA0Njk0OA==&mid=2247505254&idx=1&sn=04faf3093d6002354f06fffbfc2954e0&chksm=cea19aadf9d613bbba7ed0e02ccc4a9ef3a30f4d83530e7ad319c2cc69cd1770e43d1d470046&scene=178&cur_album_id=1646812382221926401#rd)
+- [Java 領域的又一神書！周志明老師 YYDS！](https://mp.weixin.qq.com/s/9nbzfZGAWM9_qIMp1r6uUQ)
 
 ## 其他
 
-- [《分布式系统 : 概念与设计》](https://book.douban.com/subject/21624776/)：偏教材类型，内容全而无趣，可作为参考书籍；
-- [《分布式架构原理与实践》](https://book.douban.com/subject/35689350/)：2021 年出版的，没什么热度，我也还没看过。
+- [《分佈式系統 : 概念與設計》](https://book.douban.com/subject/21624776/)：偏教材類型，內容全而無趣，可作爲參考書籍；
+- [《分佈式架構原理與實踐》](https://book.douban.com/subject/35689350/)：2021 年出版的，沒什麼熱度，我也還沒看過。

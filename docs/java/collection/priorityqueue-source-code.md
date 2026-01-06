@@ -1,20 +1,20 @@
 ---
-title: PriorityQueue 源码分析（付费）
+title: PriorityQueue 源碼分析（付費）
 category: Java
 tag:
   - Java集合
 head:
   - - meta
     - name: keywords
-      content: PriorityQueue,优先队列,二叉堆,小顶堆,compareTo,offer,poll,扩容,Comparator,堆排序
+      content: PriorityQueue,優先隊列,二叉堆,小頂堆,compareTo,offer,poll,擴容,Comparator,堆排序
   - - meta
     - name: description
-      content: 概览 PriorityQueue 的堆结构与核心操作，理解基于二叉堆的优先队列在插入、删除与扩容中的实现细节与性能特征。
+      content: 概覽 PriorityQueue 的堆結構與核心操作，理解基於二叉堆的優先隊列在插入、刪除與擴容中的實現細節與性能特徵。
 ---
 
-**PriorityQueue 源码分析** 为我的[知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)（点击链接即可查看详细介绍以及加入方法）专属内容，已经整理到了[《Java 必读源码系列》](https://javaguide.cn/zhuanlan/source-code-reading.html)中。
+**PriorityQueue 源碼分析** 爲我的[知識星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)（點擊鏈接即可查看詳細介紹以及加入方法）專屬內容，已經整理到了[《Java 必讀源碼系列》](https://javaguide.cn/zhuanlan/source-code-reading.html)中。
 
-![PriorityQueue 源码分析](https://oss.javaguide.cn/xingqiu/image-20230727084055593.png)
+![PriorityQueue 源碼分析](https://oss.javaguide.cn/xingqiu/image-20230727084055593.png)
 
 <!-- @include: @yuanma.snippet.md -->
 

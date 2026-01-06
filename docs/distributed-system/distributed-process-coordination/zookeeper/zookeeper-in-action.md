@@ -1,76 +1,76 @@
 ---
-title: ZooKeeper 实战
-category: 分布式
+title: ZooKeeper 實戰
+category: 分佈式
 tag:
   - ZooKeeper
 ---
 
-这篇文章简单给演示一下 ZooKeeper 常见命令的使用以及 ZooKeeper Java 客户端 Curator 的基本使用。介绍到的内容都是最基本的操作，能满足日常工作的基本需要。
+這篇文章簡單給演示一下 ZooKeeper 常見命令的使用以及 ZooKeeper Java 客戶端 Curator 的基本使用。介紹到的內容都是最基本的操作，能滿足日常工作的基本需要。
 
-如果文章有任何需要改善和完善的地方，欢迎在评论区指出，共同进步！
+如果文章有任何需要改善和完善的地方，歡迎在評論區指出，共同進步！
 
-## ZooKeeper 安装
+## ZooKeeper 安裝
 
-### 使用 Docker 安装 zookeeper
+### 使用 Docker 安裝 zookeeper
 
-**a.使用 Docker 下载 ZooKeeper**
+**a.使用 Docker 下載 ZooKeeper**
 
 ```shell
 docker pull zookeeper:3.5.8
 ```
 
-**b.运行 ZooKeeper**
+**b.運行 ZooKeeper**
 
 ```shell
 docker run -d --name zookeeper -p 2181:2181 zookeeper:3.5.8
 ```
 
-### 连接 ZooKeeper 服务
+### 連接 ZooKeeper 服務
 
-**a.进入 ZooKeeper 容器中**
+**a.進入 ZooKeeper 容器中**
 
-先使用 `docker ps` 查看 ZooKeeper 的 ContainerID，然后使用 `docker exec -it ContainerID /bin/bash` 命令进入容器中。
+先使用 `docker ps` 查看 ZooKeeper 的 ContainerID，然後使用 `docker exec -it ContainerID /bin/bash` 命令進入容器中。
 
-**b.先进入 bin 目录,然后通过 `./zkCli.sh -server 127.0.0.1:2181`命令连接 ZooKeeper 服务**
+**b.先進入 bin 目錄,然後通過 `./zkCli.sh -server 127.0.0.1:2181`命令連接 ZooKeeper 服務**
 
 ```bash
 root@eaf70fc620cb:/apache-zookeeper-3.5.8-bin# cd bin
 ```
 
-如果你看到控制台成功打印出如下信息的话，说明你已经成功连接 ZooKeeper 服务。
+如果你看到控制檯成功打印出如下信息的話，說明你已經成功連接 ZooKeeper 服務。
 
-![连接 ZooKeeper 服务](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/connect-zooKeeper-service.png)
+![連接 ZooKeeper 服務](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/connect-zooKeeper-service.png)
 
 ## ZooKeeper 常用命令演示
 
 ### 查看常用命令(help 命令)
 
-通过 `help` 命令查看 ZooKeeper 常用命令
+通過 `help` 命令查看 ZooKeeper 常用命令
 
-### 创建节点(create 命令)
+### 創建節點(create 命令)
 
-通过 `create` 命令在根目录创建了 node1 节点，与它关联的字符串是"node1"
+通過 `create` 命令在根目錄創建了 node1 節點，與它關聯的字符串是"node1"
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 34] create /node1 “node1”
 ```
 
-通过 `create` 命令在根目录创建了 node1 节点，与它关联的内容是数字 123
+通過 `create` 命令在根目錄創建了 node1 節點，與它關聯的內容是數字 123
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 1] create /node1/node1.1 123
 Created /node1/node1.1
 ```
 
-### 更新节点数据内容(set 命令)
+### 更新節點數據內容(set 命令)
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 11] set /node1 "set node1"
 ```
 
-### 获取节点的数据(get 命令)
+### 獲取節點的數據(get 命令)
 
-`get` 命令可以获取指定节点的数据内容和节点的状态,可以看出我们通过 `set` 命令已经将节点数据内容改为 "set node1"。
+`get` 命令可以獲取指定節點的數據內容和節點的狀態,可以看出我們通過 `set` 命令已經將節點數據內容改爲 "set node1"。
 
 ```shell
 [zk: zookeeper(CONNECTED) 12] get -s /node1
@@ -89,27 +89,27 @@ numChildren = 1
 
 ```
 
-### 查看某个目录下的子节点(ls 命令)
+### 查看某個目錄下的子節點(ls 命令)
 
-通过 `ls` 命令查看根目录下的节点
+通過 `ls` 命令查看根目錄下的節點
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 37] ls /
 [dubbo, ZooKeeper, node1]
 ```
 
-通过 `ls` 命令查看 node1 目录下的节点
+通過 `ls` 命令查看 node1 目錄下的節點
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 5] ls /node1
 [node1.1]
 ```
 
-ZooKeeper 中的 ls 命令和 linux 命令中的 ls 类似， 这个命令将列出绝对路径 path 下的所有子节点信息（列出 1 级，并不递归）
+ZooKeeper 中的 ls 命令和 linux 命令中的 ls 類似， 這個命令將列出絕對路徑 path 下的所有子節點信息（列出 1 級，並不遞歸）
 
-### 查看节点状态(stat 命令)
+### 查看節點狀態(stat 命令)
 
-通过 `stat` 命令查看节点状态
+通過 `stat` 命令查看節點狀態
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 10] stat /node1
@@ -126,14 +126,14 @@ dataLength = 11
 numChildren = 1
 ```
 
-上面显示的一些信息比如 cversion、aclVersion、numChildren 等等，我在上面 “[ZooKeeper 相关概念总结(入门)](https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-intro.html)” 这篇文章中已经介绍到。
+上面顯示的一些信息比如 cversion、aclVersion、numChildren 等等，我在上面 “[ZooKeeper 相關概念總結(入門)](https://javaguide.cn/distributed-system/distributed-process-coordination/zookeeper/zookeeper-intro.html)” 這篇文章中已經介紹到。
 
-### 查看节点信息和状态(ls2 命令)
+### 查看節點信息和狀態(ls2 命令)
 
-`ls2` 命令更像是 `ls` 命令和 `stat` 命令的结合。 `ls2` 命令返回的信息包括 2 部分：
+`ls2` 命令更像是 `ls` 命令和 `stat` 命令的結合。 `ls2` 命令返回的信息包括 2 部分：
 
-1. 子节点列表
-2. 当前节点的 stat 信息。
+1. 子節點列表
+2. 當前節點的 stat 信息。
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 7] ls2 /node1
@@ -152,25 +152,25 @@ numChildren = 1
 
 ```
 
-### 删除节点(delete 命令)
+### 刪除節點(delete 命令)
 
-这个命令很简单，但是需要注意的一点是如果你要删除某一个节点，那么这个节点必须无子节点才行。
+這個命令很簡單，但是需要注意的一點是如果你要刪除某一個節點，那麼這個節點必須無子節點纔行。
 
 ```shell
 [zk: 127.0.0.1:2181(CONNECTED) 3] delete /node1/node1.1
 ```
 
-在后面我会介绍到 Java 客户端 API 的使用以及开源 ZooKeeper 客户端 ZkClient 和 Curator 的使用。
+在後面我會介紹到 Java 客戶端 API 的使用以及開源 ZooKeeper 客戶端 ZkClient 和 Curator 的使用。
 
-## ZooKeeper Java 客户端 Curator 简单使用
+## ZooKeeper Java 客戶端 Curator 簡單使用
 
-Curator 是 Netflix 公司开源的一套 ZooKeeper Java 客户端框架，相比于 Zookeeper 自带的客户端 zookeeper 来说，Curator 的封装更加完善，各种 API 都可以比较方便地使用。
+Curator 是 Netflix 公司開源的一套 ZooKeeper Java 客戶端框架，相比於 Zookeeper 自帶的客戶端 zookeeper 來說，Curator 的封裝更加完善，各種 API 都可以比較方便地使用。
 
 ![](https://oss.javaguide.cn/github/javaguide/distributed-system/zookeeper/curator.png)
 
-下面我们就来简单地演示一下 Curator 的使用吧！
+下面我們就來簡單地演示一下 Curator 的使用吧！
 
-Curator4.0+版本对 ZooKeeper 3.5.x 支持比较好。开始之前，请先将下面的依赖添加进你的项目。
+Curator4.0+版本對 ZooKeeper 3.5.x 支持比較好。開始之前，請先將下面的依賴添加進你的項目。
 
 ```xml
 <dependency>
@@ -185,9 +185,9 @@ Curator4.0+版本对 ZooKeeper 3.5.x 支持比较好。开始之前，请先将�
 </dependency>
 ```
 
-### 连接 ZooKeeper 客户端
+### 連接 ZooKeeper 客戶端
 
-通过 `CuratorFrameworkFactory` 创建 `CuratorFramework` 对象，然后再调用 `CuratorFramework` 对象的 `start()` 方法即可！
+通過 `CuratorFrameworkFactory` 創建 `CuratorFramework` 對象，然後再調用 `CuratorFramework` 對象的 `start()` 方法即可！
 
 ```java
 private static final int BASE_SLEEP_TIME = 1000;
@@ -203,92 +203,92 @@ CuratorFramework zkClient = CuratorFrameworkFactory.builder()
 zkClient.start();
 ```
 
-对于一些基本参数的说明：
+對於一些基本參數的說明：
 
-- `baseSleepTimeMs`：重试之间等待的初始时间
-- `maxRetries`：最大重试次数
-- `connectString`：要连接的服务器列表
-- `retryPolicy`：重试策略
+- `baseSleepTimeMs`：重試之間等待的初始時間
+- `maxRetries`：最大重試次數
+- `connectString`：要連接的服務器列表
+- `retryPolicy`：重試策略
 
-### 数据节点的增删改查
+### 數據節點的增刪改查
 
-#### 创建节点
+#### 創建節點
 
-我们在 [ZooKeeper 常见概念解读](./zookeeper-intro.md) 中介绍到，我们通常是将 znode 分为 4 大类：
+我們在 [ZooKeeper 常見概念解讀](./zookeeper-intro.md) 中介紹到，我們通常是將 znode 分爲 4 大類：
 
-- **持久（PERSISTENT）节点**：一旦创建就一直存在即使 ZooKeeper 集群宕机，直到将其删除。
-- **临时（EPHEMERAL）节点**：临时节点的生命周期是与 **客户端会话（session）** 绑定的，**会话消失则节点消失** 。并且，临时节点 **只能做叶子节点** ，不能创建子节点。
-- **持久顺序（PERSISTENT_SEQUENTIAL）节点**：除了具有持久（PERSISTENT）节点的特性之外， 子节点的名称还具有顺序性。比如 `/node1/app0000000001`、`/node1/app0000000002` 。
-- **临时顺序（EPHEMERAL_SEQUENTIAL）节点**：除了具备临时（EPHEMERAL）节点的特性之外，子节点的名称还具有顺序性。
+- **持久（PERSISTENT）節點**：一旦創建就一直存在即使 ZooKeeper 集羣宕機，直到將其刪除。
+- **臨時（EPHEMERAL）節點**：臨時節點的生命週期是與 **客戶端會話（session）** 綁定的，**會話消失則節點消失** 。並且，臨時節點 **只能做葉子節點** ，不能創建子節點。
+- **持久順序（PERSISTENT_SEQUENTIAL）節點**：除了具有持久（PERSISTENT）節點的特性之外， 子節點的名稱還具有順序性。比如 `/node1/app0000000001`、`/node1/app0000000002` 。
+- **臨時順序（EPHEMERAL_SEQUENTIAL）節點**：除了具備臨時（EPHEMERAL）節點的特性之外，子節點的名稱還具有順序性。
 
-你在使用的 ZooKeeper 的时候，会发现 `CreateMode` 类中实际有 7 种 znode 类型 ，但是用的最多的还是上面介绍的 4 种。
+你在使用的 ZooKeeper 的時候，會發現 `CreateMode` 類中實際有 7 種 znode 類型 ，但是用的最多的還是上面介紹的 4 種。
 
-**a.创建持久化节点**
+**a.創建持久化節點**
 
-你可以通过下面两种方式创建持久化的节点。
+你可以通過下面兩種方式創建持久化的節點。
 
 ```java
-//注意:下面的代码会报错，下文说了具体原因
+//注意:下面的代碼會報錯，下文說了具體原因
 zkClient.create().forPath("/node1/00001");
 zkClient.create().withMode(CreateMode.PERSISTENT).forPath("/node1/00002");
 ```
 
-但是，你运行上面的代码会报错，这是因为的父节点`node1`还未创建。
+但是，你運行上面的代碼會報錯，這是因爲的父節點`node1`還未創建。
 
-你可以先创建父节点 `node1` ，然后再执行上面的代码就不会报错了。
+你可以先創建父節點 `node1` ，然後再執行上面的代碼就不會報錯了。
 
 ```java
 zkClient.create().forPath("/node1");
 ```
 
-更推荐的方式是通过下面这行代码， **`creatingParentsIfNeeded()` 可以保证父节点不存在的时候自动创建父节点，这是非常有用的。**
+更推薦的方式是通過下面這行代碼， **`creatingParentsIfNeeded()` 可以保證父節點不存在的時候自動創建父節點，這是非常有用的。**
 
 ```java
 zkClient.create().creatingParentsIfNeeded().withMode(CreateMode.PERSISTENT).forPath("/node1/00001");
 ```
 
-**b.创建临时节点**
+**b.創建臨時節點**
 
 ```java
 zkClient.create().creatingParentsIfNeeded().withMode(CreateMode.EPHEMERAL).forPath("/node1/00001");
 ```
 
-**c.创建节点并指定数据内容**
+**c.創建節點並指定數據內容**
 
 ```java
 zkClient.create().creatingParentsIfNeeded().withMode(CreateMode.EPHEMERAL).forPath("/node1/00001","java".getBytes());
-zkClient.getData().forPath("/node1/00001");//获取节点的数据内容，获取到的是 byte数组
+zkClient.getData().forPath("/node1/00001");//獲取節點的數據內容，獲取到的是 byte數組
 ```
 
-**d.检测节点是否创建成功**
+**d.檢測節點是否創建成功**
 
 ```java
-zkClient.checkExists().forPath("/node1/00001");//不为null的话，说明节点创建成功
+zkClient.checkExists().forPath("/node1/00001");//不爲null的話，說明節點創建成功
 ```
 
-#### 删除节点
+#### 刪除節點
 
-**a.删除一个子节点**
+**a.刪除一個子節點**
 
 ```java
 zkClient.delete().forPath("/node1/00001");
 ```
 
-**b.删除一个节点以及其下的所有子节点**
+**b.刪除一個節點以及其下的所有子節點**
 
 ```java
 zkClient.delete().deletingChildrenIfNeeded().forPath("/node1");
 ```
 
-#### 获取/更新节点数据内容
+#### 獲取/更新節點數據內容
 
 ```java
 zkClient.create().creatingParentsIfNeeded().withMode(CreateMode.EPHEMERAL).forPath("/node1/00001","java".getBytes());
-zkClient.getData().forPath("/node1/00001");//获取节点的数据内容
-zkClient.setData().forPath("/node1/00001","c++".getBytes());//更新节点数据内容
+zkClient.getData().forPath("/node1/00001");//獲取節點的數據內容
+zkClient.setData().forPath("/node1/00001","c++".getBytes());//更新節點數據內容
 ```
 
-#### 获取某个节点的所有子节点路径
+#### 獲取某個節點的所有子節點路徑
 
 ```java
 List<String> childrenPaths = zkClient.getChildren().forPath("/node1");

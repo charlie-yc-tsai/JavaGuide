@@ -1,250 +1,250 @@
 ---
-title: Kafka常见问题总结
+title: Kafka常見問題總結
 category: 高性能
 tag:
-  - 消息队列
+  - 消息隊列
 ---
 
-## Kafka 基础
+## Kafka 基礎
 
-### Kafka 是什么？主要应用场景有哪些？
+### Kafka 是什麼？主要應用場景有哪些？
 
-Kafka 是一个分布式流式处理平台。这到底是什么意思呢？
+Kafka 是一個分佈式流式處理平臺。這到底是什麼意思呢？
 
-流平台具有三个关键功能：
+流平臺具有三個關鍵功能：
 
-1. **消息队列**：发布和订阅消息流，这个功能类似于消息队列，这也是 Kafka 也被归类为消息队列的原因。
-2. **容错的持久方式存储记录消息流**：Kafka 会把消息持久化到磁盘，有效避免了消息丢失的风险。
-3. **流式处理平台：** 在消息发布的时候进行处理，Kafka 提供了一个完整的流式处理类库。
+1. **消息隊列**：發佈和訂閱消息流，這個功能類似於消息隊列，這也是 Kafka 也被歸類爲消息隊列的原因。
+2. **容錯的持久方式存儲記錄消息流**：Kafka 會把消息持久化到磁盤，有效避免了消息丟失的風險。
+3. **流式處理平臺：** 在消息發佈的時候進行處理，Kafka 提供了一個完整的流式處理類庫。
 
-Kafka 主要有两大应用场景：
+Kafka 主要有兩大應用場景：
 
-1. **消息队列**：建立实时流数据管道，以可靠地在系统或应用程序之间获取数据。
-2. **数据处理：** 构建实时的流数据处理程序来转换或处理数据流。
+1. **消息隊列**：建立實時流數據管道，以可靠地在系統或應用程序之間獲取數據。
+2. **數據處理：** 構建實時的流數據處理程序來轉換或處理數據流。
 
-### 和其他消息队列相比,Kafka 的优势在哪里？
+### 和其他消息隊列相比,Kafka 的優勢在哪裏？
 
-我们现在经常提到 Kafka 的时候就已经默认它是一个非常优秀的消息队列了，我们也会经常拿它跟 RocketMQ、RabbitMQ 对比。我觉得 Kafka 相比其他消息队列主要的优势如下：
+我們現在經常提到 Kafka 的時候就已經默認它是一個非常優秀的消息隊列了，我們也會經常拿它跟 RocketMQ、RabbitMQ 對比。我覺得 Kafka 相比其他消息隊列主要的優勢如下：
 
-1. **极致的性能**：基于 Scala 和 Java 语言开发，设计中大量使用了批量处理和异步的思想，最高可以每秒处理千万级别的消息。
-2. **生态系统兼容性无可匹敌**：Kafka 与周边生态系统的兼容性是最好的没有之一，尤其在大数据和流计算领域。
+1. **極致的性能**：基於 Scala 和 Java 語言開發，設計中大量使用了批量處理和異步的思想，最高可以每秒處理千萬級別的消息。
+2. **生態系統兼容性無可匹敵**：Kafka 與周邊生態系統的兼容性是最好的沒有之一，尤其在大數據和流計算領域。
 
-实际上在早期的时候 Kafka 并不是一个合格的消息队列，早期的 Kafka 在消息队列领域就像是一个衣衫褴褛的孩子一样，功能不完备并且有一些小问题比如丢失消息、不保证消息可靠性等等。当然，这也和 LinkedIn 最早开发 Kafka 用于处理海量的日志有很大关系，哈哈哈，人家本来最开始就不是为了作为消息队列滴，谁知道后面误打误撞在消息队列领域占据了一席之地。
+實際上在早期的時候 Kafka 並不是一個合格的消息隊列，早期的 Kafka 在消息隊列領域就像是一個衣衫襤褸的孩子一樣，功能不完備並且有一些小問題比如丟失消息、不保證消息可靠性等等。當然，這也和 LinkedIn 最早開發 Kafka 用於處理海量的日誌有很大關係，哈哈哈，人家本來最開始就不是爲了作爲消息隊列滴，誰知道後面誤打誤撞在消息隊列領域佔據了一席之地。
 
-随着后续的发展，这些短板都被 Kafka 逐步修复完善。所以，**Kafka 作为消息队列不可靠这个说法已经过时！**
+隨着後續的發展，這些短板都被 Kafka 逐步修復完善。所以，**Kafka 作爲消息隊列不可靠這個說法已經過時！**
 
-### 队列模型了解吗？Kafka 的消息模型知道吗？
+### 隊列模型瞭解嗎？Kafka 的消息模型知道嗎？
 
-> 题外话：早期的 JMS 和 AMQP 属于消息服务领域权威组织所做的相关的标准，我在 [JavaGuide](https://github.com/Snailclimb/JavaGuide)的 [《消息队列其实很简单》](https://github.com/Snailclimb/JavaGuide#%E6%95%B0%E6%8D%AE%E9%80%9A%E4%BF%A1%E4%B8%AD%E9%97%B4%E4%BB%B6)这篇文章中介绍过。但是，这些标准的进化跟不上消息队列的演进速度，这些标准实际上已经属于废弃状态。所以，可能存在的情况是：不同的消息队列都有自己的一套消息模型。
+> 題外話：早期的 JMS 和 AMQP 屬於消息服務領域權威組織所做的相關的標準，我在 [JavaGuide](https://github.com/Snailclimb/JavaGuide)的 [《消息隊列其實很簡單》](https://github.com/Snailclimb/JavaGuide#%E6%95%B0%E6%8D%AE%E9%80%9A%E4%BF%A1%E4%B8%AD%E9%97%B4%E4%BB%B6)這篇文章中介紹過。但是，這些標準的進化跟不上消息隊列的演進速度，這些標準實際上已經屬於廢棄狀態。所以，可能存在的情況是：不同的消息隊列都有自己的一套消息模型。
 
-#### 队列模型：早期的消息模型
+#### 隊列模型：早期的消息模型
 
-![队列模型](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/%E9%98%9F%E5%88%97%E6%A8%A1%E5%9E%8B23.png)
+![隊列模型](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/%E9%98%9F%E5%88%97%E6%A8%A1%E5%9E%8B23.png)
 
-**使用队列（Queue）作为消息通信载体，满足生产者与消费者模式，一条消息只能被一个消费者使用，未被消费的消息在队列中保留直到被消费或超时。** 比如：我们生产者发送 100 条消息的话，两个消费者来消费一般情况下两个消费者会按照消息发送的顺序各自消费一半（也就是你一个我一个的消费。）
+**使用隊列（Queue）作爲消息通信載體，滿足生產者與消費者模式，一條消息只能被一個消費者使用，未被消費的消息在隊列中保留直到被消費或超時。** 比如：我們生產者發送 100 條消息的話，兩個消費者來消費一般情況下兩個消費者會按照消息發送的順序各自消費一半（也就是你一個我一個的消費。）
 
-**队列模型存在的问题：**
+**隊列模型存在的問題：**
 
-假如我们存在这样一种情况：我们需要将生产者产生的消息分发给多个消费者，并且每个消费者都能接收到完整的消息内容。
+假如我們存在這樣一種情況：我們需要將生產者產生的消息分發給多個消費者，並且每個消費者都能接收到完整的消息內容。
 
-这种情况，队列模型就不好解决了。很多比较杠精的人就说：我们可以为每个消费者创建一个单独的队列，让生产者发送多份。这是一种非常愚蠢的做法，浪费资源不说，还违背了使用消息队列的目的。
+這種情況，隊列模型就不好解決了。很多比較槓精的人就說：我們可以爲每個消費者創建一個單獨的隊列，讓生產者發送多份。這是一種非常愚蠢的做法，浪費資源不說，還違背了使用消息隊列的目的。
 
-#### 发布-订阅模型:Kafka 消息模型
+#### 發佈-訂閱模型:Kafka 消息模型
 
-发布-订阅模型主要是为了解决队列模型存在的问题。
+發佈-訂閱模型主要是爲了解決隊列模型存在的問題。
 
-![发布订阅模型](https://oss.javaguide.cn/java-guide-blog/%E5%8F%91%E5%B8%83%E8%AE%A2%E9%98%85%E6%A8%A1%E5%9E%8B.png)
+![發佈訂閱模型](https://oss.javaguide.cn/java-guide-blog/%E5%8F%91%E5%B8%83%E8%AE%A2%E9%98%85%E6%A8%A1%E5%9E%8B.png)
 
-发布订阅模型（Pub-Sub） 使用**主题（Topic）** 作为消息通信载体，类似于**广播模式**；发布者发布一条消息，该消息通过主题传递给所有的订阅者，**在一条消息广播之后才订阅的用户则是收不到该条消息的**。
+發佈訂閱模型（Pub-Sub） 使用**主題（Topic）** 作爲消息通信載體，類似於**廣播模式**；發佈者發佈一條消息，該消息通過主題傳遞給所有的訂閱者，**在一條消息廣播之後才訂閱的用戶則是收不到該條消息的**。
 
-**在发布 - 订阅模型中，如果只有一个订阅者，那它和队列模型就基本是一样的了。所以说，发布 - 订阅模型在功能层面上是可以兼容队列模型的。**
+**在發佈 - 訂閱模型中，如果只有一個訂閱者，那它和隊列模型就基本是一樣的了。所以說，發佈 - 訂閱模型在功能層面上是可以兼容隊列模型的。**
 
-**Kafka 采用的就是发布 - 订阅模型。**
+**Kafka 採用的就是發佈 - 訂閱模型。**
 
-> **RocketMQ 的消息模型和 Kafka 基本是完全一样的。唯一的区别是 Kafka 中没有队列这个概念，与之对应的是 Partition（分区）。**
+> **RocketMQ 的消息模型和 Kafka 基本是完全一樣的。唯一的區別是 Kafka 中沒有隊列這個概念，與之對應的是 Partition（分區）。**
 
 ## Kafka 核心概念
 
-### 什么是 Producer、Consumer、Broker、Topic、Partition？
+### 什麼是 Producer、Consumer、Broker、Topic、Partition？
 
-Kafka 将生产者发布的消息发送到 **Topic（主题）** 中，需要这些消息的消费者可以订阅这些 **Topic（主题）**，如下图所示：
+Kafka 將生產者發佈的消息發送到 **Topic（主題）** 中，需要這些消息的消費者可以訂閱這些 **Topic（主題）**，如下圖所示：
 
 ![](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue20210507200944439.png)
 
-上面这张图也为我们引出了，Kafka 比较重要的几个概念：
+上面這張圖也爲我們引出了，Kafka 比較重要的幾個概念：
 
-1. **Producer（生产者）** : 产生消息的一方。
-2. **Consumer（消费者）** : 消费消息的一方。
-3. **Broker（代理）** : 可以看作是一个独立的 Kafka 实例。多个 Kafka Broker 组成一个 Kafka Cluster。
+1. **Producer（生產者）** : 產生消息的一方。
+2. **Consumer（消費者）** : 消費消息的一方。
+3. **Broker（代理）** : 可以看作是一個獨立的 Kafka 實例。多個 Kafka Broker 組成一個 Kafka Cluster。
 
-同时，你一定也注意到每个 Broker 中又包含了 Topic 以及 Partition 这两个重要的概念：
+同時，你一定也注意到每個 Broker 中又包含了 Topic 以及 Partition 這兩個重要的概念：
 
-- **Topic（主题）** : Producer 将消息发送到特定的主题，Consumer 通过订阅特定的 Topic(主题) 来消费消息。
-- **Partition（分区）** : Partition 属于 Topic 的一部分。一个 Topic 可以有多个 Partition ，并且同一 Topic 下的 Partition 可以分布在不同的 Broker 上，这也就表明一个 Topic 可以横跨多个 Broker 。这正如我上面所画的图一样。
+- **Topic（主題）** : Producer 將消息發送到特定的主題，Consumer 通過訂閱特定的 Topic(主題) 來消費消息。
+- **Partition（分區）** : Partition 屬於 Topic 的一部分。一個 Topic 可以有多個 Partition ，並且同一 Topic 下的 Partition 可以分佈在不同的 Broker 上，這也就表明一個 Topic 可以橫跨多個 Broker 。這正如我上面所畫的圖一樣。
 
-> 划重点：**Kafka 中的 Partition（分区） 实际上可以对应成为消息队列中的队列。这样是不是更好理解一点？**
+> 劃重點：**Kafka 中的 Partition（分區） 實際上可以對應成爲消息隊列中的隊列。這樣是不是更好理解一點？**
 
-### Kafka 的多副本机制了解吗？带来了什么好处？
+### Kafka 的多副本機制瞭解嗎？帶來了什麼好處？
 
-还有一点我觉得比较重要的是 Kafka 为分区（Partition）引入了多副本（Replica）机制。分区（Partition）中的多个副本之间会有一个叫做 leader 的家伙，其他副本称为 follower。我们发送的消息会被发送到 leader 副本，然后 follower 副本才能从 leader 副本中拉取消息进行同步。
+還有一點我覺得比較重要的是 Kafka 爲分區（Partition）引入了多副本（Replica）機制。分區（Partition）中的多個副本之間會有一個叫做 leader 的傢伙，其他副本稱爲 follower。我們發送的消息會被髮送到 leader 副本，然後 follower 副本才能從 leader 副本中拉取消息進行同步。
 
-> 生产者和消费者只与 leader 副本交互。你可以理解为其他副本只是 leader 副本的拷贝，它们的存在只是为了保证消息存储的安全性。当 leader 副本发生故障时会从 follower 中选举出一个 leader,但是 follower 中如果有和 leader 同步程度达不到要求的参加不了 leader 的竞选。
+> 生產者和消費者只與 leader 副本交互。你可以理解爲其他副本只是 leader 副本的拷貝，它們的存在只是爲了保證消息存儲的安全性。當 leader 副本發生故障時會從 follower 中選舉出一個 leader,但是 follower 中如果有和 leader 同步程度達不到要求的參加不了 leader 的競選。
 
-**Kafka 的多分区（Partition）以及多副本（Replica）机制有什么好处呢？**
+**Kafka 的多分區（Partition）以及多副本（Replica）機制有什麼好處呢？**
 
-1. Kafka 通过给特定 Topic 指定多个 Partition, 而各个 Partition 可以分布在不同的 Broker 上, 这样便能提供比较好的并发能力（负载均衡）。
-2. Partition 可以指定对应的 Replica 数, 这也极大地提高了消息存储的安全性, 提高了容灾能力，不过也相应的增加了所需要的存储空间。
+1. Kafka 通過給特定 Topic 指定多個 Partition, 而各個 Partition 可以分佈在不同的 Broker 上, 這樣便能提供比較好的併發能力（負載均衡）。
+2. Partition 可以指定對應的 Replica 數, 這也極大地提高了消息存儲的安全性, 提高了容災能力，不過也相應的增加了所需要的存儲空間。
 
 ## Zookeeper 和 Kafka
 
-### Zookeeper 在 Kafka 中的作用是什么？
+### Zookeeper 在 Kafka 中的作用是什麼？
 
-> 要想搞懂 zookeeper 在 Kafka 中的作用 一定要自己搭建一个 Kafka 环境然后自己进 zookeeper 去看一下有哪些文件夹和 Kafka 有关，每个节点又保存了什么信息。 一定不要光看不实践，这样学来的也终会忘记！这部分内容参考和借鉴了这篇文章：<https://www.jianshu.com/p/a036405f989c> 。
+> 要想搞懂 zookeeper 在 Kafka 中的作用 一定要自己搭建一個 Kafka 環境然後自己進 zookeeper 去看一下有哪些文件夾和 Kafka 有關，每個節點又保存了什麼信息。 一定不要光看不實踐，這樣學來的也終會忘記！這部分內容參考和借鑑了這篇文章：<https://www.jianshu.com/p/a036405f989c> 。
 
-下图就是我的本地 Zookeeper ，它成功和我本地的 Kafka 关联上（以下文件夹结构借助 idea 插件 Zookeeper tool 实现）。
+下圖就是我的本地 Zookeeper ，它成功和我本地的 Kafka 關聯上（以下文件夾結構藉助 idea 插件 Zookeeper tool 實現）。
 
 <img src="https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/zookeeper-kafka.jpg" style="zoom:50%;" />
 
-ZooKeeper 主要为 Kafka 提供元数据的管理的功能。
+ZooKeeper 主要爲 Kafka 提供元數據的管理的功能。
 
-从图中我们可以看出，Zookeeper 主要为 Kafka 做了下面这些事情：
+從圖中我們可以看出，Zookeeper 主要爲 Kafka 做了下面這些事情：
 
-1. **Broker 注册**：在 Zookeeper 上会有一个专门**用来进行 Broker 服务器列表记录**的节点。每个 Broker 在启动时，都会到 Zookeeper 上进行注册，即到 `/brokers/ids` 下创建属于自己的节点。每个 Broker 就会将自己的 IP 地址和端口等信息记录到该节点中去
-2. **Topic 注册**：在 Kafka 中，同一个**Topic 的消息会被分成多个分区**并将其分布在多个 Broker 上，**这些分区信息及与 Broker 的对应关系**也都是由 Zookeeper 在维护。比如我创建了一个名字为 my-topic 的主题并且它有两个分区，对应到 zookeeper 中会创建这些文件夹：`/brokers/topics/my-topic/Partitions/0`、`/brokers/topics/my-topic/Partitions/1`
-3. **负载均衡**：上面也说过了 Kafka 通过给特定 Topic 指定多个 Partition, 而各个 Partition 可以分布在不同的 Broker 上, 这样便能提供比较好的并发能力。 对于同一个 Topic 的不同 Partition，Kafka 会尽力将这些 Partition 分布到不同的 Broker 服务器上。当生产者产生消息后也会尽量投递到不同 Broker 的 Partition 里面。当 Consumer 消费的时候，Zookeeper 可以根据当前的 Partition 数量以及 Consumer 数量来实现动态负载均衡。
+1. **Broker 註冊**：在 Zookeeper 上會有一個專門**用來進行 Broker 服務器列表記錄**的節點。每個 Broker 在啓動時，都會到 Zookeeper 上進行註冊，即到 `/brokers/ids` 下創建屬於自己的節點。每個 Broker 就會將自己的 IP 地址和端口等信息記錄到該節點中去
+2. **Topic 註冊**：在 Kafka 中，同一個**Topic 的消息會被分成多個分區**並將其分佈在多個 Broker 上，**這些分區信息及與 Broker 的對應關係**也都是由 Zookeeper 在維護。比如我創建了一個名字爲 my-topic 的主題並且它有兩個分區，對應到 zookeeper 中會創建這些文件夾：`/brokers/topics/my-topic/Partitions/0`、`/brokers/topics/my-topic/Partitions/1`
+3. **負載均衡**：上面也說過了 Kafka 通過給特定 Topic 指定多個 Partition, 而各個 Partition 可以分佈在不同的 Broker 上, 這樣便能提供比較好的併發能力。 對於同一個 Topic 的不同 Partition，Kafka 會盡力將這些 Partition 分佈到不同的 Broker 服務器上。當生產者產生消息後也會盡量投遞到不同 Broker 的 Partition 裏面。當 Consumer 消費的時候，Zookeeper 可以根據當前的 Partition 數量以及 Consumer 數量來實現動態負載均衡。
 4. ……
 
 ### 使用 Kafka 能否不引入 Zookeeper?
 
-在 Kafka 2.8 之前，Kafka 最被大家诟病的就是其重度依赖于 Zookeeper。在 Kafka 2.8 之后，引入了基于 Raft 协议的 KRaft 模式，不再依赖 Zookeeper，大大简化了 Kafka 的架构，让你可以以一种轻量级的方式来使用 Kafka。
+在 Kafka 2.8 之前，Kafka 最被大家詬病的就是其重度依賴於 Zookeeper。在 Kafka 2.8 之後，引入了基於 Raft 協議的 KRaft 模式，不再依賴 Zookeeper，大大簡化了 Kafka 的架構，讓你可以以一種輕量級的方式來使用 Kafka。
 
-不过，要提示一下：**如果要使用 KRaft 模式的话，建议选择较高版本的 Kafka，因为这个功能还在持续完善优化中。Kafka 3.3.1 版本是第一个将 KRaft（Kafka Raft）共识协议标记为生产就绪的版本。**
+不過，要提示一下：**如果要使用 KRaft 模式的話，建議選擇較高版本的 Kafka，因爲這個功能還在持續完善優化中。Kafka 3.3.1 版本是第一個將 KRaft（Kafka Raft）共識協議標記爲生產就緒的版本。**
 
 ![](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/kafka3.3.1-kraft-production-ready.png)
 
-## Kafka 消费顺序、消息丢失和重复消费
+## Kafka 消費順序、消息丟失和重複消費
 
-### Kafka 如何保证消息的消费顺序？
+### Kafka 如何保證消息的消費順序？
 
-我们在使用消息队列的过程中经常有业务场景需要严格保证消息的消费顺序，比如我们同时发了 2 个消息，这 2 个消息对应的操作分别对应的数据库操作是：
+我們在使用消息隊列的過程中經常有業務場景需要嚴格保證消息的消費順序，比如我們同時發了 2 個消息，這 2 個消息對應的操作分別對應的數據庫操作是：
 
-1. 更改用户会员等级。
-2. 根据会员等级计算订单价格。
+1. 更改用戶會員等級。
+2. 根據會員等級計算訂單價格。
 
-假如这两条消息的消费顺序不一样造成的最终结果就会截然不同。
+假如這兩條消息的消費順序不一樣造成的最終結果就會截然不同。
 
-我们知道 Kafka 中 Partition(分区)是真正保存消息的地方，我们发送的消息都被放在了这里。而我们的 Partition(分区) 又存在于 Topic(主题) 这个概念中，并且我们可以给特定 Topic 指定多个 Partition。
+我們知道 Kafka 中 Partition(分區)是真正保存消息的地方，我們發送的消息都被放在了這裏。而我們的 Partition(分區) 又存在於 Topic(主題) 這個概念中，並且我們可以給特定 Topic 指定多個 Partition。
 
 ![](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/KafkaTopicPartionsLayout.png)
 
-每次添加消息到 Partition(分区) 的时候都会采用尾加法，如上图所示。 **Kafka 只能为我们保证 Partition(分区) 中的消息有序。**
+每次添加消息到 Partition(分區) 的時候都會採用尾加法，如上圖所示。 **Kafka 只能爲我們保證 Partition(分區) 中的消息有序。**
 
-> 消息在被追加到 Partition(分区)的时候都会分配一个特定的偏移量（offset）。Kafka 通过偏移量（offset）来保证消息在分区内的顺序性。
+> 消息在被追加到 Partition(分區)的時候都會分配一個特定的偏移量（offset）。Kafka 通過偏移量（offset）來保證消息在分區內的順序性。
 
-所以，我们就有一种很简单的保证消息消费顺序的方法：**1 个 Topic 只对应一个 Partition**。这样当然可以解决问题，但是破坏了 Kafka 的设计初衷。
+所以，我們就有一種很簡單的保證消息消費順序的方法：**1 個 Topic 只對應一個 Partition**。這樣當然可以解決問題，但是破壞了 Kafka 的設計初衷。
 
-Kafka 中发送 1 条消息的时候，可以指定 topic, partition, key,data（数据） 4 个参数。如果你发送消息的时候指定了 Partition 的话，所有消息都会被发送到指定的 Partition。并且，同一个 key 的消息可以保证只发送到同一个 partition，这个我们可以采用表/对象的 id 来作为 key 。
+Kafka 中發送 1 條消息的時候，可以指定 topic, partition, key,data（數據） 4 個參數。如果你發送消息的時候指定了 Partition 的話，所有消息都會被髮送到指定的 Partition。並且，同一個 key 的消息可以保證只發送到同一個 partition，這個我們可以採用表/對象的 id 來作爲 key 。
 
-总结一下，对于如何保证 Kafka 中消息消费的顺序，有了下面两种方法：
+總結一下，對於如何保證 Kafka 中消息消費的順序，有了下面兩種方法：
 
-1. 1 个 Topic 只对应一个 Partition。
-2. （推荐）发送消息的时候指定 key/Partition。
+1. 1 個 Topic 只對應一個 Partition。
+2. （推薦）發送消息的時候指定 key/Partition。
 
-当然不仅仅只有上面两种方法，上面两种方法是我觉得比较好理解的，
+當然不僅僅只有上面兩種方法，上面兩種方法是我覺得比較好理解的，
 
-### Kafka 如何保证消息不丢失？
+### Kafka 如何保證消息不丟失？
 
-#### 生产者丢失消息的情况
+#### 生產者丟失消息的情況
 
-生产者(Producer) 调用`send`方法发送消息之后，消息可能因为网络问题并没有发送过去。
+生產者(Producer) 調用`send`方法發送消息之後，消息可能因爲網絡問題並沒有發送過去。
 
-所以，我们不能默认在调用`send`方法发送消息之后消息发送成功了。为了确定消息是发送成功，我们要判断消息发送的结果。但是要注意的是 Kafka 生产者(Producer) 使用 `send` 方法发送消息实际上是异步的操作，我们可以通过 `get()`方法获取调用结果，但是这样也让它变为了同步操作，示例代码如下：
+所以，我們不能默認在調用`send`方法發送消息之後消息發送成功了。爲了確定消息是發送成功，我們要判斷消息發送的結果。但是要注意的是 Kafka 生產者(Producer) 使用 `send` 方法發送消息實際上是異步的操作，我們可以通過 `get()`方法獲取調用結果，但是這樣也讓它變爲了同步操作，示例代碼如下：
 
-> **详细代码见我的这篇文章：[Kafka 系列第三篇！10 分钟学会如何在 Spring Boot 程序中使用 Kafka 作为消息队列?](https://mp.weixin.qq.com/s?__biz=Mzg2OTA0Njk0OA==&mid=2247486269&idx=2&sn=ec00417ad641dd8c3d145d74cafa09ce&chksm=cea244f6f9d5cde0c8eb233fcc4cf82e11acd06446719a7af55230649863a3ddd95f78d111de&token=1633957262&lang=zh_CN#rd)**
+> **詳細代碼見我的這篇文章：[Kafka 系列第三篇！10 分鐘學會如何在 Spring Boot 程序中使用 Kafka 作爲消息隊列?](https://mp.weixin.qq.com/s?__biz=Mzg2OTA0Njk0OA==&mid=2247486269&idx=2&sn=ec00417ad641dd8c3d145d74cafa09ce&chksm=cea244f6f9d5cde0c8eb233fcc4cf82e11acd06446719a7af55230649863a3ddd95f78d111de&token=1633957262&lang=zh_CN#rd)**
 
 ```java
 SendResult<String, Object> sendResult = kafkaTemplate.send(topic, o).get();
 if (sendResult.getRecordMetadata() != null) {
-  logger.info("生产者成功发送消息到" + sendResult.getProducerRecord().topic() + "-> " + sendRe
+  logger.info("生產者成功發送消息到" + sendResult.getProducerRecord().topic() + "-> " + sendRe
               sult.getProducerRecord().value().toString());
 }
 ```
 
-但是一般不推荐这么做！可以采用为其添加回调函数的形式，示例代码如下：
+但是一般不推薦這麼做！可以採用爲其添加回調函數的形式，示例代碼如下：
 
 ```java
         ListenableFuture<SendResult<String, Object>> future = kafkaTemplate.send(topic, o);
-        future.addCallback(result -> logger.info("生产者成功发送消息到topic:{} partition:{}的消息", result.getRecordMetadata().topic(), result.getRecordMetadata().partition()),
-                ex -> logger.error("生产者发送消失败，原因：{}", ex.getMessage()));
+        future.addCallback(result -> logger.info("生產者成功發送消息到topic:{} partition:{}的消息", result.getRecordMetadata().topic(), result.getRecordMetadata().partition()),
+                ex -> logger.error("生產者發送消失敗，原因：{}", ex.getMessage()));
 ```
 
-如果消息发送失败的话，我们检查失败的原因之后重新发送即可！
+如果消息發送失敗的話，我們檢查失敗的原因之後重新發送即可！
 
-另外，这里推荐为 Producer 的`retries`（重试次数）设置一个比较合理的值，一般是 3 ，但是为了保证消息不丢失的话一般会设置比较大一点。设置完成之后，当出现网络问题之后能够自动重试消息发送，避免消息丢失。另外，建议还要设置重试间隔，因为间隔太小的话重试的效果就不明显了，网络波动一次你 3 次一下子就重试完了。
+另外，這裏推薦爲 Producer 的`retries`（重試次數）設置一個比較合理的值，一般是 3 ，但是爲了保證消息不丟失的話一般會設置比較大一點。設置完成之後，當出現網絡問題之後能夠自動重試消息發送，避免消息丟失。另外，建議還要設置重試間隔，因爲間隔太小的話重試的效果就不明顯了，網絡波動一次你 3 次一下子就重試完了。
 
-#### 消费者丢失消息的情况
+#### 消費者丟失消息的情況
 
-我们知道消息在被追加到 Partition(分区)的时候都会分配一个特定的偏移量（offset）。偏移量（offset)表示 Consumer 当前消费到的 Partition(分区)的所在的位置。Kafka 通过偏移量（offset）可以保证消息在分区内的顺序性。
+我們知道消息在被追加到 Partition(分區)的時候都會分配一個特定的偏移量（offset）。偏移量（offset)表示 Consumer 當前消費到的 Partition(分區)的所在的位置。Kafka 通過偏移量（offset）可以保證消息在分區內的順序性。
 
 ![kafka offset](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/kafka-offset.jpg)
 
-当消费者拉取到了分区的某个消息之后，消费者会自动提交了 offset。自动提交的话会有一个问题，试想一下，当消费者刚拿到这个消息准备进行真正消费的时候，突然挂掉了，消息实际上并没有被消费，但是 offset 却被自动提交了。
+當消費者拉取到了分區的某個消息之後，消費者會自動提交了 offset。自動提交的話會有一個問題，試想一下，當消費者剛拿到這個消息準備進行真正消費的時候，突然掛掉了，消息實際上並沒有被消費，但是 offset 卻被自動提交了。
 
-**解决办法也比较粗暴，我们手动关闭自动提交 offset，每次在真正消费完消息之后再自己手动提交 offset 。** 但是，细心的朋友一定会发现，这样会带来消息被重新消费的问题。比如你刚刚消费完消息之后，还没提交 offset，结果自己挂掉了，那么这个消息理论上就会被消费两次。
+**解決辦法也比較粗暴，我們手動關閉自動提交 offset，每次在真正消費完消息之後再自己手動提交 offset 。** 但是，細心的朋友一定會發現，這樣會帶來消息被重新消費的問題。比如你剛剛消費完消息之後，還沒提交 offset，結果自己掛掉了，那麼這個消息理論上就會被消費兩次。
 
-#### Kafka 弄丢了消息
+#### Kafka 弄丟了消息
 
-我们知道 Kafka 为分区（Partition）引入了多副本（Replica）机制。分区（Partition）中的多个副本之间会有一个叫做 leader 的家伙，其他副本称为 follower。我们发送的消息会被发送到 leader 副本，然后 follower 副本才能从 leader 副本中拉取消息进行同步。生产者和消费者只与 leader 副本交互。你可以理解为其他副本只是 leader 副本的拷贝，它们的存在只是为了保证消息存储的安全性。
+我們知道 Kafka 爲分區（Partition）引入了多副本（Replica）機制。分區（Partition）中的多個副本之間會有一個叫做 leader 的傢伙，其他副本稱爲 follower。我們發送的消息會被髮送到 leader 副本，然後 follower 副本才能從 leader 副本中拉取消息進行同步。生產者和消費者只與 leader 副本交互。你可以理解爲其他副本只是 leader 副本的拷貝，它們的存在只是爲了保證消息存儲的安全性。
 
-**试想一种情况：假如 leader 副本所在的 broker 突然挂掉，那么就要从 follower 副本重新选出一个 leader ，但是 leader 的数据还有一些没有被 follower 副本的同步的话，就会造成消息丢失。**
+**試想一種情況：假如 leader 副本所在的 broker 突然掛掉，那麼就要從 follower 副本重新選出一個 leader ，但是 leader 的數據還有一些沒有被 follower 副本的同步的話，就會造成消息丟失。**
 
-**设置 acks = all**
+**設置 acks = all**
 
-解决办法就是我们设置 **acks = all**。acks 是 Kafka 生产者(Producer) 很重要的一个参数。
+解決辦法就是我們設置 **acks = all**。acks 是 Kafka 生產者(Producer) 很重要的一個參數。
 
-acks 的默认值即为 1，代表我们的消息被 leader 副本接收之后就算被成功发送。当我们配置 **acks = all** 表示只有所有 ISR 列表的副本全部收到消息时，生产者才会接收到来自服务器的响应. 这种模式是最高级别的，也是最安全的，可以确保不止一个 Broker 接收到了消息. 该模式的延迟会很高.
+acks 的默認值即爲 1，代表我們的消息被 leader 副本接收之後就算被成功發送。當我們配置 **acks = all** 表示只有所有 ISR 列表的副本全部收到消息時，生產者纔會接收到來自服務器的響應. 這種模式是最高級別的，也是最安全的，可以確保不止一個 Broker 接收到了消息. 該模式的延遲會很高.
 
-**设置 replication.factor >= 3**
+**設置 replication.factor >= 3**
 
-为了保证 leader 副本能有 follower 副本能同步消息，我们一般会为 topic 设置 **replication.factor >= 3**。这样就可以保证每个 分区(partition) 至少有 3 个副本。虽然造成了数据冗余，但是带来了数据的安全性。
+爲了保證 leader 副本能有 follower 副本能同步消息，我們一般會爲 topic 設置 **replication.factor >= 3**。這樣就可以保證每個 分區(partition) 至少有 3 個副本。雖然造成了數據冗餘，但是帶來了數據的安全性。
 
-**设置 min.insync.replicas > 1**
+**設置 min.insync.replicas > 1**
 
-一般情况下我们还需要设置 **min.insync.replicas> 1** ，这样配置代表消息至少要被写入到 2 个副本才算是被成功发送。**min.insync.replicas** 的默认值为 1 ，在实际生产中应尽量避免默认值 1。
+一般情況下我們還需要設置 **min.insync.replicas> 1** ，這樣配置代表消息至少要被寫入到 2 個副本纔算是被成功發送。**min.insync.replicas** 的默認值爲 1 ，在實際生產中應儘量避免默認值 1。
 
-但是，为了保证整个 Kafka 服务的高可用性，你需要确保 **replication.factor > min.insync.replicas** 。为什么呢？设想一下假如两者相等的话，只要是有一个副本挂掉，整个分区就无法正常工作了。这明显违反高可用性！一般推荐设置成 **replication.factor = min.insync.replicas + 1**。
+但是，爲了保證整個 Kafka 服務的高可用性，你需要確保 **replication.factor > min.insync.replicas** 。爲什麼呢？設想一下假如兩者相等的話，只要是有一個副本掛掉，整個分區就無法正常工作了。這明顯違反高可用性！一般推薦設置成 **replication.factor = min.insync.replicas + 1**。
 
-**设置 unclean.leader.election.enable = false**
+**設置 unclean.leader.election.enable = false**
 
-> **Kafka 0.11.0.0 版本开始 unclean.leader.election.enable 参数的默认值由原来的 true 改为 false**
+> **Kafka 0.11.0.0 版本開始 unclean.leader.election.enable 參數的默認值由原來的 true 改爲 false**
 
-我们最开始也说了我们发送的消息会被发送到 leader 副本，然后 follower 副本才能从 leader 副本中拉取消息进行同步。多个 follower 副本之间的消息同步情况不一样，当我们配置了 **unclean.leader.election.enable = false** 的话，当 leader 副本发生故障时就不会从 follower 副本中和 leader 同步程度达不到要求的副本中选择出 leader ，这样降低了消息丢失的可能性。
+我們最開始也說了我們發送的消息會被髮送到 leader 副本，然後 follower 副本才能從 leader 副本中拉取消息進行同步。多個 follower 副本之間的消息同步情況不一樣，當我們配置了 **unclean.leader.election.enable = false** 的話，當 leader 副本發生故障時就不會從 follower 副本中和 leader 同步程度達不到要求的副本中選擇出 leader ，這樣降低了消息丟失的可能性。
 
-### Kafka 如何保证消息不重复消费？
+### Kafka 如何保證消息不重複消費？
 
-**kafka 出现消息重复消费的原因：**
+**kafka 出現消息重複消費的原因：**
 
-- 服务端侧已经消费的数据没有成功提交 offset（根本原因）。
-- Kafka 侧 由于服务端处理业务时间长或者网络链接等等原因让 Kafka 认为服务假死，触发了分区 rebalance。
+- 服務端側已經消費的數據沒有成功提交 offset（根本原因）。
+- Kafka 側 由於服務端處理業務時間長或者網絡鏈接等等原因讓 Kafka 認爲服務假死，觸發了分區 rebalance。
 
-**解决方案：**
+**解決方案：**
 
-- 消费消息服务做幂等校验，比如 Redis 的 set、MySQL 的主键等天然的幂等功能。这种方法最有效。
-- 将 **`enable.auto.commit`** 参数设置为 false，关闭自动提交，开发者在代码中手动提交 offset。那么这里会有个问题：**什么时候提交 offset 合适？**
-  - 处理完消息再提交：依旧有消息重复消费的风险，和自动提交一样
-  - 拉取到消息即提交：会有消息丢失的风险。允许消息延时的场景，一般会采用这种方式。然后，通过定时任务在业务不繁忙（比如凌晨）的时候做数据兜底。
+- 消費消息服務做冪等校驗，比如 Redis 的 set、MySQL 的主鍵等天然的冪等功能。這種方法最有效。
+- 將 **`enable.auto.commit`** 參數設置爲 false，關閉自動提交，開發者在代碼中手動提交 offset。那麼這裏會有個問題：**什麼時候提交 offset 合適？**
+  - 處理完消息再提交：依舊有消息重複消費的風險，和自動提交一樣
+  - 拉取到消息即提交：會有消息丟失的風險。允許消息延時的場景，一般會採用這種方式。然後，通過定時任務在業務不繁忙（比如凌晨）的時候做數據兜底。
 
-## Kafka 重试机制
+## Kafka 重試機制
 
-在 Kafka 如何保证消息不丢失这里，我们提到了 Kafka 的重试机制。由于这部分内容较为重要，我们这里再来详细介绍一下。
+在 Kafka 如何保證消息不丟失這裏，我們提到了 Kafka 的重試機制。由於這部分內容較爲重要，我們這裏再來詳細介紹一下。
 
-网上关于 Spring Kafka 的默认重试机制文章很多，但大多都是过时的，和实际运行结果完全不一样。以下是根据 [spring-kafka-2.9.3](https://mvnrepository.com/artifact/org.springframework.kafka/spring-kafka/2.9.3) 源码重新梳理一下。
+網上關於 Spring Kafka 的默認重試機制文章很多，但大多都是過時的，和實際運行結果完全不一樣。以下是根據 [spring-kafka-2.9.3](https://mvnrepository.com/artifact/org.springframework.kafka/spring-kafka/2.9.3) 源碼重新梳理一下。
 
-### 消费失败会怎么样？
+### 消費失敗會怎麼樣？
 
-在消费过程中，当其中一个消息消费异常时，会不会卡住后续队列消息的消费？这样业务岂不是卡住了？
+在消費過程中，當其中一個消息消費異常時，會不會卡住後續隊列消息的消費？這樣業務豈不是卡住了？
 
-生产者代码：
+生產者代碼：
 
 ```Java
  for (int i = 0; i < 10; i++) {
@@ -252,7 +252,7 @@ acks 的默认值即为 1，代表我们的消息被 leader 副本接收之后�
  }
 ```
 
-消费者消代码：
+消費者消代碼：
 
 ```Java
    @KafkaListener(topics = {KafkaConst.TEST_TOPIC},groupId = "apple")
@@ -265,7 +265,7 @@ acks 的默认值即为 1，代表我们的消息被 leader 副本接收之后�
    }
 ```
 
-在默认配置下，当消费异常会进行重试，重试多次后会跳过当前消息，继续进行后续消息的消费，不会一直卡在当前消息。下面是一段消费的日志，可以看出当 `test-0@95` 重试多次后会被跳过。
+在默認配置下，當消費異常會進行重試，重試多次後會跳過當前消息，繼續進行後續消息的消費，不會一直卡在當前消息。下面是一段消費的日誌，可以看出當 `test-0@95` 重試多次後會被跳過。
 
 ```Java
 2023-08-10 12:03:32.918 DEBUG 9700 --- [ntainer#0-0-C-1] o.s.kafka.listener.DefaultErrorHandler   : Skipping seek of: test-0@95
@@ -274,13 +274,13 @@ acks 的默认值即为 1，代表我们的消息被 leader 副本接收之后�
 
 ```
 
-因此，即使某个消息消费异常，Kafka 消费者仍然能够继续消费后续的消息，不会一直卡在当前消息，保证了业务的正常进行。
+因此，即使某個消息消費異常，Kafka 消費者仍然能夠繼續消費後續的消息，不會一直卡在當前消息，保證了業務的正常進行。
 
-### 默认会重试多少次？
+### 默認會重試多少次？
 
-默认配置下，消费异常会进行重试，重试次数是多少, 重试是否有时间间隔？
+默認配置下，消費異常會進行重試，重試次數是多少, 重試是否有時間間隔？
 
-看源码 `FailedRecordTracker` 类有个 `recovered` 函数，返回 Boolean 值判断是否要进行重试，下面是这个函数中判断是否重试的逻辑：
+看源碼 `FailedRecordTracker` 類有個 `recovered` 函數，返回 Boolean 值判斷是否要進行重試，下面是這個函數中判斷是否重試的邏輯：
 
 ```java
 	@Override
@@ -289,23 +289,23 @@ acks 的默认值即为 1，代表我们的消息被 leader 副本接收之后�
 	    @Nullable Consumer << ? , ? > consumer) throws InterruptedException {
 
 	    if (this.noRetries) {
-         // 不支持重试
+         // 不支持重試
 	        attemptRecovery(record, exception, null, consumer);
 	        return true;
 	    }
-     // 取已经失败的消费记录集合
+     // 取已經失敗的消費記錄集合
 	    Map < TopicPartition, FailedRecord > map = this.failures.get();
 	    if (map == null) {
 	        this.failures.set(new HashMap < > ());
 	        map = this.failures.get();
 	    }
-     //  获取消费记录所在的Topic和Partition
+     //  獲取消費記錄所在的Topic和Partition
 	    TopicPartition topicPartition = new TopicPartition(record.topic(), record.partition());
 	    FailedRecord failedRecord = getFailedRecordInstance(record, exception, map, topicPartition);
-     // 通知注册的重试监听器，消息投递失败
+     // 通知註冊的重試監聽器，消息投遞失敗
 	    this.retryListeners.forEach(rl - >
 	        rl.failedDelivery(record, exception, failedRecord.getDeliveryAttempts().get()));
-	    // 获取下一次重试的时间间隔
+	    // 獲取下一次重試的時間間隔
     long nextBackOff = failedRecord.getBackOffExecution().nextBackOff();
 	    if (nextBackOff != BackOffExecution.STOP) {
 	        this.backOffHandler.onNextBackOff(container, exception, nextBackOff);
@@ -321,7 +321,7 @@ acks 的默认值即为 1，代表我们的消息被 leader 副本接收之后�
 	}
 ```
 
-其中， `BackOffExecution.STOP` 的值为 -1。
+其中， `BackOffExecution.STOP` 的值爲 -1。
 
 ```java
 @FunctionalInterface
@@ -333,7 +333,7 @@ public interface BackOffExecution {
 }
 ```
 
-`nextBackOff` 的值调用 `BackOff` 类的 `nextBackOff()` 函数。如果当前执行次数大于最大执行次数则返回 `STOP`，既超过这个最大执行次数后才会停止重试。
+`nextBackOff` 的值調用 `BackOff` 類的 `nextBackOff()` 函數。如果當前執行次數大於最大執行次數則返回 `STOP`，既超過這個最大執行次數後纔會停止重試。
 
 ```Java
 public long nextBackOff() {
@@ -347,7 +347,7 @@ public long nextBackOff() {
 }
 ```
 
-那么这个 `getMaxAttempts` 的值又是多少呢？回到最开始，当执行出错会进入 `DefaultErrorHandler` 。`DefaultErrorHandler` 默认的构造函数是：
+那麼這個 `getMaxAttempts` 的值又是多少呢？回到最開始，當執行出錯會進入 `DefaultErrorHandler` 。`DefaultErrorHandler` 默認的構造函數是：
 
 ```Java
 public DefaultErrorHandler() {
@@ -355,7 +355,7 @@ public DefaultErrorHandler() {
 }
 ```
 
-`SeekUtils.DEFAULT_BACK_OFF` 定义的是:
+`SeekUtils.DEFAULT_BACK_OFF` 定義的是:
 
 ```Java
 public static final int DEFAULT_MAX_FAILURES = 10;
@@ -363,19 +363,19 @@ public static final int DEFAULT_MAX_FAILURES = 10;
 public static final FixedBackOff DEFAULT_BACK_OFF = new FixedBackOff(0, DEFAULT_MAX_FAILURES - 1);
 ```
 
-`DEFAULT_MAX_FAILURES` 的值是 10，`currentAttempts` 从 0 到 9，所以总共会执行 10 次，每次重试的时间间隔为 0。
+`DEFAULT_MAX_FAILURES` 的值是 10，`currentAttempts` 從 0 到 9，所以總共會執行 10 次，每次重試的時間間隔爲 0。
 
-最后，简单总结一下：Kafka 消费者在默认配置下会进行最多 10 次 的重试，每次重试的时间间隔为 0，即立即进行重试。如果在 10 次重试后仍然无法成功消费消息，则不再进行重试，消息将被视为消费失败。
+最後，簡單總結一下：Kafka 消費者在默認配置下會進行最多 10 次 的重試，每次重試的時間間隔爲 0，即立即進行重試。如果在 10 次重試後仍然無法成功消費消息，則不再進行重試，消息將被視爲消費失敗。
 
-### 如何自定义重试次数以及时间间隔?
+### 如何自定義重試次數以及時間間隔?
 
-从上面的代码可以知道，默认错误处理器的重试次数以及时间间隔是由 `FixedBackOff` 控制的，`FixedBackOff` 是 `DefaultErrorHandler` 初始化时默认的。所以自定义重试次数以及时间间隔，只需要在 `DefaultErrorHandler` 初始化的时候传入自定义的 `FixedBackOff` 即可。重新实现一个 `KafkaListenerContainerFactory` ，调用 `setCommonErrorHandler` 设置新的自定义的错误处理器就可以实现。
+從上面的代碼可以知道，默認錯誤處理器的重試次數以及時間間隔是由 `FixedBackOff` 控制的，`FixedBackOff` 是 `DefaultErrorHandler` 初始化時默認的。所以自定義重試次數以及時間間隔，只需要在 `DefaultErrorHandler` 初始化的時候傳入自定義的 `FixedBackOff` 即可。重新實現一個 `KafkaListenerContainerFactory` ，調用 `setCommonErrorHandler` 設置新的自定義的錯誤處理器就可以實現。
 
 ```Java
 @Bean
 public KafkaListenerContainerFactory kafkaListenerContainerFactory(ConsumerFactory<String, String> consumerFactory) {
     ConcurrentKafkaListenerContainerFactory factory = new ConcurrentKafkaListenerContainerFactory();
-    // 自定义重试时间间隔以及次数
+    // 自定義重試時間間隔以及次數
     FixedBackOff fixedBackOff = new FixedBackOff(1000, 5);
     factory.setCommonErrorHandler(new DefaultErrorHandler(fixedBackOff));
     factory.setConsumerFactory(consumerFactory);
@@ -383,9 +383,9 @@ public KafkaListenerContainerFactory kafkaListenerContainerFactory(ConsumerFacto
 }
 ```
 
-### 如何在重试失败后进行告警?
+### 如何在重試失敗後進行告警?
 
-自定义重试失败后逻辑，需要手动实现，以下是一个简单的例子，重写 `DefaultErrorHandler` 的 `handleRemaining` 函数，加上自定义的告警等操作。
+自定義重試失敗後邏輯，需要手動實現，以下是一個簡單的例子，重寫 `DefaultErrorHandler` 的 `handleRemaining` 函數，加上自定義的告警等操作。
 
 ```Java
 @Slf4j
@@ -398,24 +398,24 @@ public class DelErrorHandler extends DefaultErrorHandler {
     @Override
     public void handleRemaining(Exception thrownException, List<ConsumerRecord<?, ?>> records, Consumer<?, ?> consumer, MessageListenerContainer container) {
         super.handleRemaining(thrownException, records, consumer, container);
-        log.info("重试多次失败");
-        // 自定义操作
+        log.info("重試多次失敗");
+        // 自定義操作
     }
 }
 ```
 
-`DefaultErrorHandler` 只是默认的一个错误处理器，Spring Kafka 还提供了 `CommonErrorHandler` 接口。手动实现 `CommonErrorHandler` 就可以实现更多的自定义操作，有很高的灵活性。例如根据不同的错误类型，实现不同的重试逻辑以及业务逻辑等。
+`DefaultErrorHandler` 只是默認的一個錯誤處理器，Spring Kafka 還提供了 `CommonErrorHandler` 接口。手動實現 `CommonErrorHandler` 就可以實現更多的自定義操作，有很高的靈活性。例如根據不同的錯誤類型，實現不同的重試邏輯以及業務邏輯等。
 
-### 重试失败后的数据如何再次处理?
+### 重試失敗後的數據如何再次處理?
 
-当达到最大重试次数后，数据会直接被跳过，继续向后进行。当代码修复后，如何重新消费这些重试失败的数据呢？
+當達到最大重試次數後，數據會直接被跳過，繼續向後進行。當代碼修復後，如何重新消費這些重試失敗的數據呢？
 
-**死信队列（Dead Letter Queue，简称 DLQ）** 是消息中间件中的一种特殊队列。它主要用于处理无法被消费者正确处理的消息，通常是因为消息格式错误、处理失败、消费超时等情况导致的消息被"丢弃"或"死亡"的情况。当消息进入队列后，消费者会尝试处理它。如果处理失败，或者超过一定的重试次数仍无法被成功处理，消息可以发送到死信队列中，而不是被永久性地丢弃。在死信队列中，可以进一步分析、处理这些无法正常消费的消息，以便定位问题、修复错误，并采取适当的措施。
+**死信隊列（Dead Letter Queue，簡稱 DLQ）** 是消息中間件中的一種特殊隊列。它主要用於處理無法被消費者正確處理的消息，通常是因爲消息格式錯誤、處理失敗、消費超時等情況導致的消息被"丟棄"或"死亡"的情況。當消息進入隊列後，消費者會嘗試處理它。如果處理失敗，或者超過一定的重試次數仍無法被成功處理，消息可以發送到死信隊列中，而不是被永久性地丟棄。在死信隊列中，可以進一步分析、處理這些無法正常消費的消息，以便定位問題、修復錯誤，並採取適當的措施。
 
-`@RetryableTopic` 是 Spring Kafka 中的一个注解,它用于配置某个 Topic 支持消息重试，更推荐使用这个注解来完成重试。
+`@RetryableTopic` 是 Spring Kafka 中的一個註解,它用於配置某個 Topic 支持消息重試，更推薦使用這個註解來完成重試。
 
 ```Java
-// 重试 5 次，重试间隔 100 毫秒,最大间隔 1 秒
+// 重試 5 次，重試間隔 100 毫秒,最大間隔 1 秒
 @RetryableTopic(
         attempts = "5",
         backoff = @Backoff(delay = 100, maxDelay = 1000)
@@ -431,11 +431,11 @@ private void customer(String message) {
 }
 ```
 
-当达到最大重试次数后，如果仍然无法成功处理消息，消息会被发送到对应的死信队列中。对于死信队列的处理，既可以用 `@DltHandler` 处理，也可以使用 `@KafkaListener` 重新消费。
+當達到最大重試次數後，如果仍然無法成功處理消息，消息會被髮送到對應的死信隊列中。對於死信隊列的處理，既可以用 `@DltHandler` 處理，也可以使用 `@KafkaListener` 重新消費。
 
-## 参考
+## 參考
 
-- Kafka 官方文档：<https://kafka.apache.org/documentation/>
-- 极客时间—《Kafka 核心技术与实战》第 11 节：无消息丢失配置怎么实现？
+- Kafka 官方文檔：<https://kafka.apache.org/documentation/>
+- 極客時間—《Kafka 核心技術與實戰》第 11 節：無消息丟失配置怎麼實現？
 
 <!-- @include: @article-footer.snippet.md -->

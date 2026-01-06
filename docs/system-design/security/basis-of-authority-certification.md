@@ -1,87 +1,87 @@
 ---
-title: 认证授权基础概念详解
-category: 系统设计
+title: 認證授權基礎概念詳解
+category: 系統設計
 tag:
   - 安全
 ---
 
-## 认证 (Authentication) 和授权 (Authorization)的区别是什么？
+## 認證 (Authentication) 和授權 (Authorization)的區別是什麼？
 
-这是一个绝大多数人都会混淆的问题。首先先从读音上来认识这两个名词，很多人都会把它俩的读音搞混，所以我建议你先先去查一查这两个单词到底该怎么读，他们的具体含义是什么。
+這是一個絕大多數人都會混淆的問題。首先先從讀音上來認識這兩個名詞，很多人都會把它倆的讀音搞混，所以我建議你先先去查一查這兩個單詞到底該怎麼讀，他們的具體含義是什麼。
 
-说简单点就是：
+說簡單點就是：
 
-- **认证 (Authentication)：** 你是谁。
-- **授权 (Authorization)：** 你有权限干什么。
+- **認證 (Authentication)：** 你是誰。
+- **授權 (Authorization)：** 你有權限幹什麼。
 
-稍微正式点（啰嗦点）的说法就是：
+稍微正式點（囉嗦點）的說法就是：
 
-- **Authentication（认证）** 是验证您的身份的凭据（例如用户名/用户 ID 和密码），通过这个凭据，系统得以知道你就是你，也就是说系统存在你这个用户。所以，Authentication 被称为身份/用户验证。
-- **Authorization（授权）** 发生在 **Authentication（认证）** 之后。授权嘛，光看意思大家应该就明白，它主要掌管我们访问系统的权限。比如有些特定资源只能具有特定权限的人才能访问比如 admin，有些对系统资源操作比如删除、添加、更新只能特定人才具有。
+- **Authentication（認證）** 是驗證您的身份的憑據（例如用戶名/用戶 ID 和密碼），通過這個憑據，系統得以知道你就是你，也就是說系統存在你這個用戶。所以，Authentication 被稱爲身份/用戶驗證。
+- **Authorization（授權）** 發生在 **Authentication（認證）** 之後。授權嘛，光看意思大家應該就明白，它主要掌管我們訪問系統的權限。比如有些特定資源只能具有特定權限的人才能訪問比如 admin，有些對系統資源操作比如刪除、添加、更新只能特定人才具有。
 
-认证：
+認證：
 
-![认证登录](https://oss.javaguide.cn/github/javaguide/system-design/security/authentication-login.png)
+![認證登錄](https://oss.javaguide.cn/github/javaguide/system-design/security/authentication-login.png)
 
-授权：
+授權：
 
-![没有权限](https://oss.javaguide.cn/github/javaguide/system-design/security/20210604161032412.png)
+![沒有權限](https://oss.javaguide.cn/github/javaguide/system-design/security/20210604161032412.png)
 
-这两个一般在我们的系统中被结合在一起使用，目的就是为了保护我们系统的安全性。
+這兩個一般在我們的系統中被結合在一起使用，目的就是爲了保護我們系統的安全性。
 
-## RBAC 模型了解吗？
+## RBAC 模型瞭解嗎？
 
-系统权限控制最常采用的访问控制模型就是 **RBAC 模型** 。
+系統權限控制最常採用的訪問控制模型就是 **RBAC 模型** 。
 
-**什么是 RBAC 呢？** RBAC 即基于角色的权限访问控制（Role-Based Access Control）。这是一种通过角色关联权限，角色同时又关联用户的授权的方式。
+**什麼是 RBAC 呢？** RBAC 即基於角色的權限訪問控制（Role-Based Access Control）。這是一種通過角色關聯權限，角色同時又關聯用戶的授權的方式。
 
-简单地说：一个用户可以拥有若干角色，每一个角色又可以被分配若干权限，这样就构造成“用户-角色-权限” 的授权模型。在这种模型中，用户与角色、角色与权限之间构成了多对多的关系。
+簡單地說：一個用戶可以擁有若干角色，每一個角色又可以被分配若干權限，這樣就構造成“用戶-角色-權限” 的授權模型。在這種模型中，用戶與角色、角色與權限之間構成了多對多的關係。
 
-![RBAC 权限模型示意图](https://oss.javaguide.cn/github/javaguide/system-design/security/design-of-authority-system/rbac.png)
+![RBAC 權限模型示意圖](https://oss.javaguide.cn/github/javaguide/system-design/security/design-of-authority-system/rbac.png)
 
-在 RBAC 权限模型中，权限与角色相关联，用户通过成为包含特定角色的成员而得到这些角色的权限，这就极大地简化了权限的管理。
+在 RBAC 權限模型中，權限與角色相關聯，用戶通過成爲包含特定角色的成員而得到這些角色的權限，這就極大地簡化了權限的管理。
 
-为了实现 RBAC 权限模型，数据库表的常见设计如下（一共 5 张表，2 张用户建立表之间的联系）：
+爲了實現 RBAC 權限模型，數據庫表的常見設計如下（一共 5 張表，2 張用戶建立表之間的聯繫）：
 
 ![](https://oss.javaguide.cn/2020-11/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1-%E6%9D%83%E9%99%90.png)
 
-通过这个权限模型，我们可以创建不同的角色并为不同的角色分配不同的权限范围（菜单）。
+通過這個權限模型，我們可以創建不同的角色併爲不同的角色分配不同的權限範圍（菜單）。
 
 ![](https://oss.javaguide.cn/github/javaguide/books%E6%9D%83%E9%99%90%E7%AE%A1%E7%90%86%E6%A8%A1%E5%9D%97.png)
 
-通常来说，如果系统对于权限控制要求比较严格的话，一般都会选择使用 RBAC 模型来做权限控制。
+通常來說，如果系統對於權限控制要求比較嚴格的話，一般都會選擇使用 RBAC 模型來做權限控制。
 
-## 什么是 Cookie ? Cookie 的作用是什么?
+## 什麼是 Cookie ? Cookie 的作用是什麼?
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/security/cookie-sessionId.png)
 
-`Cookie` 和 `Session` 都是用来跟踪浏览器用户身份的会话方式，但是两者的应用场景不太一样。
+`Cookie` 和 `Session` 都是用來跟蹤瀏覽器用戶身份的會話方式，但是兩者的應用場景不太一樣。
 
-维基百科是这样定义 `Cookie` 的：
+維基百科是這樣定義 `Cookie` 的：
 
-> `Cookies` 是某些网站为了辨别用户身份而储存在用户本地终端上的数据（通常经过加密）。
+> `Cookies` 是某些網站爲了辨別用戶身份而儲存在用戶本地終端上的數據（通常經過加密）。
 
-简单来说：**`Cookie` 存放在客户端，一般用来保存用户信息**。
+簡單來說：**`Cookie` 存放在客戶端，一般用來保存用戶信息**。
 
-下面是 `Cookie` 的一些应用案例：
+下面是 `Cookie` 的一些應用案例：
 
-1. 我们在 `Cookie` 中保存已经登录过的用户信息，下次访问网站的时候页面可以自动帮你登录的一些基本信息给填了。除此之外，`Cookie` 还能保存用户首选项，主题和其他设置信息。
-2. 使用 `Cookie` 保存 `SessionId` 或者 `Token` ，向后端发送请求的时候带上 `Cookie`，这样后端就能取到 `Session` 或者 `Token` 了。这样就能记录用户当前的状态了，因为 HTTP 协议是无状态的。
-3. `Cookie` 还可以用来记录和分析用户行为。举个简单的例子你在网上购物的时候，因为 HTTP 协议是没有状态的，如果服务器想要获取你在某个页面的停留状态或者看了哪些商品，一种常用的实现方式就是将这些信息存放在 `Cookie`
+1. 我們在 `Cookie` 中保存已經登錄過的用戶信息，下次訪問網站的時候頁面可以自動幫你登錄的一些基本信息給填了。除此之外，`Cookie` 還能保存用戶首選項，主題和其他設置信息。
+2. 使用 `Cookie` 保存 `SessionId` 或者 `Token` ，向後端發送請求的時候帶上 `Cookie`，這樣後端就能取到 `Session` 或者 `Token` 了。這樣就能記錄用戶當前的狀態了，因爲 HTTP 協議是無狀態的。
+3. `Cookie` 還可以用來記錄和分析用戶行爲。舉個簡單的例子你在網上購物的時候，因爲 HTTP 協議是沒有狀態的，如果服務器想要獲取你在某個頁面的停留狀態或者看了哪些商品，一種常用的實現方式就是將這些信息存放在 `Cookie`
 4. ……
 
-## 如何在项目中使用 Cookie 呢？
+## 如何在項目中使用 Cookie 呢？
 
-我这里以 Spring Boot 项目为例。
+我這裏以 Spring Boot 項目爲例。
 
-**1)设置 `Cookie` 返回给客户端**
+**1)設置 `Cookie` 返回給客戶端**
 
 ```java
 @GetMapping("/change-username")
 public String setCookie(HttpServletResponse response) {
-    // 创建一个 cookie
+    // 創建一個 cookie
     Cookie cookie = new Cookie("username", "Jovan");
-    //设置 cookie过期时间
+    //設置 cookie過期時間
     cookie.setMaxAge(7 * 24 * 60 * 60); // expires in 7 days
     //添加到 response 中
     response.addCookie(cookie);
@@ -90,7 +90,7 @@ public String setCookie(HttpServletResponse response) {
 }
 ```
 
-**2) 使用 Spring 框架提供的 `@CookieValue` 注解获取特定的 cookie 的值**
+**2) 使用 Spring 框架提供的 `@CookieValue` 註解獲取特定的 cookie 的值**
 
 ```java
 @GetMapping("/")
@@ -99,7 +99,7 @@ public String readCookie(@CookieValue(value = "username", defaultValue = "Atta")
 }
 ```
 
-**3) 读取所有的 `Cookie` 值**
+**3) 讀取所有的 `Cookie` 值**
 
 ```java
 @GetMapping("/all-cookies")
@@ -115,142 +115,142 @@ public String readAllCookies(HttpServletRequest request) {
 }
 ```
 
-更多关于如何在 Spring Boot 中使用 `Cookie` 的内容可以查看这篇文章：[How to use cookies in Spring Boot](https://attacomsian.com/blog/cookies-spring-boot) 。
+更多關於如何在 Spring Boot 中使用 `Cookie` 的內容可以查看這篇文章：[How to use cookies in Spring Boot](https://attacomsian.com/blog/cookies-spring-boot) 。
 
-## Cookie 和 Session 有什么区别？
+## Cookie 和 Session 有什麼區別？
 
-**`Session` 的主要作用就是通过服务端记录用户的状态。** 典型的场景是购物车，当你要添加商品到购物车的时候，系统不知道是哪个用户操作的，因为 HTTP 协议是无状态的。服务端给特定的用户创建特定的 `Session` 之后就可以标识这个用户并且跟踪这个用户了。
+**`Session` 的主要作用就是通過服務端記錄用戶的狀態。** 典型的場景是購物車，當你要添加商品到購物車的時候，系統不知道是哪個用戶操作的，因爲 HTTP 協議是無狀態的。服務端給特定的用戶創建特定的 `Session` 之後就可以標識這個用戶並且跟蹤這個用戶了。
 
-`Cookie` 数据保存在客户端(浏览器端)，`Session` 数据保存在服务器端。相对来说 `Session` 安全性更高。如果使用 `Cookie` 的一些敏感信息不要写入 `Cookie` 中，最好能将 `Cookie` 信息加密然后使用到的时候再去服务器端解密。
+`Cookie` 數據保存在客戶端(瀏覽器端)，`Session` 數據保存在服務器端。相對來說 `Session` 安全性更高。如果使用 `Cookie` 的一些敏感信息不要寫入 `Cookie` 中，最好能將 `Cookie` 信息加密然後使用到的時候再去服務器端解密。
 
-**那么，如何使用 `Session` 进行身份验证？**
+**那麼，如何使用 `Session` 進行身份驗證？**
 
-## 如何使用 Session-Cookie 方案进行身份验证？
+## 如何使用 Session-Cookie 方案進行身份驗證？
 
-很多时候我们都是通过 `SessionID` 来实现特定的用户，`SessionID` 一般会选择存放在 Redis 中。举个例子：
+很多時候我們都是通過 `SessionID` 來實現特定的用戶，`SessionID` 一般會選擇存放在 Redis 中。舉個例子：
 
-1. 用户成功登陆系统，然后返回给客户端具有 `SessionID` 的 `Cookie` 。
-2. 当用户向后端发起请求的时候会把 `SessionID` 带上，这样后端就知道你的身份状态了。
+1. 用戶成功登陸系統，然後返回給客戶端具有 `SessionID` 的 `Cookie` 。
+2. 當用戶向後端發起請求的時候會把 `SessionID` 帶上，這樣後端就知道你的身份狀態了。
 
-关于这种认证方式更详细的过程如下：
+關於這種認證方式更詳細的過程如下：
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/security/session-cookie-authentication-process.png)
 
-1. 用户向服务器发送用户名、密码、验证码用于登陆系统。
-2. 服务器验证通过后，会为这个用户创建一个专属的 Session 对象（可以理解为服务器上的一块内存，存放该用户的状态数据，如购物车、登录信息等）存储起来，并给这个 Session 分配一个唯一的 `SessionID`。
-3. 服务器通过 HTTP 响应头中的 `Set-Cookie` 指令，把这个 `SessionID` 发送给用户的浏览器。
-4. 浏览器接收到 `SessionID` 后，会将其以 Cookie 的形式保存在本地。当用户保持登录状态时，每次向该服务器发请求，浏览器都会自动带上这个存有 `SessionID` 的 Cookie。
-5. 服务器收到请求后，从 Cookie 中拿出 `SessionID`，就能找到之前保存的那个 Session 对象，从而知道这是哪个用户以及他之前的状态了。
+1. 用戶向服務器發送用戶名、密碼、驗證碼用於登陸系統。
+2. 服務器驗證通過後，會爲這個用戶創建一個專屬的 Session 對象（可以理解爲服務器上的一塊內存，存放該用戶的狀態數據，如購物車、登錄信息等）存儲起來，並給這個 Session 分配一個唯一的 `SessionID`。
+3. 服務器通過 HTTP 響應頭中的 `Set-Cookie` 指令，把這個 `SessionID` 發送給用戶的瀏覽器。
+4. 瀏覽器接收到 `SessionID` 後，會將其以 Cookie 的形式保存在本地。當用戶保持登錄狀態時，每次向該服務器發請求，瀏覽器都會自動帶上這個存有 `SessionID` 的 Cookie。
+5. 服務器收到請求後，從 Cookie 中拿出 `SessionID`，就能找到之前保存的那個 Session 對象，從而知道這是哪個用戶以及他之前的狀態了。
 
-使用 Session 的时候需要注意下面几个点：
+使用 Session 的時候需要注意下面幾個點：
 
-- **客户端 Cookie 支持**：依赖 Session 的核心功能要确保用户浏览器开启了 Cookie。
-- **Session 过期管理**：合理设置 Session 的过期时间，平衡安全性和用户体验。
-- **Session ID 安全**：为包含 `SessionID` 的 Cookie 设置 `HttpOnly` 标志可以防止客户端脚本（如 JavaScript）窃取，设置 Secure 标志可以保证 `SessionID` 只在 HTTPS 连接下传输，增加安全性。
+- **客戶端 Cookie 支持**：依賴 Session 的核心功能要確保用戶瀏覽器開啓了 Cookie。
+- **Session 過期管理**：合理設置 Session 的過期時間，平衡安全性和用戶體驗。
+- **Session ID 安全**：爲包含 `SessionID` 的 Cookie 設置 `HttpOnly` 標誌可以防止客戶端腳本（如 JavaScript）竊取，設置 Secure 標誌可以保證 `SessionID` 只在 HTTPS 連接下傳輸，增加安全性。
 
-另外，Spring Session 提供了一种跨多个应用程序或实例管理用户会话信息的机制。如果想详细了解可以查看下面几篇很不错的文章：
+另外，Spring Session 提供了一種跨多個應用程序或實例管理用戶會話信息的機制。如果想詳細瞭解可以查看下面幾篇很不錯的文章：
 
 - [Getting Started with Spring Session](https://codeboje.de/spring-Session-tutorial/)
 - [Guide to Spring Session](https://www.baeldung.com/spring-Session)
 - [Sticky Sessions with Spring Session & Redis](https://medium.com/@gvnix/sticky-Sessions-with-spring-Session-redis-bdc6f7438cc3)
 
-## 多服务器节点下 Session-Cookie 方案如何做？
+## 多服務器節點下 Session-Cookie 方案如何做？
 
-Session-Cookie 方案在单体环境是一个非常好的身份认证方案。但是，当服务器水平拓展成多节点时，Session-Cookie 方案就要面临挑战了。
+Session-Cookie 方案在單體環境是一個非常好的身份認證方案。但是，當服務器水平拓展成多節點時，Session-Cookie 方案就要面臨挑戰了。
 
-举个例子：假如我们部署了两份相同的服务 A，B，用户第一次登陆的时候 ，Nginx 通过负载均衡机制将用户请求转发到 A 服务器，此时用户的 Session 信息保存在 A 服务器。结果，用户第二次访问的时候 Nginx 将请求路由到 B 服务器，由于 B 服务器没有保存 用户的 Session 信息，导致用户需要重新进行登陆。
+舉個例子：假如我們部署了兩份相同的服務 A，B，用戶第一次登陸的時候 ，Nginx 通過負載均衡機制將用戶請求轉發到 A 服務器，此時用戶的 Session 信息保存在 A 服務器。結果，用戶第二次訪問的時候 Nginx 將請求路由到 B 服務器，由於 B 服務器沒有保存 用戶的 Session 信息，導致用戶需要重新進行登陸。
 
-**我们应该如何避免上面这种情况的出现呢？**
+**我們應該如何避免上面這種情況的出現呢？**
 
-有几个方案可供大家参考：
+有幾個方案可供大家參考：
 
-1. 某个用户的所有请求都通过特性的哈希策略分配给同一个服务器处理。这样的话，每个服务器都保存了一部分用户的 Session 信息。服务器宕机，其保存的所有 Session 信息就完全丢失了。
-2. 每一个服务器保存的 Session 信息都是互相同步的，也就是说每一个服务器都保存了全量的 Session 信息。每当一个服务器的 Session 信息发生变化，我们就将其同步到其他服务器。这种方案成本太大，并且，节点越多时，同步成本也越高。
-3. 单独使用一个所有服务器都能访问到的数据节点（比如缓存）来存放 Session 信息。为了保证高可用，数据节点尽量要避免是单点。
-4. Spring Session 是一个用于在多个服务器之间管理会话的项目。它可以与多种后端存储（如 Redis、MongoDB 等）集成，从而实现分布式会话管理。通过 Spring Session，可以将会话数据存储在共享的外部存储中，以实现跨服务器的会话同步和共享。
+1. 某個用戶的所有請求都通過特性的哈希策略分配給同一個服務器處理。這樣的話，每個服務器都保存了一部分用戶的 Session 信息。服務器宕機，其保存的所有 Session 信息就完全丟失了。
+2. 每一個服務器保存的 Session 信息都是互相同步的，也就是說每一個服務器都保存了全量的 Session 信息。每當一個服務器的 Session 信息發生變化，我們就將其同步到其他服務器。這種方案成本太大，並且，節點越多時，同步成本也越高。
+3. 單獨使用一個所有服務器都能訪問到的數據節點（比如緩存）來存放 Session 信息。爲了保證高可用，數據節點儘量要避免是單點。
+4. Spring Session 是一個用於在多個服務器之間管理會話的項目。它可以與多種後端存儲（如 Redis、MongoDB 等）集成，從而實現分佈式會話管理。通過 Spring Session，可以將會話數據存儲在共享的外部存儲中，以實現跨服務器的會話同步和共享。
 
-## 如果没有 Cookie 的话 Session 还能用吗？
+## 如果沒有 Cookie 的話 Session 還能用嗎？
 
-这是一道经典的面试题！
+這是一道經典的面試題！
 
-一般是通过 `Cookie` 来保存 `SessionID` ，假如你使用了 `Cookie` 保存 `SessionID` 的方案的话， 如果客户端禁用了 `Cookie`，那么 `Session` 就无法正常工作。
+一般是通過 `Cookie` 來保存 `SessionID` ，假如你使用了 `Cookie` 保存 `SessionID` 的方案的話， 如果客戶端禁用了 `Cookie`，那麼 `Session` 就無法正常工作。
 
-但是，并不是没有 `Cookie` 之后就不能用 `Session` 了，比如你可以将 `SessionID` 放在请求的 `url` 里面`https://javaguide.cn/?Session_id=xxx` 。这种方案的话可行，但是安全性和用户体验感降低。当然，为了安全你也可以对 `SessionID` 进行一次加密之后再传入后端。
+但是，並不是沒有 `Cookie` 之後就不能用 `Session` 了，比如你可以將 `SessionID` 放在請求的 `url` 裏面`https://javaguide.cn/?Session_id=xxx` 。這種方案的話可行，但是安全性和用戶體驗感降低。當然，爲了安全你也可以對 `SessionID` 進行一次加密之後再傳入後端。
 
-## 为什么 Cookie 无法防止 CSRF 攻击，而 Token 可以？
+## 爲什麼 Cookie 無法防止 CSRF 攻擊，而 Token 可以？
 
-**CSRF(Cross Site Request Forgery)** 一般被翻译为 **跨站请求伪造** 。那么什么是 **跨站请求伪造** 呢？说简单点，就是用你的身份去发送一些对你不友好的请求。举个简单的例子：
+**CSRF(Cross Site Request Forgery)** 一般被翻譯爲 **跨站請求僞造** 。那麼什麼是 **跨站請求僞造** 呢？說簡單點，就是用你的身份去發送一些對你不友好的請求。舉個簡單的例子：
 
-小壮登录了某网上银行，他来到了网上银行的帖子区，看到一个帖子下面有一个链接写着“科学理财，年盈利率过万”，小壮好奇的点开了这个链接，结果发现自己的账户少了 10000 元。这是这么回事呢？原来黑客在链接中藏了一个请求，这个请求直接利用小壮的身份给银行发送了一个转账请求,也就是通过你的 Cookie 向银行发出请求。
+小壯登錄了某網上銀行，他來到了網上銀行的帖子區，看到一個帖子下面有一個鏈接寫着“科學理財，年盈利率過萬”，小壯好奇的點開了這個鏈接，結果發現自己的賬戶少了 10000 元。這是這麼回事呢？原來黑客在鏈接中藏了一個請求，這個請求直接利用小壯的身份給銀行發送了一個轉賬請求,也就是通過你的 Cookie 向銀行發出請求。
 
 ```html
-<a src=http://www.mybank.com/Transfer?bankId=11&money=10000>科学理财，年盈利率过万</>
+<a src=http://www.mybank.com/Transfer?bankId=11&money=10000>科學理財，年盈利率過萬</>
 ```
 
-上面也提到过，进行 `Session` 认证的时候，我们一般使用 `Cookie` 来存储 `SessionId`,当我们登陆后后端生成一个 `SessionId` 放在 Cookie 中返回给客户端，服务端通过 Redis 或者其他存储工具记录保存着这个 `SessionId`，客户端登录以后每次请求都会带上这个 `SessionId`，服务端通过这个 `SessionId` 来标示你这个人。如果别人通过 `Cookie` 拿到了 `SessionId` 后就可以代替你的身份访问系统了。
+上面也提到過，進行 `Session` 認證的時候，我們一般使用 `Cookie` 來存儲 `SessionId`,當我們登陸後後端生成一個 `SessionId` 放在 Cookie 中返回給客戶端，服務端通過 Redis 或者其他存儲工具記錄保存着這個 `SessionId`，客戶端登錄以後每次請求都會帶上這個 `SessionId`，服務端通過這個 `SessionId` 來標示你這個人。如果別人通過 `Cookie` 拿到了 `SessionId` 後就可以代替你的身份訪問系統了。
 
-`Session` 认证中 `Cookie` 中的 `SessionId` 是由浏览器发送到服务端的，借助这个特性，攻击者就可以通过让用户误点攻击链接，达到攻击效果。
+`Session` 認證中 `Cookie` 中的 `SessionId` 是由瀏覽器發送到服務端的，藉助這個特性，攻擊者就可以通過讓用戶誤點攻擊鏈接，達到攻擊效果。
 
-但是，我们使用 `Token` 的话就不会存在这个问题，在我们登录成功获得 `Token` 之后，一般会选择存放在 `localStorage` （浏览器本地存储）中。然后我们在前端通过某些方式会给每个发到后端的请求加上这个 `Token`,这样就不会出现 CSRF 漏洞的问题。因为，即使你点击了非法链接发送了请求到服务端，这个非法请求是不会携带 `Token` 的，所以这个请求将是非法的。
+但是，我們使用 `Token` 的話就不會存在這個問題，在我們登錄成功獲得 `Token` 之後，一般會選擇存放在 `localStorage` （瀏覽器本地存儲）中。然後我們在前端通過某些方式會給每個發到後端的請求加上這個 `Token`,這樣就不會出現 CSRF 漏洞的問題。因爲，即使你點擊了非法鏈接發送了請求到服務端，這個非法請求是不會攜帶 `Token` 的，所以這個請求將是非法的。
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/security/20210615161108272.png)
 
-需要注意的是：不论是 `Cookie` 还是 `Token` 都无法避免 **跨站脚本攻击（Cross Site Scripting）XSS** 。
+需要注意的是：不論是 `Cookie` 還是 `Token` 都無法避免 **跨站腳本攻擊（Cross Site Scripting）XSS** 。
 
-> 跨站脚本攻击（Cross Site Scripting）缩写为 CSS 但这会与层叠样式表（Cascading Style Sheets，CSS）的缩写混淆。因此，有人将跨站脚本攻击缩写为 XSS。
+> 跨站腳本攻擊（Cross Site Scripting）縮寫爲 CSS 但這會與層疊樣式表（Cascading Style Sheets，CSS）的縮寫混淆。因此，有人將跨站腳本攻擊縮寫爲 XSS。
 
-XSS 中攻击者会用各种方式将恶意代码注入到其他用户的页面中。就可以通过脚本盗用信息比如 `Cookie` 。
+XSS 中攻擊者會用各種方式將惡意代碼注入到其他用戶的頁面中。就可以通過腳本盜用信息比如 `Cookie` 。
 
-推荐阅读：[如何防止 CSRF 攻击？—美团技术团队](https://tech.meituan.com/2018/10/11/fe-security-csrf.html)
+推薦閱讀：[如何防止 CSRF 攻擊？—美團技術團隊](https://tech.meituan.com/2018/10/11/fe-security-csrf.html)
 
-## 什么是 JWT?JWT 由哪些部分组成？
+## 什麼是 JWT?JWT 由哪些部分組成？
 
-[JWT 基础概念详解](./jwt-intro.md)
+[JWT 基礎概念詳解](./jwt-intro.md)
 
-## 如何基于 JWT 进行身份验证？ 如何防止 JWT 被篡改？
+## 如何基於 JWT 進行身份驗證？ 如何防止 JWT 被篡改？
 
-[JWT 基础概念详解](./jwt-intro.md)
+[JWT 基礎概念詳解](./jwt-intro.md)
 
-## 什么是 SSO?
+## 什麼是 SSO?
 
-SSO(Single Sign On)即单点登录说的是用户登陆多个子系统的其中一个就有权访问与其相关的其他系统。举个例子我们在登陆了京东金融之后，我们同时也成功登陆京东的京东超市、京东国际、京东生鲜等子系统。
+SSO(Single Sign On)即單點登錄說的是用戶登陸多個子系統的其中一個就有權訪問與其相關的其他系統。舉個例子我們在登陸了京東金融之後，我們同時也成功登陸京東的京東超市、京東國際、京東生鮮等子系統。
 
-![SSO 示意图](https://oss.javaguide.cn/github/javaguide/system-design/security/sso.png)
+![SSO 示意圖](https://oss.javaguide.cn/github/javaguide/system-design/security/sso.png)
 
-## SSO 有什么好处？
+## SSO 有什麼好處？
 
-- **用户角度** :用户能够做到一次登录多次使用，无需记录多套用户名和密码，省心。
-- **系统管理员角度** : 管理员只需维护好一个统一的账号中心就可以了，方便。
-- **新系统开发角度:** 新系统开发时只需直接对接统一的账号中心即可，简化开发流程，省时。
+- **用戶角度** :用戶能夠做到一次登錄多次使用，無需記錄多套用戶名和密碼，省心。
+- **系統管理員角度** : 管理員只需維護好一個統一的賬號中心就可以了，方便。
+- **新系統開發角度:** 新系統開發時只需直接對接統一的賬號中心即可，簡化開發流程，省時。
 
-## 如何设计实现一个 SSO 系统?
+## 如何設計實現一個 SSO 系統?
 
-[SSO 单点登录详解](./sso-intro.md)
+[SSO 單點登錄詳解](./sso-intro.md)
 
-## 什么是 OAuth 2.0？
+## 什麼是 OAuth 2.0？
 
-OAuth 是一个行业的标准授权协议，主要用来授权第三方应用获取有限的权限。而 OAuth 2.0 是对 OAuth 1.0 的完全重新设计，OAuth 2.0 更快，更容易实现，OAuth 1.0 已经被废弃。详情请见：[rfc6749](https://tools.ietf.org/html/rfc6749)。
+OAuth 是一個行業的標準授權協議，主要用來授權第三方應用獲取有限的權限。而 OAuth 2.0 是對 OAuth 1.0 的完全重新設計，OAuth 2.0 更快，更容易實現，OAuth 1.0 已經被廢棄。詳情請見：[rfc6749](https://tools.ietf.org/html/rfc6749)。
 
-实际上它就是一种授权机制，它的最终目的是为第三方应用颁发一个有时效性的令牌 Token，使得第三方应用能够通过该令牌获取相关的资源。
+實際上它就是一種授權機制，它的最終目的是爲第三方應用頒發一個有時效性的令牌 Token，使得第三方應用能夠通過該令牌獲取相關的資源。
 
-OAuth 2.0 比较常用的场景就是第三方登录，当你的网站接入了第三方登录的时候一般就是使用的 OAuth 2.0 协议。
+OAuth 2.0 比較常用的場景就是第三方登錄，當你的網站接入了第三方登錄的時候一般就是使用的 OAuth 2.0 協議。
 
-另外，现在 OAuth 2.0 也常见于支付场景（微信支付、支付宝支付）和开发平台（微信开放平台、阿里开放平台等等）。
+另外，現在 OAuth 2.0 也常見於支付場景（微信支付、支付寶支付）和開發平臺（微信開放平臺、阿里開放平臺等等）。
 
-下图是 [Slack OAuth 2.0 第三方登录](https://api.slack.com/legacy/oauth)的示意图：
+下圖是 [Slack OAuth 2.0 第三方登錄](https://api.slack.com/legacy/oauth)的示意圖：
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/security/20210615151716340.png)
 
-**推荐阅读：**
+**推薦閱讀：**
 
-- [OAuth 2.0 的一个简单解释](http://www.ruanyifeng.com/blog/2019/04/oauth_design.html)
-- [10 分钟理解什么是 OAuth 2.0 协议](https://deepzz.com/post/what-is-oauth2-protocol.html)
-- [OAuth 2.0 的四种方式](http://www.ruanyifeng.com/blog/2019/04/oauth-grant-types.html)
-- [GitHub OAuth 第三方登录示例教程](http://www.ruanyifeng.com/blog/2019/04/github-oauth.html)
+- [OAuth 2.0 的一個簡單解釋](http://www.ruanyifeng.com/blog/2019/04/oauth_design.html)
+- [10 分鐘理解什麼是 OAuth 2.0 協議](https://deepzz.com/post/what-is-oauth2-protocol.html)
+- [OAuth 2.0 的四種方式](http://www.ruanyifeng.com/blog/2019/04/oauth-grant-types.html)
+- [GitHub OAuth 第三方登錄示例教程](http://www.ruanyifeng.com/blog/2019/04/github-oauth.html)
 
-## 参考
+## 參考
 
-- 不要用 JWT 替代 session 管理（上）：全面了解 Token,JWT,OAuth,SAML,SSO：<https://zhuanlan.zhihu.com/p/38942172>
+- 不要用 JWT 替代 session 管理（上）：全面瞭解 Token,JWT,OAuth,SAML,SSO：<https://zhuanlan.zhihu.com/p/38942172>
 - Introduction to JSON Web Tokens：<https://jwt.io/introduction>
 - JSON Web Token Claims：<https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-claims>
 

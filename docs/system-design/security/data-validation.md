@@ -1,61 +1,61 @@
 ---
-title: 为什么前后端都要做数据校验
-category: 系统设计
+title: 爲什麼前後端都要做數據校驗
+category: 系統設計
 tag:
   - 安全
 ---
 
-> 相关面试题：
+> 相關面試題：
 >
-> - 前端做了校验，后端还还需要做校验吗？
-> - 前端已经做了数据校验，为什么后端还需要再做一遍同样（甚至更严格）的校验呢？
-> - 前端/后端需要对哪些内容进行校验？
+> - 前端做了校驗，後端還還需要做校驗嗎？
+> - 前端已經做了數據校驗，爲什麼後端還需要再做一遍同樣（甚至更嚴格）的校驗呢？
+> - 前端/後端需要對哪些內容進行校驗？
 
-咱们平时做 Web 开发，不管是写前端页面还是后端接口，都离不开跟数据打交道。那怎么保证这些传来传去的数据是靠谱的、安全的呢？这就得靠**数据校验**了。而且，这活儿，前端得干，后端**更得干**，还得加上**权限校验**这道重要的“锁”，缺一不可！
+咱們平時做 Web 開發，不管是寫前端頁面還是後端接口，都離不開跟數據打交道。那怎麼保證這些傳來傳去的數據是靠譜的、安全的呢？這就得靠**數據校驗**了。而且，這活兒，前端得幹，後端**更得幹**，還得加上**權限校驗**這道重要的“鎖”，缺一不可！
 
-为啥这么说？你想啊，前端校验主要是为了用户体验和挡掉一些明显的“瞎填”数据，但懂点技术的人绕过前端校验简直不要太轻松（比如直接用 Postman 之类的工具发请求）。所以，**后端校验才是咱们系统安全和数据准确性的最后一道，也是最硬核的防线**。它得确保进到系统里的数据不仅格式对，还得符合业务规矩，最重要的是，执行这个操作的人得有**权限**！
+爲啥這麼說？你想啊，前端校驗主要是爲了用戶體驗和擋掉一些明顯的“瞎填”數據，但懂點技術的人繞過前端校驗簡直不要太輕鬆（比如直接用 Postman 之類的工具發請求）。所以，**後端校驗纔是咱們系統安全和數據準確性的最後一道，也是最硬核的防線**。它得確保進到系統裏的數據不僅格式對，還得符合業務規矩，最重要的是，執行這個操作的人得有**權限**！
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/security/user-input-validation.png)
 
-## 前端校验
+## 前端校驗
 
-前端校验就像个贴心的门卫，主要目的是在用户填数据的时候，就赶紧告诉他哪儿不对，让他改，省得提交了半天，结果后端说不行，还得重来。这样做的好处显而易见：
+前端校驗就像個貼心的門衛，主要目的是在用戶填數據的時候，就趕緊告訴他哪兒不對，讓他改，省得提交了半天，結果後端說不行，還得重來。這樣做的好處顯而易見：
 
-1. **用户体验好：** 输入时就有提示，错了马上知道，改起来方便，用户感觉流畅不闹心。
-2. **减轻后端压力：** 把一些明显格式错误、必填项没填的数据在前端就拦下来，减少了发往后端的无效请求，省了服务器资源和网络流量。需要注意的是，后端同样还是要校验，只是加上前端校验可以减少很多无效请求。
+1. **用戶體驗好：** 輸入時就有提示，錯了馬上知道，改起來方便，用戶感覺流暢不鬧心。
+2. **減輕後端壓力：** 把一些明顯格式錯誤、必填項沒填的數據在前端就攔下來，減少了發往後端的無效請求，省了服務器資源和網絡流量。需要注意的是，後端同樣還是要校驗，只是加上前端校驗可以減少很多無效請求。
 
-那前端一般都得校验点啥呢？
+那前端一般都得校驗點啥呢？
 
-- **必填项校验:** 最基本的，该填的地儿可不能空着。
-- **格式校验:** 比如邮箱得像个邮箱样儿 (xxx@xx.com)，手机号得是 11 位数字等。正则表达式这时候就派上用场了。
-- **重复输入校验：** 确保两次输入的内容一致，例如注册时的“确认密码”字段。
-- **范围/长度校验:** 年龄不能是负数吧？密码长度得在 6 到 20 位之间吧？这种都得看着。
-- **合法性/业务校验:** 比如用户名是不是已经被注册了？选的商品还有没有库存？这得根据具体业务来，需要配合后端来做。
-- **文件上传校验：**限制文件类型（如仅支持 `.jpg`、`.png` 格式）和文件大小。
-- **安全性校验:** 防范像 XSS（跨站脚本攻击）这种坏心思，对用户输入的东西做点处理，别让人家写的脚本在咱们页面上跑起来。
-- ...等等，根据业务需求来。
+- **必填項校驗:** 最基本的，該填的地兒可不能空着。
+- **格式校驗:** 比如郵箱得像個郵箱樣兒 (xxx@xx.com)，手機號得是 11 位數字等。正則表達式這時候就派上用場了。
+- **重複輸入校驗：** 確保兩次輸入的內容一致，例如註冊時的“確認密碼”字段。
+- **範圍/長度校驗:** 年齡不能是負數吧？密碼長度得在 6 到 20 位之間吧？這種都得看着。
+- **合法性/業務校驗:** 比如用戶名是不是已經被註冊了？選的商品還有沒有庫存？這得根據具體業務來，需要配合後端來做。
+- **文件上傳校驗：**限制文件類型（如僅支持 `.jpg`、`.png` 格式）和文件大小。
+- **安全性校驗:** 防範像 XSS（跨站腳本攻擊）這種壞心思，對用戶輸入的東西做點處理，別讓人家寫的腳本在咱們頁面上跑起來。
+- ...等等，根據業務需求來。
 
-总之，前端校验的核心是 **引导用户正确输入** 和 **提升交互体验**。
+總之，前端校驗的核心是 **引導用戶正確輸入** 和 **提升交互體驗**。
 
-## 后端校验
+## 後端校驗
 
-前端校验只是第一道防线，虽然提升了用户体验，但毕竟可以被绕过，真正起决定性作用的是后端校验。后端需要对所有前端传来的数据都抱着“可能有问题”的态度，进行全面审查。后端校验不仅要覆盖前端的基本检查（如格式、范围、长度等），还需要更严格、更深入的验证，确保系统的安全性和数据的一致性。以下是后端校验的重点内容：
+前端校驗只是第一道防線，雖然提升了用戶體驗，但畢竟可以被繞過，真正起決定性作用的是後端校驗。後端需要對所有前端傳來的數據都抱着“可能有問題”的態度，進行全面審查。後端校驗不僅要覆蓋前端的基本檢查（如格式、範圍、長度等），還需要更嚴格、更深入的驗證，確保系統的安全性和數據的一致性。以下是後端校驗的重點內容：
 
-1. **完整性校验:** 接口文档中明确要求的字段必须存在，例如 `userId` 和 `orderId`。如果缺失任何必需字段，后端应立即返回错误，拒绝处理请求。
-2. **合法性/存在性校验:** 验证传入的数据是否真实有效。例如，传过来的 `productId` 是否存在于数据库中？`couponId` 是否已经过期或被使用？这通常需要通过查库或调用其他服务来确认。
-3. **一致性校验:** 针对涉及多个数据对象的操作，验证它们是否符合业务逻辑。例如，更新订单状态前，需要确保订单的当前状态允许修改，不能直接从“未支付”跳到“已完成”。一致性校验是保证数据流转正确性的关键。
-4. **安全性校验:** 后端必须防范各种恶意攻击，包括但不限于 XSS、SQL 注入等。所有外部输入都应进行严格的过滤和验证，例如使用参数化查询防止 SQL 注入，或对返回的 HTML 数据进行转义，避免跨站脚本攻击。
-5. ...基本上，前端能做的校验，后端为了安全都得再来一遍。
+1. **完整性校驗:** 接口文檔中明確要求的字段必須存在，例如 `userId` 和 `orderId`。如果缺失任何必需字段，後端應立即返回錯誤，拒絕處理請求。
+2. **合法性/存在性校驗:** 驗證傳入的數據是否真實有效。例如，傳過來的 `productId` 是否存在於數據庫中？`couponId` 是否已經過期或被使用？這通常需要通過查庫或調用其他服務來確認。
+3. **一致性校驗:** 針對涉及多個數據對象的操作，驗證它們是否符合業務邏輯。例如，更新訂單狀態前，需要確保訂單的當前狀態允許修改，不能直接從“未支付”跳到“已完成”。一致性校驗是保證數據流轉正確性的關鍵。
+4. **安全性校驗:** 後端必須防範各種惡意攻擊，包括但不限於 XSS、SQL 注入等。所有外部輸入都應進行嚴格的過濾和驗證，例如使用參數化查詢防止 SQL 注入，或對返回的 HTML 數據進行轉義，避免跨站腳本攻擊。
+5. ...基本上，前端能做的校驗，後端爲了安全都得再來一遍。
 
-在 Java 后端，每次都手写 if-else 来做这些基础校验太累了。好在 Java 社区给我们提供了 **Bean Validation** 这套标准规范。它允许我们用**注解**的方式，直接在 JavaBean（比如我们的 DTO 对象）的属性上声明校验规则，非常方便。
+在 Java 後端，每次都手寫 if-else 來做這些基礎校驗太累了。好在 Java 社區給我們提供了 **Bean Validation** 這套標準規範。它允許我們用**註解**的方式，直接在 JavaBean（比如我們的 DTO 對象）的屬性上聲明校驗規則，非常方便。
 
-- **JSR 303 (1.0):** 打下了基础，引入了 `@NotNull`, `@Size`, `@Min`, `@Max` 这些老朋友。
-- **JSR 349 (1.1):** 增加了对方法参数和返回值的校验，还有分组校验等增强。
-- **JSR 380 (2.0):** 拥抱 Java 8，支持了新的日期时间 API，还加了 `@NotEmpty`, `@NotBlank`, `@Email` 等更实用的注解。
+- **JSR 303 (1.0):** 打下了基礎，引入了 `@NotNull`, `@Size`, `@Min`, `@Max` 這些老朋友。
+- **JSR 349 (1.1):** 增加了對方法參數和返回值的校驗，還有分組校驗等增強。
+- **JSR 380 (2.0):** 擁抱 Java 8，支持了新的日期時間 API，還加了 `@NotEmpty`, `@NotBlank`, `@Email` 等更實用的註解。
 
-早期的 Spring Boot (大概 2.3.x 之前): spring-boot-starter-web 里自带了 `hibernate-validator`，你啥都不用加。
+早期的 Spring Boot (大概 2.3.x 之前): spring-boot-starter-web 裏自帶了 `hibernate-validator`，你啥都不用加。
 
-Spring Boot 2.3.x 及之后: 为了更灵活，校验相关的依赖被单独拎出来了。你需要手动添加 `spring-boot-starter-validation` 依赖：
+Spring Boot 2.3.x 及之後: 爲了更靈活，校驗相關的依賴被單獨拎出來了。你需要手動添加 `spring-boot-starter-validation` 依賴：
 
 ```xml
 <dependency>
@@ -64,43 +64,43 @@ Spring Boot 2.3.x 及之后: 为了更灵活，校验相关的依赖被单独拎
 </dependency>
 ```
 
-Bean Validation 规范及其实现（如 Hibernate Validator）提供了丰富的注解，用于声明式地定义校验规则。以下是一些常用的注解及其说明：
+Bean Validation 規範及其實現（如 Hibernate Validator）提供了豐富的註解，用於聲明式地定義校驗規則。以下是一些常用的註解及其說明：
 
-- `@NotNull`: 检查被注解的元素（任意类型）不能为 `null`。
-- `@NotEmpty`: 检查被注解的元素（如 `CharSequence`、`Collection`、`Map`、`Array`）不能为 `null` 且其大小/长度不能为 0。注意：对于字符串，`@NotEmpty` 允许包含空白字符的字符串，如 `" "`。
-- `@NotBlank`: 检查被注解的 `CharSequence`（如 `String`）不能为 `null`，并且去除首尾空格后的长度必须大于 0。（即，不能为空白字符串）。
-- `@Null`: 检查被注解的元素必须为 `null`。
-- `@AssertTrue` / `@AssertFalse`: 检查被注解的 `boolean` 或 `Boolean` 类型元素必须为 `true` / `false`。
-- `@Min(value)` / `@Max(value)`: 检查被注解的数字类型（或其字符串表示）的值必须大于等于 / 小于等于指定的 `value`。适用于整数类型（`byte`、`short`、`int`、`long`、`BigInteger` 等）。
-- `@DecimalMin(value)` / `@DecimalMax(value)`: 功能类似 `@Min` / `@Max`，但适用于包含小数的数字类型（`BigDecimal`、`BigInteger`、`CharSequence`、`byte`、`short`、`int`、`long`及其包装类）。 `value` 必须是数字的字符串表示。
-- `@Size(min=, max=)`: 检查被注解的元素（如 `CharSequence`、`Collection`、`Map`、`Array`）的大小/长度必须在指定的 `min` 和 `max` 范围之内（包含边界）。
-- `@Digits(integer=, fraction=)`: 检查被注解的数字类型（或其字符串表示）的值，其整数部分的位数必须 ≤ `integer`，小数部分的位数必须 ≤ `fraction`。
-- `@Pattern(regexp=, flags=)`: 检查被注解的 `CharSequence`（如 `String`）是否匹配指定的正则表达式 (`regexp`)。`flags` 可以指定匹配模式（如不区分大小写）。
-- `@Email`: 检查被注解的 `CharSequence`（如 `String`）是否符合 Email 格式（内置了一个相对宽松的正则表达式）。
-- `@Past` / `@Future`: 检查被注解的日期或时间类型（`java.util.Date`、`java.util.Calendar`、JSR 310 `java.time` 包下的类型）是否在当前时间之前 / 之后。
-- `@PastOrPresent` / `@FutureOrPresent`: 类似 `@Past` / `@Future`，但允许等于当前时间。
+- `@NotNull`: 檢查被註解的元素（任意類型）不能爲 `null`。
+- `@NotEmpty`: 檢查被註解的元素（如 `CharSequence`、`Collection`、`Map`、`Array`）不能爲 `null` 且其大小/長度不能爲 0。注意：對於字符串，`@NotEmpty` 允許包含空白字符的字符串，如 `" "`。
+- `@NotBlank`: 檢查被註解的 `CharSequence`（如 `String`）不能爲 `null`，並且去除首尾空格後的長度必須大於 0。（即，不能爲空白字符串）。
+- `@Null`: 檢查被註解的元素必須爲 `null`。
+- `@AssertTrue` / `@AssertFalse`: 檢查被註解的 `boolean` 或 `Boolean` 類型元素必須爲 `true` / `false`。
+- `@Min(value)` / `@Max(value)`: 檢查被註解的數字類型（或其字符串表示）的值必須大於等於 / 小於等於指定的 `value`。適用於整數類型（`byte`、`short`、`int`、`long`、`BigInteger` 等）。
+- `@DecimalMin(value)` / `@DecimalMax(value)`: 功能類似 `@Min` / `@Max`，但適用於包含小數的數字類型（`BigDecimal`、`BigInteger`、`CharSequence`、`byte`、`short`、`int`、`long`及其包裝類）。 `value` 必須是數字的字符串表示。
+- `@Size(min=, max=)`: 檢查被註解的元素（如 `CharSequence`、`Collection`、`Map`、`Array`）的大小/長度必須在指定的 `min` 和 `max` 範圍之內（包含邊界）。
+- `@Digits(integer=, fraction=)`: 檢查被註解的數字類型（或其字符串表示）的值，其整數部分的位數必須 ≤ `integer`，小數部分的位數必須 ≤ `fraction`。
+- `@Pattern(regexp=, flags=)`: 檢查被註解的 `CharSequence`（如 `String`）是否匹配指定的正則表達式 (`regexp`)。`flags` 可以指定匹配模式（如不區分大小寫）。
+- `@Email`: 檢查被註解的 `CharSequence`（如 `String`）是否符合 Email 格式（內置了一個相對寬鬆的正則表達式）。
+- `@Past` / `@Future`: 檢查被註解的日期或時間類型（`java.util.Date`、`java.util.Calendar`、JSR 310 `java.time` 包下的類型）是否在當前時間之前 / 之後。
+- `@PastOrPresent` / `@FutureOrPresent`: 類似 `@Past` / `@Future`，但允許等於當前時間。
 - ……
 
-当 Controller 方法使用 `@RequestBody` 注解来接收请求体并将其绑定到一个对象时，可以在该参数前添加 `@Valid` 注解来触发对该对象的校验。如果验证失败，它将抛出`MethodArgumentNotValidException`。
+當 Controller 方法使用 `@RequestBody` 註解來接收請求體並將其綁定到一個對象時，可以在該參數前添加 `@Valid` 註解來觸發對該對象的校驗。如果驗證失敗，它將拋出`MethodArgumentNotValidException`。
 
 ```java
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class Person {
-    @NotNull(message = "classId 不能为空")
+    @NotNull(message = "classId 不能爲空")
     private String classId;
 
     @Size(max = 33)
-    @NotNull(message = "name 不能为空")
+    @NotNull(message = "name 不能爲空")
     private String name;
 
-    @Pattern(regexp = "((^Man$|^Woman$|^UGM$))", message = "sex 值不在可选范围")
-    @NotNull(message = "sex 不能为空")
+    @Pattern(regexp = "((^Man$|^Woman$|^UGM$))", message = "sex 值不在可選範圍")
+    @NotNull(message = "sex 不能爲空")
     private String sex;
 
-    @Email(message = "email 格式不正确")
-    @NotNull(message = "email 不能为空")
+    @Email(message = "email 格式不正確")
+    @NotNull(message = "email 不能爲空")
     private String email;
 }
 
@@ -115,35 +115,35 @@ public class PersonController {
 }
 ```
 
-对于直接映射到方法参数的简单类型数据（如路径变量 `@PathVariable` 或请求参数 `@RequestParam`），校验方式略有不同：
+對於直接映射到方法參數的簡單類型數據（如路徑變量 `@PathVariable` 或請求參數 `@RequestParam`），校驗方式略有不同：
 
-1. **在 Controller 类上添加 `@Validated` 注解**：这个注解是 Spring 提供的（非 JSR 标准），它使得 Spring 能够处理方法级别的参数校验注解。**这是必需步骤。**
-2. **将校验注解直接放在方法参数上**：将 `@Min`, `@Max`, `@Size`, `@Pattern` 等校验注解直接应用于对应的 `@PathVariable` 或 `@RequestParam` 参数。
+1. **在 Controller 類上添加 `@Validated` 註解**：這個註解是 Spring 提供的（非 JSR 標準），它使得 Spring 能夠處理方法級別的參數校驗註解。**這是必需步驟。**
+2. **將校驗註解直接放在方法參數上**：將 `@Min`, `@Max`, `@Size`, `@Pattern` 等校驗註解直接應用於對應的 `@PathVariable` 或 `@RequestParam` 參數。
 
-一定一定不要忘记在类上加上 `@Validated` 注解了，这个参数可以告诉 Spring 去校验方法参数。
+一定一定不要忘記在類上加上 `@Validated` 註解了，這個參數可以告訴 Spring 去校驗方法參數。
 
 ```java
 @RestController
 @RequestMapping("/api")
-@Validated // 关键步骤 1: 必须在类上添加 @Validated
+@Validated // 關鍵步驟 1: 必須在類上添加 @Validated
 public class PersonController {
 
     @GetMapping("/person/{id}")
     public ResponseEntity<Integer> getPersonByID(
             @PathVariable("id")
-            @Max(value = 5, message = "ID 不能超过 5") // 关键步骤 2: 校验注解直接放在参数上
+            @Max(value = 5, message = "ID 不能超過 5") // 關鍵步驟 2: 校驗註解直接放在參數上
             Integer id
     ) {
-        // 如果传入的 id > 5，Spring 会在进入方法体前抛出 ConstraintViolationException 异常。
-        // 全局异常处理器同样需要处理此异常。
+        // 如果傳入的 id > 5，Spring 會在進入方法體前拋出 ConstraintViolationException 異常。
+        // 全局異常處理器同樣需要處理此異常。
         return ResponseEntity.ok().body(id);
     }
 
     @GetMapping("/person")
     public ResponseEntity<String> findPersonByName(
             @RequestParam("name")
-            @NotBlank(message = "姓名不能为空") // 同样适用于 @RequestParam
-            @Size(max = 10, message = "姓名长度不能超过 10")
+            @NotBlank(message = "姓名不能爲空") // 同樣適用於 @RequestParam
+            @Size(max = 10, message = "姓名長度不能超過 10")
             String name
     ) {
         return ResponseEntity.ok().body("Found person: " + name);
@@ -151,53 +151,53 @@ public class PersonController {
 }
 ```
 
-Bean Validation 主要解决的是**数据格式、语法层面**的校验。但光有这个还不够。
+Bean Validation 主要解決的是**數據格式、語法層面**的校驗。但光有這個還不夠。
 
-## 权限校验
+## 權限校驗
 
-数据格式都验过了，没问题。但是，**这个操作，当前登录的这个用户，他有权做吗？** 这就是**权限校验**要解决的问题。比如：
+數據格式都驗過了，沒問題。但是，**這個操作，當前登錄的這個用戶，他有權做嗎？** 這就是**權限校驗**要解決的問題。比如：
 
-- 普通用户能修改别人的订单吗？（不行）
-- 游客能访问管理员后台接口吗？（不行）
-- 游客能管理其他用户的信息吗？（不行）
-- VIP 用户能使用专属的优惠券吗？（可以）
+- 普通用戶能修改別人的訂單嗎？（不行）
+- 遊客能訪問管理員後臺接口嗎？（不行）
+- 遊客能管理其他用戶的信息嗎？（不行）
+- VIP 用戶能使用專屬的優惠券嗎？（可以）
 - ……
 
-权限校验发生在**数据校验之后**，它关心的是“**谁 (Who)** 能对 **什么资源 (What)** 执行 **什么操作 (Action)**”。
+權限校驗發生在**數據校驗之後**，它關心的是“**誰 (Who)** 能對 **什麼資源 (What)** 執行 **什麼操作 (Action)**”。
 
-**为啥权限校验这么重要？**
+**爲啥權限校驗這麼重要？**
 
-- **安全基石：** 防止未经授权的访问和操作，保护用户数据和系统安全。
-- **业务隔离：** 确保不同角色（管理员、普通用户、VIP 用户等）只能访问和操作其权限范围内的功能。
-- **合规要求：** 很多行业法规对数据访问权限有严格要求。
+- **安全基石：** 防止未經授權的訪問和操作，保護用戶數據和系統安全。
+- **業務隔離：** 確保不同角色（管理員、普通用戶、VIP 用戶等）只能訪問和操作其權限範圍內的功能。
+- **合規要求：** 很多行業法規對數據訪問權限有嚴格要求。
 
-目前 Java 后端主流的方式是使用成熟的安全框架来实现权限校验，而不是自己手写（容易出错且难以维护）。
+目前 Java 後端主流的方式是使用成熟的安全框架來實現權限校驗，而不是自己手寫（容易出錯且難以維護）。
 
-1. **Spring Security (业界标准，推荐):** 基于过滤器链（Filter Chain）拦截请求，进行认证（Authentication - 你是谁？）和授权（Authorization - 你能干啥？）。Spring Security 功能强大、社区活跃、与 Spring 生态无缝集成。不过，配置相对复杂，学习曲线较陡峭。
-2. **Apache Shiro:** 另一个流行的安全框架，相对 Spring Security 更轻量级，API 更直观易懂。同样提供认证、授权、会话管理、加密等功能。对于不熟悉 Spring 或觉得 Spring Security 太重的项目，是一个不错的选择。
-3. **Sa-Token:** 国产的轻量级 Java 权限认证框架。支持认证授权、单点登录、踢人下线、自动续签等功能。相比于 Spring Security 和 Shiro 来说，Sa-Token 内置的开箱即用的功能更多，使用也更简单。
-4. **手动检查 (不推荐用于复杂场景):** 在 Service 层或 Controller 层代码里，手动获取当前用户信息（例如从 SecurityContextHolder 或 Session 中），然后 if-else 判断用户角色或权限。权限逻辑与业务逻辑耦合、代码重复、难以维护、容易遗漏。只适用于非常简单的权限场景。
+1. **Spring Security (業界標準，推薦):** 基於過濾器鏈（Filter Chain）攔截請求，進行認證（Authentication - 你是誰？）和授權（Authorization - 你能幹啥？）。Spring Security 功能強大、社區活躍、與 Spring 生態無縫集成。不過，配置相對複雜，學習曲線較陡峭。
+2. **Apache Shiro:** 另一個流行的安全框架，相對 Spring Security 更輕量級，API 更直觀易懂。同樣提供認證、授權、會話管理、加密等功能。對於不熟悉 Spring 或覺得 Spring Security 太重的項目，是一個不錯的選擇。
+3. **Sa-Token:** 國產的輕量級 Java 權限認證框架。支持認證授權、單點登錄、踢人下線、自動續簽等功能。相比於 Spring Security 和 Shiro 來說，Sa-Token 內置的開箱即用的功能更多，使用也更簡單。
+4. **手動檢查 (不推薦用於複雜場景):** 在 Service 層或 Controller 層代碼裏，手動獲取當前用戶信息（例如從 SecurityContextHolder 或 Session 中），然後 if-else 判斷用戶角色或權限。權限邏輯與業務邏輯耦合、代碼重複、難以維護、容易遺漏。只適用於非常簡單的權限場景。
 
-**权限模型简介:**
+**權限模型簡介:**
 
-- **RBAC (Role-Based Access Control):** 基于角色的访问控制。给用户分配角色，给角色分配权限。用户拥有其所有角色的权限总和。这是最常见的模型。
-- **ABAC (Attribute-Based Access Control):** 基于属性的访问控制。决策基于用户属性、资源属性、操作属性和环境属性。更灵活但也更复杂。
+- **RBAC (Role-Based Access Control):** 基於角色的訪問控制。給用戶分配角色，給角色分配權限。用戶擁有其所有角色的權限總和。這是最常見的模型。
+- **ABAC (Attribute-Based Access Control):** 基於屬性的訪問控制。決策基於用戶屬性、資源屬性、操作屬性和環境屬性。更靈活但也更復雜。
 
-一般情况下，绝大部分系统都使用的是 RBAC 权限模型或者其简化版本。用一个图来描述如下：
+一般情況下，絕大部分系統都使用的是 RBAC 權限模型或者其簡化版本。用一個圖來描述如下：
 
-![RBAC 权限模型示意图](https://oss.javaguide.cn/github/javaguide/system-design/security/design-of-authority-system/rbac.png)
+![RBAC 權限模型示意圖](https://oss.javaguide.cn/github/javaguide/system-design/security/design-of-authority-system/rbac.png)
 
-关于权限系统设计的详细介绍，可以看这篇文章：[权限系统设计详解](https://javaguide.cn/system-design/security/design-of-authority-system.html)。
+關於權限系統設計的詳細介紹，可以看這篇文章：[權限系統設計詳解](https://javaguide.cn/system-design/security/design-of-authority-system.html)。
 
-## 总结
+## 總結
 
-总而言之，要想构建一个安全、稳定、用户体验好的 Web 应用，前后端数据校验和后端权限校验这三道关卡，都得设好，而且各有侧重：
+總而言之，要想構建一個安全、穩定、用戶體驗好的 Web 應用，前後端數據校驗和後端權限校驗這三道關卡，都得設好，而且各有側重：
 
-- **前端数据校验：** 提升用户体验，减少无效请求，是第一道“友好”的防线。
-- **后端数据校验：** 保证数据格式正确、符合业务规则，是防止“脏数据”入库的“技术”防线。 Bean Validation 允许我们用注解的方式，直接在 JavaBean（比如我们的 DTO 对象）的属性上声明校验规则，非常方便。
-- **后端权限校验：** 确保“对的人”做“对的事”，是防止越权操作的“安全”防线。Spring Security、Shiro、Sa-Token 等框架可以帮助我们实现权限校验。
+- **前端數據校驗：** 提升用戶體驗，減少無效請求，是第一道“友好”的防線。
+- **後端數據校驗：** 保證數據格式正確、符合業務規則，是防止“髒數據”入庫的“技術”防線。 Bean Validation 允許我們用註解的方式，直接在 JavaBean（比如我們的 DTO 對象）的屬性上聲明校驗規則，非常方便。
+- **後端權限校驗：** 確保“對的人”做“對的事”，是防止越權操作的“安全”防線。Spring Security、Shiro、Sa-Token 等框架可以幫助我們實現權限校驗。
 
-## 参考
+## 參考
 
-- 为什么前后端都需要进行数据校验？: <https://juejin.cn/post/7306045519099658240>
-- 权限系统设计详解：<https://javaguide.cn/system-design/security/design-of-authority-system.html>
+- 爲什麼前後端都需要進行數據校驗？: <https://juejin.cn/post/7306045519099658240>
+- 權限系統設計詳解：<https://javaguide.cn/system-design/security/design-of-authority-system.html>

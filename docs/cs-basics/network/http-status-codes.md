@@ -1,39 +1,39 @@
 ---
-title: HTTP 常见状态码总结（应用层）
-category: 计算机基础
+title: HTTP 常見狀態碼總結（應用層）
+category: 計算機基礎
 tag:
-  - 计算机网络
+  - 計算機網絡
 head:
   - - meta
     - name: keywords
-      content: HTTP 状态码,2xx,3xx,4xx,5xx,重定向,错误码,201 Created,204 No Content
+      content: HTTP 狀態碼,2xx,3xx,4xx,5xx,重定向,錯誤碼,201 Created,204 No Content
   - - meta
     - name: description
-      content: 汇总常见 HTTP 状态码含义与使用场景，强调 201/204 等易混淆点，提升接口设计与调试效率。
+      content: 彙總常見 HTTP 狀態碼含義與使用場景，強調 201/204 等易混淆點，提升接口設計與調試效率。
 ---
 
-HTTP 状态码用于描述 HTTP 请求的结果，比如 2xx 就代表请求被成功处理。
+HTTP 狀態碼用於描述 HTTP 請求的結果，比如 2xx 就代表請求被成功處理。
 
-![常见 HTTP 状态码](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-status-code.png)
+![常見 HTTP 狀態碼](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-status-code.png)
 
-### 1xx Informational（信息性状态码）
+### 1xx Informational（信息性狀態碼）
 
-相比于其他类别状态码来说，1xx 你平时你大概率不会碰到，所以这里直接跳过。
+相比於其他類別狀態碼來說，1xx 你平時你大概率不會碰到，所以這裏直接跳過。
 
-### 2xx Success（成功状态码）
+### 2xx Success（成功狀態碼）
 
-- **200 OK**：请求被成功处理。例如，发送一个查询用户数据的 HTTP 请求到服务端，服务端正确返回了用户数据。这个是我们平时最常见的一个 HTTP 状态码。
-- **201 Created**：请求被成功处理并且在服务端创建了~~一个新的资源~~。例如，通过 POST 请求创建一个新的用户。
-- **202 Accepted**：服务端已经接收到了请求，但是还未处理。例如，发送一个需要服务端花费较长时间处理的请求（如报告生成、Excel 导出），服务端接收了请求但尚未处理完毕。
-- **204 No Content**：服务端已经成功处理了请求，但是没有返回任何内容。例如，发送请求删除一个用户，服务器成功处理了删除操作但没有返回任何内容。
+- **200 OK**：請求被成功處理。例如，發送一個查詢用戶數據的 HTTP 請求到服務端，服務端正確返回了用戶數據。這個是我們平時最常見的一個 HTTP 狀態碼。
+- **201 Created**：請求被成功處理並且在服務端創建了~~一個新的資源~~。例如，通過 POST 請求創建一個新的用戶。
+- **202 Accepted**：服務端已經接收到了請求，但是還未處理。例如，發送一個需要服務端花費較長時間處理的請求（如報告生成、Excel 導出），服務端接收了請求但尚未處理完畢。
+- **204 No Content**：服務端已經成功處理了請求，但是沒有返回任何內容。例如，發送請求刪除一個用戶，服務器成功處理了刪除操作但沒有返回任何內容。
 
-🐛 修正（参见：[issue#2458](https://github.com/Snailclimb/JavaGuide/issues/2458)）：201 Created 状态码更准确点来说是创建一个或多个新的资源，可以参考：<https://httpwg.org/specs/rfc9110.html#status.201>。
+🐛 修正（參見：[issue#2458](https://github.com/Snailclimb/JavaGuide/issues/2458)）：201 Created 狀態碼更準確點來說是創建一個或多個新的資源，可以參考：<https://httpwg.org/specs/rfc9110.html#status.201>。
 
 ![](https://oss.javaguide.cn/github/javaguide/cs-basics/network/rfc9110-201-created.png)
 
-这里格外提一下 204 状态码，平时学习/工作中见到的次数并不多。
+這裏格外提一下 204 狀態碼，平時學習/工作中見到的次數並不多。
 
-[HTTP RFC 2616 对 204 状态码的描述](https://tools.ietf.org/html/rfc2616#section-10.2.5)如下：
+[HTTP RFC 2616 對 204 狀態碼的描述](https://tools.ietf.org/html/rfc2616#section-10.2.5)如下：
 
 > The server has fulfilled the request but does not need to return an
 > entity-body, and might want to return updated metainformation. The
@@ -51,29 +51,29 @@ HTTP 状态码用于描述 HTTP 请求的结果，比如 2xx 就代表请求被�
 > The 204 response MUST NOT include a message-body, and thus is always
 > terminated by the first empty line after the header fields.
 
-简单来说，204 状态码描述的是我们向服务端发送 HTTP 请求之后，只关注处理结果是否成功的场景。也就是说我们需要的就是一个结果：true/false。
+簡單來說，204 狀態碼描述的是我們向服務端發送 HTTP 請求之後，只關注處理結果是否成功的場景。也就是說我們需要的就是一個結果：true/false。
 
-举个例子：你要追一个女孩子，你问女孩子：“我能追你吗？”，女孩子回答：“好！”。我们把这个女孩子当做是服务端就很好理解 204 状态码了。
+舉個例子：你要追一個女孩子，你問女孩子：“我能追你嗎？”，女孩子回答：“好！”。我們把這個女孩子當做是服務端就很好理解 204 狀態碼了。
 
-### 3xx Redirection（重定向状态码）
+### 3xx Redirection（重定向狀態碼）
 
-- **301 Moved Permanently**：资源被永久重定向了。比如你的网站的网址更换了。
-- **302 Found**：资源被临时重定向了。比如你的网站的某些资源被暂时转移到另外一个网址。
+- **301 Moved Permanently**：資源被永久重定向了。比如你的網站的網址更換了。
+- **302 Found**：資源被臨時重定向了。比如你的網站的某些資源被暫時轉移到另外一個網址。
 
-### 4xx Client Error（客户端错误状态码）
+### 4xx Client Error（客戶端錯誤狀態碼）
 
-- **400 Bad Request**：发送的 HTTP 请求存在问题。比如请求参数不合法、请求方法错误。
-- **401 Unauthorized**：未认证却请求需要认证之后才能访问的资源。
-- **403 Forbidden**：直接拒绝 HTTP 请求，不处理。一般用来针对非法请求。
-- **404 Not Found**：你请求的资源未在服务端找到。比如你请求某个用户的信息，服务端并没有找到指定的用户。
-- **409 Conflict**：表示请求的资源与服务端当前的状态存在冲突，请求无法被处理。
+- **400 Bad Request**：發送的 HTTP 請求存在問題。比如請求參數不合法、請求方法錯誤。
+- **401 Unauthorized**：未認證卻請求需要認證之後才能訪問的資源。
+- **403 Forbidden**：直接拒絕 HTTP 請求，不處理。一般用來針對非法請求。
+- **404 Not Found**：你請求的資源未在服務端找到。比如你請求某個用戶的信息，服務端並沒有找到指定的用戶。
+- **409 Conflict**：表示請求的資源與服務端當前的狀態存在衝突，請求無法被處理。
 
-### 5xx Server Error（服务端错误状态码）
+### 5xx Server Error（服務端錯誤狀態碼）
 
-- **500 Internal Server Error**：服务端出问题了（通常是服务端出 Bug 了）。比如你服务端处理请求的时候突然抛出异常，但是异常并未在服务端被正确处理。
-- **502 Bad Gateway**：我们的网关将请求转发到服务端，但是服务端返回的却是一个错误的响应。
+- **500 Internal Server Error**：服務端出問題了（通常是服務端出 Bug 了）。比如你服務端處理請求的時候突然拋出異常，但是異常並未在服務端被正確處理。
+- **502 Bad Gateway**：我們的網關將請求轉發到服務端，但是服務端返回的卻是一個錯誤的響應。
 
-### 参考
+### 參考
 
 - <https://www.restapitutorial.com/httpstatuscodes.html>
 - <https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Status>

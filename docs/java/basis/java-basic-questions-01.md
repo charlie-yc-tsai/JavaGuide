@@ -1,299 +1,299 @@
 ---
-title: Java基础常见面试题总结(上)
+title: Java基礎常見面試題總結(上)
 category: Java
 tag:
-  - Java基础
+  - Java基礎
 head:
   - - meta
     - name: keywords
-      content: Java特点,Java SE,Java EE,Java ME,Java虚拟机,JVM,JDK,JRE,字节码,Java编译与解释,AOT编译,云原生,AOT与JIT对比,GraalVM,Oracle JDK与OpenJDK区别,OpenJDK,LTS支持,多线程支持,静态变量,成员变量与局部变量区别,包装类型缓存机制,自动装箱与拆箱,浮点数精度丢失,BigDecimal,Java基本数据类型,Java标识符与关键字,移位运算符,Java注释,静态方法与实例方法,方法重载与重写,可变长参数,Java性能优化
+      content: Java特點,Java SE,Java EE,Java ME,Java虛擬機,JVM,JDK,JRE,字節碼,Java編譯與解釋,AOT編譯,雲原生,AOT與JIT對比,GraalVM,Oracle JDK與OpenJDK區別,OpenJDK,LTS支持,多線程支持,靜態變量,成員變量與局部變量區別,包裝類型緩存機制,自動裝箱與拆箱,浮點數精度丟失,BigDecimal,Java基本數據類型,Java標識符與關鍵字,移位運算符,Java註釋,靜態方法與實例方法,方法重載與重寫,可變長參數,Java性能優化
   - - meta
     - name: description
-      content: 全网质量最高的Java基础常见知识点和面试题总结，希望对你有帮助！
+      content: 全網質量最高的Java基礎常見知識點和麪試題總結，希望對你有幫助！
 ---
 
 <!-- @include: @small-advertisement.snippet.md -->
 
-## 基础概念与常识
+## 基礎概念與常識
 
-### Java 语言有哪些特点?
+### Java 語言有哪些特點?
 
-1. 简单易学（语法简单，上手容易）；
-2. 面向对象（封装，继承，多态）；
-3. 平台无关性（ Java 虚拟机实现平台无关性）；
-4. 支持多线程（ C++ 语言没有内置的多线程机制，因此必须调用操作系统的多线程功能来进行多线程程序设计，而 Java 语言却提供了多线程支持）；
-5. 可靠性（具备异常处理和自动内存管理机制）；
-6. 安全性（Java 语言本身的设计就提供了多重安全防护机制如访问权限修饰符、限制程序直接访问操作系统资源）；
-7. 高效性（通过 Just In Time 编译器等技术的优化，Java 语言的运行效率还是非常不错的）；
-8. 支持网络编程并且很方便；
-9. 编译与解释并存；
+1. 簡單易學（語法簡單，上手容易）；
+2. 面向對象（封裝，繼承，多態）；
+3. 平臺無關性（ Java 虛擬機實現平臺無關性）；
+4. 支持多線程（ C++ 語言沒有內置的多線程機制，因此必須調用操作系統的多線程功能來進行多線程程序設計，而 Java 語言卻提供了多線程支持）；
+5. 可靠性（具備異常處理和自動內存管理機制）；
+6. 安全性（Java 語言本身的設計就提供了多重安全防護機制如訪問權限修飾符、限制程序直接訪問操作系統資源）；
+7. 高效性（通過 Just In Time 編譯器等技術的優化，Java 語言的運行效率還是非常不錯的）；
+8. 支持網絡編程並且很方便；
+9. 編譯與解釋並存；
 10. ……
 
-> **🐛 修正（参见：[issue#544](https://github.com/Snailclimb/JavaGuide/issues/544)）**：C++11 开始（2011 年的时候）,C++就引入了多线程库，在 windows、linux、macos 都可以使用`std::thread`和`std::async`来创建线程。参考链接：<http://www.cplusplus.com/reference/thread/thread/?kw=thread>
+> **🐛 修正（參見：[issue#544](https://github.com/Snailclimb/JavaGuide/issues/544)）**：C++11 開始（2011 年的時候）,C++就引入了多線程庫，在 windows、linux、macos 都可以使用`std::thread`和`std::async`來創建線程。參考鏈接：<http://www.cplusplus.com/reference/thread/thread/?kw=thread>
 
 🌈 拓展一下：
 
-“Write Once, Run Anywhere（一次编写，随处运行）”这句宣传口号，真心经典，流传了好多年！以至于，直到今天，依然有很多人觉得跨平台是 Java 语言最大的优势。实际上，跨平台已经不是 Java 最大的卖点了，各种 JDK 新特性也不是。目前市面上虚拟化技术已经非常成熟，比如你通过 Docker 就很容易实现跨平台了。在我看来，Java 强大的生态才是！
+“Write Once, Run Anywhere（一次編寫，隨處運行）”這句宣傳口號，真心經典，流傳了好多年！以至於，直到今天，依然有很多人覺得跨平臺是 Java 語言最大的優勢。實際上，跨平臺已經不是 Java 最大的賣點了，各種 JDK 新特性也不是。目前市面上虛擬化技術已經非常成熟，比如你通過 Docker 就很容易實現跨平臺了。在我看來，Java 強大的生態纔是！
 
 ### Java SE vs Java EE
 
-- Java SE（Java Platform，Standard Edition）: Java 平台标准版，Java 编程语言的基础，它包含了支持 Java 应用程序开发和运行的核心类库以及虚拟机等核心组件。Java SE 可以用于构建桌面应用程序或简单的服务器应用程序。
-- Java EE（Java Platform, Enterprise Edition ）：Java 平台企业版，建立在 Java SE 的基础上，包含了支持企业级应用程序开发和部署的标准和规范（比如 Servlet、JSP、EJB、JDBC、JPA、JTA、JavaMail、JMS）。 Java EE 可以用于构建分布式、可移植、健壮、可伸缩和安全的服务端 Java 应用程序，例如 Web 应用程序。
+- Java SE（Java Platform，Standard Edition）: Java 平臺標準版，Java 編程語言的基礎，它包含了支持 Java 應用程序開發和運行的核心類庫以及虛擬機等核心組件。Java SE 可以用於構建桌面應用程序或簡單的服務器應用程序。
+- Java EE（Java Platform, Enterprise Edition ）：Java 平臺企業版，建立在 Java SE 的基礎上，包含了支持企業級應用程序開發和部署的標準和規範（比如 Servlet、JSP、EJB、JDBC、JPA、JTA、JavaMail、JMS）。 Java EE 可以用於構建分佈式、可移植、健壯、可伸縮和安全的服務端 Java 應用程序，例如 Web 應用程序。
 
-简单来说，Java SE 是 Java 的基础版本，Java EE 是 Java 的高级版本。Java SE 更适合开发桌面应用程序或简单的服务器应用程序，Java EE 更适合开发复杂的企业级应用程序或 Web 应用程序。
+簡單來說，Java SE 是 Java 的基礎版本，Java EE 是 Java 的高級版本。Java SE 更適合開發桌面應用程序或簡單的服務器應用程序，Java EE 更適合開發複雜的企業級應用程序或 Web 應用程序。
 
-除了 Java SE 和 Java EE，还有一个 Java ME（Java Platform，Micro Edition）。Java ME 是 Java 的微型版本，主要用于开发嵌入式消费电子设备的应用程序，例如手机、PDA、机顶盒、冰箱、空调等。Java ME 无需重点关注，知道有这个东西就好了，现在已经用不上了。
+除了 Java SE 和 Java EE，還有一個 Java ME（Java Platform，Micro Edition）。Java ME 是 Java 的微型版本，主要用於開發嵌入式消費電子設備的應用程序，例如手機、PDA、機頂盒、冰箱、空調等。Java ME 無需重點關注，知道有這個東西就好了，現在已經用不上了。
 
 ### ⭐️JVM vs JDK vs JRE
 
 #### JVM
 
-Java 虚拟机（Java Virtual Machine, JVM）是运行 Java 字节码的虚拟机。JVM 有针对不同系统的特定实现（Windows，Linux，macOS），目的是使用相同的字节码，它们都会给出相同的结果。字节码和不同系统的 JVM 实现是 Java 语言“一次编译，随处可以运行”的关键所在。
+Java 虛擬機（Java Virtual Machine, JVM）是運行 Java 字節碼的虛擬機。JVM 有針對不同系統的特定實現（Windows，Linux，macOS），目的是使用相同的字節碼，它們都會給出相同的結果。字節碼和不同系統的 JVM 實現是 Java 語言“一次編譯，隨處可以運行”的關鍵所在。
 
-如下图所示，不同编程语言（Java、Groovy、Kotlin、JRuby、Clojure ...）通过各自的编译器编译成 `.class` 文件，并最终通过 JVM 在不同平台（Windows、Mac、Linux）上运行。
+如下圖所示，不同編程語言（Java、Groovy、Kotlin、JRuby、Clojure ...）通過各自的編譯器編譯成 `.class` 文件，並最終通過 JVM 在不同平臺（Windows、Mac、Linux）上運行。
 
-![运行在 Java 虚拟机之上的编程语言](https://oss.javaguide.cn/github/javaguide/java/basis/java-virtual-machine-program-language-os.png)
+![運行在 Java 虛擬機之上的編程語言](https://oss.javaguide.cn/github/javaguide/java/basis/java-virtual-machine-program-language-os.png)
 
-**JVM 并不是只有一种！只要满足 JVM 规范，每个公司、组织或者个人都可以开发自己的专属 JVM。** 也就是说我们平时接触到的 HotSpot VM 仅仅是是 JVM 规范的一种实现而已。
+**JVM 並不是隻有一種！只要滿足 JVM 規範，每個公司、組織或者個人都可以開發自己的專屬 JVM。** 也就是說我們平時接觸到的 HotSpot VM 僅僅是是 JVM 規範的一種實現而已。
 
-除了我们平时最常用的 HotSpot VM 外，还有 J9 VM、Zing VM、JRockit VM 等 JVM 。维基百科上就有常见 JVM 的对比：[Comparison of Java virtual machines](https://en.wikipedia.org/wiki/Comparison_of_Java_virtual_machines) ，感兴趣的可以去看看。并且，你可以在 [Java SE Specifications](https://docs.oracle.com/javase/specs/index.html) 上找到各个版本的 JDK 对应的 JVM 规范。
+除了我們平時最常用的 HotSpot VM 外，還有 J9 VM、Zing VM、JRockit VM 等 JVM 。維基百科上就有常見 JVM 的對比：[Comparison of Java virtual machines](https://en.wikipedia.org/wiki/Comparison_of_Java_virtual_machines) ，感興趣的可以去看看。並且，你可以在 [Java SE Specifications](https://docs.oracle.com/javase/specs/index.html) 上找到各個版本的 JDK 對應的 JVM 規範。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/basis/JavaSeSpecifications.jpg)
 
 #### JDK 和 JRE
 
-JDK（Java Development Kit）是一个功能齐全的 Java 开发工具包，供开发者使用，用于创建和编译 Java 程序。它包含了 JRE（Java Runtime Environment），以及编译器 javac 和其他工具，如 javadoc（文档生成器）、jdb（调试器）、jconsole（监控工具）、javap（反编译工具）等。
+JDK（Java Development Kit）是一個功能齊全的 Java 開發工具包，供開發者使用，用於創建和編譯 Java 程序。它包含了 JRE（Java Runtime Environment），以及編譯器 javac 和其他工具，如 javadoc（文檔生成器）、jdb（調試器）、jconsole（監控工具）、javap（反編譯工具）等。
 
-JRE 是运行已编译 Java 程序所需的环境，主要包含以下两个部分：
+JRE 是運行已編譯 Java 程序所需的環境，主要包含以下兩個部分：
 
-1. **JVM** : 也就是我们上面提到的 Java 虚拟机。
-2. **Java 基础类库（Class Library）**：一组标准的类库，提供常用的功能和 API（如 I/O 操作、网络通信、数据结构等）。
+1. **JVM** : 也就是我們上面提到的 Java 虛擬機。
+2. **Java 基礎類庫（Class Library）**：一組標準的類庫，提供常用的功能和 API（如 I/O 操作、網絡通信、數據結構等）。
 
-简单来说，JRE 只包含运行 Java 程序所需的环境和类库，而 JDK 不仅包含 JRE，还包括用于开发和调试 Java 程序的工具。
+簡單來說，JRE 只包含運行 Java 程序所需的環境和類庫，而 JDK 不僅包含 JRE，還包括用於開發和調試 Java 程序的工具。
 
-如果需要编写、编译 Java 程序或使用 Java API 文档，就需要安装 JDK。某些需要 Java 特性的应用程序（如 JSP 转换为 Servlet 或使用反射）也可能需要 JDK 来编译和运行 Java 代码。因此，即使不进行 Java 开发工作，有时也可能需要安装 JDK。
+如果需要編寫、編譯 Java 程序或使用 Java API 文檔，就需要安裝 JDK。某些需要 Java 特性的應用程序（如 JSP 轉換爲 Servlet 或使用反射）也可能需要 JDK 來編譯和運行 Java 代碼。因此，即使不進行 Java 開發工作，有時也可能需要安裝 JDK。
 
-下图清晰展示了 JDK、JRE 和 JVM 的关系。
+下圖清晰展示了 JDK、JRE 和 JVM 的關係。
 
 ![jdk-include-jre](https://oss.javaguide.cn/github/javaguide/java/basis/jdk-include-jre.png)
 
-不过，从 JDK 9 开始，就不需要区分 JDK 和 JRE 的关系了，取而代之的是模块系统（JDK 被重新组织成 94 个模块）+ [jlink](http://openjdk.java.net/jeps/282) 工具 (随 Java 9 一起发布的新命令行工具，用于生成自定义 Java 运行时映像，该映像仅包含给定应用程序所需的模块) 。并且，从 JDK 11 开始，Oracle 不再提供单独的 JRE 下载。
+不過，從 JDK 9 開始，就不需要區分 JDK 和 JRE 的關係了，取而代之的是模塊系統（JDK 被重新組織成 94 個模塊）+ [jlink](http://openjdk.java.net/jeps/282) 工具 (隨 Java 9 一起發佈的新命令行工具，用於生成自定義 Java 運行時映像，該映像僅包含給定應用程序所需的模塊) 。並且，從 JDK 11 開始，Oracle 不再提供單獨的 JRE 下載。
 
-在 [Java 9 新特性概览](https://javaguide.cn/java/new-features/java9.html)这篇文章中，我在介绍模块化系统的时候提到：
+在 [Java 9 新特性概覽](https://javaguide.cn/java/new-features/java9.html)這篇文章中，我在介紹模塊化系統的時候提到：
 
-> 在引入了模块系统之后，JDK 被重新组织成 94 个模块。Java 应用可以通过新增的 jlink 工具，创建出只包含所依赖的 JDK 模块的自定义运行时镜像。这样可以极大的减少 Java 运行时环境的大小。
+> 在引入了模塊系統之後，JDK 被重新組織成 94 個模塊。Java 應用可以通過新增的 jlink 工具，創建出只包含所依賴的 JDK 模塊的自定義運行時鏡像。這樣可以極大的減少 Java 運行時環境的大小。
 
-也就是说，可以用 jlink 根据自己的需求，创建一个更小的 runtime（运行时），而不是不管什么应用，都是同样的 JRE。
+也就是說，可以用 jlink 根據自己的需求，創建一個更小的 runtime（運行時），而不是不管什麼應用，都是同樣的 JRE。
 
-定制的、模块化的 Java 运行时映像有助于简化 Java 应用的部署和节省内存并增强安全性和可维护性。这对于满足现代应用程序架构的需求，如虚拟化、容器化、微服务和云原生开发，是非常重要的。
+定製的、模塊化的 Java 運行時映像有助於簡化 Java 應用的部署和節省內存並增強安全性和可維護性。這對於滿足現代應用程序架構的需求，如虛擬化、容器化、微服務和雲原生開發，是非常重要的。
 
-### ⭐️什么是字节码?采用字节码的好处是什么?
+### ⭐️什麼是字節碼?採用字節碼的好處是什麼?
 
-在 Java 中，JVM 可以理解的代码就叫做字节码（即扩展名为 `.class` 的文件），它不面向任何特定的处理器，只面向虚拟机。Java 语言通过字节码的方式，在一定程度上解决了传统解释型语言执行效率低的问题，同时又保留了解释型语言可移植的特点。所以， Java 程序运行时相对来说还是高效的（不过，和 C、 C++，Rust，Go 等语言还是有一定差距的），而且，由于字节码并不针对一种特定的机器，因此，Java 程序无须重新编译便可在多种不同操作系统的计算机上运行。
+在 Java 中，JVM 可以理解的代碼就叫做字節碼（即擴展名爲 `.class` 的文件），它不面向任何特定的處理器，只面向虛擬機。Java 語言通過字節碼的方式，在一定程度上解決了傳統解釋型語言執行效率低的問題，同時又保留了解釋型語言可移植的特點。所以， Java 程序運行時相對來說還是高效的（不過，和 C、 C++，Rust，Go 等語言還是有一定差距的），而且，由於字節碼並不針對一種特定的機器，因此，Java 程序無須重新編譯便可在多種不同操作系統的計算機上運行。
 
-**Java 程序从源代码到运行的过程如下图所示**：
+**Java 程序從源代碼到運行的過程如下圖所示**：
 
-![Java程序转变为机器代码的过程](https://oss.javaguide.cn/github/javaguide/java/basis/java-code-to-machine-code.png)
+![Java程序轉變爲機器代碼的過程](https://oss.javaguide.cn/github/javaguide/java/basis/java-code-to-machine-code.png)
 
-我们需要格外注意的是 `.class->机器码` 这一步。在这一步 JVM 类加载器首先加载字节码文件，然后通过解释器逐行解释执行，这种方式的执行速度会相对比较慢。而且，有些方法和代码块是经常需要被调用的(也就是所谓的热点代码)，所以后面引进了 **JIT（Just in Time Compilation）** 编译器，而 JIT 属于运行时编译。当 JIT 编译器完成第一次编译后，其会将字节码对应的机器码保存下来，下次可以直接使用。而我们知道，机器码的运行效率肯定是高于 Java 解释器的。这也解释了我们为什么经常会说 **Java 是编译与解释共存的语言** 。
+我們需要格外注意的是 `.class->機器碼` 這一步。在這一步 JVM 類加載器首先加載字節碼文件，然後通過解釋器逐行解釋執行，這種方式的執行速度會相對比較慢。而且，有些方法和代碼塊是經常需要被調用的(也就是所謂的熱點代碼)，所以後面引進了 **JIT（Just in Time Compilation）** 編譯器，而 JIT 屬於運行時編譯。當 JIT 編譯器完成第一次編譯後，其會將字節碼對應的機器碼保存下來，下次可以直接使用。而我們知道，機器碼的運行效率肯定是高於 Java 解釋器的。這也解釋了我們爲什麼經常會說 **Java 是編譯與解釋共存的語言** 。
 
-> 🌈 拓展阅读：
+> 🌈 拓展閱讀：
 >
-> - [基本功 | Java 即时编译器原理解析及实践 - 美团技术团队](https://tech.meituan.com/2020/10/22/java-jit-practice-in-meituan.html)
-> - [基于静态编译构建微服务应用 - 阿里巴巴中间件](https://mp.weixin.qq.com/s/4haTyXUmh8m-dBQaEzwDJw)
+> - [基本功 | Java 即時編譯器原理解析及實踐 - 美團技術團隊](https://tech.meituan.com/2020/10/22/java-jit-practice-in-meituan.html)
+> - [基於靜態編譯構建微服務應用 - 阿里巴巴中間件](https://mp.weixin.qq.com/s/4haTyXUmh8m-dBQaEzwDJw)
 
-![Java程序转变为机器代码的过程](https://oss.javaguide.cn/github/javaguide/java/basis/java-code-to-machine-code-with-jit.png)
+![Java程序轉變爲機器代碼的過程](https://oss.javaguide.cn/github/javaguide/java/basis/java-code-to-machine-code-with-jit.png)
 
-> HotSpot 采用了惰性评估(Lazy Evaluation)的做法，根据二八定律，消耗大部分系统资源的只有那一小部分的代码（热点代码），而这也就是 JIT 所需要编译的部分。JVM 会根据代码每次被执行的情况收集信息并相应地做出一些优化，因此执行的次数越多，它的速度就越快。
+> HotSpot 採用了惰性評估(Lazy Evaluation)的做法，根據二八定律，消耗大部分系統資源的只有那一小部分的代碼（熱點代碼），而這也就是 JIT 所需要編譯的部分。JVM 會根據代碼每次被執行的情況收集信息並相應地做出一些優化，因此執行的次數越多，它的速度就越快。
 
-JDK、JRE、JVM、JIT 这四者的关系如下图所示。
+JDK、JRE、JVM、JIT 這四者的關係如下圖所示。
 
-![JDK、JRE、JVM、JIT 这四者的关系](https://oss.javaguide.cn/github/javaguide/java/basis/jdk-jre-jvm-jit.png)
+![JDK、JRE、JVM、JIT 這四者的關係](https://oss.javaguide.cn/github/javaguide/java/basis/jdk-jre-jvm-jit.png)
 
-下面这张图是 JVM 的大致结构模型。
+下面這張圖是 JVM 的大致結構模型。
 
-![JVM 的大致结构模型](https://oss.javaguide.cn/github/javaguide/java/basis/jvm-rough-structure-model.png)
+![JVM 的大致結構模型](https://oss.javaguide.cn/github/javaguide/java/basis/jvm-rough-structure-model.png)
 
-### ⭐️为什么说 Java 语言“编译与解释并存”？
+### ⭐️爲什麼說 Java 語言“編譯與解釋並存”？
 
-其实这个问题我们讲字节码的时候已经提到过，因为比较重要，所以我们这里再提一下。
+其實這個問題我們講字節碼的時候已經提到過，因爲比較重要，所以我們這裏再提一下。
 
-我们可以将高级编程语言按照程序的执行方式分为两种：
+我們可以將高級編程語言按照程序的執行方式分爲兩種：
 
-- **编译型**：[编译型语言](https://zh.wikipedia.org/wiki/%E7%B7%A8%E8%AD%AF%E8%AA%9E%E8%A8%80) 会通过[编译器](https://zh.wikipedia.org/wiki/%E7%B7%A8%E8%AD%AF%E5%99%A8)将源代码一次性翻译成可被该平台执行的机器码。一般情况下，编译语言的执行速度比较快，开发效率比较低。常见的编译性语言有 C、C++、Go、Rust 等等。
-- **解释型**：[解释型语言](https://zh.wikipedia.org/wiki/%E7%9B%B4%E8%AD%AF%E8%AA%9E%E8%A8%80)会通过[解释器](https://zh.wikipedia.org/wiki/直譯器)一句一句的将代码解释（interpret）为机器代码后再执行。解释型语言开发效率比较快，执行速度比较慢。常见的解释性语言有 Python、JavaScript、PHP 等等。
+- **編譯型**：[編譯型語言](https://zh.wikipedia.org/wiki/%E7%B7%A8%E8%AD%AF%E8%AA%9E%E8%A8%80) 會通過[編譯器](https://zh.wikipedia.org/wiki/%E7%B7%A8%E8%AD%AF%E5%99%A8)將源代碼一次性翻譯成可被該平臺執行的機器碼。一般情況下，編譯語言的執行速度比較快，開發效率比較低。常見的編譯性語言有 C、C++、Go、Rust 等等。
+- **解釋型**：[解釋型語言](https://zh.wikipedia.org/wiki/%E7%9B%B4%E8%AD%AF%E8%AA%9E%E8%A8%80)會通過[解釋器](https://zh.wikipedia.org/wiki/直譯器)一句一句的將代碼解釋（interpret）爲機器代碼後再執行。解釋型語言開發效率比較快，執行速度比較慢。常見的解釋性語言有 Python、JavaScript、PHP 等等。
 
-![编译型语言和解释型语言](https://oss.javaguide.cn/github/javaguide/java/basis/compiled-and-interpreted-languages.png)
+![編譯型語言和解釋型語言](https://oss.javaguide.cn/github/javaguide/java/basis/compiled-and-interpreted-languages.png)
 
-根据维基百科介绍：
+根據維基百科介紹：
 
-> 为了改善解释语言的效率而发展出的[即时编译](https://zh.wikipedia.org/wiki/即時編譯)技术，已经缩小了这两种语言间的差距。这种技术混合了编译语言与解释型语言的优点，它像编译语言一样，先把程序源代码编译成[字节码](https://zh.wikipedia.org/wiki/字节码)。到执行期时，再将字节码直译，之后执行。[Java](https://zh.wikipedia.org/wiki/Java)与[LLVM](https://zh.wikipedia.org/wiki/LLVM)是这种技术的代表产物。
+> 爲了改善解釋語言的效率而發展出的[即時編譯](https://zh.wikipedia.org/wiki/即時編譯)技術，已經縮小了這兩種語言間的差距。這種技術混合了編譯語言與解釋型語言的優點，它像編譯語言一樣，先把程序源代碼編譯成[字節碼](https://zh.wikipedia.org/wiki/字節碼)。到執行期時，再將字節碼直譯，之後執行。[Java](https://zh.wikipedia.org/wiki/Java)與[LLVM](https://zh.wikipedia.org/wiki/LLVM)是這種技術的代表產物。
 >
-> 相关阅读：[基本功 | Java 即时编译器原理解析及实践](https://tech.meituan.com/2020/10/22/java-jit-practice-in-meituan.html)
+> 相關閱讀：[基本功 | Java 即時編譯器原理解析及實踐](https://tech.meituan.com/2020/10/22/java-jit-practice-in-meituan.html)
 
-**为什么说 Java 语言“编译与解释并存”？**
+**爲什麼說 Java 語言“編譯與解釋並存”？**
 
-这是因为 Java 语言既具有编译型语言的特征，也具有解释型语言的特征。因为 Java 程序要经过先编译，后解释两个步骤，由 Java 编写的程序需要先经过编译步骤，生成字节码（`.class` 文件），这种字节码必须由 Java 解释器来解释执行。
+這是因爲 Java 語言既具有編譯型語言的特徵，也具有解釋型語言的特徵。因爲 Java 程序要經過先編譯，後解釋兩個步驟，由 Java 編寫的程序需要先經過編譯步驟，生成字節碼（`.class` 文件），這種字節碼必須由 Java 解釋器來解釋執行。
 
-### AOT 有什么优点？为什么不全部使用 AOT 呢？
+### AOT 有什麼優點？爲什麼不全部使用 AOT 呢？
 
-JDK 9 引入了一种新的编译模式 **AOT(Ahead of Time Compilation)** 。和 JIT 不同的是，这种编译模式会在程序被执行前就将其编译成机器码，属于静态编译（C、 C++，Rust，Go 等语言就是静态编译）。AOT 避免了 JIT 预热等各方面的开销，可以提高 Java 程序的启动速度，避免预热时间长。并且，AOT 还能减少内存占用和增强 Java 程序的安全性（AOT 编译后的代码不容易被反编译和修改），特别适合云原生场景。
+JDK 9 引入了一種新的編譯模式 **AOT(Ahead of Time Compilation)** 。和 JIT 不同的是，這種編譯模式會在程序被執行前就將其編譯成機器碼，屬於靜態編譯（C、 C++，Rust，Go 等語言就是靜態編譯）。AOT 避免了 JIT 預熱等各方面的開銷，可以提高 Java 程序的啓動速度，避免預熱時間長。並且，AOT 還能減少內存佔用和增強 Java 程序的安全性（AOT 編譯後的代碼不容易被反編譯和修改），特別適合雲原生場景。
 
-**JIT 与 AOT 两者的关键指标对比**:
+**JIT 與 AOT 兩者的關鍵指標對比**:
 
 <img src="https://oss.javaguide.cn/github/javaguide/java/basis/jit-vs-aot.png" alt="JIT vs AOT" style="zoom: 25%;" />
 
-可以看出，AOT 的主要优势在于启动时间、内存占用和打包体积。JIT 的主要优势在于具备更高的极限处理能力，可以降低请求的最大延迟。
+可以看出，AOT 的主要優勢在於啓動時間、內存佔用和打包體積。JIT 的主要優勢在於具備更高的極限處理能力，可以降低請求的最大延遲。
 
-提到 AOT 就不得不提 [GraalVM](https://www.graalvm.org/) 了！GraalVM 是一种高性能的 JDK（完整的 JDK 发行版本），它可以运行 Java 和其他 JVM 语言，以及 JavaScript、Python 等非 JVM 语言。 GraalVM 不仅能提供 AOT 编译，还能提供 JIT 编译。感兴趣的同学，可以去看看 GraalVM 的官方文档：<https://www.graalvm.org/latest/docs/>。如果觉得官方文档看着比较难理解的话，也可以找一些文章来看看，比如：
+提到 AOT 就不得不提 [GraalVM](https://www.graalvm.org/) 了！GraalVM 是一種高性能的 JDK（完整的 JDK 發行版本），它可以運行 Java 和其他 JVM 語言，以及 JavaScript、Python 等非 JVM 語言。 GraalVM 不僅能提供 AOT 編譯，還能提供 JIT 編譯。感興趣的同學，可以去看看 GraalVM 的官方文檔：<https://www.graalvm.org/latest/docs/>。如果覺得官方文檔看着比較難理解的話，也可以找一些文章來看看，比如：
 
-- [基于静态编译构建微服务应用](https://mp.weixin.qq.com/s/4haTyXUmh8m-dBQaEzwDJw)
-- [走向 Native 化：Spring&Dubbo AOT 技术示例与原理讲解](https://cn.dubbo.apache.org/zh-cn/blog/2023/06/28/%e8%b5%b0%e5%90%91-native-%e5%8c%96springdubbo-aot-%e6%8a%80%e6%9c%af%e7%a4%ba%e4%be%8b%e4%b8%8e%e5%8e%9f%e7%90%86%e8%ae%b2%e8%a7%a3/)
+- [基於靜態編譯構建微服務應用](https://mp.weixin.qq.com/s/4haTyXUmh8m-dBQaEzwDJw)
+- [走向 Native 化：Spring&Dubbo AOT 技術示例與原理講解](https://cn.dubbo.apache.org/zh-cn/blog/2023/06/28/%e8%b5%b0%e5%90%91-native-%e5%8c%96springdubbo-aot-%e6%8a%80%e6%9c%af%e7%a4%ba%e4%be%8b%e4%b8%8e%e5%8e%9f%e7%90%86%e8%ae%b2%e8%a7%a3/)
 
-**既然 AOT 这么多优点，那为什么不全部使用这种编译方式呢？**
+**既然 AOT 這麼多優點，那爲什麼不全部使用這種編譯方式呢？**
 
-我们前面也对比过 JIT 与 AOT，两者各有优点，只能说 AOT 更适合当下的云原生场景，对微服务架构的支持也比较友好。除此之外，AOT 编译无法支持 Java 的一些动态特性，如反射、动态代理、动态加载、JNI（Java Native Interface）等。然而，很多框架和库（如 Spring、CGLIB）都用到了这些特性。如果只使用 AOT 编译，那就没办法使用这些框架和库了，或者说需要针对性地去做适配和优化。举个例子，CGLIB 动态代理使用的是 ASM 技术，而这种技术大致原理是运行时直接在内存中生成并加载修改后的字节码文件也就是 `.class` 文件，如果全部使用 AOT 提前编译，也就不能使用 ASM 技术了。为了支持类似的动态特性，所以选择使用 JIT 即时编译器。
+我們前面也對比過 JIT 與 AOT，兩者各有優點，只能說 AOT 更適合當下的雲原生場景，對微服務架構的支持也比較友好。除此之外，AOT 編譯無法支持 Java 的一些動態特性，如反射、動態代理、動態加載、JNI（Java Native Interface）等。然而，很多框架和庫（如 Spring、CGLIB）都用到了這些特性。如果只使用 AOT 編譯，那就沒辦法使用這些框架和庫了，或者說需要針對性地去做適配和優化。舉個例子，CGLIB 動態代理使用的是 ASM 技術，而這種技術大致原理是運行時直接在內存中生成並加載修改後的字節碼文件也就是 `.class` 文件，如果全部使用 AOT 提前編譯，也就不能使用 ASM 技術了。爲了支持類似的動態特性，所以選擇使用 JIT 即時編譯器。
 
 ### Oracle JDK vs OpenJDK
 
-可能在看这个问题之前很多人和我一样并没有接触和使用过 OpenJDK 。那么 Oracle JDK 和 OpenJDK 之间是否存在重大差异？下面我通过收集到的一些资料，为你解答这个被很多人忽视的问题。
+可能在看這個問題之前很多人和我一樣並沒有接觸和使用過 OpenJDK 。那麼 Oracle JDK 和 OpenJDK 之間是否存在重大差異？下面我通過收集到的一些資料，爲你解答這個被很多人忽視的問題。
 
-首先，2006 年 SUN 公司将 Java 开源，也就有了 OpenJDK。2009 年 Oracle 收购了 Sun 公司，于是自己在 OpenJDK 的基础上搞了一个 Oracle JDK。Oracle JDK 是不开源的，并且刚开始的几个版本（Java8 ~ Java11）还会相比于 OpenJDK 添加一些特有的功能和工具。
+首先，2006 年 SUN 公司將 Java 開源，也就有了 OpenJDK。2009 年 Oracle 收購了 Sun 公司，於是自己在 OpenJDK 的基礎上搞了一個 Oracle JDK。Oracle JDK 是不開源的，並且剛開始的幾個版本（Java8 ~ Java11）還會相比於 OpenJDK 添加一些特有的功能和工具。
 
-其次，对于 Java 7 而言，OpenJDK 和 Oracle JDK 是十分接近的。 Oracle JDK 是基于 OpenJDK 7 构建的，只添加了一些小功能，由 Oracle 工程师参与维护。
+其次，對於 Java 7 而言，OpenJDK 和 Oracle JDK 是十分接近的。 Oracle JDK 是基於 OpenJDK 7 構建的，只添加了一些小功能，由 Oracle 工程師參與維護。
 
-下面这段话摘自 Oracle 官方在 2012 年发表的一个博客：
+下面這段話摘自 Oracle 官方在 2012 年發表的一個博客：
 
-> 问：OpenJDK 存储库中的源代码与用于构建 Oracle JDK 的代码之间有什么区别？
+> 問：OpenJDK 存儲庫中的源代碼與用於構建 Oracle JDK 的代碼之間有什麼區別？
 >
-> 答：非常接近 - 我们的 Oracle JDK 版本构建过程基于 OpenJDK 7 构建，只添加了几个部分，例如部署代码，其中包括 Oracle 的 Java 插件和 Java WebStart 的实现，以及一些闭源的第三方组件，如图形光栅化器，一些开源的第三方组件，如 Rhino，以及一些零碎的东西，如附加文档或第三方字体。展望未来，我们的目的是开源 Oracle JDK 的所有部分，除了我们考虑商业功能的部分。
+> 答：非常接近 - 我們的 Oracle JDK 版本構建過程基於 OpenJDK 7 構建，只添加了幾個部分，例如部署代碼，其中包括 Oracle 的 Java 插件和 Java WebStart 的實現，以及一些閉源的第三方組件，如圖形光柵化器，一些開源的第三方組件，如 Rhino，以及一些零碎的東西，如附加文檔或第三方字體。展望未來，我們的目的是開源 Oracle JDK 的所有部分，除了我們考慮商業功能的部分。
 
-最后，简单总结一下 Oracle JDK 和 OpenJDK 的区别：
+最後，簡單總結一下 Oracle JDK 和 OpenJDK 的區別：
 
-1. **是否开源**：OpenJDK 是一个参考模型并且是完全开源的，而 Oracle JDK 是基于 OpenJDK 实现的，并不是完全开源的（个人观点：众所周知，JDK 原来是 SUN 公司开发的，后来 SUN 公司又卖给了 Oracle 公司，Oracle 公司以 Oracle 数据库而著名，而 Oracle 数据库又是闭源的，这个时候 Oracle 公司就不想完全开源了，但是原来的 SUN 公司又把 JDK 给开源了，如果这个时候 Oracle 收购回来之后就把他给闭源，必然会引起很多 Java 开发者的不满，导致大家对 Java 失去信心，那 Oracle 公司收购回来不就把 Java 烂在手里了吗！然后，Oracle 公司就想了个骚操作，这样吧，我把一部分核心代码开源出来给你们玩，并且我要和你们自己搞的 JDK 区分下，你们叫 OpenJDK，我叫 Oracle JDK，我发布我的，你们继续玩你们的，要是你们搞出来什么好玩的东西，我后续发布 Oracle JDK 也会拿来用一下，一举两得！）OpenJDK 开源项目：[https://github.com/openjdk/jdk](https://github.com/openjdk/jdk) 。
-2. **是否免费**：Oracle JDK 会提供免费版本，但一般有时间限制。JDK17 之后的版本可以免费分发和商用，但是仅有 3 年时间，3 年后无法免费商用。不过，JDK8u221 之前只要不升级可以无限期免费。OpenJDK 是完全免费的。
-3. **功能性**：Oracle JDK 在 OpenJDK 的基础上添加了一些特有的功能和工具，比如 Java Flight Recorder（JFR，一种监控工具）、Java Mission Control（JMC，一种监控工具）等工具。不过，在 Java 11 之后，OracleJDK 和 OpenJDK 的功能基本一致，之前 OracleJDK 中的私有组件大多数也已经被捐赠给开源组织。
-4. **稳定性**：OpenJDK 不提供 LTS 服务，而 OracleJDK 大概每三年都会推出一个 LTS 版进行长期支持。不过，很多公司都基于 OpenJDK 提供了对应的和 OracleJDK 周期相同的 LTS 版。因此，两者稳定性其实也是差不多的。
-5. **协议**：Oracle JDK 使用 BCL/OTN 协议获得许可，而 OpenJDK 根据 GPL v2 许可获得许可。
+1. **是否開源**：OpenJDK 是一個參考模型並且是完全開源的，而 Oracle JDK 是基於 OpenJDK 實現的，並不是完全開源的（個人觀點：衆所周知，JDK 原來是 SUN 公司開發的，後來 SUN 公司又賣給了 Oracle 公司，Oracle 公司以 Oracle 數據庫而著名，而 Oracle 數據庫又是閉源的，這個時候 Oracle 公司就不想完全開源了，但是原來的 SUN 公司又把 JDK 給開源了，如果這個時候 Oracle 收購回來之後就把他給閉源，必然會引起很多 Java 開發者的不滿，導致大家對 Java 失去信心，那 Oracle 公司收購回來不就把 Java 爛在手裏了嗎！然後，Oracle 公司就想了個騷操作，這樣吧，我把一部分核心代碼開源出來給你們玩，並且我要和你們自己搞的 JDK 區分下，你們叫 OpenJDK，我叫 Oracle JDK，我發佈我的，你們繼續玩你們的，要是你們搞出來什麼好玩的東西，我後續發佈 Oracle JDK 也會拿來用一下，一舉兩得！）OpenJDK 開源項目：[https://github.com/openjdk/jdk](https://github.com/openjdk/jdk) 。
+2. **是否免費**：Oracle JDK 會提供免費版本，但一般有時間限制。JDK17 之後的版本可以免費分發和商用，但是僅有 3 年時間，3 年後無法免費商用。不過，JDK8u221 之前只要不升級可以無限期免費。OpenJDK 是完全免費的。
+3. **功能性**：Oracle JDK 在 OpenJDK 的基礎上添加了一些特有的功能和工具，比如 Java Flight Recorder（JFR，一種監控工具）、Java Mission Control（JMC，一種監控工具）等工具。不過，在 Java 11 之後，OracleJDK 和 OpenJDK 的功能基本一致，之前 OracleJDK 中的私有組件大多數也已經被捐贈給開源組織。
+4. **穩定性**：OpenJDK 不提供 LTS 服務，而 OracleJDK 大概每三年都會推出一個 LTS 版進行長期支持。不過，很多公司都基於 OpenJDK 提供了對應的和 OracleJDK 週期相同的 LTS 版。因此，兩者穩定性其實也是差不多的。
+5. **協議**：Oracle JDK 使用 BCL/OTN 協議獲得許可，而 OpenJDK 根據 GPL v2 許可獲得許可。
 
-> 既然 Oracle JDK 这么好，那为什么还要有 OpenJDK？
+> 既然 Oracle JDK 這麼好，那爲什麼還要有 OpenJDK？
 >
 > 答：
 >
-> 1. OpenJDK 是开源的，开源意味着你可以对它根据你自己的需要进行修改、优化，比如 Alibaba 基于 OpenJDK 开发了 Dragonwell8：[https://github.com/alibaba/dragonwell8](https://github.com/alibaba/dragonwell8)
-> 2. OpenJDK 是商业免费的（这也是为什么通过 yum 包管理器上默认安装的 JDK 是 OpenJDK 而不是 Oracle JDK）。虽然 Oracle JDK 也是商业免费（比如 JDK 8），但并不是所有版本都是免费的。
-> 3. OpenJDK 更新频率更快。Oracle JDK 一般是每 6 个月发布一个新版本，而 OpenJDK 一般是每 3 个月发布一个新版本。（现在你知道为啥 Oracle JDK 更稳定了吧，先在 OpenJDK 试试水，把大部分问题都解决掉了才在 Oracle JDK 上发布）
+> 1. OpenJDK 是開源的，開源意味着你可以對它根據你自己的需要進行修改、優化，比如 Alibaba 基於 OpenJDK 開發了 Dragonwell8：[https://github.com/alibaba/dragonwell8](https://github.com/alibaba/dragonwell8)
+> 2. OpenJDK 是商業免費的（這也是爲什麼通過 yum 包管理器上默認安裝的 JDK 是 OpenJDK 而不是 Oracle JDK）。雖然 Oracle JDK 也是商業免費（比如 JDK 8），但並不是所有版本都是免費的。
+> 3. OpenJDK 更新頻率更快。Oracle JDK 一般是每 6 個月發佈一個新版本，而 OpenJDK 一般是每 3 個月發佈一個新版本。（現在你知道爲啥 Oracle JDK 更穩定了吧，先在 OpenJDK 試試水，把大部分問題都解決掉了纔在 Oracle JDK 上發佈）
 >
-> 基于以上这些原因，OpenJDK 还是有存在的必要的！
+> 基於以上這些原因，OpenJDK 還是有存在的必要的！
 
 ![oracle jdk release cadence](https://oss.javaguide.cn/github/javaguide/java/basis/oracle-jdk-release-cadence.jpg)
 
-**Oracle JDK 和 OpenJDK 如何选择？**
+**Oracle JDK 和 OpenJDK 如何選擇？**
 
-建议选择 OpenJDK 或者基于 OpenJDK 的发行版，比如 AWS 的 Amazon Corretto，阿里巴巴的 Alibaba Dragonwell。
+建議選擇 OpenJDK 或者基於 OpenJDK 的發行版，比如 AWS 的 Amazon Corretto，阿里巴巴的 Alibaba Dragonwell。
 
 🌈 拓展一下：
 
-- BCL 协议（Oracle Binary Code License Agreement）：可以使用 JDK（支持商用），但是不能进行修改。
-- OTN 协议（Oracle Technology Network License Agreement）：11 及之后新发布的 JDK 用的都是这个协议，可以自己私下用，但是商用需要付费。
+- BCL 協議（Oracle Binary Code License Agreement）：可以使用 JDK（支持商用），但是不能進行修改。
+- OTN 協議（Oracle Technology Network License Agreement）：11 及之後新發布的 JDK 用的都是這個協議，可以自己私下用，但是商用需要付費。
 
-### Java 和 C++ 的区别?
+### Java 和 C++ 的區別?
 
-我知道很多人没学过 C++，但是面试官就是没事喜欢拿咱们 Java 和 C++ 比呀！没办法！！！就算没学过 C++，也要记下来。
+我知道很多人沒學過 C++，但是面試官就是沒事喜歡拿咱們 Java 和 C++ 比呀！沒辦法！！！就算沒學過 C++，也要記下來。
 
-虽然，Java 和 C++ 都是面向对象的语言，都支持封装、继承和多态，但是，它们还是有挺多不相同的地方：
+雖然，Java 和 C++ 都是面向對象的語言，都支持封裝、繼承和多態，但是，它們還是有挺多不相同的地方：
 
-- Java 不提供指针来直接访问内存，程序内存更加安全
-- Java 的类是单继承的，C++ 支持多重继承；虽然 Java 的类不可以多继承，但是接口可以多继承。
-- Java 有自动内存管理垃圾回收机制(GC)，不需要程序员手动释放无用内存。
-- C ++同时支持方法重载和操作符重载，但是 Java 只支持方法重载（操作符重载增加了复杂性，这与 Java 最初的设计思想不符）。
+- Java 不提供指針來直接訪問內存，程序內存更加安全
+- Java 的類是單繼承的，C++ 支持多重繼承；雖然 Java 的類不可以多繼承，但是接口可以多繼承。
+- Java 有自動內存管理垃圾回收機制(GC)，不需要程序員手動釋放無用內存。
+- C ++同時支持方法重載和操作符重載，但是 Java 只支持方法重載（操作符重載增加了複雜性，這與 Java 最初的設計思想不符）。
 - ……
 
-## 基本语法
+## 基本語法
 
-### 注释有哪几种形式？
+### 註釋有哪幾種形式？
 
-Java 中的注释有三种：
+Java 中的註釋有三種：
 
-1. **单行注释**：通常用于解释方法内某单行代码的作用。
+1. **單行註釋**：通常用於解釋方法內某單行代碼的作用。
 
-2. **多行注释**：通常用于解释一段代码的作用。
+2. **多行註釋**：通常用於解釋一段代碼的作用。
 
-3. **文档注释**：通常用于生成 Java 开发文档。
+3. **文檔註釋**：通常用於生成 Java 開發文檔。
 
-用的比较多的还是单行注释和文档注释，多行注释在实际开发中使用的相对较少。
+用的比較多的還是單行註釋和文檔註釋，多行註釋在實際開發中使用的相對較少。
 
 ![](https://oss.javaguide.cn/github/javaguide/java/basis/image-20220714112336911.png)
 
-在我们编写代码的时候，如果代码量比较少，我们自己或者团队其他成员还可以很轻易地看懂代码，但是当项目结构一旦复杂起来，我们就需要用到注释了。注释并不会执行(编译器在编译代码之前会把代码中的所有注释抹掉,字节码中不保留注释)，是我们程序员写给自己看的，注释是你的代码说明书，能够帮助看代码的人快速地理清代码之间的逻辑关系。因此，在写程序的时候随手加上注释是一个非常好的习惯。
+在我們編寫代碼的時候，如果代碼量比較少，我們自己或者團隊其他成員還可以很輕易地看懂代碼，但是當項目結構一旦複雜起來，我們就需要用到註釋了。註釋並不會執行(編譯器在編譯代碼之前會把代碼中的所有註釋抹掉,字節碼中不保留註釋)，是我們程序員寫給自己看的，註釋是你的代碼說明書，能夠幫助看代碼的人快速地理清代碼之間的邏輯關係。因此，在寫程序的時候隨手加上註釋是一個非常好的習慣。
 
-《Clean Code》这本书明确指出：
+《Clean Code》這本書明確指出：
 
-> **代码的注释不是越详细越好。实际上好的代码本身就是注释，我们要尽量规范和美化自己的代码来减少不必要的注释。**
+> **代碼的註釋不是越詳細越好。實際上好的代碼本身就是註釋，我們要儘量規範和美化自己的代碼來減少不必要的註釋。**
 >
-> **若编程语言足够有表达力，就不需要注释，尽量通过代码来阐述。**
+> **若編程語言足夠有表達力，就不需要註釋，儘量通過代碼來闡述。**
 >
-> 举个例子：
+> 舉個例子：
 >
-> 去掉下面复杂的注释，只需要创建一个与注释所言同一事物的函数即可
+> 去掉下面複雜的註釋，只需要創建一個與註釋所言同一事物的函數即可
 >
 > ```java
 > // check to see if the employee is eligible for full benefits
 > if ((employee.flags & HOURLY_FLAG) && (employee.age > 65))
 > ```
 >
-> 应替换为
+> 應替換爲
 >
 > ```java
 > if (employee.isEligibleForFullBenefits())
 > ```
 
-### 标识符和关键字的区别是什么？
+### 標識符和關鍵字的區別是什麼？
 
-在我们编写程序的时候，需要大量地为程序、类、变量、方法等取名字，于是就有了 **标识符** 。简单来说， **标识符就是一个名字** 。
+在我們編寫程序的時候，需要大量地爲程序、類、變量、方法等取名字，於是就有了 **標識符** 。簡單來說， **標識符就是一個名字** 。
 
-有一些标识符，Java 语言已经赋予了其特殊的含义，只能用于特定的地方，这些特殊的标识符就是 **关键字** 。简单来说，**关键字是被赋予特殊含义的标识符** 。比如，在我们的日常生活中，如果我们想要开一家店，则要给这个店起一个名字，起的这个“名字”就叫标识符。但是我们店的名字不能叫“警察局”，因为“警察局”这个名字已经被赋予了特殊的含义，而“警察局”就是我们日常生活中的关键字。
+有一些標識符，Java 語言已經賦予了其特殊的含義，只能用於特定的地方，這些特殊的標識符就是 **關鍵字** 。簡單來說，**關鍵字是被賦予特殊含義的標識符** 。比如，在我們的日常生活中，如果我們想要開一家店，則要給這個店起一個名字，起的這個“名字”就叫標識符。但是我們店的名字不能叫“警察局”，因爲“警察局”這個名字已經被賦予了特殊的含義，而“警察局”就是我們日常生活中的關鍵字。
 
-### Java 语言关键字有哪些？
+### Java 語言關鍵字有哪些？
 
-| 分类                 | 关键字   |            |          |              |            |           |        |
+| 分類                 | 關鍵字   |            |          |              |            |           |        |
 | :------------------- | -------- | ---------- | -------- | ------------ | ---------- | --------- | ------ |
-| 访问控制             | private  | protected  | public   |              |            |           |        |
-| 类，方法和变量修饰符 | abstract | class      | extends  | final        | implements | interface | native |
+| 訪問控制             | private  | protected  | public   |              |            |           |        |
+| 類，方法和變量修飾符 | abstract | class      | extends  | final        | implements | interface | native |
 |                      | new      | static     | strictfp | synchronized | transient  | volatile  | enum   |
 | 程序控制             | break    | continue   | return   | do           | while      | if        | else   |
 |                      | for      | instanceof | switch   | case         | default    | assert    |        |
-| 错误处理             | try      | catch      | throw    | throws       | finally    |           |        |
-| 包相关               | import   | package    |          |              |            |           |        |
-| 基本类型             | boolean  | byte       | char     | double       | float      | int       | long   |
+| 錯誤處理             | try      | catch      | throw    | throws       | finally    |           |        |
+| 包相關               | import   | package    |          |              |            |           |        |
+| 基本類型             | boolean  | byte       | char     | double       | float      | int       | long   |
 |                      | short    |            |          |              |            |           |        |
-| 变量引用             | super    | this       | void     |              |            |           |        |
+| 變量引用             | super    | this       | void     |              |            |           |        |
 | 保留字               | goto     | const      |          |              |            |           |        |
 
-> Tips：所有的关键字都是小写的，在 IDE 中会以特殊颜色显示。
+> Tips：所有的關鍵字都是小寫的，在 IDE 中會以特殊顏色顯示。
 >
-> `default` 这个关键字很特殊，既属于程序控制，也属于类，方法和变量修饰符，还属于访问控制。
+> `default` 這個關鍵字很特殊，既屬於程序控制，也屬於類，方法和變量修飾符，還屬於訪問控制。
 >
-> - 在程序控制中，当在 `switch` 中匹配不到任何情况时，可以使用 `default` 来编写默认匹配的情况。
-> - 在类，方法和变量修饰符中，从 JDK8 开始引入了默认方法，可以使用 `default` 关键字来定义一个方法的默认实现。
-> - 在访问控制中，如果一个方法前没有任何修饰符，则默认会有一个修饰符 `default`，但是这个修饰符加上了就会报错。
+> - 在程序控制中，當在 `switch` 中匹配不到任何情況時，可以使用 `default` 來編寫默認匹配的情況。
+> - 在類，方法和變量修飾符中，從 JDK8 開始引入了默認方法，可以使用 `default` 關鍵字來定義一個方法的默認實現。
+> - 在訪問控制中，如果一個方法前沒有任何修飾符，則默認會有一個修飾符 `default`，但是這個修飾符加上了就會報錯。
 
-⚠️ 注意：虽然 `true`, `false`, 和 `null` 看起来像关键字但实际上他们是字面值，同时你也不可以作为标识符来使用。
+⚠️ 注意：雖然 `true`, `false`, 和 `null` 看起來像關鍵字但實際上他們是字面值，同時你也不可以作爲標識符來使用。
 
-官方文档：[https://docs.oracle.com/javase/tutorial/java/nutsandbolts/\_keywords.html](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/_keywords.html)
+官方文檔：[https://docs.oracle.com/javase/tutorial/java/nutsandbolts/\_keywords.html](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/_keywords.html)
 
-### ⭐️自增自减运算符
+### ⭐️自增自減運算符
 
-在写代码的过程中，常见的一种情况是需要某个整数类型变量增加 1 或减少 1。Java 提供了自增运算符 (`++`) 和自减运算符 (`--`) 来简化这种操作。
+在寫代碼的過程中，常見的一種情況是需要某個整數類型變量增加 1 或減少 1。Java 提供了自增運算符 (`++`) 和自減運算符 (`--`) 來簡化這種操作。
 
-`++` 和 `--` 运算符可以放在变量之前，也可以放在变量之后：
+`++` 和 `--` 運算符可以放在變量之前，也可以放在變量之後：
 
-- **前缀形式**（例如 `++a` 或 `--a`）：先自增/自减变量的值，然后再使用该变量，例如，`b = ++a` 先将 `a` 增加 1，然后把增加后的值赋给 `b`。
-- **后缀形式**（例如 `a++` 或 `a--`）：先使用变量的当前值，然后再自增/自减变量的值。例如，`b = a++` 先将 `a` 的当前值赋给 `b`，然后再将 `a` 增加 1。
+- **前綴形式**（例如 `++a` 或 `--a`）：先自增/自減變量的值，然後再使用該變量，例如，`b = ++a` 先將 `a` 增加 1，然後把增加後的值賦給 `b`。
+- **後綴形式**（例如 `a++` 或 `a--`）：先使用變量的當前值，然後再自增/自減變量的值。例如，`b = a++` 先將 `a` 的當前值賦給 `b`，然後再將 `a` 增加 1。
 
-为了方便记忆，可以使用下面的口诀：**符号在前就先加/减，符号在后就后加/减**。
+爲了方便記憶，可以使用下面的口訣：**符號在前就先加/減，符號在後就後加/減**。
 
-下面来看一个考察自增自减运算符的高频笔试题：执行下面的代码后，`a` 、`b` 、 `c` 、`d`和`e`的值是？
+下面來看一個考察自增自減運算符的高頻筆試題：執行下面的代碼後，`a` 、`b` 、 `c` 、`d`和`e`的值是？
 
 ```java
 int a = 9;
@@ -305,102 +305,102 @@ int e = --d;
 
 答案：`a = 11` 、`b = 9` 、 `c = 10` 、 `d = 10` 、 `e = 10`。
 
-### ⭐️移位运算符
+### ⭐️移位運算符
 
-移位运算符是最基本的运算符之一，几乎每种编程语言都包含这一运算符。移位操作中，被操作的数据被视为二进制数，移位就是将其向左或向右移动若干位的运算。
+移位運算符是最基本的運算符之一，幾乎每種編程語言都包含這一運算符。移位操作中，被操作的數據被視爲二進制數，移位就是將其向左或向右移動若干位的運算。
 
-移位运算符在各种框架以及 JDK 自身的源码中使用还是挺广泛的，`HashMap`（JDK1.8） 中的 `hash` 方法的源码就用到了移位运算符：
+移位運算符在各種框架以及 JDK 自身的源碼中使用還是挺廣泛的，`HashMap`（JDK1.8） 中的 `hash` 方法的源碼就用到了移位運算符：
 
 ```java
 static final int hash(Object key) {
     int h;
     // key.hashCode()：返回散列值也就是hashcode
-    // ^：按位异或
-    // >>>:无符号右移，忽略符号位，空位都以0补齐
+    // ^：按位異或
+    // >>>:無符號右移，忽略符號位，空位都以0補齊
     return (key == null) ? 0 : (h = key.hashCode()) ^ (h >>> 16);
   }
 
 ```
 
-**使用移位运算符的主要原因**：
+**使用移位運算符的主要原因**：
 
-1. **高效**：移位运算符直接对应于处理器的移位指令。现代处理器具有专门的硬件指令来执行这些移位操作，这些指令通常在一个时钟周期内完成。相比之下，乘法和除法等算术运算在硬件层面上需要更多的时钟周期来完成。
-2. **节省内存**：通过移位操作，可以使用一个整数（如 `int` 或 `long`）来存储多个布尔值或标志位，从而节省内存。
+1. **高效**：移位運算符直接對應於處理器的移位指令。現代處理器具有專門的硬件指令來執行這些移位操作，這些指令通常在一個時鐘週期內完成。相比之下，乘法和除法等算術運算在硬件層面上需要更多的時鐘週期來完成。
+2. **節省內存**：通過移位操作，可以使用一個整數（如 `int` 或 `long`）來存儲多個布爾值或標誌位，從而節省內存。
 
-移位运算符最常用于快速乘以或除以 2 的幂次方。除此之外，它还在以下方面发挥着重要作用：
+移位運算符最常用於快速乘以或除以 2 的冪次方。除此之外，它還在以下方面發揮着重要作用：
 
-- **位字段管理**：例如存储和操作多个布尔值。
-- **哈希算法和加密解密**：通过移位和与、或等操作来混淆数据。
-- **数据压缩**：例如霍夫曼编码通过移位运算符可以快速处理和操作二进制数据，以生成紧凑的压缩格式。
-- **数据校验**：例如 CRC（循环冗余校验）通过移位和多项式除法生成和校验数据完整性。
-- **内存对齐**：通过移位操作，可以轻松计算和调整数据的对齐地址。
+- **位字段管理**：例如存儲和操作多個布爾值。
+- **哈希算法和加密解密**：通過移位和與、或等操作來混淆數據。
+- **數據壓縮**：例如霍夫曼編碼通過移位運算符可以快速處理和操作二進制數據，以生成緊湊的壓縮格式。
+- **數據校驗**：例如 CRC（循環冗餘校驗）通過移位和多項式除法生成和校驗數據完整性。
+- **內存對齊**：通過移位操作，可以輕鬆計算和調整數據的對齊地址。
 
-掌握最基本的移位运算符知识还是很有必要的，这不光可以帮助我们在代码中使用，还可以帮助我们理解源码中涉及到移位运算符的代码。
+掌握最基本的移位運算符知識還是很有必要的，這不光可以幫助我們在代碼中使用，還可以幫助我們理解源碼中涉及到移位運算符的代碼。
 
-Java 中有三种移位运算符：
+Java 中有三種移位運算符：
 
-- `<<` :左移运算符，向左移若干位，高位丢弃，低位补零。`x << n`,相当于 x 乘以 2 的 n 次方(不溢出的情况下)。
-- `>>` :带符号右移，向右移若干位，高位补符号位，低位丢弃。正数高位补 0,负数高位补 1。`x >> n`,相当于 x 除以 2 的 n 次方。
-- `>>>` :无符号右移，忽略符号位，空位都以 0 补齐。
+- `<<` :左移運算符，向左移若干位，高位丟棄，低位補零。`x << n`,相當於 x 乘以 2 的 n 次方(不溢出的情況下)。
+- `>>` :帶符號右移，向右移若干位，高位補符號位，低位丟棄。正數高位補 0,負數高位補 1。`x >> n`,相當於 x 除以 2 的 n 次方。
+- `>>>` :無符號右移，忽略符號位，空位都以 0 補齊。
 
-虽然移位运算本质上可以分为左移和右移，但在实际应用中，右移操作需要考虑符号位的处理方式。
+雖然移位運算本質上可以分爲左移和右移，但在實際應用中，右移操作需要考慮符號位的處理方式。
 
-由于 `double`，`float` 在二进制中的表现比较特殊，因此不能来进行移位操作。
+由於 `double`，`float` 在二進制中的表現比較特殊，因此不能來進行移位操作。
 
-移位操作符实际上支持的类型只有`int`和`long`，编译器在对`short`、`byte`、`char`类型进行移位前，都会将其转换为`int`类型再操作。
+移位操作符實際上支持的類型只有`int`和`long`，編譯器在對`short`、`byte`、`char`類型進行移位前，都會將其轉換爲`int`類型再操作。
 
-**如果移位的位数超过数值所占有的位数会怎样？**
+**如果移位的位數超過數值所佔有的位數會怎樣？**
 
-当 int 类型左移/右移位数大于等于 32 位操作时，会先求余（%）后再进行左移/右移操作。也就是说左移/右移 32 位相当于不进行移位操作（32%32=0），左移/右移 42 位相当于左移/右移 10 位（42%32=10）。当 long 类型进行左移/右移操作时，由于 long 对应的二进制是 64 位，因此求余操作的基数也变成了 64。
+當 int 類型左移/右移位數大於等於 32 位操作時，會先求餘（%）後再進行左移/右移操作。也就是說左移/右移 32 位相當於不進行移位操作（32%32=0），左移/右移 42 位相當於左移/右移 10 位（42%32=10）。當 long 類型進行左移/右移操作時，由於 long 對應的二進制是 64 位，因此求餘操作的基數也變成了 64。
 
-也就是说：`x<<42`等同于`x<<10`，`x>>42`等同于`x>>10`，`x >>>42`等同于`x >>> 10`。
+也就是說：`x<<42`等同於`x<<10`，`x>>42`等同於`x>>10`，`x >>>42`等同於`x >>> 10`。
 
-**左移运算符代码示例**：
+**左移運算符代碼示例**：
 
 ```java
 int i = -1;
-System.out.println("初始数据：" + i);
-System.out.println("初始数据对应的二进制字符串：" + Integer.toBinaryString(i));
+System.out.println("初始數據：" + i);
+System.out.println("初始數據對應的二進制字符串：" + Integer.toBinaryString(i));
 i <<= 10;
-System.out.println("左移 10 位后的数据 " + i);
-System.out.println("左移 10 位后的数据对应的二进制字符 " + Integer.toBinaryString(i));
+System.out.println("左移 10 位後的數據 " + i);
+System.out.println("左移 10 位後的數據對應的二進制字符 " + Integer.toBinaryString(i));
 ```
 
-输出：
+輸出：
 
 ```plain
-初始数据：-1
-初始数据对应的二进制字符串：11111111111111111111111111111111
-左移 10 位后的数据 -1024
-左移 10 位后的数据对应的二进制字符 11111111111111111111110000000000
+初始數據：-1
+初始數據對應的二進制字符串：11111111111111111111111111111111
+左移 10 位後的數據 -1024
+左移 10 位後的數據對應的二進制字符 11111111111111111111110000000000
 ```
 
-由于左移位数大于等于 32 位操作时，会先求余（%）后再进行左移操作，所以下面的代码左移 42 位相当于左移 10 位（42%32=10），输出结果和前面的代码一样。
+由於左移位數大於等於 32 位操作時，會先求餘（%）後再進行左移操作，所以下面的代碼左移 42 位相當於左移 10 位（42%32=10），輸出結果和前面的代碼一樣。
 
 ```java
 int i = -1;
-System.out.println("初始数据：" + i);
-System.out.println("初始数据对应的二进制字符串：" + Integer.toBinaryString(i));
+System.out.println("初始數據：" + i);
+System.out.println("初始數據對應的二進制字符串：" + Integer.toBinaryString(i));
 i <<= 42;
-System.out.println("左移 10 位后的数据 " + i);
-System.out.println("左移 10 位后的数据对应的二进制字符 " + Integer.toBinaryString(i));
+System.out.println("左移 10 位後的數據 " + i);
+System.out.println("左移 10 位後的數據對應的二進制字符 " + Integer.toBinaryString(i));
 ```
 
-右移运算符使用类似，篇幅问题，这里就不做演示了。
+右移運算符使用類似，篇幅問題，這裏就不做演示了。
 
-### continue、break 和 return 的区别是什么？
+### continue、break 和 return 的區別是什麼？
 
-在循环结构中，当循环条件不满足或者循环次数达到要求时，循环会正常结束。但是，有时候可能需要在循环的过程中，当发生了某种条件之后 ，提前终止循环，这就需要用到下面几个关键词：
+在循環結構中，當循環條件不滿足或者循環次數達到要求時，循環會正常結束。但是，有時候可能需要在循環的過程中，當發生了某種條件之後 ，提前終止循環，這就需要用到下面幾個關鍵詞：
 
-1. `continue`：指跳出当前的这一次循环，继续下一次循环。
-2. `break`：指跳出整个循环体，继续执行循环下面的语句。
+1. `continue`：指跳出當前的這一次循環，繼續下一次循環。
+2. `break`：指跳出整個循環體，繼續執行循環下面的語句。
 
-`return` 用于跳出所在方法，结束该方法的运行。return 一般有两种用法：
+`return` 用於跳出所在方法，結束該方法的運行。return 一般有兩種用法：
 
-1. `return;`：直接使用 return 结束方法执行，用于没有返回值函数的方法
-2. `return value;`：return 一个特定值，用于有返回值函数的方法
+1. `return;`：直接使用 return 結束方法執行，用於沒有返回值函數的方法
+2. `return value;`：return 一個特定值，用於有返回值函數的方法
 
-思考一下：下列语句的运行结果是什么？
+思考一下：下列語句的運行結果是什麼？
 
 ```java
 public static void main(String[] args) {
@@ -430,7 +430,7 @@ public static void main(String[] args) {
 }
 ```
 
-运行结果：
+運行結果：
 
 ```plain
 0
@@ -442,21 +442,21 @@ xixi
 haha
 ```
 
-## ⭐️基本数据类型
+## ⭐️基本數據類型
 
-### Java 中的几种基本数据类型了解么？
+### Java 中的幾種基本數據類型瞭解麼？
 
-Java 中有 8 种基本数据类型，分别为：
+Java 中有 8 種基本數據類型，分別爲：
 
-- 6 种数字类型：
-  - 4 种整数型：`byte`、`short`、`int`、`long`
-  - 2 种浮点型：`float`、`double`
-- 1 种字符类型：`char`
-- 1 种布尔型：`boolean`。
+- 6 種數字類型：
+  - 4 種整數型：`byte`、`short`、`int`、`long`
+  - 2 種浮點型：`float`、`double`
+- 1 種字符類型：`char`
+- 1 種布爾型：`boolean`。
 
-这 8 种基本数据类型的默认值以及所占空间的大小如下：
+這 8 種基本數據類型的默認值以及所佔空間的大小如下：
 
-| 基本类型  | 位数 | 字节 | 默认值  | 取值范围                                                       |
+| 基本類型  | 位數 | 字節 | 默認值  | 取值範圍                                                       |
 | :-------- | :--- | :--- | :------ | -------------------------------------------------------------- |
 | `byte`    | 8    | 1    | 0       | -128 ~ 127                                                     |
 | `short`   | 16   | 2    | 0       | -32768（-2^15） ~ 32767（2^15 - 1）                            |
@@ -467,59 +467,59 @@ Java 中有 8 种基本数据类型，分别为：
 | `double`  | 64   | 8    | 0d      | 4.9E-324 ~ 1.7976931348623157E308                              |
 | `boolean` | 1    |      | false   | true、false                                                    |
 
-可以看到，像 `byte`、`short`、`int`、`long`能表示的最大正数都减 1 了。这是为什么呢？这是因为在二进制补码表示法中，最高位是用来表示符号的（0 表示正数，1 表示负数），其余位表示数值部分。所以，如果我们要表示最大的正数，我们需要把除了最高位之外的所有位都设为 1。如果我们再加 1，就会导致溢出，变成一个负数。
+可以看到，像 `byte`、`short`、`int`、`long`能表示的最大正數都減 1 了。這是爲什麼呢？這是因爲在二進制補碼錶示法中，最高位是用來表示符號的（0 表示正數，1 表示負數），其餘位表示數值部分。所以，如果我們要表示最大的正數，我們需要把除了最高位之外的所有位都設爲 1。如果我們再加 1，就會導致溢出，變成一個負數。
 
-对于 `boolean`，官方文档未明确定义，它依赖于 JVM 厂商的具体实现。逻辑上理解是占用 1 位，但是实际中会考虑计算机高效存储因素。
+對於 `boolean`，官方文檔未明確定義，它依賴於 JVM 廠商的具體實現。邏輯上理解是佔用 1 位，但是實際中會考慮計算機高效存儲因素。
 
-另外，Java 的每种基本类型所占存储空间的大小不会像其他大多数语言那样随机器硬件架构的变化而变化。这种所占存储空间大小的不变性是 Java 程序比用其他大多数语言编写的程序更具可移植性的原因之一（《Java 编程思想》2.2 节有提到）。
+另外，Java 的每種基本類型所佔存儲空間的大小不會像其他大多數語言那樣隨機器硬件架構的變化而變化。這種所佔存儲空間大小的不變性是 Java 程序比用其他大多數語言編寫的程序更具可移植性的原因之一（《Java 編程思想》2.2 節有提到）。
 
 **注意：**
 
-1. Java 里使用 `long` 类型的数据一定要在数值后面加上 **L**，否则将作为整型解析。
-2. Java 里使用 `float` 类型的数据一定要在数值后面加上 **f 或 F**，否则将无法通过编译。
-3. `char a = 'h'`char :单引号，`String a = "hello"` :双引号。
+1. Java 裏使用 `long` 類型的數據一定要在數值後面加上 **L**，否則將作爲整型解析。
+2. Java 裏使用 `float` 類型的數據一定要在數值後面加上 **f 或 F**，否則將無法通過編譯。
+3. `char a = 'h'`char :單引號，`String a = "hello"` :雙引號。
 
-这八种基本类型都有对应的包装类分别为：`Byte`、`Short`、`Integer`、`Long`、`Float`、`Double`、`Character`、`Boolean` 。
+這八種基本類型都有對應的包裝類分別爲：`Byte`、`Short`、`Integer`、`Long`、`Float`、`Double`、`Character`、`Boolean` 。
 
-### 基本类型和包装类型的区别？
+### 基本類型和包裝類型的區別？
 
-- **用途**：除了定义一些常量和局部变量之外，我们在其他地方比如方法参数、对象属性中很少会使用基本类型来定义变量。并且，包装类型可用于泛型，而基本类型不可以。
-- **存储方式**：基本数据类型的局部变量存放在 Java 虚拟机栈中的局部变量表中，基本数据类型的成员变量（未被 `static` 修饰 ）存放在 Java 虚拟机的堆中。包装类型属于对象类型，我们知道几乎所有对象实例都存在于堆中。
-- **占用空间**：相比于包装类型（对象类型）， 基本数据类型占用的空间往往非常小。
-- **默认值**：成员变量包装类型不赋值就是 `null` ，而基本类型有默认值且不是 `null`。
-- **比较方式**：对于基本数据类型来说，`==` 比较的是值。对于包装数据类型来说，`==` 比较的是对象的内存地址。所有整型包装类对象之间值的比较，全部使用 `equals()` 方法。
+- **用途**：除了定義一些常量和局部變量之外，我們在其他地方比如方法參數、對象屬性中很少會使用基本類型來定義變量。並且，包裝類型可用於泛型，而基本類型不可以。
+- **存儲方式**：基本數據類型的局部變量存放在 Java 虛擬機棧中的局部變量表中，基本數據類型的成員變量（未被 `static` 修飾 ）存放在 Java 虛擬機的堆中。包裝類型屬於對象類型，我們知道幾乎所有對象實例都存在於堆中。
+- **佔用空間**：相比於包裝類型（對象類型）， 基本數據類型佔用的空間往往非常小。
+- **默認值**：成員變量包裝類型不賦值就是 `null` ，而基本類型有默認值且不是 `null`。
+- **比較方式**：對於基本數據類型來說，`==` 比較的是值。對於包裝數據類型來說，`==` 比較的是對象的內存地址。所有整型包裝類對象之間值的比較，全部使用 `equals()` 方法。
 
-**为什么说是几乎所有对象实例都存在于堆中呢？** 这是因为 HotSpot 虚拟机引入了 JIT 优化之后，会对对象进行逃逸分析，如果发现某一个对象并没有逃逸到方法外部，那么就可能通过标量替换来实现栈上分配，而避免堆上分配内存
+**爲什麼說是幾乎所有對象實例都存在於堆中呢？** 這是因爲 HotSpot 虛擬機引入了 JIT 優化之後，會對對象進行逃逸分析，如果發現某一個對象並沒有逃逸到方法外部，那麼就可能通過標量替換來實現棧上分配，而避免堆上分配內存
 
-⚠️ 注意：**基本数据类型存放在栈中是一个常见的误区！** 基本数据类型的存储位置取决于它们的作用域和声明方式。如果它们是局部变量，那么它们会存放在栈中；如果它们是成员变量，那么它们会存放在堆/方法区/元空间中。
+⚠️ 注意：**基本數據類型存放在棧中是一個常見的誤區！** 基本數據類型的存儲位置取決於它們的作用域和聲明方式。如果它們是局部變量，那麼它們會存放在棧中；如果它們是成員變量，那麼它們會存放在堆/方法區/元空間中。
 
 ```java
 public class Test {
-    // 成员变量，存放在堆中
+    // 成員變量，存放在堆中
     int a = 10;
-    // 被 static 修饰的成员变量，JDK 1.7 及之前位于方法区，1.8 后存放于元空间，均不存放于堆中。
-    // 变量属于类，不属于对象。
+    // 被 static 修飾的成員變量，JDK 1.7 及之前位於方法區，1.8 後存放於元空間，均不存放於堆中。
+    // 變量屬於類，不屬於對象。
     static int b = 20;
 
     public void method() {
-        // 局部变量，存放在栈中
+        // 局部變量，存放在棧中
         int c = 30;
-        static int d = 40; // 编译错误，不能在方法中使用 static 修饰局部变量
+        static int d = 40; // 編譯錯誤，不能在方法中使用 static 修飾局部變量
     }
 }
 ```
 
-### 包装类型的缓存机制了解么？
+### 包裝類型的緩存機制瞭解麼？
 
-Java 基本数据类型的包装类型的大部分都用到了缓存机制来提升性能。
+Java 基本數據類型的包裝類型的大部分都用到了緩存機制來提升性能。
 
-`Byte`,`Short`,`Integer`,`Long` 这 4 种包装类默认创建了数值 **[-128，127]** 的相应类型的缓存数据，`Character` 创建了数值在 **[0,127]** 范围的缓存数据，`Boolean` 直接返回 `TRUE` or `FALSE`。
+`Byte`,`Short`,`Integer`,`Long` 這 4 種包裝類默認創建了數值 **[-128，127]** 的相應類型的緩存數據，`Character` 創建了數值在 **[0,127]** 範圍的緩存數據，`Boolean` 直接返回 `TRUE` or `FALSE`。
 
-对于 `Integer`，可以通过 JVM 参数 `-XX:AutoBoxCacheMax=<size>` 修改缓存上限，但不能修改下限 -128。实际使用时，并不建议设置过大的值，避免浪费内存，甚至是 OOM。
+對於 `Integer`，可以通過 JVM 參數 `-XX:AutoBoxCacheMax=<size>` 修改緩存上限，但不能修改下限 -128。實際使用時，並不建議設置過大的值，避免浪費內存，甚至是 OOM。
 
-对于`Byte`,`Short`,`Long` ,`Character` 没有类似 `-XX:AutoBoxCacheMax` 参数可以修改，因此缓存范围是固定的，无法通过 JVM 参数调整。`Boolean` 则直接返回预定义的 `TRUE` 和 `FALSE` 实例，没有缓存范围的概念。
+對於`Byte`,`Short`,`Long` ,`Character` 沒有類似 `-XX:AutoBoxCacheMax` 參數可以修改，因此緩存範圍是固定的，無法通過 JVM 參數調整。`Boolean` 則直接返回預定義的 `TRUE` 和 `FALSE` 實例，沒有緩存範圍的概念。
 
-**Integer 缓存源码：**
+**Integer 緩存源碼：**
 
 ```java
 public static Integer valueOf(int i) {
@@ -537,7 +537,7 @@ private static class IntegerCache {
 }
 ```
 
-**`Character` 缓存源码:**
+**`Character` 緩存源碼:**
 
 ```java
 public static Character valueOf(char c) {
@@ -558,7 +558,7 @@ private static class CharacterCache {
 }
 ```
 
-**`Boolean` 缓存源码：**
+**`Boolean` 緩存源碼：**
 
 ```java
 public static Boolean valueOf(boolean b) {
@@ -566,25 +566,25 @@ public static Boolean valueOf(boolean b) {
 }
 ```
 
-如果超出对应范围仍然会去创建新的对象，缓存的范围区间的大小只是在性能和资源之间的权衡。
+如果超出對應範圍仍然會去創建新的對象，緩存的範圍區間的大小只是在性能和資源之間的權衡。
 
-两种浮点数类型的包装类 `Float`,`Double` 并没有实现缓存机制。
+兩種浮點數類型的包裝類 `Float`,`Double` 並沒有實現緩存機制。
 
 ```java
 Integer i1 = 33;
 Integer i2 = 33;
-System.out.println(i1 == i2);// 输出 true
+System.out.println(i1 == i2);// 輸出 true
 
 Float i11 = 333f;
 Float i22 = 333f;
-System.out.println(i11 == i22);// 输出 false
+System.out.println(i11 == i22);// 輸出 false
 
 Double i3 = 1.2;
 Double i4 = 1.2;
-System.out.println(i3 == i4);// 输出 false
+System.out.println(i3 == i4);// 輸出 false
 ```
 
-下面我们来看一个问题：下面的代码的输出结果是 `true` 还是 `false` 呢？
+下面我們來看一個問題：下面的代碼的輸出結果是 `true` 還是 `false` 呢？
 
 ```java
 Integer i1 = 40;
@@ -592,29 +592,29 @@ Integer i2 = new Integer(40);
 System.out.println(i1==i2);
 ```
 
-`Integer i1=40` 这一行代码会发生装箱，也就是说这行代码等价于 `Integer i1=Integer.valueOf(40)` 。因此，`i1` 直接使用的是缓存中的对象。而`Integer i2 = new Integer(40)` 会直接创建新的对象。
+`Integer i1=40` 這一行代碼會發生裝箱，也就是說這行代碼等價於 `Integer i1=Integer.valueOf(40)` 。因此，`i1` 直接使用的是緩存中的對象。而`Integer i2 = new Integer(40)` 會直接創建新的對象。
 
-因此，答案是 `false` 。你答对了吗？
+因此，答案是 `false` 。你答對了嗎？
 
-记住：**所有整型包装类对象之间值的比较，全部使用 equals 方法比较**。
+記住：**所有整型包裝類對象之間值的比較，全部使用 equals 方法比較**。
 
 ![](https://oss.javaguide.cn/github/javaguide/up-1ae0425ce8646adfb768b5374951eeb820d.png)
 
-### 自动装箱与拆箱了解吗？原理是什么？
+### 自動裝箱與拆箱瞭解嗎？原理是什麼？
 
-**什么是自动拆装箱？**
+**什麼是自動拆裝箱？**
 
-- **装箱**：将基本类型用它们对应的引用类型包装起来；
-- **拆箱**：将包装类型转换为基本数据类型；
+- **裝箱**：將基本類型用它們對應的引用類型包裝起來；
+- **拆箱**：將包裝類型轉換爲基本數據類型；
 
-举例：
+舉例：
 
 ```java
-Integer i = 10;  //装箱
+Integer i = 10;  //裝箱
 int n = i;   //拆箱
 ```
 
-上面这两行代码对应的字节码为：
+上面這兩行代碼對應的字節碼爲：
 
 ```java
    L1
@@ -646,18 +646,18 @@ int n = i;   //拆箱
     RETURN
 ```
 
-从字节码中，我们发现装箱其实就是调用了 包装类的`valueOf()`方法，拆箱其实就是调用了 `xxxValue()`方法。
+從字節碼中，我們發現裝箱其實就是調用了 包裝類的`valueOf()`方法，拆箱其實就是調用了 `xxxValue()`方法。
 
 因此，
 
-- `Integer i = 10` 等价于 `Integer i = Integer.valueOf(10)`
-- `int n = i` 等价于 `int n = i.intValue()`;
+- `Integer i = 10` 等價於 `Integer i = Integer.valueOf(10)`
+- `int n = i` 等價於 `int n = i.intValue()`;
 
-注意：**如果频繁拆装箱的话，也会严重影响系统的性能。我们应该尽量避免不必要的拆装箱操作。**
+注意：**如果頻繁拆裝箱的話，也會嚴重影響系統的性能。我們應該儘量避免不必要的拆裝箱操作。**
 
 ```java
 private static long sum() {
-    // 应该使用 long 而不是 Long
+    // 應該使用 long 而不是 Long
     Long sum = 0L;
     for (long i = 0; i <= Integer.MAX_VALUE; i++)
         sum += i;
@@ -665,9 +665,9 @@ private static long sum() {
 }
 ```
 
-### 为什么浮点数运算的时候会有精度丢失的风险？
+### 爲什麼浮點數運算的時候會有精度丟失的風險？
 
-浮点数运算精度丢失代码演示：
+浮點數運算精度丟失代碼演示：
 
 ```java
 float a = 2.0f - 1.9f;
@@ -677,28 +677,28 @@ System.out.println(b);// 0.099999905
 System.out.println(a == b);// false
 ```
 
-为什么会出现这个问题呢？
+爲什麼會出現這個問題呢？
 
-这个和计算机保存浮点数的机制有很大关系。我们知道计算机是二进制的，而且计算机在表示一个数字时，宽度是有限的，无限循环的小数存储在计算机时，只能被截断，所以就会导致小数精度发生损失的情况。这也就是解释了为什么浮点数没有办法用二进制精确表示。
+這個和計算機保存浮點數的機制有很大關係。我們知道計算機是二進制的，而且計算機在表示一個數字時，寬度是有限的，無限循環的小數存儲在計算機時，只能被截斷，所以就會導致小數精度發生損失的情況。這也就是解釋了爲什麼浮點數沒有辦法用二進制精確表示。
 
-就比如说十进制下的 0.2 就没办法精确转换成二进制小数：
+就比如說十進制下的 0.2 就沒辦法精確轉換成二進制小數：
 
 ```java
-// 0.2 转换为二进制数的过程为，不断乘以 2，直到不存在小数为止，
-// 在这个计算过程中，得到的整数部分从上到下排列就是二进制的结果。
+// 0.2 轉換爲二進制數的過程爲，不斷乘以 2，直到不存在小數爲止，
+// 在這個計算過程中，得到的整數部分從上到下排列就是二進制的結果。
 0.2 * 2 = 0.4 -> 0
 0.4 * 2 = 0.8 -> 0
 0.8 * 2 = 1.6 -> 1
 0.6 * 2 = 1.2 -> 1
-0.2 * 2 = 0.4 -> 0（发生循环）
+0.2 * 2 = 0.4 -> 0（發生循環）
 ...
 ```
 
-关于浮点数的更多内容，建议看一下[计算机系统基础（四）浮点数](http://kaito-kidd.com/2018/08/08/computer-system-float-point/)这篇文章。
+關於浮點數的更多內容，建議看一下[計算機系統基礎（四）浮點數](http://kaito-kidd.com/2018/08/08/computer-system-float-point/)這篇文章。
 
-### 如何解决浮点数运算的精度丢失问题？
+### 如何解決浮點數運算的精度丟失問題？
 
-`BigDecimal` 可以实现对浮点数的运算，不会造成精度丢失。通常情况下，大部分需要浮点数精确运算结果的业务场景（比如涉及到钱的场景）都是通过 `BigDecimal` 来做的。
+`BigDecimal` 可以實現對浮點數的運算，不會造成精度丟失。通常情況下，大部分需要浮點數精確運算結果的業務場景（比如涉及到錢的場景）都是通過 `BigDecimal` 來做的。
 
 ```java
 BigDecimal a = new BigDecimal("1.0");
@@ -710,19 +710,19 @@ BigDecimal y = b.subtract(c);
 
 System.out.println(x); /* 0.2 */
 System.out.println(y); /* 0.20 */
-// 比较内容，不是比较值
+// 比較內容，不是比較值
 System.out.println(Objects.equals(x, y)); /* false */
-// 比较值相等用相等compareTo，相等返回0
+// 比較值相等用相等compareTo，相等返回0
 System.out.println(0 == x.compareTo(y)); /* true */
 ```
 
-关于 `BigDecimal` 的详细介绍，可以看看我写的这篇文章：[BigDecimal 详解](https://javaguide.cn/java/basis/bigdecimal.html)。
+關於 `BigDecimal` 的詳細介紹，可以看看我寫的這篇文章：[BigDecimal 詳解](https://javaguide.cn/java/basis/bigdecimal.html)。
 
-### 超过 long 整型的数据应该如何表示？
+### 超過 long 整型的數據應該如何表示？
 
-基本数值类型都有一个表达范围，如果超过这个范围就会有数值溢出的风险。
+基本數值類型都有一個表達範圍，如果超過這個範圍就會有數值溢出的風險。
 
-在 Java 中，64 位 long 整型是最大的整数类型。
+在 Java 中，64 位 long 整型是最大的整數類型。
 
 ```java
 long l = Long.MAX_VALUE;
@@ -730,61 +730,61 @@ System.out.println(l + 1); // -9223372036854775808
 System.out.println(l + 1 == Long.MIN_VALUE); // true
 ```
 
-`BigInteger` 内部使用 `int[]` 数组来存储任意大小的整形数据。
+`BigInteger` 內部使用 `int[]` 數組來存儲任意大小的整形數據。
 
-相对于常规整数类型的运算来说，`BigInteger` 运算的效率会相对较低。
+相對於常規整數類型的運算來說，`BigInteger` 運算的效率會相對較低。
 
-## 变量
+## 變量
 
-### ⭐️成员变量与局部变量的区别？
+### ⭐️成員變量與局部變量的區別？
 
-- **语法形式**：从语法形式上看，成员变量是属于类的，而局部变量是在代码块或方法中定义的变量或是方法的参数；成员变量可以被 `public`,`private`,`static` 等修饰符所修饰，而局部变量不能被访问控制修饰符及 `static` 所修饰；但是，成员变量和局部变量都能被 `final` 所修饰。
-- **存储方式**：从变量在内存中的存储方式来看，如果成员变量是使用 `static` 修饰的，那么这个成员变量是属于类的，如果没有使用 `static` 修饰，这个成员变量是属于实例的。而对象存在于堆内存，局部变量则存在于栈内存。
-- **生存时间**：从变量在内存中的生存时间上看，成员变量是对象的一部分，它随着对象的创建而存在，而局部变量随着方法的调用而自动生成，随着方法的调用结束而消亡。
-- **默认值**：从变量是否有默认值来看，成员变量如果没有被赋初始值，则会自动以类型的默认值而赋值（一种情况例外:被 `final` 修饰的成员变量也必须显式地赋值），而局部变量则不会自动赋值。
+- **語法形式**：從語法形式上看，成員變量是屬於類的，而局部變量是在代碼塊或方法中定義的變量或是方法的參數；成員變量可以被 `public`,`private`,`static` 等修飾符所修飾，而局部變量不能被訪問控制修飾符及 `static` 所修飾；但是，成員變量和局部變量都能被 `final` 所修飾。
+- **存儲方式**：從變量在內存中的存儲方式來看，如果成員變量是使用 `static` 修飾的，那麼這個成員變量是屬於類的，如果沒有使用 `static` 修飾，這個成員變量是屬於實例的。而對象存在於堆內存，局部變量則存在於棧內存。
+- **生存時間**：從變量在內存中的生存時間上看，成員變量是對象的一部分，它隨着對象的創建而存在，而局部變量隨着方法的調用而自動生成，隨着方法的調用結束而消亡。
+- **默認值**：從變量是否有默認值來看，成員變量如果沒有被賦初始值，則會自動以類型的默認值而賦值（一種情況例外:被 `final` 修飾的成員變量也必須顯式地賦值），而局部變量則不會自動賦值。
 
-**为什么成员变量有默认值？**
+**爲什麼成員變量有默認值？**
 
-核心原因是为了保证对象状态的安全和可预测性。
+核心原因是爲了保證對象狀態的安全和可預測性。
 
-成员变量和局部变量在这个规则上不同，主要是因为它们的**生命周期**不一样，导致了编译器对它们的“控制力”也不同。
+成員變量和局部變量在這個規則上不同，主要是因爲它們的**生命週期**不一樣，導致了編譯器對它們的“控制力”也不同。
 
-- **局部变量**只活在一个方法里，编译器能清楚地看到它是否在使用前被赋值，所以编译器会强制你必须手动赋值，否则就报错。
-- **成员变量**是跟着对象走的，它的值可能在构造函数里赋，也可能在后面的某个 `setter` 方法里赋。编译器在编译时**无法预测**它到底什么时候会被赋值。
+- **局部變量**只活在一個方法裏，編譯器能清楚地看到它是否在使用前被賦值，所以編譯器會強制你必須手動賦值，否則就報錯。
+- **成員變量**是跟着對象走的，它的值可能在構造函數裏賦，也可能在後面的某個 `setter` 方法裏賦。編譯器在編譯時**無法預測**它到底什麼時候會被賦值。
 
-并且，如果一个变量没有被初始化，它的内存里存放的就是“垃圾值”——之前那块内存遗留下的任意数据。如果程序读取并使用了这个垃圾值，就会产生完全不可预测的结果，比如一个数字变成了随机数，一个对象引用变成了非法地址，这会直接导致程序崩溃或出现诡异的 bug。
+並且，如果一個變量沒有被初始化，它的內存裏存放的就是“垃圾值”——之前那塊內存遺留下的任意數據。如果程序讀取並使用了這個垃圾值，就會產生完全不可預測的結果，比如一個數字變成了隨機數，一個對象引用變成了非法地址，這會直接導致程序崩潰或出現詭異的 bug。
 
-为了避免你拿到一个含有“垃圾值”的危险对象，Java干脆为所有成员变量提供了一个安全的默认值（如 null 或 0），作为一种**安全兜底机制**。
+爲了避免你拿到一個含有“垃圾值”的危險對象，Java乾脆爲所有成員變量提供了一個安全的默認值（如 null 或 0），作爲一種**安全兜底機制**。
 
-成员变量与局部变量代码示例：
+成員變量與局部變量代碼示例：
 
 ```java
 public class VariableExample {
 
-    // 成员变量
+    // 成員變量
     private String name;
     private int age;
 
-    // 方法中的局部变量
+    // 方法中的局部變量
     public void method() {
-        int num1 = 10; // 栈中分配的局部变量
-        String str = "Hello, world!"; // 栈中分配的局部变量
+        int num1 = 10; // 棧中分配的局部變量
+        String str = "Hello, world!"; // 棧中分配的局部變量
         System.out.println(num1);
         System.out.println(str);
     }
 
-    // 带参数的方法中的局部变量
+    // 帶參數的方法中的局部變量
     public void method2(int num2) {
-        int sum = num2 + 10; // 栈中分配的局部变量
+        int sum = num2 + 10; // 棧中分配的局部變量
         System.out.println(sum);
     }
 
-    // 构造方法中的局部变量
+    // 構造方法中的局部變量
     public VariableExample(String name, int age) {
-        this.name = name; // 对成员变量进行赋值
-        this.age = age; // 对成员变量进行赋值
-        int num3 = 20; // 栈中分配的局部变量
-        String str2 = "Hello, " + this.name + "!"; // 栈中分配的局部变量
+        this.name = name; // 對成員變量進行賦值
+        this.age = age; // 對成員變量進行賦值
+        int num3 = 20; // 棧中分配的局部變量
+        String str2 = "Hello, " + this.name + "!"; // 棧中分配的局部變量
         System.out.println(num3);
         System.out.println(str2);
     }
@@ -792,20 +792,20 @@ public class VariableExample {
 
 ```
 
-### 静态变量有什么作用？
+### 靜態變量有什麼作用？
 
-静态变量也就是被 `static` 关键字修饰的变量。它可以被类的所有实例共享，无论一个类创建了多少个对象，它们都共享同一份静态变量。也就是说，静态变量只会被分配一次内存，即使创建多个对象，这样可以节省内存。
+靜態變量也就是被 `static` 關鍵字修飾的變量。它可以被類的所有實例共享，無論一個類創建了多少個對象，它們都共享同一份靜態變量。也就是說，靜態變量只會被分配一次內存，即使創建多個對象，這樣可以節省內存。
 
-静态变量是通过类名来访问的，例如`StaticVariableExample.staticVar`（如果被 `private`关键字修饰就无法这样访问了）。
+靜態變量是通過類名來訪問的，例如`StaticVariableExample.staticVar`（如果被 `private`關鍵字修飾就無法這樣訪問了）。
 
 ```java
 public class StaticVariableExample {
-    // 静态变量
+    // 靜態變量
     public static int staticVar = 0;
 }
 ```
 
-通常情况下，静态变量会被 `final` 关键字修饰成为常量。
+通常情況下，靜態變量會被 `final` 關鍵字修飾成爲常量。
 
 ```java
 public class ConstantVariableExample {
@@ -814,15 +814,15 @@ public class ConstantVariableExample {
 }
 ```
 
-### 字符型常量和字符串常量的区别?
+### 字符型常量和字符串常量的區別?
 
-- **形式** : 字符常量是单引号引起的一个字符，字符串常量是双引号引起的 0 个或若干个字符。
-- **含义** : 字符常量相当于一个整型值( ASCII 值),可以参加表达式运算; 字符串常量代表一个地址值(该字符串在内存中存放位置)。
-- **占内存大小**：字符常量只占 2 个字节; 字符串常量占若干个字节。
+- **形式** : 字符常量是單引號引起的一個字符，字符串常量是雙引號引起的 0 個或若干個字符。
+- **含義** : 字符常量相當於一個整型值( ASCII 值),可以參加表達式運算; 字符串常量代表一個地址值(該字符串在內存中存放位置)。
+- **佔內存大小**：字符常量只佔 2 個字節; 字符串常量佔若干個字節。
 
-⚠️ 注意 `char` 在 Java 中占两个字节。
+⚠️ 注意 `char` 在 Java 中佔兩個字節。
 
-字符型常量和字符串常量代码示例：
+字符型常量和字符串常量代碼示例：
 
 ```java
 public class StringExample {
@@ -832,44 +832,44 @@ public class StringExample {
     // 字符串常量
     public static final String GREETING_MESSAGE = "Hello, world!";
     public static void main(String[] args) {
-        System.out.println("字符型常量占用的字节数为："+Character.BYTES);
-        System.out.println("字符串常量占用的字节数为："+GREETING_MESSAGE.getBytes().length);
+        System.out.println("字符型常量佔用的字節數爲："+Character.BYTES);
+        System.out.println("字符串常量佔用的字節數爲："+GREETING_MESSAGE.getBytes().length);
     }
 }
 ```
 
-输出：
+輸出：
 
 ```plain
-字符型常量占用的字节数为：2
-字符串常量占用的字节数为：13
+字符型常量佔用的字節數爲：2
+字符串常量佔用的字節數爲：13
 ```
 
 ## 方法
 
-### 什么是方法的返回值?方法有哪几种类型？
+### 什麼是方法的返回值?方法有哪幾種類型？
 
-**方法的返回值** 是指我们获取到的某个方法体中的代码执行后产生的结果！（前提是该方法可能产生结果）。返回值的作用是接收出结果，使得它可以用于其他的操作！
+**方法的返回值** 是指我們獲取到的某個方法體中的代碼執行後產生的結果！（前提是該方法可能產生結果）。返回值的作用是接收出結果，使得它可以用於其他的操作！
 
-我们可以按照方法的返回值和参数类型将方法分为下面这几种：
+我們可以按照方法的返回值和參數類型將方法分爲下面這幾種：
 
-**1、无参数无返回值的方法**
+**1、無參數無返回值的方法**
 
 ```java
 public void f1() {
     //......
 }
-// 下面这个方法也没有返回值，虽然用到了 return
+// 下面這個方法也沒有返回值，雖然用到了 return
 public void f(int a) {
     if (...) {
-        // 表示结束方法的执行,下方的输出语句不会执行
+        // 表示結束方法的執行,下方的輸出語句不會執行
         return;
     }
     System.out.println(a);
 }
 ```
 
-**2、有参数无返回值的方法**
+**2、有參數無返回值的方法**
 
 ```java
 public void f2(Parameter 1, ..., Parameter n) {
@@ -877,7 +877,7 @@ public void f2(Parameter 1, ..., Parameter n) {
 }
 ```
 
-**3、有返回值无参数的方法**
+**3、有返回值無參數的方法**
 
 ```java
 public int f3() {
@@ -886,7 +886,7 @@ public int f3() {
 }
 ```
 
-**4、有返回值有参数的方法**
+**4、有返回值有參數的方法**
 
 ```java
 public int f4(int a, int b) {
@@ -894,40 +894,40 @@ public int f4(int a, int b) {
 }
 ```
 
-### 静态方法为什么不能调用非静态成员?
+### 靜態方法爲什麼不能調用非靜態成員?
 
-这个需要结合 JVM 的相关知识，主要原因如下：
+這個需要結合 JVM 的相關知識，主要原因如下：
 
-1. 静态方法是属于类的，在类加载的时候就会分配内存，可以通过类名直接访问。而非静态成员属于实例对象，只有在对象实例化之后才存在，需要通过类的实例对象去访问。
-2. 在类的非静态成员不存在的时候静态方法就已经存在了，此时调用在内存中还不存在的非静态成员，属于非法操作。
+1. 靜態方法是屬於類的，在類加載的時候就會分配內存，可以通過類名直接訪問。而非靜態成員屬於實例對象，只有在對象實例化之後才存在，需要通過類的實例對象去訪問。
+2. 在類的非靜態成員不存在的時候靜態方法就已經存在了，此時調用在內存中還不存在的非靜態成員，屬於非法操作。
 
 ```java
 public class Example {
-    // 定义一个字符型常量
+    // 定義一個字符型常量
     public static final char LETTER_A = 'A';
 
-    // 定义一个字符串常量
+    // 定義一個字符串常量
     public static final String GREETING_MESSAGE = "Hello, world!";
 
     public static void main(String[] args) {
-        // 输出字符型常量的值
-        System.out.println("字符型常量的值为：" + LETTER_A);
+        // 輸出字符型常量的值
+        System.out.println("字符型常量的值爲：" + LETTER_A);
 
-        // 输出字符串常量的值
-        System.out.println("字符串常量的值为：" + GREETING_MESSAGE);
+        // 輸出字符串常量的值
+        System.out.println("字符串常量的值爲：" + GREETING_MESSAGE);
     }
 }
 ```
 
-### ⭐️静态方法和实例方法有何不同？
+### ⭐️靜態方法和實例方法有何不同？
 
-**1、调用方式**
+**1、調用方式**
 
-在外部调用静态方法时，可以使用 `类名.方法名` 的方式，也可以使用 `对象.方法名` 的方式，而实例方法只有后面这种方式。也就是说，**调用静态方法可以无需创建对象** 。
+在外部調用靜態方法時，可以使用 `類名.方法名` 的方式，也可以使用 `對象.方法名` 的方式，而實例方法只有後面這種方式。也就是說，**調用靜態方法可以無需創建對象** 。
 
-不过，需要注意的是一般不建议使用 `对象.方法名` 的方式来调用静态方法。这种方式非常容易造成混淆，静态方法不属于类的某个对象而是属于这个类。
+不過，需要注意的是一般不建議使用 `對象.方法名` 的方式來調用靜態方法。這種方式非常容易造成混淆，靜態方法不屬於類的某個對象而是屬於這個類。
 
-因此，一般建议使用 `类名.方法名` 的方式来调用静态方法。
+因此，一般建議使用 `類名.方法名` 的方式來調用靜態方法。
 
 ```java
 public class Person {
@@ -940,75 +940,75 @@ public class Person {
     }
     public static void main(String[] args) {
         Person person = new Person();
-        // 调用实例方法
+        // 調用實例方法
         person.method();
-        // 调用静态方法
+        // 調用靜態方法
         Person.staicMethod()
     }
 }
 ```
 
-**2、访问类成员是否存在限制**
+**2、訪問類成員是否存在限制**
 
-静态方法在访问本类的成员时，只允许访问静态成员（即静态成员变量和静态方法），不允许访问实例成员（即实例成员变量和实例方法），而实例方法不存在这个限制。
+靜態方法在訪問本類的成員時，只允許訪問靜態成員（即靜態成員變量和靜態方法），不允許訪問實例成員（即實例成員變量和實例方法），而實例方法不存在這個限制。
 
-### ⭐️重载和重写有什么区别？
+### ⭐️重載和重寫有什麼區別？
 
-> 重载就是同样的一个方法能够根据输入数据的不同，做出不同的处理
+> 重載就是同樣的一個方法能夠根據輸入數據的不同，做出不同的處理
 >
-> 重写就是当子类继承自父类的相同方法，输入数据一样，但要做出有别于父类的响应时，你就要覆盖父类方法
+> 重寫就是當子類繼承自父類的相同方法，輸入數據一樣，但要做出有別於父類的響應時，你就要覆蓋父類方法
 
-#### 重载
+#### 重載
 
-发生在同一个类中（或者父类和子类之间），方法名必须相同，参数类型不同、个数不同、顺序不同，方法返回值和访问修饰符可以不同。
+發生在同一個類中（或者父類和子類之間），方法名必須相同，參數類型不同、個數不同、順序不同，方法返回值和訪問修飾符可以不同。
 
-《Java 核心技术》这本书是这样介绍重载的：
+《Java 核心技術》這本書是這樣介紹重載的：
 
-> 如果多个方法(比如 `StringBuilder` 的构造方法)有相同的名字、不同的参数， 便产生了重载。
+> 如果多個方法(比如 `StringBuilder` 的構造方法)有相同的名字、不同的參數， 便產生了重載。
 >
 > ```java
 > StringBuilder sb = new StringBuilder();
 > StringBuilder sb2 = new StringBuilder("HelloWorld");
 > ```
 >
-> 编译器必须挑选出具体执行哪个方法，它通过用各个方法给出的参数类型与特定方法调用所使用的值类型进行匹配来挑选出相应的方法。 如果编译器找不到匹配的参数， 就会产生编译时错误， 因为根本不存在匹配， 或者没有一个比其他的更好(这个过程被称为重载解析(overloading resolution))。
+> 編譯器必須挑選出具體執行哪個方法，它通過用各個方法給出的參數類型與特定方法調用所使用的值類型進行匹配來挑選出相應的方法。 如果編譯器找不到匹配的參數， 就會產生編譯時錯誤， 因爲根本不存在匹配， 或者沒有一個比其他的更好(這個過程被稱爲重載解析(overloading resolution))。
 >
-> Java 允许重载任何方法， 而不只是构造器方法。
+> Java 允許重載任何方法， 而不只是構造器方法。
 
-综上：重载就是同一个类中多个同名方法根据不同的传参来执行不同的逻辑处理。
+綜上：重載就是同一個類中多個同名方法根據不同的傳參來執行不同的邏輯處理。
 
-#### 重写
+#### 重寫
 
-重写发生在运行期，是子类对父类的允许访问的方法的实现过程进行重新编写。
+重寫發生在運行期，是子類對父類的允許訪問的方法的實現過程進行重新編寫。
 
-1. 方法名、参数列表必须相同，子类方法返回值类型应比父类方法返回值类型更小或相等，抛出的异常范围小于等于父类，访问修饰符范围大于等于父类。
-2. 如果父类方法访问修饰符为 `private/final/static` 则子类就不能重写该方法，但是被 `static` 修饰的方法能够被再次声明。
-3. 构造方法无法被重写
+1. 方法名、參數列表必須相同，子類方法返回值類型應比父類方法返回值類型更小或相等，拋出的異常範圍小於等於父類，訪問修飾符範圍大於等於父類。
+2. 如果父類方法訪問修飾符爲 `private/final/static` 則子類就不能重寫該方法，但是被 `static` 修飾的方法能夠被再次聲明。
+3. 構造方法無法被重寫
 
-#### 总结
+#### 總結
 
-综上：**重写就是子类对父类方法的重新改造，外部样子不能改变，内部逻辑可以改变。**
+綜上：**重寫就是子類對父類方法的重新改造，外部樣子不能改變，內部邏輯可以改變。**
 
-| 区别点         | 重载 (Overloading)                                                                   | 重写 (Overriding)                                                                            |
+| 區別點         | 重載 (Overloading)                                                                   | 重寫 (Overriding)                                                                            |
 | -------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| **发生范围**   | 同一个类中。                                                                         | 父类与子类之间（存在继承关系）。                                                             |
-| **方法签名**   | 方法名**必须相同**，但**参数列表必须不同**（参数的类型、个数或顺序至少有一项不同）。 | 方法名、参数列表**必须完全相同**。                                                           |
-| **返回类型**   | 与返回值类型**无关**，可以任意修改。                                                 | 子类方法的返回类型必须与父类方法的返回类型**相同**，或者是其**子类**。                       |
-| **访问修饰符** | 与访问修饰符**无关**，可以任意修改。                                                 | 子类方法的访问权限**不能低于**父类方法的访问权限。（public > protected > default > private） |
-| **绑定时期**   | 编译时绑定或称静态绑定                                                               | 运行时绑定 (Run-time Binding) 或称动态绑定                                                   |
+| **發生範圍**   | 同一個類中。                                                                         | 父類與子類之間（存在繼承關係）。                                                             |
+| **方法簽名**   | 方法名**必須相同**，但**參數列表必須不同**（參數的類型、個數或順序至少有一項不同）。 | 方法名、參數列表**必須完全相同**。                                                           |
+| **返回類型**   | 與返回值類型**無關**，可以任意修改。                                                 | 子類方法的返回類型必須與父類方法的返回類型**相同**，或者是其**子類**。                       |
+| **訪問修飾符** | 與訪問修飾符**無關**，可以任意修改。                                                 | 子類方法的訪問權限**不能低於**父類方法的訪問權限。（public > protected > default > private） |
+| **綁定時期**   | 編譯時綁定或稱靜態綁定                                                               | 運行時綁定 (Run-time Binding) 或稱動態綁定                                                   |
 
-**方法的重写要遵循“两同两小一大”**（以下内容摘录自《疯狂 Java 讲义》，[issue#892](https://github.com/Snailclimb/JavaGuide/issues/892) ）：
+**方法的重寫要遵循“兩同兩小一大”**（以下內容摘錄自《瘋狂 Java 講義》，[issue#892](https://github.com/Snailclimb/JavaGuide/issues/892) ）：
 
-- “两同”即方法名相同、形参列表相同；
-- “两小”指的是子类方法返回值类型应比父类方法返回值类型更小或相等，子类方法声明抛出的异常类应比父类方法声明抛出的异常类更小或相等；
-- “一大”指的是子类方法的访问权限应比父类方法的访问权限更大或相等。
+- “兩同”即方法名相同、形參列表相同；
+- “兩小”指的是子類方法返回值類型應比父類方法返回值類型更小或相等，子類方法聲明拋出的異常類應比父類方法聲明拋出的異常類更小或相等；
+- “一大”指的是子類方法的訪問權限應比父類方法的訪問權限更大或相等。
 
-⭐️ 关于 **重写的返回值类型** 这里需要额外多说明一下，上面的表述不太清晰准确：如果方法的返回类型是 void 和基本数据类型，则返回值重写时不可修改。但是如果方法的返回值是引用类型，重写时是可以返回该引用类型的子类的。
+⭐️ 關於 **重寫的返回值類型** 這裏需要額外多說明一下，上面的表述不太清晰準確：如果方法的返回類型是 void 和基本數據類型，則返回值重寫時不可修改。但是如果方法的返回值是引用類型，重寫時是可以返回該引用類型的子類的。
 
 ```java
 public class Hero {
     public String name() {
-        return "超级英雄";
+        return "超級英雄";
     }
 }
 public class SuperMan extends Hero{
@@ -1024,7 +1024,7 @@ public class SuperMan extends Hero{
 public class SuperSuperMan extends SuperMan {
     @Override
     public String name() {
-        return "超级超级英雄";
+        return "超級超級英雄";
     }
 
     @Override
@@ -1034,9 +1034,9 @@ public class SuperSuperMan extends SuperMan {
 }
 ```
 
-### 什么是可变长参数？
+### 什麼是可變長參數？
 
-从 Java5 开始，Java 支持定义可变长参数，所谓可变长参数就是允许在调用方法时传入不定长度的参数。就比如下面这个方法就可以接受 0 个或者多个参数。
+從 Java5 開始，Java 支持定義可變長參數，所謂可變長參數就是允許在調用方法時傳入不定長度的參數。就比如下面這個方法就可以接受 0 個或者多個參數。
 
 ```java
 public static void method1(String... args) {
@@ -1044,7 +1044,7 @@ public static void method1(String... args) {
 }
 ```
 
-另外，可变参数只能作为函数的最后一个参数，但其前面可以有也可以没有任何其他参数。
+另外，可變參數只能作爲函數的最後一個參數，但其前面可以有也可以沒有任何其他參數。
 
 ```java
 public static void method2(String arg1, String... args) {
@@ -1052,15 +1052,15 @@ public static void method2(String arg1, String... args) {
 }
 ```
 
-**遇到方法重载的情况怎么办呢？会优先匹配固定参数还是可变参数的方法呢？**
+**遇到方法重載的情況怎麼辦呢？會優先匹配固定參數還是可變參數的方法呢？**
 
-答案是会优先匹配固定参数的方法，因为固定参数的方法匹配度更高。
+答案是會優先匹配固定參數的方法，因爲固定參數的方法匹配度更高。
 
-我们通过下面这个例子来证明一下。
+我們通過下面這個例子來證明一下。
 
 ```java
 /**
- * 微信搜 JavaGuide 回复"面试突击"即可免费领取个人原创的 Java 面试手册
+ * 微信搜 JavaGuide 回覆"面試突擊"即可免費領取個人原創的 Java 面試手冊
  *
  * @author Guide哥
  * @date 2021/12/13 16:52
@@ -1084,7 +1084,7 @@ public class VariableLengthArgument {
 }
 ```
 
-输出：
+輸出：
 
 ```plain
 ab
@@ -1094,7 +1094,7 @@ c
 d
 ```
 
-另外，Java 的可变参数编译后实际会被转换成一个数组，我们看编译后生成的 `class`文件就可以看出来了。
+另外，Java 的可變參數編譯後實際會被轉換成一個數組，我們看編譯後生成的 `class`文件就可以看出來了。
 
 ```java
 public class VariableLengthArgument {
@@ -1113,11 +1113,11 @@ public class VariableLengthArgument {
 }
 ```
 
-## 参考
+## 參考
 
 - What is the difference between JDK and JRE?：<https://stackoverflow.com/questions/1906445/what-is-the-difference-between-jdk-and-jre>
 - Oracle vs OpenJDK：<https://www.educba.com/oracle-vs-openjdk/>
 - Differences between Oracle JDK and OpenJDK：<https://stackoverflow.com/questions/22358071/differences-between-oracle-jdk-and-openjdk>
-- 彻底弄懂 Java 的移位操作符：<https://juejin.cn/post/6844904025880526861>
+- 徹底弄懂 Java 的移位操作符：<https://juejin.cn/post/6844904025880526861>
 
 <!-- @include: @article-footer.snippet.md -->

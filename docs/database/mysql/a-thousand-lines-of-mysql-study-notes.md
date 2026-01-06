@@ -1,256 +1,256 @@
 ---
-title: 一千行 MySQL 学习笔记
-category: 数据库
+title: 一千行 MySQL 學習筆記
+category: 數據庫
 tag:
   - MySQL
 head:
   - - meta
     - name: keywords
-      content: MySQL 笔记,调优,索引,事务,工具,经验总结,实践
+      content: MySQL 筆記,調優,索引,事務,工具,經驗總結,實踐
   - - meta
     - name: description
-      content: 整理 MySQL 学习与实践的千行笔记，凝练调优思路、索引与事务要点及工具使用，便于快速查阅与复盘。
+      content: 整理 MySQL 學習與實踐的千行筆記，凝練調優思路、索引與事務要點及工具使用，便於快速查閱與覆盤。
 ---
 
-> 原文地址：<https://shockerli.net/post/1000-line-mysql-note/> ，JavaGuide 对本文进行了简答排版，新增了目录。
+> 原文地址：<https://shockerli.net/post/1000-line-mysql-note/> ，JavaGuide 對本文進行了簡答排版，新增了目錄。
 
-非常不错的总结，强烈建议保存下来，需要的时候看一看。
+非常不錯的總結，強烈建議保存下來，需要的時候看一看。
 
 ### 基本操作
 
 ```sql
-/* Windows服务 */
--- 启动 MySQL
+/* Windows服務 */
+-- 啓動 MySQL
 			net start mysql
--- 创建Windows服务
-				sc create mysql binPath= mysqld_bin_path(注意：等号与值之间有空格)
-/* 连接与断开服务器 */
--- 连接 MySQL
-				mysql -h 地址 -P 端口 -u 用户名 -p 密码
--- 显示哪些线程正在运行
+-- 創建Windows服務
+				sc create mysql binPath= mysqld_bin_path(注意：等號與值之間有空格)
+/* 連接與斷開服務器 */
+-- 連接 MySQL
+				mysql -h 地址 -P 端口 -u 用戶名 -p 密碼
+-- 顯示哪些線程正在運行
 				SHOW PROCESSLIST
--- 显示系统变量信息
+-- 顯示系統變量信息
 				SHOW VARIABLES
 ```
 
-### 数据库操作
+### 數據庫操作
 
 ```sql
-/* 数据库操作 */
--- 查看当前数据库
+/* 數據庫操作 */
+-- 查看當前數據庫
     SELECT DATABASE();
--- 显示当前时间、用户名、数据库版本
+-- 顯示當前時間、用戶名、數據庫版本
     SELECT now(), user(), version();
--- 创建库
-    CREATE DATABASE[ IF NOT EXISTS] 数据库名 数据库选项
-    数据库选项：
+-- 創建庫
+    CREATE DATABASE[ IF NOT EXISTS] 數據庫名 數據庫選項
+    數據庫選項：
         CHARACTER SET charset_name
         COLLATE collation_name
--- 查看已有库
+-- 查看已有庫
     SHOW DATABASES[ LIKE 'PATTERN']
--- 查看当前库信息
-    SHOW CREATE DATABASE 数据库名
--- 修改库的选项信息
-    ALTER DATABASE 库名 选项信息
--- 删除库
-    DROP DATABASE[ IF EXISTS] 数据库名
-        同时删除该数据库相关的目录及其目录内容
+-- 查看當前庫信息
+    SHOW CREATE DATABASE 數據庫名
+-- 修改庫的選項信息
+    ALTER DATABASE 庫名 選項信息
+-- 刪除庫
+    DROP DATABASE[ IF EXISTS] 數據庫名
+        同時刪除該數據庫相關的目錄及其目錄內容
 ```
 
 ### 表的操作
 
 ```sql
 /* 表的操作  */
--- 创建表
-    CREATE [TEMPORARY] TABLE[ IF NOT EXISTS] [库名.]表名 ( 表的结构定义 )[ 表选项]
-        每个字段必须有数据类型
-        最后一个字段后不能有逗号
-        TEMPORARY 临时表，会话结束时表自动消失
-        对于字段的定义：
-            字段名 数据类型 [NOT NULL | NULL] [DEFAULT default_value] [AUTO_INCREMENT] [UNIQUE [KEY] | [PRIMARY] KEY] [COMMENT 'string']
--- 表选项
+-- 創建表
+    CREATE [TEMPORARY] TABLE[ IF NOT EXISTS] [庫名.]表名 ( 表的結構定義 )[ 表選項]
+        每個字段必須有數據類型
+        最後一個字段後不能有逗號
+        TEMPORARY 臨時表，會話結束時表自動消失
+        對於字段的定義：
+            字段名 數據類型 [NOT NULL | NULL] [DEFAULT default_value] [AUTO_INCREMENT] [UNIQUE [KEY] | [PRIMARY] KEY] [COMMENT 'string']
+-- 表選項
     -- 字符集
         CHARSET = charset_name
-        如果表没有设定，则使用数据库字符集
-    -- 存储引擎
+        如果表沒有設定，則使用數據庫字符集
+    -- 存儲引擎
         ENGINE = engine_name
-        表在管理数据时采用的不同的数据结构，结构不同会导致处理方式、提供的特性操作等不同
-        常见的引擎：InnoDB MyISAM Memory/Heap BDB Merge Example CSV MaxDB Archive
-        不同的引擎在保存表的结构和数据时采用不同的方式
-        MyISAM表文件含义：.frm表定义，.MYD表数据，.MYI表索引
-        InnoDB表文件含义：.frm表定义，表空间数据和日志文件
-        SHOW ENGINES -- 显示存储引擎的状态信息
-        SHOW ENGINE 引擎名 {LOGS|STATUS} -- 显示存储引擎的日志或状态信息
-    -- 自增起始数
-    	AUTO_INCREMENT = 行数
-    -- 数据文件目录
-        DATA DIRECTORY = '目录'
-    -- 索引文件目录
-        INDEX DIRECTORY = '目录'
-    -- 表注释
+        表在管理數據時採用的不同的數據結構，結構不同會導致處理方式、提供的特性操作等不同
+        常見的引擎：InnoDB MyISAM Memory/Heap BDB Merge Example CSV MaxDB Archive
+        不同的引擎在保存表的結構和數據時採用不同的方式
+        MyISAM表文件含義：.frm表定義，.MYD表數據，.MYI表索引
+        InnoDB表文件含義：.frm表定義，表空間數據和日誌文件
+        SHOW ENGINES -- 顯示存儲引擎的狀態信息
+        SHOW ENGINE 引擎名 {LOGS|STATUS} -- 顯示存儲引擎的日誌或狀態信息
+    -- 自增起始數
+    	AUTO_INCREMENT = 行數
+    -- 數據文件目錄
+        DATA DIRECTORY = '目錄'
+    -- 索引文件目錄
+        INDEX DIRECTORY = '目錄'
+    -- 表註釋
         COMMENT = 'string'
-    -- 分区选项
-        PARTITION BY ... (详细见手册)
+    -- 分區選項
+        PARTITION BY ... (詳細見手冊)
 -- 查看所有表
     SHOW TABLES[ LIKE 'pattern']
-    SHOW TABLES FROM  库名
--- 查看表结构
-    SHOW CREATE TABLE 表名 （信息更详细）
+    SHOW TABLES FROM  庫名
+-- 查看錶結構
+    SHOW CREATE TABLE 表名 （信息更詳細）
     DESC 表名 / DESCRIBE 表名 / EXPLAIN 表名 / SHOW COLUMNS FROM 表名 [LIKE 'PATTERN']
     SHOW TABLE STATUS [FROM db_name] [LIKE 'pattern']
 -- 修改表
-    -- 修改表本身的选项
-        ALTER TABLE 表名 表的选项
+    -- 修改表本身的選項
+        ALTER TABLE 表名 表的選項
         eg: ALTER TABLE 表名 ENGINE=MYISAM;
-    -- 对表进行重命名
+    -- 對錶進行重命名
         RENAME TABLE 原表名 TO 新表名
-        RENAME TABLE 原表名 TO 库名.表名 （可将表移动到另一个数据库）
-        -- RENAME可以交换两个表名
-    -- 修改表的字段机构（13.1.2. ALTER TABLE语法）
+        RENAME TABLE 原表名 TO 庫名.表名 （可將表移動到另一個數據庫）
+        -- RENAME可以交換兩個表名
+    -- 修改表的字段機構（13.1.2. ALTER TABLE語法）
         ALTER TABLE 表名 操作名
         -- 操作名
-            ADD[ COLUMN] 字段定义       -- 增加字段
-                AFTER 字段名          -- 表示增加在该字段名后面
-                FIRST               -- 表示增加在第一个
-            ADD PRIMARY KEY(字段名)   -- 创建主键
-            ADD UNIQUE [索引名] (字段名)-- 创建唯一索引
-            ADD INDEX [索引名] (字段名) -- 创建普通索引
-            DROP[ COLUMN] 字段名      -- 删除字段
-            MODIFY[ COLUMN] 字段名 字段属性     -- 支持对字段属性进行修改，不能修改字段名(所有原有属性也需写上)
-            CHANGE[ COLUMN] 原字段名 新字段名 字段属性      -- 支持对字段名修改
-            DROP PRIMARY KEY    -- 删除主键(删除主键前需删除其AUTO_INCREMENT属性)
-            DROP INDEX 索引名 -- 删除索引
-            DROP FOREIGN KEY 外键    -- 删除外键
--- 删除表
+            ADD[ COLUMN] 字段定義       -- 增加字段
+                AFTER 字段名          -- 表示增加在該字段名後面
+                FIRST               -- 表示增加在第一個
+            ADD PRIMARY KEY(字段名)   -- 創建主鍵
+            ADD UNIQUE [索引名] (字段名)-- 創建唯一索引
+            ADD INDEX [索引名] (字段名) -- 創建普通索引
+            DROP[ COLUMN] 字段名      -- 刪除字段
+            MODIFY[ COLUMN] 字段名 字段屬性     -- 支持對字段屬性進行修改，不能修改字段名(所有原有屬性也需寫上)
+            CHANGE[ COLUMN] 原字段名 新字段名 字段屬性      -- 支持對字段名修改
+            DROP PRIMARY KEY    -- 刪除主鍵(刪除主鍵前需刪除其AUTO_INCREMENT屬性)
+            DROP INDEX 索引名 -- 刪除索引
+            DROP FOREIGN KEY 外鍵    -- 刪除外鍵
+-- 刪除表
     DROP TABLE[ IF EXISTS] 表名 ...
--- 清空表数据
+-- 清空表數據
     TRUNCATE [TABLE] 表名
--- 复制表结构
-    CREATE TABLE 表名 LIKE 要复制的表名
--- 复制表结构和数据
-    CREATE TABLE 表名 [AS] SELECT * FROM 要复制的表名
--- 检查表是否有错误
+-- 複製表結構
+    CREATE TABLE 表名 LIKE 要複製的表名
+-- 複製表結構和數據
+    CREATE TABLE 表名 [AS] SELECT * FROM 要複製的表名
+-- 檢查表是否有錯誤
     CHECK TABLE tbl_name [, tbl_name] ... [option] ...
--- 优化表
+-- 優化表
     OPTIMIZE [LOCAL | NO_WRITE_TO_BINLOG] TABLE tbl_name [, tbl_name] ...
--- 修复表
+-- 修復表
     REPAIR [LOCAL | NO_WRITE_TO_BINLOG] TABLE tbl_name [, tbl_name] ... [QUICK] [EXTENDED] [USE_FRM]
 -- 分析表
     ANALYZE [LOCAL | NO_WRITE_TO_BINLOG] TABLE tbl_name [, tbl_name] ...
 ```
 
-### 数据操作
+### 數據操作
 
 ```sql
-/* 数据操作 */ ------------------
+/* 數據操作 */ ------------------
 -- 增
     INSERT [INTO] 表名 [(字段列表)] VALUES (值列表)[, (值列表), ...]
-        -- 如果要插入的值列表包含所有字段并且顺序一致，则可以省略字段列表。
-        -- 可同时插入多条数据记录！
-        REPLACE与INSERT类似，唯一的区别是对于匹配的行，现有行（与主键/唯一键比较）的数据会被替换，如果没有现有行，则插入新行。
+        -- 如果要插入的值列表包含所有字段並且順序一致，則可以省略字段列表。
+        -- 可同時插入多條數據記錄！
+        REPLACE與INSERT類似，唯一的區別是對於匹配的行，現有行（與主鍵/唯一鍵比較）的數據會被替換，如果沒有現有行，則插入新行。
     INSERT [INTO] 表名 SET 字段名=值[, 字段名=值, ...]
 -- 查
     SELECT 字段列表 FROM 表名[ 其他子句]
-        -- 可来自多个表的多个字段
+        -- 可來自多個表的多個字段
         -- 其他子句可以不使用
         -- 字段列表可以用*代替，表示所有字段
--- 删
-    DELETE FROM 表名[ 删除条件子句]
-        没有条件子句，则会删除全部
+-- 刪
+    DELETE FROM 表名[ 刪除條件子句]
+        沒有條件子句，則會刪除全部
 -- 改
-    UPDATE 表名 SET 字段名=新值[, 字段名=新值] [更新条件]
+    UPDATE 表名 SET 字段名=新值[, 字段名=新值] [更新條件]
 ```
 
-### 字符集编码
+### 字符集編碼
 
 ```sql
-/* 字符集编码 */ ------------------
--- MySQL、数据库、表、字段均可设置编码
--- 数据编码与客户端编码不需一致
-SHOW VARIABLES LIKE 'character_set_%'   -- 查看所有字符集编码项
-    character_set_client        客户端向服务器发送数据时使用的编码
-    character_set_results       服务器端将结果返回给客户端所使用的编码
-    character_set_connection    连接层编码
-SET 变量名 = 变量值
+/* 字符集編碼 */ ------------------
+-- MySQL、數據庫、表、字段均可設置編碼
+-- 數據編碼與客戶端編碼不需一致
+SHOW VARIABLES LIKE 'character_set_%'   -- 查看所有字符集編碼項
+    character_set_client        客戶端向服務器發送數據時使用的編碼
+    character_set_results       服務器端將結果返回給客戶端所使用的編碼
+    character_set_connection    連接層編碼
+SET 變量名 = 變量值
     SET character_set_client = gbk;
     SET character_set_results = gbk;
     SET character_set_connection = gbk;
-SET NAMES GBK;  -- 相当于完成以上三个设置
--- 校对集
-    校对集用以排序
+SET NAMES GBK;  -- 相當於完成以上三個設置
+-- 校對集
+    校對集用以排序
     SHOW CHARACTER SET [LIKE 'pattern']/SHOW CHARSET [LIKE 'pattern']   查看所有字符集
-    SHOW COLLATION [LIKE 'pattern']     查看所有校对集
-    CHARSET 字符集编码     设置字符集编码
-    COLLATE 校对集编码     设置校对集编码
+    SHOW COLLATION [LIKE 'pattern']     查看所有校對集
+    CHARSET 字符集編碼     設置字符集編碼
+    COLLATE 校對集編碼     設置校對集編碼
 ```
 
-### 数据类型(列类型)
+### 數據類型(列類型)
 
 ```sql
-/* 数据类型（列类型） */ ------------------
-1. 数值类型
+/* 數據類型（列類型） */ ------------------
+1. 數值類型
 -- a. 整型 ----------
-    类型         字节     范围（有符号位）
-    tinyint     1字节    -128 ~ 127      无符号位：0 ~ 255
-    smallint    2字节    -32768 ~ 32767
-    mediumint   3字节    -8388608 ~ 8388607
-    int         4字节
-    bigint      8字节
-    int(M)  M表示总位数
-    - 默认存在符号位，unsigned 属性修改
-    - 显示宽度，如果某个数不够定义字段时设置的位数，则前面以0补填，zerofill 属性修改
-        例：int(5)   插入一个数'123'，补填后为'00123'
-    - 在满足要求的情况下，越小越好。
-    - 1表示bool值真，0表示bool值假。MySQL没有布尔类型，通过整型0和1表示。常用tinyint(1)表示布尔型。
--- b. 浮点型 ----------
-    类型             字节     范围
-    float(单精度)     4字节
-    double(双精度)    8字节
-    浮点型既支持符号位 unsigned 属性，也支持显示宽度 zerofill 属性。
-        不同于整型，前后均会补填0.
-    定义浮点型时，需指定总位数和小数位数。
+    類型         字節     範圍（有符號位）
+    tinyint     1字節    -128 ~ 127      無符號位：0 ~ 255
+    smallint    2字節    -32768 ~ 32767
+    mediumint   3字節    -8388608 ~ 8388607
+    int         4字節
+    bigint      8字節
+    int(M)  M表示總位數
+    - 默認存在符號位，unsigned 屬性修改
+    - 顯示寬度，如果某個數不夠定義字段時設置的位數，則前面以0補填，zerofill 屬性修改
+        例：int(5)   插入一個數'123'，補填後爲'00123'
+    - 在滿足要求的情況下，越小越好。
+    - 1表示bool值真，0表示bool值假。MySQL沒有布爾類型，通過整型0和1表示。常用tinyint(1)表示布爾型。
+-- b. 浮點型 ----------
+    類型             字節     範圍
+    float(單精度)     4字節
+    double(雙精度)    8字節
+    浮點型既支持符號位 unsigned 屬性，也支持顯示寬度 zerofill 屬性。
+        不同於整型，前後均會補填0.
+    定義浮點型時，需指定總位數和小數位數。
         float(M, D)     double(M, D)
-        M表示总位数，D表示小数位数。
-        M和D的大小会决定浮点数的范围。不同于整型的固定范围。
-        M既表示总位数（不包括小数点和正负号），也表示显示宽度（所有显示符号均包括）。
-        支持科学计数法表示。
-        浮点数表示近似值。
--- c. 定点数 ----------
-    decimal -- 可变长度
-    decimal(M, D)   M也表示总位数，D表示小数位数。
-    保存一个精确的数值，不会发生数据的改变，不同于浮点数的四舍五入。
-    将浮点数转换为字符串来保存，每9位数字保存为4个字节。
-2. 字符串类型
+        M表示總位數，D表示小數位數。
+        M和D的大小會決定浮點數的範圍。不同於整型的固定範圍。
+        M既表示總位數（不包括小數點和正負號），也表示顯示寬度（所有顯示符號均包括）。
+        支持科學計數法表示。
+        浮點數表示近似值。
+-- c. 定點數 ----------
+    decimal -- 可變長度
+    decimal(M, D)   M也表示總位數，D表示小數位數。
+    保存一個精確的數值，不會發生數據的改變，不同於浮點數的四捨五入。
+    將浮點數轉換爲字符串來保存，每9位數字保存爲4個字節。
+2. 字符串類型
 -- a. char, varchar ----------
-    char    定长字符串，速度快，但浪费空间
-    varchar 变长字符串，速度慢，但节省空间
-    M表示能存储的最大长度，此长度是字符数，非字节数。
-    不同的编码，所占用的空间不同。
-    char,最多255个字符，与编码无关。
-    varchar,最多65535字符，与编码有关。
-    一条有效记录最大不能超过65535个字节。
-        utf8 最大为21844个字符，gbk 最大为32766个字符，latin1 最大为65532个字符
-    varchar 是变长的，需要利用存储空间保存 varchar 的长度，如果数据小于255个字节，则采用一个字节来保存长度，反之需要两个字节来保存。
-    varchar 的最大有效长度由最大行大小和使用的字符集确定。
-    最大有效长度是65532字节，因为在varchar存字符串时，第一个字节是空的，不存在任何数据，然后还需两个字节来存放字符串的长度，所以有效长度是65535-1-2=65532字节。
-    例：若一个表定义为 CREATE TABLE tb(c1 int, c2 char(30), c3 varchar(N)) charset=utf8; 问N的最大值是多少？ 答：(65535-1-2-4-30*3)/3
+    char    定長字符串，速度快，但浪費空間
+    varchar 變長字符串，速度慢，但節省空間
+    M表示能存儲的最大長度，此長度是字符數，非字節數。
+    不同的編碼，所佔用的空間不同。
+    char,最多255個字符，與編碼無關。
+    varchar,最多65535字符，與編碼有關。
+    一條有效記錄最大不能超過65535個字節。
+        utf8 最大爲21844個字符，gbk 最大爲32766個字符，latin1 最大爲65532個字符
+    varchar 是變長的，需要利用存儲空間保存 varchar 的長度，如果數據小於255個字節，則採用一個字節來保存長度，反之需要兩個字節來保存。
+    varchar 的最大有效長度由最大行大小和使用的字符集確定。
+    最大有效長度是65532字節，因爲在varchar存字符串時，第一個字節是空的，不存在任何數據，然後還需兩個字節來存放字符串的長度，所以有效長度是65535-1-2=65532字節。
+    例：若一個表定義爲 CREATE TABLE tb(c1 int, c2 char(30), c3 varchar(N)) charset=utf8; 問N的最大值是多少？ 答：(65535-1-2-4-30*3)/3
 -- b. blob, text ----------
-    blob 二进制字符串（字节字符串）
+    blob 二進制字符串（字節字符串）
         tinyblob, blob, mediumblob, longblob
-    text 非二进制字符串（字符字符串）
+    text 非二進制字符串（字符字符串）
         tinytext, text, mediumtext, longtext
-    text 在定义时，不需要定义长度，也不会计算总长度。
-    text 类型在定义时，不可给default值
+    text 在定義時，不需要定義長度，也不會計算總長度。
+    text 類型在定義時，不可給default值
 -- c. binary, varbinary ----------
-    类似于char和varchar，用于保存二进制字符串，也就是保存字节字符串而非字符字符串。
-    char, varchar, text 对应 binary, varbinary, blob.
-3. 日期时间类型
-    一般用整型保存时间戳，因为PHP可以很方便的将时间戳进行格式化。
-    datetime    8字节    日期及时间     1000-01-01 00:00:00 到 9999-12-31 23:59:59
-    date        3字节    日期         1000-01-01 到 9999-12-31
-    timestamp   4字节    时间戳        19700101000000 到 2038-01-19 03:14:07
-    time        3字节    时间         -838:59:59 到 838:59:59
-    year        1字节    年份         1901 - 2155
+    類似於char和varchar，用於保存二進制字符串，也就是保存字節字符串而非字符字符串。
+    char, varchar, text 對應 binary, varbinary, blob.
+3. 日期時間類型
+    一般用整型保存時間戳，因爲PHP可以很方便的將時間戳進行格式化。
+    datetime    8字節    日期及時間     1000-01-01 00:00:00 到 9999-12-31 23:59:59
+    date        3字節    日期         1000-01-01 到 9999-12-31
+    timestamp   4字節    時間戳        19700101000000 到 2038-01-19 03:14:07
+    time        3字節    時間         -838:59:59 到 838:59:59
+    year        1字節    年份         1901 - 2155
 datetime    YYYY-MM-DD hh:mm:ss
 timestamp   YY-MM-DD hh:mm:ss
             YYYYMMDDhhmmss
@@ -270,231 +270,231 @@ year        YYYY
             YY
             YYYY
             YY
-4. 枚举和集合
--- 枚举(enum) ----------
+4. 枚舉和集合
+-- 枚舉(enum) ----------
 enum(val1, val2, val3...)
-    在已知的值中进行单选。最大数量为65535.
-    枚举值在保存时，以2个字节的整型(smallint)保存。每个枚举值，按保存的位置顺序，从1开始逐一递增。
-    表现为字符串类型，存储却是整型。
+    在已知的值中進行單選。最大數量爲65535.
+    枚舉值在保存時，以2個字節的整型(smallint)保存。每個枚舉值，按保存的位置順序，從1開始逐一遞增。
+    表現爲字符串類型，存儲卻是整型。
     NULL值的索引是NULL。
-    空字符串错误值的索引值是0。
+    空字符串錯誤值的索引值是0。
 -- 集合（set） ----------
 set(val1, val2, val3...)
-    create table tab ( gender set('男', '女', '无') );
+    create table tab ( gender set('男', '女', '無') );
     insert into tab values ('男, 女');
-    最多可以有64个不同的成员。以bigint存储，共8个字节。采取位运算的形式。
-    当创建表时，SET成员值的尾部空格将自动被删除。
+    最多可以有64個不同的成員。以bigint存儲，共8個字節。採取位運算的形式。
+    當創建表時，SET成員值的尾部空格將自動被刪除。
 ```
 
-### 列属性(列约束)
+### 列屬性(列約束)
 
 ```sql
-/* 列属性（列约束） */ ------------------
-1. PRIMARY 主键
-    - 能唯一标识记录的字段，可以作为主键。
-    - 一个表只能有一个主键。
-    - 主键具有唯一性。
-    - 声明字段时，用 primary key 标识。
-        也可以在字段列表之后声明
+/* 列屬性（列約束） */ ------------------
+1. PRIMARY 主鍵
+    - 能唯一標識記錄的字段，可以作爲主鍵。
+    - 一個表只能有一個主鍵。
+    - 主鍵具有唯一性。
+    - 聲明字段時，用 primary key 標識。
+        也可以在字段列表之後聲明
             例：create table tab ( id int, stu varchar(10), primary key (id));
-    - 主键字段的值不能为null。
-    - 主键可以由多个字段共同组成。此时需要在字段列表后声明的方法。
+    - 主鍵字段的值不能爲null。
+    - 主鍵可以由多個字段共同組成。此時需要在字段列表後聲明的方法。
         例：create table tab ( id int, stu varchar(10), age int, primary key (stu, age));
-2. UNIQUE 唯一索引（唯一约束）
-    使得某字段的值也不能重复。
-3. NULL 约束
-    null不是数据类型，是列的一个属性。
-    表示当前列是否可以为null，表示什么都没有。
-    null, 允许为空。默认。
-    not null, 不允许为空。
+2. UNIQUE 唯一索引（唯一約束）
+    使得某字段的值也不能重複。
+3. NULL 約束
+    null不是數據類型，是列的一個屬性。
+    表示當前列是否可以爲null，表示什麼都沒有。
+    null, 允許爲空。默認。
+    not null, 不允許爲空。
     insert into tab values (null, 'val');
-        -- 此时表示将第一个字段的值设为null, 取决于该字段是否允许为null
-4. DEFAULT 默认值属性
-    当前字段的默认值。
-    insert into tab values (default, 'val');    -- 此时表示强制使用默认值。
+        -- 此時表示將第一個字段的值設爲null, 取決於該字段是否允許爲null
+4. DEFAULT 默認值屬性
+    當前字段的默認值。
+    insert into tab values (default, 'val');    -- 此時表示強制使用默認值。
     create table tab ( add_time timestamp default current_timestamp );
-        -- 表示将当前时间的时间戳设为默认值。
+        -- 表示將當前時間的時間戳設爲默認值。
         current_date, current_time
-5. AUTO_INCREMENT 自动增长约束
-    自动增长必须为索引（主键或unique）
-    只能存在一个字段为自动增长。
-    默认为1开始自动增长。可以通过表属性 auto_increment = x进行设置，或 alter table tbl auto_increment = x;
-6. COMMENT 注释
-    例：create table tab ( id int ) comment '注释内容';
-7. FOREIGN KEY 外键约束
-    用于限制主表与从表数据完整性。
+5. AUTO_INCREMENT 自動增長約束
+    自動增長必須爲索引（主鍵或unique）
+    只能存在一個字段爲自動增長。
+    默認爲1開始自動增長。可以通過表屬性 auto_increment = x進行設置，或 alter table tbl auto_increment = x;
+6. COMMENT 註釋
+    例：create table tab ( id int ) comment '註釋內容';
+7. FOREIGN KEY 外鍵約束
+    用於限制主表與從表數據完整性。
     alter table t1 add constraint `t1_t2_fk` foreign key (t1_id) references t2(id);
-        -- 将表t1的t1_id外键关联到表t2的id字段。
-        -- 每个外键都有一个名字，可以通过 constraint 指定
-    存在外键的表，称之为从表（子表），外键指向的表，称之为主表（父表）。
-    作用：保持数据一致性，完整性，主要目的是控制存储在外键表（从表）中的数据。
-    MySQL中，可以对InnoDB引擎使用外键约束：
-    语法：
-    foreign key (外键字段） references 主表名 (关联字段) [主表记录删除时的动作] [主表记录更新时的动作]
-    此时需要检测一个从表的外键需要约束为主表的已存在的值。外键在没有关联的情况下，可以设置为null.前提是该外键列，没有not null。
-    可以不指定主表记录更改或更新时的动作，那么此时主表的操作被拒绝。
-    如果指定了 on update 或 on delete：在删除或更新时，有如下几个操作可以选择：
-    1. cascade，级联操作。主表数据被更新（主键值更新），从表也被更新（外键值更新）。主表记录被删除，从表相关记录也被删除。
-    2. set null，设置为null。主表数据被更新（主键值更新），从表的外键被设置为null。主表记录被删除，从表相关记录外键被设置成null。但注意，要求该外键列，没有not null属性约束。
-    3. restrict，拒绝父表删除和更新。
-    注意，外键只被InnoDB存储引擎所支持。其他引擎是不支持的。
+        -- 將表t1的t1_id外鍵關聯到表t2的id字段。
+        -- 每個外鍵都有一個名字，可以通過 constraint 指定
+    存在外鍵的表，稱之爲從表（子表），外鍵指向的表，稱之爲主表（父表）。
+    作用：保持數據一致性，完整性，主要目的是控制存儲在外鍵表（從表）中的數據。
+    MySQL中，可以對InnoDB引擎使用外鍵約束：
+    語法：
+    foreign key (外鍵字段） references 主表名 (關聯字段) [主表記錄刪除時的動作] [主表記錄更新時的動作]
+    此時需要檢測一個從表的外鍵需要約束爲主表的已存在的值。外鍵在沒有關聯的情況下，可以設置爲null.前提是該外鍵列，沒有not null。
+    可以不指定主表記錄更改或更新時的動作，那麼此時主表的操作被拒絕。
+    如果指定了 on update 或 on delete：在刪除或更新時，有如下幾個操作可以選擇：
+    1. cascade，級聯操作。主表數據被更新（主鍵值更新），從表也被更新（外鍵值更新）。主表記錄被刪除，從表相關記錄也被刪除。
+    2. set null，設置爲null。主表數據被更新（主鍵值更新），從表的外鍵被設置爲null。主表記錄被刪除，從表相關記錄外鍵被設置成null。但注意，要求該外鍵列，沒有not null屬性約束。
+    3. restrict，拒絕父表刪除和更新。
+    注意，外鍵只被InnoDB存儲引擎所支持。其他引擎是不支持的。
 
 ```
 
-### 建表规范
+### 建表規範
 
 ```sql
-/* 建表规范 */ ------------------
+/* 建表規範 */ ------------------
     -- Normal Format, NF
-        - 每个表保存一个实体信息
-        - 每个具有一个ID字段作为主键
-        - ID主键 + 原子表
-    -- 1NF, 第一范式
-        字段不能再分，就满足第一范式。
-    -- 2NF, 第二范式
-        满足第一范式的前提下，不能出现部分依赖。
-        消除复合主键就可以避免部分依赖。增加单列关键字。
-    -- 3NF, 第三范式
-        满足第二范式的前提下，不能出现传递依赖。
-        某个字段依赖于主键，而有其他字段依赖于该字段。这就是传递依赖。
-        将一个实体信息的数据放在一个表内实现。
+        - 每個表保存一個實體信息
+        - 每個具有一個ID字段作爲主鍵
+        - ID主鍵 + 原子表
+    -- 1NF, 第一範式
+        字段不能再分，就滿足第一範式。
+    -- 2NF, 第二範式
+        滿足第一範式的前提下，不能出現部分依賴。
+        消除複合主鍵就可以避免部分依賴。增加單列關鍵字。
+    -- 3NF, 第三範式
+        滿足第二範式的前提下，不能出現傳遞依賴。
+        某個字段依賴於主鍵，而有其他字段依賴於該字段。這就是傳遞依賴。
+        將一個實體信息的數據放在一個表內實現。
 ```
 
 ### SELECT
 
 ```sql
 /* SELECT */ ------------------
-SELECT [ALL|DISTINCT] select_expr FROM -> WHERE -> GROUP BY [合计函数] -> HAVING -> ORDER BY -> LIMIT
+SELECT [ALL|DISTINCT] select_expr FROM -> WHERE -> GROUP BY [合計函數] -> HAVING -> ORDER BY -> LIMIT
 a. select_expr
     -- 可以用 * 表示所有字段。
         select * from tb;
-    -- 可以使用表达式（计算公式、函数调用、字段也是个表达式）
+    -- 可以使用表達式（計算公式、函數調用、字段也是個表達式）
         select stu, 29+25, now() from tb;
-    -- 可以为每个列使用别名。适用于简化列标识，避免多个列标识符重复。
-        - 使用 as 关键字，也可省略 as.
+    -- 可以爲每個列使用別名。適用於簡化列標識，避免多個列標識符重複。
+        - 使用 as 關鍵字，也可省略 as.
         select stu+10 as add10 from tb;
 b. FROM 子句
-    用于标识查询来源。
-    -- 可以为表起别名。使用as关键字。
+    用於標識查詢來源。
+    -- 可以爲表起別名。使用as關鍵字。
         SELECT * FROM tb1 AS tt, tb2 AS bb;
-    -- from子句后，可以同时出现多个表。
-        -- 多个表会横向叠加到一起，而数据会形成一个笛卡尔积。
+    -- from子句後，可以同時出現多個表。
+        -- 多個表會橫向疊加到一起，而數據會形成一個笛卡爾積。
         SELECT * FROM tb1, tb2;
-    -- 向优化符提示如何选择索引
+    -- 向優化符提示如何選擇索引
         USE INDEX、IGNORE INDEX、FORCE INDEX
         SELECT * FROM table1 USE INDEX (key1,key2) WHERE key1=1 AND key2=2 AND key3=3;
         SELECT * FROM table1 IGNORE INDEX (key3) WHERE key1=1 AND key2=2 AND key3=3;
 c. WHERE 子句
-    -- 从from获得的数据源中进行筛选。
+    -- 從from獲得的數據源中進行篩選。
     -- 整型1表示真，0表示假。
-    -- 表达式由运算符和运算数组成。
-        -- 运算数：变量（字段）、值、函数返回值
-        -- 运算符：
+    -- 表達式由運算符和運算數組成。
+        -- 運算數：變量（字段）、值、函數返回值
+        -- 運算符：
             =, <=>, <>, !=, <=, <, >=, >, !, &&, ||,
             in (not) null, (not) like, (not) in, (not) between and, is (not), and, or, not, xor
-            is/is not 加上true/false/unknown，检验某个值的真假
-            <=>与<>功能相同，<=>可用于null比较
-d. GROUP BY 子句, 分组子句
-    GROUP BY 字段/别名 [排序方式]
-    分组后会进行排序。升序：ASC，降序：DESC
-    以下[合计函数]需配合 GROUP BY 使用：
-    count 返回不同的非NULL值数目  count(*)、count(字段)
+            is/is not 加上true/false/unknown，檢驗某個值的真假
+            <=>與<>功能相同，<=>可用於null比較
+d. GROUP BY 子句, 分組子句
+    GROUP BY 字段/別名 [排序方式]
+    分組後會進行排序。升序：ASC，降序：DESC
+    以下[合計函數]需配合 GROUP BY 使用：
+    count 返回不同的非NULL值數目  count(*)、count(字段)
     sum 求和
     max 求最大值
     min 求最小值
     avg 求平均值
-    group_concat 返回带有来自一个组的连接的非NULL值的字符串结果。组内字符串连接。
-e. HAVING 子句，条件子句
-    与 where 功能、用法相同，执行时机不同。
-    where 在开始时执行检测数据，对原数据进行过滤。
-    having 对筛选出的结果再次进行过滤。
-    having 字段必须是查询出来的，where 字段必须是数据表存在的。
-    where 不可以使用字段的别名，having 可以。因为执行WHERE代码时，可能尚未确定列值。
-    where 不可以使用合计函数。一般需用合计函数才会用 having
-    SQL标准要求HAVING必须引用GROUP BY子句中的列或用于合计函数中的列。
+    group_concat 返回帶有來自一個組的連接的非NULL值的字符串結果。組內字符串連接。
+e. HAVING 子句，條件子句
+    與 where 功能、用法相同，執行時機不同。
+    where 在開始時執行檢測數據，對原數據進行過濾。
+    having 對篩選出的結果再次進行過濾。
+    having 字段必須是查詢出來的，where 字段必須是數據表存在的。
+    where 不可以使用字段的別名，having 可以。因爲執行WHERE代碼時，可能尚未確定列值。
+    where 不可以使用合計函數。一般需用合計函數纔會用 having
+    SQL標準要求HAVING必須引用GROUP BY子句中的列或用於合計函數中的列。
 f. ORDER BY 子句，排序子句
-    order by 排序字段/别名 排序方式 [,排序字段/别名 排序方式]...
+    order by 排序字段/別名 排序方式 [,排序字段/別名 排序方式]...
     升序：ASC，降序：DESC
-    支持多个字段的排序。
-g. LIMIT 子句，限制结果数量子句
-    仅对处理好的结果进行数量限制。将处理好的结果的看作是一个集合，按照记录出现的顺序，索引从0开始。
-    limit 起始位置, 获取条数
-    省略第一个参数，表示从索引0开始。limit 获取条数
-h. DISTINCT, ALL 选项
-    distinct 去除重复记录
-    默认为 all, 全部记录
+    支持多個字段的排序。
+g. LIMIT 子句，限制結果數量子句
+    僅對處理好的結果進行數量限制。將處理好的結果的看作是一個集合，按照記錄出現的順序，索引從0開始。
+    limit 起始位置, 獲取條數
+    省略第一個參數，表示從索引0開始。limit 獲取條數
+h. DISTINCT, ALL 選項
+    distinct 去除重複記錄
+    默認爲 all, 全部記錄
 ```
 
 ### UNION
 
 ```sql
 /* UNION */ ------------------
-      将多个select查询的结果组合成一个结果集合。
+      將多個select查詢的結果組合成一個結果集合。
       SELECT ... UNION [ALL|DISTINCT] SELECT ...
-      默认 DISTINCT 方式，即所有返回的行都是唯一的
-      建议，对每个SELECT查询加上小括号包裹。
-      ORDER BY 排序时，需加上 LIMIT 进行结合。
-      需要各select查询的字段数量一样。
-      每个select查询的字段列表(数量、类型)应一致，因为结果中的字段名以第一条select语句为准。
+      默認 DISTINCT 方式，即所有返回的行都是唯一的
+      建議，對每個SELECT查詢加上小括號包裹。
+      ORDER BY 排序時，需加上 LIMIT 進行結合。
+      需要各select查詢的字段數量一樣。
+      每個select查詢的字段列表(數量、類型)應一致，因爲結果中的字段名以第一條select語句爲準。
 ```
 
-### 子查询
+### 子查詢
 
 ```sql
-/* 子查询 */ ------------------
-    - 子查询需用括号包裹。
+/* 子查詢 */ ------------------
+    - 子查詢需用括號包裹。
 -- from型
-    from后要求是一个表，必须给子查询结果取个别名。
-    - 简化每个查询内的条件。
-    - from型需将结果生成一个临时表格，可用以原表的锁定的释放。
-    - 子查询返回一个表，表型子查询。
+    from後要求是一個表，必須給子查詢結果取個別名。
+    - 簡化每個查詢內的條件。
+    - from型需將結果生成一個臨時表格，可用以原表的鎖定的釋放。
+    - 子查詢返回一個表，表型子查詢。
     select * from (select * from tb where id>0) as subfrom where id>1;
 -- where型
-    - 子查询返回一个值，标量子查询。
-    - 不需要给子查询取别名。
-    - where子查询内的表，不能直接用以更新。
+    - 子查詢返回一個值，標量子查詢。
+    - 不需要給子查詢取別名。
+    - where子查詢內的表，不能直接用以更新。
     select * from tb where money = (select max(money) from tb);
-    -- 列子查询
-        如果子查询结果返回的是一列。
-        使用 in 或 not in 完成查询
-        exists 和 not exists 条件
-            如果子查询返回数据，则返回1或0。常用于判断条件。
+    -- 列子查詢
+        如果子查詢結果返回的是一列。
+        使用 in 或 not in 完成查詢
+        exists 和 not exists 條件
+            如果子查詢返回數據，則返回1或0。常用於判斷條件。
             select column1 from t1 where exists (select * from t2);
-    -- 行子查询
-        查询条件是一个行。
+    -- 行子查詢
+        查詢條件是一個行。
         select * from t1 where (id, gender) in (select id, gender from t2);
-        行构造符：(col1, col2, ...) 或 ROW(col1, col2, ...)
-        行构造符通常用于与对能返回两个或两个以上列的子查询进行比较。
-    -- 特殊运算符
-    != all()    相当于 not in
-    = some()    相当于 in。any 是 some 的别名
-    != some()   不等同于 not in，不等于其中某一个。
-    all, some 可以配合其他运算符一起使用。
+        行構造符：(col1, col2, ...) 或 ROW(col1, col2, ...)
+        行構造符通常用於與對能返回兩個或兩個以上列的子查詢進行比較。
+    -- 特殊運算符
+    != all()    相當於 not in
+    = some()    相當於 in。any 是 some 的別名
+    != some()   不等同於 not in，不等於其中某一個。
+    all, some 可以配合其他運算符一起使用。
 ```
 
-### 连接查询(join)
+### 連接查詢(join)
 
 ```sql
-/* 连接查询(join) */ ------------------
-    将多个表的字段进行连接，可以指定连接条件。
--- 内连接(inner join)
-    - 默认就是内连接，可省略inner。
-    - 只有数据存在时才能发送连接。即连接结果不能出现空行。
-    on 表示连接条件。其条件表达式与where类似。也可以省略条件（表示条件永远为真）
-    也可用where表示连接条件。
-    还有 using, 但需字段名相同。 using(字段名)
-    -- 交叉连接 cross join
-        即，没有条件的内连接。
+/* 連接查詢(join) */ ------------------
+    將多個表的字段進行連接，可以指定連接條件。
+-- 內連接(inner join)
+    - 默認就是內連接，可省略inner。
+    - 只有數據存在時才能發送連接。即連接結果不能出現空行。
+    on 表示連接條件。其條件表達式與where類似。也可以省略條件（表示條件永遠爲真）
+    也可用where表示連接條件。
+    還有 using, 但需字段名相同。 using(字段名)
+    -- 交叉連接 cross join
+        即，沒有條件的內連接。
         select * from tb1 cross join tb2;
--- 外连接(outer join)
-    - 如果数据不存在，也会出现在连接结果中。
-    -- 左外连接 left join
-        如果数据不存在，左表记录会出现，而右表为null填充
-    -- 右外连接 right join
-        如果数据不存在，右表记录会出现，而左表为null填充
--- 自然连接(natural join)
-    自动判断连接条件完成连接。
-    相当于省略了using，会自动查找相同字段名。
+-- 外連接(outer join)
+    - 如果數據不存在，也會出現在連接結果中。
+    -- 左外連接 left join
+        如果數據不存在，左表記錄會出現，而右表爲null填充
+    -- 右外連接 right join
+        如果數據不存在，右表記錄會出現，而左表爲null填充
+-- 自然連接(natural join)
+    自動判斷連接條件完成連接。
+    相當於省略了using，會自動查找相同字段名。
     natural join
     natural left join
     natural right join
@@ -506,219 +506,219 @@ select info.id, info.name, info.stu_num, extra_info.hobby, extra_info.sex from i
 ```sql
 /* TRUNCATE */ ------------------
 TRUNCATE [TABLE] tbl_name
-清空数据
-删除重建表
-区别：
-1，truncate 是删除表再创建，delete 是逐条删除
-2，truncate 重置auto_increment的值。而delete不会
-3，truncate 不知道删除了几条，而delete知道。
-4，当被用于带分区的表时，truncate 会保留分区
+清空數據
+刪除重建表
+區別：
+1，truncate 是刪除表再創建，delete 是逐條刪除
+2，truncate 重置auto_increment的值。而delete不會
+3，truncate 不知道刪除了幾條，而delete知道。
+4，當被用於帶分區的表時，truncate 會保留分區
 ```
 
-### 备份与还原
+### 備份與還原
 
 ```sql
-/* 备份与还原 */ ------------------
-备份，将数据的结构与表内数据保存起来。
+/* 備份與還原 */ ------------------
+備份，將數據的結構與表內數據保存起來。
 利用 mysqldump 指令完成。
--- 导出
+-- 導出
 mysqldump [options] db_name [tables]
 mysqldump [options] ---database DB1 [DB2 DB3...]
 mysqldump [options] --all--database
-1. 导出一张表
-　　mysqldump -u用户名 -p密码 库名 表名 > 文件名(D:/a.sql)
-2. 导出多张表
-　　mysqldump -u用户名 -p密码 库名 表1 表2 表3 > 文件名(D:/a.sql)
-3. 导出所有表
-　　mysqldump -u用户名 -p密码 库名 > 文件名(D:/a.sql)
-4. 导出一个库
-　　mysqldump -u用户名 -p密码 --lock-all-tables --database 库名 > 文件名(D:/a.sql)
-可以-w携带WHERE条件
--- 导入
-1. 在登录mysql的情况下：
-　　source  备份文件
-2. 在不登录的情况下
-　　mysql -u用户名 -p密码 库名 < 备份文件
+1. 導出一張表
+　　mysqldump -u用戶名 -p密碼 庫名 表名 > 文件名(D:/a.sql)
+2. 導出多張表
+　　mysqldump -u用戶名 -p密碼 庫名 表1 表2 表3 > 文件名(D:/a.sql)
+3. 導出所有表
+　　mysqldump -u用戶名 -p密碼 庫名 > 文件名(D:/a.sql)
+4. 導出一個庫
+　　mysqldump -u用戶名 -p密碼 --lock-all-tables --database 庫名 > 文件名(D:/a.sql)
+可以-w攜帶WHERE條件
+-- 導入
+1. 在登錄mysql的情況下：
+　　source  備份文件
+2. 在不登錄的情況下
+　　mysql -u用戶名 -p密碼 庫名 < 備份文件
 ```
 
-### 视图
+### 視圖
 
 ```sql
-什么是视图：
-    视图是一个虚拟表，其内容由查询定义。同真实的表一样，视图包含一系列带有名称的列和行数据。但是，视图并不在数据库中以存储的数据值集形式存在。行和列数据来自由定义视图的查询所引用的表，并且在引用视图时动态生成。
-    视图具有表结构文件，但不存在数据文件。
-    对其中所引用的基础表来说，视图的作用类似于筛选。定义视图的筛选可以来自当前或其它数据库的一个或多个表，或者其它视图。通过视图进行查询没有任何限制，通过它们进行数据修改时的限制也很少。
-    视图是存储在数据库中的查询的sql语句，它主要出于两种原因：安全原因，视图可以隐藏一些数据，如：社会保险基金表，可以用视图只显示姓名，地址，而不显示社会保险号和工资数等，另一原因是可使复杂的查询易于理解和使用。
--- 创建视图
+什麼是視圖：
+    視圖是一個虛擬表，其內容由查詢定義。同真實的表一樣，視圖包含一系列帶有名稱的列和行數據。但是，視圖並不在數據庫中以存儲的數據值集形式存在。行和列數據來自由定義視圖的查詢所引用的表，並且在引用視圖時動態生成。
+    視圖具有表結構文件，但不存在數據文件。
+    對其中所引用的基礎表來說，視圖的作用類似於篩選。定義視圖的篩選可以來自當前或其它數據庫的一個或多個表，或者其它視圖。通過視圖進行查詢沒有任何限制，通過它們進行數據修改時的限制也很少。
+    視圖是存儲在數據庫中的查詢的sql語句，它主要出於兩種原因：安全原因，視圖可以隱藏一些數據，如：社會保險基金錶，可以用視圖只顯示姓名，地址，而不顯示社會保險號和工資數等，另一原因是可使複雜的查詢易於理解和使用。
+-- 創建視圖
 CREATE [OR REPLACE] [ALGORITHM = {UNDEFINED | MERGE | TEMPTABLE}] VIEW view_name [(column_list)] AS select_statement
-    - 视图名必须唯一，同时不能与表重名。
-    - 视图可以使用select语句查询到的列名，也可以自己指定相应的列名。
-    - 可以指定视图执行的算法，通过ALGORITHM指定。
-    - column_list如果存在，则数目必须等于SELECT语句检索的列数
--- 查看结构
+    - 視圖名必須唯一，同時不能與表重名。
+    - 視圖可以使用select語句查詢到的列名，也可以自己指定相應的列名。
+    - 可以指定視圖執行的算法，通過ALGORITHM指定。
+    - column_list如果存在，則數目必須等於SELECT語句檢索的列數
+-- 查看結構
     SHOW CREATE VIEW view_name
--- 删除视图
-    - 删除视图后，数据依然存在。
-    - 可同时删除多个视图。
+-- 刪除視圖
+    - 刪除視圖後，數據依然存在。
+    - 可同時刪除多個視圖。
     DROP VIEW [IF EXISTS] view_name ...
--- 修改视图结构
-    - 一般不修改视图，因为不是所有的更新视图都会映射到表上。
+-- 修改視圖結構
+    - 一般不修改視圖，因爲不是所有的更新視圖都會映射到表上。
     ALTER VIEW view_name [(column_list)] AS select_statement
--- 视图作用
-    1. 简化业务逻辑
-    2. 对客户端隐藏真实的表结构
--- 视图算法(ALGORITHM)
-    MERGE       合并
-        将视图的查询语句，与外部查询需要先合并再执行！
-    TEMPTABLE   临时表
-        将视图执行完毕后，形成临时表，再做外层查询！
-    UNDEFINED   未定义(默认)，指的是MySQL自主去选择相应的算法。
+-- 視圖作用
+    1. 簡化業務邏輯
+    2. 對客戶端隱藏真實的表結構
+-- 視圖算法(ALGORITHM)
+    MERGE       合併
+        將視圖的查詢語句，與外部查詢需要先合併再執行！
+    TEMPTABLE   臨時表
+        將視圖執行完畢後，形成臨時表，再做外層查詢！
+    UNDEFINED   未定義(默認)，指的是MySQL自主去選擇相應的算法。
 ```
 
-### 事务(transaction)
+### 事務(transaction)
 
 ```sql
-事务是指逻辑上的一组操作，组成这组操作的各个单元，要不全成功要不全失败。
-    - 支持连续SQL的集体成功或集体撤销。
-    - 事务是数据库在数据完整性方面的一个功能。
-    - 需要利用 InnoDB 或 BDB 存储引擎，对自动提交的特性支持完成。
-    - InnoDB被称为事务安全型引擎。
--- 事务开启
+事務是指邏輯上的一組操作，組成這組操作的各個單元，要不全成功要不全失敗。
+    - 支持連續SQL的集體成功或集體撤銷。
+    - 事務是數據庫在數據完整性方面的一個功能。
+    - 需要利用 InnoDB 或 BDB 存儲引擎，對自動提交的特性支持完成。
+    - InnoDB被稱爲事務安全型引擎。
+-- 事務開啓
     START TRANSACTION; 或者 BEGIN;
-    开启事务后，所有被执行的SQL语句均被认作当前事务内的SQL语句。
--- 事务提交
+    開啓事務後，所有被執行的SQL語句均被認作當前事務內的SQL語句。
+-- 事務提交
     COMMIT;
--- 事务回滚
+-- 事務回滾
     ROLLBACK;
-    如果部分操作发生问题，映射到事务开启前。
--- 事务的特性
+    如果部分操作發生問題，映射到事務開啓前。
+-- 事務的特性
     1. 原子性（Atomicity）
-        事务是一个不可分割的工作单位，事务中的操作要么都发生，要么都不发生。
+        事務是一個不可分割的工作單位，事務中的操作要麼都發生，要麼都不發生。
     2. 一致性（Consistency）
-        事务前后数据的完整性必须保持一致。
-        - 事务开始和结束时，外部数据一致
-        - 在整个事务过程中，操作是连续的
-    3. 隔离性（Isolation）
-        多个用户并发访问数据库时，一个用户的事务不能被其它用户的事务所干扰，多个并发事务之间的数据要相互隔离。
+        事務前後數據的完整性必須保持一致。
+        - 事務開始和結束時，外部數據一致
+        - 在整個事務過程中，操作是連續的
+    3. 隔離性（Isolation）
+        多個用戶併發訪問數據庫時，一個用戶的事務不能被其它用戶的事務所幹擾，多個併發事務之間的數據要相互隔離。
     4. 持久性（Durability）
-        一个事务一旦被提交，它对数据库中的数据改变就是永久性的。
--- 事务的实现
-    1. 要求是事务支持的表类型
-    2. 执行一组相关的操作前开启事务
-    3. 整组操作完成后，都成功，则提交；如果存在失败，选择回滚，则会回到事务开始的备份点。
--- 事务的原理
-    利用InnoDB的自动提交(autocommit)特性完成。
-    普通的MySQL执行语句后，当前的数据提交操作均可被其他客户端可见。
-    而事务是暂时关闭“自动提交”机制，需要commit提交持久化数据操作。
+        一個事務一旦被提交，它對數據庫中的數據改變就是永久性的。
+-- 事務的實現
+    1. 要求是事務支持的表類型
+    2. 執行一組相關的操作前開啓事務
+    3. 整組操作完成後，都成功，則提交；如果存在失敗，選擇回滾，則會回到事務開始的備份點。
+-- 事務的原理
+    利用InnoDB的自動提交(autocommit)特性完成。
+    普通的MySQL執行語句後，當前的數據提交操作均可被其他客戶端可見。
+    而事務是暫時關閉“自動提交”機制，需要commit提交持久化數據操作。
 -- 注意
-    1. 数据定义语言（DDL）语句不能被回滚，比如创建或取消数据库的语句，和创建、取消或更改表或存储的子程序的语句。
-    2. 事务不能被嵌套
--- 保存点
-    SAVEPOINT 保存点名称 -- 设置一个事务保存点
-    ROLLBACK TO SAVEPOINT 保存点名称 -- 回滚到保存点
-    RELEASE SAVEPOINT 保存点名称 -- 删除保存点
--- InnoDB自动提交特性设置
-    SET autocommit = 0|1;   0表示关闭自动提交，1表示开启自动提交。
-    - 如果关闭了，那普通操作的结果对其他客户端也不可见，需要commit提交后才能持久化数据操作。
-    - 也可以关闭自动提交来开启事务。但与START TRANSACTION不同的是，
-        SET autocommit是永久改变服务器的设置，直到下次再次修改该设置。(针对当前连接)
-        而START TRANSACTION记录开启前的状态，而一旦事务提交或回滚后就需要再次开启事务。(针对当前事务)
+    1. 數據定義語言（DDL）語句不能被回滾，比如創建或取消數據庫的語句，和創建、取消或更改表或存儲的子程序的語句。
+    2. 事務不能被嵌套
+-- 保存點
+    SAVEPOINT 保存點名稱 -- 設置一個事務保存點
+    ROLLBACK TO SAVEPOINT 保存點名稱 -- 回滾到保存點
+    RELEASE SAVEPOINT 保存點名稱 -- 刪除保存點
+-- InnoDB自動提交特性設置
+    SET autocommit = 0|1;   0表示關閉自動提交，1表示開啓自動提交。
+    - 如果關閉了，那普通操作的結果對其他客戶端也不可見，需要commit提交後才能持久化數據操作。
+    - 也可以關閉自動提交來開啓事務。但與START TRANSACTION不同的是，
+        SET autocommit是永久改變服務器的設置，直到下次再次修改該設置。(針對當前連接)
+        而START TRANSACTION記錄開啓前的狀態，而一旦事務提交或回滾後就需要再次開啓事務。(針對當前事務)
 
 ```
 
-### 锁表
+### 鎖表
 
 ```sql
-/* 锁表 */
-表锁定只用于防止其它客户端进行不正当地读取和写入
-MyISAM 支持表锁，InnoDB 支持行锁
--- 锁定
+/* 鎖表 */
+表鎖定只用於防止其它客戶端進行不正當地讀取和寫入
+MyISAM 支持表鎖，InnoDB 支持行鎖
+-- 鎖定
     LOCK TABLES tbl_name [AS alias]
--- 解锁
+-- 解鎖
     UNLOCK TABLES
 ```
 
-### 触发器
+### 觸發器
 
 ```sql
-/* 触发器 */ ------------------
-    触发程序是与表有关的命名数据库对象，当该表出现特定事件时，将激活该对象
-    监听：记录的增加、修改、删除。
--- 创建触发器
+/* 觸發器 */ ------------------
+    觸發程序是與表有關的命名數據庫對象，當該表出現特定事件時，將激活該對象
+    監聽：記錄的增加、修改、刪除。
+-- 創建觸發器
 CREATE TRIGGER trigger_name trigger_time trigger_event ON tbl_name FOR EACH ROW trigger_stmt
-    参数：
-    trigger_time是触发程序的动作时间。它可以是 before 或 after，以指明触发程序是在激活它的语句之前或之后触发。
-    trigger_event指明了激活触发程序的语句的类型
-        INSERT：将新行插入表时激活触发程序
-        UPDATE：更改某一行时激活触发程序
-        DELETE：从表中删除某一行时激活触发程序
-    tbl_name：监听的表，必须是永久性的表，不能将触发程序与TEMPORARY表或视图关联起来。
-    trigger_stmt：当触发程序激活时执行的语句。执行多个语句，可使用BEGIN...END复合语句结构
--- 删除
+    參數：
+    trigger_time是觸發程序的動作時間。它可以是 before 或 after，以指明觸發程序是在激活它的語句之前或之後觸發。
+    trigger_event指明瞭激活觸發程序的語句的類型
+        INSERT：將新行插入表時激活觸發程序
+        UPDATE：更改某一行時激活觸發程序
+        DELETE：從表中刪除某一行時激活觸發程序
+    tbl_name：監聽的表，必須是永久性的表，不能將觸發程序與TEMPORARY表或視圖關聯起來。
+    trigger_stmt：當觸發程序激活時執行的語句。執行多個語句，可使用BEGIN...END複合語句結構
+-- 刪除
 DROP TRIGGER [schema_name.]trigger_name
-可以使用old和new代替旧的和新的数据
-    更新操作，更新前是old，更新后是new.
-    删除操作，只有old.
+可以使用old和new代替舊的和新的數據
+    更新操作，更新前是old，更新後是new.
+    刪除操作，只有old.
     增加操作，只有new.
 -- 注意
-    1. 对于具有相同触发程序动作时间和事件的给定表，不能有两个触发程序。
--- 字符连接函数
+    1. 對於具有相同觸發程序動作時間和事件的給定表，不能有兩個觸發程序。
+-- 字符連接函數
 concat(str1,str2,...])
 concat_ws(separator,str1,str2,...)
--- 分支语句
-if 条件 then
-    执行语句
-elseif 条件 then
-    执行语句
+-- 分支語句
+if 條件 then
+    執行語句
+elseif 條件 then
+    執行語句
 else
-    执行语句
+    執行語句
 end if;
--- 修改最外层语句结束符
-delimiter 自定义结束符号
-    SQL语句
-自定义结束符号
-delimiter ;     -- 修改回原来的分号
--- 语句块包裹
+-- 修改最外層語句結束符
+delimiter 自定義結束符號
+    SQL語句
+自定義結束符號
+delimiter ;     -- 修改回原來的分號
+-- 語句塊包裹
 begin
-    语句块
+    語句塊
 end
--- 特殊的执行
-1. 只要添加记录，就会触发程序。
-2. Insert into on duplicate key update 语法会触发：
-    如果没有重复记录，会触发 before insert, after insert;
-    如果有重复记录并更新，会触发 before insert, before update, after update;
-    如果有重复记录但是没有发生更新，则触发 before insert, before update
-3. Replace 语法 如果有记录，则执行 before insert, before delete, after delete, after insert
+-- 特殊的執行
+1. 只要添加記錄，就會觸發程序。
+2. Insert into on duplicate key update 語法會觸發：
+    如果沒有重複記錄，會觸發 before insert, after insert;
+    如果有重複記錄並更新，會觸發 before insert, before update, after update;
+    如果有重複記錄但是沒有發生更新，則觸發 before insert, before update
+3. Replace 語法 如果有記錄，則執行 before insert, before delete, after delete, after insert
 ```
 
-### SQL 编程
+### SQL 編程
 
 ```sql
-/* SQL编程 */ ------------------
---// 局部变量 ----------
--- 变量声明
+/* SQL編程 */ ------------------
+--// 局部變量 ----------
+-- 變量聲明
     declare var_name[,...] type [default value]
-    这个语句被用来声明局部变量。要给变量提供一个默认值，请包含一个default子句。值可以被指定为一个表达式，不需要为一个常数。如果没有default子句，初始值为null。
--- 赋值
-    使用 set 和 select into 语句为变量赋值。
-    - 注意：在函数内是可以使用全局变量（用户自定义的变量）
---// 全局变量 ----------
--- 定义、赋值
-set 语句可以定义并为变量赋值。
+    這個語句被用來聲明局部變量。要給變量提供一個默認值，請包含一個default子句。值可以被指定爲一個表達式，不需要爲一個常數。如果沒有default子句，初始值爲null。
+-- 賦值
+    使用 set 和 select into 語句爲變量賦值。
+    - 注意：在函數內是可以使用全局變量（用戶自定義的變量）
+--// 全局變量 ----------
+-- 定義、賦值
+set 語句可以定義併爲變量賦值。
 set @var = value;
-也可以使用select into语句为变量初始化并赋值。这样要求select语句只能返回一行，但是可以是多个字段，就意味着同时为多个变量进行赋值，变量的数量需要与查询的列数一致。
-还可以把赋值语句看作一个表达式，通过select执行完成。此时为了避免=被当作关系运算符看待，使用:=代替。（set语句可以使用= 和 :=）。
+也可以使用select into語句爲變量初始化並賦值。這樣要求select語句只能返回一行，但是可以是多個字段，就意味着同時爲多個變量進行賦值，變量的數量需要與查詢的列數一致。
+還可以把賦值語句看作一個表達式，通過select執行完成。此時爲了避免=被當作關係運算符看待，使用:=代替。（set語句可以使用= 和 :=）。
 select @var:=20;
 select @v1:=id, @v2=name from t1 limit 1;
 select * from tbl_name where @var:=30;
-select into 可以将表中查询获得的数据赋给变量。
+select into 可以將表中查詢獲得的數據賦給變量。
     -| select max(height) into @max_height from tb;
--- 自定义变量名
-为了避免select语句中，用户自定义的变量与系统标识符（通常是字段名）冲突，用户自定义变量在变量名前使用@作为开始符号。
+-- 自定義變量名
+爲了避免select語句中，用戶自定義的變量與系統標識符（通常是字段名）衝突，用戶自定義變量在變量名前使用@作爲開始符號。
 @var=10;
-    - 变量被定义后，在整个会话周期都有效（登录到退出）
---// 控制结构 ----------
--- if语句
+    - 變量被定義後，在整個會話週期都有效（登錄到退出）
+--// 控制結構 ----------
+-- if語句
 if search_condition then
     statement_list
 [elseif search_condition then
@@ -727,238 +727,238 @@ if search_condition then
 [else
     statement_list]
 end if;
--- case语句
+-- case語句
 CASE value WHEN [compare-value] THEN result
 [WHEN [compare-value] THEN result ...]
 [ELSE result]
 END
--- while循环
+-- while循環
 [begin_label:] while search_condition do
     statement_list
 end while [end_label];
-- 如果需要在循环内提前终止 while循环，则需要使用标签；标签需要成对出现。
-    -- 退出循环
-        退出整个循环 leave
-        退出当前循环 iterate
-        通过退出的标签决定退出哪个循环
---// 内置函数 ----------
--- 数值函数
-abs(x)          -- 绝对值 abs(-10.9) = 10
-format(x, d)    -- 格式化千分位数值 format(1234567.456, 2) = 1,234,567.46
+- 如果需要在循環內提前終止 while循環，則需要使用標籤；標籤需要成對出現。
+    -- 退出循環
+        退出整個循環 leave
+        退出當前循環 iterate
+        通過退出的標籤決定退出哪個循環
+--// 內置函數 ----------
+-- 數值函數
+abs(x)          -- 絕對值 abs(-10.9) = 10
+format(x, d)    -- 格式化千分位數值 format(1234567.456, 2) = 1,234,567.46
 ceil(x)         -- 向上取整 ceil(10.1) = 11
 floor(x)        -- 向下取整 floor (10.1) = 10
-round(x)        -- 四舍五入去整
-mod(m, n)       -- m%n m mod n 求余 10%3=1
-pi()            -- 获得圆周率
+round(x)        -- 四捨五入去整
+mod(m, n)       -- m%n m mod n 求餘 10%3=1
+pi()            -- 獲得圓周率
 pow(m, n)       -- m^n
-sqrt(x)         -- 算术平方根
-rand()          -- 随机数
-truncate(x, d)  -- 截取d位小数
--- 时间日期函数
-now(), current_timestamp();     -- 当前日期时间
-current_date();                 -- 当前日期
-current_time();                 -- 当前时间
-date('yyyy-mm-dd hh:ii:ss');    -- 获取日期部分
-time('yyyy-mm-dd hh:ii:ss');    -- 获取时间部分
-date_format('yyyy-mm-dd hh:ii:ss', '%d %y %a %d %m %b %j'); -- 格式化时间
-unix_timestamp();               -- 获得unix时间戳
-from_unixtime();                -- 从时间戳获得时间
--- 字符串函数
-length(string)          -- string长度，字节
-char_length(string)     -- string的字符个数
-substring(str, position [,length])      -- 从str的position开始,取length个字符
-replace(str ,search_str ,replace_str)   -- 在str中用replace_str替换search_str
-instr(string ,substring)    -- 返回substring首次在string中出现的位置
-concat(string [,...])   -- 连接字串
+sqrt(x)         -- 算術平方根
+rand()          -- 隨機數
+truncate(x, d)  -- 截取d位小數
+-- 時間日期函數
+now(), current_timestamp();     -- 當前日期時間
+current_date();                 -- 當前日期
+current_time();                 -- 當前時間
+date('yyyy-mm-dd hh:ii:ss');    -- 獲取日期部分
+time('yyyy-mm-dd hh:ii:ss');    -- 獲取時間部分
+date_format('yyyy-mm-dd hh:ii:ss', '%d %y %a %d %m %b %j'); -- 格式化時間
+unix_timestamp();               -- 獲得unix時間戳
+from_unixtime();                -- 從時間戳獲得時間
+-- 字符串函數
+length(string)          -- string長度，字節
+char_length(string)     -- string的字符個數
+substring(str, position [,length])      -- 從str的position開始,取length個字符
+replace(str ,search_str ,replace_str)   -- 在str中用replace_str替換search_str
+instr(string ,substring)    -- 返回substring首次在string中出現的位置
+concat(string [,...])   -- 連接字串
 charset(str)            -- 返回字串字符集
-lcase(string)           -- 转换成小写
-left(string, length)    -- 从string2中的左边起取length个字符
-load_file(file_name)    -- 从文件读取内容
-locate(substring, string [,start_position]) -- 同instr,但可指定开始位置
-lpad(string, length, pad)   -- 重复用pad加在string开头,直到字串长度为length
+lcase(string)           -- 轉換成小寫
+left(string, length)    -- 從string2中的左邊起取length個字符
+load_file(file_name)    -- 從文件讀取內容
+locate(substring, string [,start_position]) -- 同instr,但可指定開始位置
+lpad(string, length, pad)   -- 重複用pad加在string開頭,直到字串長度爲length
 ltrim(string)           -- 去除前端空格
-repeat(string, count)   -- 重复count次
-rpad(string, length, pad)   --在str后用pad补充,直到长度为length
-rtrim(string)           -- 去除后端空格
-strcmp(string1 ,string2)    -- 逐字符比较两字串大小
--- 流程函数
+repeat(string, count)   -- 重複count次
+rpad(string, length, pad)   --在str後用pad補充,直到長度爲length
+rtrim(string)           -- 去除後端空格
+strcmp(string1 ,string2)    -- 逐字符比較兩字串大小
+-- 流程函數
 case when [condition] then result [when [condition] then result ...] [else result] end   多分支
-if(expr1,expr2,expr3)  双分支。
--- 聚合函数
+if(expr1,expr2,expr3)  雙分支。
+-- 聚合函數
 count()
 sum();
 max();
 min();
 avg();
 group_concat()
--- 其他常用函数
+-- 其他常用函數
 md5();
 default();
---// 存储函数，自定义函数 ----------
+--// 存儲函數，自定義函數 ----------
 -- 新建
-    CREATE FUNCTION function_name (参数列表) RETURNS 返回值类型
-        函数体
-    - 函数名，应该合法的标识符，并且不应该与已有的关键字冲突。
-    - 一个函数应该属于某个数据库，可以使用db_name.function_name的形式执行当前函数所属数据库，否则为当前数据库。
-    - 参数部分，由"参数名"和"参数类型"组成。多个参数用逗号隔开。
-    - 函数体由多条可用的mysql语句，流程控制，变量声明等语句构成。
-    - 多条语句应该使用 begin...end 语句块包含。
-    - 一定要有 return 返回值语句。
--- 删除
+    CREATE FUNCTION function_name (參數列表) RETURNS 返回值類型
+        函數體
+    - 函數名，應該合法的標識符，並且不應該與已有的關鍵字衝突。
+    - 一個函數應該屬於某個數據庫，可以使用db_name.function_name的形式執行當前函數所屬數據庫，否則爲當前數據庫。
+    - 參數部分，由"參數名"和"參數類型"組成。多個參數用逗號隔開。
+    - 函數體由多條可用的mysql語句，流程控制，變量聲明等語句構成。
+    - 多條語句應該使用 begin...end 語句塊包含。
+    - 一定要有 return 返回值語句。
+-- 刪除
     DROP FUNCTION [IF EXISTS] function_name;
 -- 查看
     SHOW FUNCTION STATUS LIKE 'partten'
     SHOW CREATE FUNCTION function_name;
 -- 修改
-    ALTER FUNCTION function_name 函数选项
---// 存储过程，自定义功能 ----------
--- 定义
-存储存储过程 是一段代码（过程），存储在数据库中的sql组成。
-一个存储过程通常用于完成一段业务逻辑，例如报名，交班费，订单入库等。
-而一个函数通常专注与某个功能，视为其他程序服务的，需要在其他语句中调用函数才可以，而存储过程不能被其他调用，是自己执行 通过call执行。
--- 创建
-CREATE PROCEDURE sp_name (参数列表)
-    过程体
-参数列表：不同于函数的参数列表，需要指明参数类型
-IN，表示输入型
-OUT，表示输出型
+    ALTER FUNCTION function_name 函數選項
+--// 存儲過程，自定義功能 ----------
+-- 定義
+存儲存儲過程 是一段代碼（過程），存儲在數據庫中的sql組成。
+一個存儲過程通常用於完成一段業務邏輯，例如報名，交班費，訂單入庫等。
+而一個函數通常專注與某個功能，視爲其他程序服務的，需要在其他語句中調用函數纔可以，而存儲過程不能被其他調用，是自己執行 通過call執行。
+-- 創建
+CREATE PROCEDURE sp_name (參數列表)
+    過程體
+參數列表：不同於函數的參數列表，需要指明參數類型
+IN，表示輸入型
+OUT，表示輸出型
 INOUT，表示混合型
-注意，没有返回值。
+注意，沒有返回值。
 ```
 
-### 存储过程
+### 存儲過程
 
 ```sql
-/* 存储过程 */ ------------------
-存储过程是一段可执行性代码的集合。相比函数，更偏向于业务逻辑。
-调用：CALL 过程名
+/* 存儲過程 */ ------------------
+存儲過程是一段可執行性代碼的集合。相比函數，更偏向於業務邏輯。
+調用：CALL 過程名
 -- 注意
-- 没有返回值。
-- 只能单独调用，不可夹杂在其他语句中
--- 参数
-IN|OUT|INOUT 参数名 数据类型
-IN      输入：在调用过程中，将数据输入到过程体内部的参数
-OUT     输出：在调用过程中，将过程体处理完的结果返回到客户端
-INOUT   输入输出：既可输入，也可输出
--- 语法
-CREATE PROCEDURE 过程名 (参数列表)
+- 沒有返回值。
+- 只能單獨調用，不可夾雜在其他語句中
+-- 參數
+IN|OUT|INOUT 參數名 數據類型
+IN      輸入：在調用過程中，將數據輸入到過程體內部的參數
+OUT     輸出：在調用過程中，將過程體處理完的結果返回到客戶端
+INOUT   輸入輸出：既可輸入，也可輸出
+-- 語法
+CREATE PROCEDURE 過程名 (參數列表)
 BEGIN
-    过程体
+    過程體
 END
 ```
 
-### 用户和权限管理
+### 用戶和權限管理
 
 ```sql
-/* 用户和权限管理 */ ------------------
--- root密码重置
-1. 停止MySQL服务
+/* 用戶和權限管理 */ ------------------
+-- root密碼重置
+1. 停止MySQL服務
 2.  [Linux] /usr/local/mysql/bin/safe_mysqld --skip-grant-tables &
     [Windows] mysqld --skip-grant-tables
 3. use mysql;
-4. UPDATE `user` SET PASSWORD=PASSWORD("密码") WHERE `user` = "root";
+4. UPDATE `user` SET PASSWORD=PASSWORD("密碼") WHERE `user` = "root";
 5. FLUSH PRIVILEGES;
-用户信息表：mysql.user
--- 刷新权限
+用戶信息表：mysql.user
+-- 刷新權限
 FLUSH PRIVILEGES;
--- 增加用户
-CREATE USER 用户名 IDENTIFIED BY [PASSWORD] 密码(字符串)
-    - 必须拥有mysql数据库的全局CREATE USER权限，或拥有INSERT权限。
-    - 只能创建用户，不能赋予权限。
-    - 用户名，注意引号：如 'user_name'@'192.168.1.1'
-    - 密码也需引号，纯数字密码也要加引号
-    - 要在纯文本中指定密码，需忽略PASSWORD关键词。要把密码指定为由PASSWORD()函数返回的混编值，需包含关键字PASSWORD
--- 重命名用户
+-- 增加用戶
+CREATE USER 用戶名 IDENTIFIED BY [PASSWORD] 密碼(字符串)
+    - 必須擁有mysql數據庫的全局CREATE USER權限，或擁有INSERT權限。
+    - 只能創建用戶，不能賦予權限。
+    - 用戶名，注意引號：如 'user_name'@'192.168.1.1'
+    - 密碼也需引號，純數字密碼也要加引號
+    - 要在純文本中指定密碼，需忽略PASSWORD關鍵詞。要把密碼指定爲由PASSWORD()函數返回的混編值，需包含關鍵字PASSWORD
+-- 重命名用戶
 RENAME USER old_user TO new_user
--- 设置密码
-SET PASSWORD = PASSWORD('密码')  -- 为当前用户设置密码
-SET PASSWORD FOR 用户名 = PASSWORD('密码') -- 为指定用户设置密码
--- 删除用户
-DROP USER 用户名
--- 分配权限/添加用户
-GRANT 权限列表 ON 表名 TO 用户名 [IDENTIFIED BY [PASSWORD] 'password']
-    - all privileges 表示所有权限
-    - *.* 表示所有库的所有表
-    - 库名.表名 表示某库下面的某表
+-- 設置密碼
+SET PASSWORD = PASSWORD('密碼')  -- 爲當前用戶設置密碼
+SET PASSWORD FOR 用戶名 = PASSWORD('密碼') -- 爲指定用戶設置密碼
+-- 刪除用戶
+DROP USER 用戶名
+-- 分配權限/添加用戶
+GRANT 權限列表 ON 表名 TO 用戶名 [IDENTIFIED BY [PASSWORD] 'password']
+    - all privileges 表示所有權限
+    - *.* 表示所有庫的所有表
+    - 庫名.表名 表示某庫下面的某表
     GRANT ALL PRIVILEGES ON `pms`.* TO 'pms'@'%' IDENTIFIED BY 'pms0817';
--- 查看权限
-SHOW GRANTS FOR 用户名
-    -- 查看当前用户权限
+-- 查看權限
+SHOW GRANTS FOR 用戶名
+    -- 查看當前用戶權限
     SHOW GRANTS; 或 SHOW GRANTS FOR CURRENT_USER; 或 SHOW GRANTS FOR CURRENT_USER();
--- 撤消权限
-REVOKE 权限列表 ON 表名 FROM 用户名
-REVOKE ALL PRIVILEGES, GRANT OPTION FROM 用户名   -- 撤销所有权限
--- 权限层级
--- 要使用GRANT或REVOKE，您必须拥有GRANT OPTION权限，并且您必须用于您正在授予或撤销的权限。
-全局层级：全局权限适用于一个给定服务器中的所有数据库，mysql.user
-    GRANT ALL ON *.*和 REVOKE ALL ON *.*只授予和撤销全局权限。
-数据库层级：数据库权限适用于一个给定数据库中的所有目标，mysql.db, mysql.host
-    GRANT ALL ON db_name.*和REVOKE ALL ON db_name.*只授予和撤销数据库权限。
-表层级：表权限适用于一个给定表中的所有列，mysql.talbes_priv
-    GRANT ALL ON db_name.tbl_name和REVOKE ALL ON db_name.tbl_name只授予和撤销表权限。
-列层级：列权限适用于一个给定表中的单一列，mysql.columns_priv
-    当使用REVOKE时，您必须指定与被授权列相同的列。
--- 权限列表
-ALL [PRIVILEGES]    -- 设置除GRANT OPTION之外的所有简单权限
-ALTER   -- 允许使用ALTER TABLE
-ALTER ROUTINE   -- 更改或取消已存储的子程序
-CREATE  -- 允许使用CREATE TABLE
-CREATE ROUTINE  -- 创建已存储的子程序
-CREATE TEMPORARY TABLES     -- 允许使用CREATE TEMPORARY TABLE
-CREATE USER     -- 允许使用CREATE USER, DROP USER, RENAME USER和REVOKE ALL PRIVILEGES。
-CREATE VIEW     -- 允许使用CREATE VIEW
-DELETE  -- 允许使用DELETE
-DROP    -- 允许使用DROP TABLE
-EXECUTE     -- 允许用户运行已存储的子程序
-FILE    -- 允许使用SELECT...INTO OUTFILE和LOAD DATA INFILE
-INDEX   -- 允许使用CREATE INDEX和DROP INDEX
-INSERT  -- 允许使用INSERT
-LOCK TABLES     -- 允许对您拥有SELECT权限的表使用LOCK TABLES
-PROCESS     -- 允许使用SHOW FULL PROCESSLIST
-REFERENCES  -- 未被实施
-RELOAD  -- 允许使用FLUSH
-REPLICATION CLIENT  -- 允许用户询问从属服务器或主服务器的地址
-REPLICATION SLAVE   -- 用于复制型从属服务器（从主服务器中读取二进制日志事件）
-SELECT  -- 允许使用SELECT
-SHOW DATABASES  -- 显示所有数据库
-SHOW VIEW   -- 允许使用SHOW CREATE VIEW
-SHUTDOWN    -- 允许使用mysqladmin shutdown
-SUPER   -- 允许使用CHANGE MASTER, KILL, PURGE MASTER LOGS和SET GLOBAL语句，mysqladmin debug命令；允许您连接（一次），即使已达到max_connections。
-UPDATE  -- 允许使用UPDATE
-USAGE   -- “无权限”的同义词
-GRANT OPTION    -- 允许授予权限
+-- 撤消權限
+REVOKE 權限列表 ON 表名 FROM 用戶名
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 用戶名   -- 撤銷所有權限
+-- 權限層級
+-- 要使用GRANT或REVOKE，您必須擁有GRANT OPTION權限，並且您必須用於您正在授予或撤銷的權限。
+全局層級：全局權限適用於一個給定服務器中的所有數據庫，mysql.user
+    GRANT ALL ON *.*和 REVOKE ALL ON *.*只授予和撤銷全局權限。
+數據庫層級：數據庫權限適用於一個給定數據庫中的所有目標，mysql.db, mysql.host
+    GRANT ALL ON db_name.*和REVOKE ALL ON db_name.*只授予和撤銷數據庫權限。
+表層級：表權限適用於一個給定表中的所有列，mysql.talbes_priv
+    GRANT ALL ON db_name.tbl_name和REVOKE ALL ON db_name.tbl_name只授予和撤銷表權限。
+列層級：列權限適用於一個給定表中的單一列，mysql.columns_priv
+    當使用REVOKE時，您必須指定與被授權列相同的列。
+-- 權限列表
+ALL [PRIVILEGES]    -- 設置除GRANT OPTION之外的所有簡單權限
+ALTER   -- 允許使用ALTER TABLE
+ALTER ROUTINE   -- 更改或取消已存儲的子程序
+CREATE  -- 允許使用CREATE TABLE
+CREATE ROUTINE  -- 創建已存儲的子程序
+CREATE TEMPORARY TABLES     -- 允許使用CREATE TEMPORARY TABLE
+CREATE USER     -- 允許使用CREATE USER, DROP USER, RENAME USER和REVOKE ALL PRIVILEGES。
+CREATE VIEW     -- 允許使用CREATE VIEW
+DELETE  -- 允許使用DELETE
+DROP    -- 允許使用DROP TABLE
+EXECUTE     -- 允許用戶運行已存儲的子程序
+FILE    -- 允許使用SELECT...INTO OUTFILE和LOAD DATA INFILE
+INDEX   -- 允許使用CREATE INDEX和DROP INDEX
+INSERT  -- 允許使用INSERT
+LOCK TABLES     -- 允許對您擁有SELECT權限的表使用LOCK TABLES
+PROCESS     -- 允許使用SHOW FULL PROCESSLIST
+REFERENCES  -- 未被實施
+RELOAD  -- 允許使用FLUSH
+REPLICATION CLIENT  -- 允許用戶詢問從屬服務器或主服務器的地址
+REPLICATION SLAVE   -- 用於複製型從屬服務器（從主服務器中讀取二進制日誌事件）
+SELECT  -- 允許使用SELECT
+SHOW DATABASES  -- 顯示所有數據庫
+SHOW VIEW   -- 允許使用SHOW CREATE VIEW
+SHUTDOWN    -- 允許使用mysqladmin shutdown
+SUPER   -- 允許使用CHANGE MASTER, KILL, PURGE MASTER LOGS和SET GLOBAL語句，mysqladmin debug命令；允許您連接（一次），即使已達到max_connections。
+UPDATE  -- 允許使用UPDATE
+USAGE   -- “無權限”的同義詞
+GRANT OPTION    -- 允許授予權限
 ```
 
-### 表维护
+### 表維護
 
 ```sql
-/* 表维护 */
--- 分析和存储表的关键字分布
+/* 表維護 */
+-- 分析和存儲表的關鍵字分佈
 ANALYZE [LOCAL | NO_WRITE_TO_BINLOG] TABLE 表名 ...
--- 检查一个或多个表是否有错误
+-- 檢查一個或多個表是否有錯誤
 CHECK TABLE tbl_name [, tbl_name] ... [option] ...
 option = {QUICK | FAST | MEDIUM | EXTENDED | CHANGED}
--- 整理数据文件的碎片
+-- 整理數據文件的碎片
 OPTIMIZE [LOCAL | NO_WRITE_TO_BINLOG] TABLE tbl_name [, tbl_name] ...
 ```
 
-### 杂项
+### 雜項
 
 ```sql
-/* 杂项 */ ------------------
-1. 可用反引号（`）为标识符（库名、表名、字段名、索引、别名）包裹，以避免与关键字重名！中文也可以作为标识符！
-2. 每个库目录存在一个保存当前数据库的选项文件db.opt。
-3. 注释：
-    单行注释 # 注释内容
-    多行注释 /* 注释内容 */
-    单行注释 -- 注释内容     (标准SQL注释风格，要求双破折号后加一空格符（空格、TAB、换行等）)
+/* 雜項 */ ------------------
+1. 可用反引號（`）爲標識符（庫名、表名、字段名、索引、別名）包裹，以避免與關鍵字重名！中文也可以作爲標識符！
+2. 每個庫目錄存在一個保存當前數據庫的選項文件db.opt。
+3. 註釋：
+    單行註釋 # 註釋內容
+    多行註釋 /* 註釋內容 */
+    單行註釋 -- 註釋內容     (標準SQL註釋風格，要求雙破折號後加一空格符（空格、TAB、換行等）)
 4. 模式通配符：
-    _   任意单个字符
-    %   任意多个字符，甚至包括零字符
-    单引号需要进行转义 \'
-5. CMD命令行内的语句结束符可以为 ";", "\G", "\g"，仅影响显示结果。其他地方还是用分号结束。delimiter 可修改当前对话的语句结束符。
-6. SQL对大小写不敏感
-7. 清除已有语句：\c
+    _   任意單個字符
+    %   任意多個字符，甚至包括零字符
+    單引號需要進行轉義 \'
+5. CMD命令行內的語句結束符可以爲 ";", "\G", "\g"，僅影響顯示結果。其他地方還是用分號結束。delimiter 可修改當前對話的語句結束符。
+6. SQL對大小寫不敏感
+7. 清除已有語句：\c
 ```
 
 <!-- @include: @article-footer.snippet.md -->

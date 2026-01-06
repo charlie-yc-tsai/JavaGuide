@@ -1,136 +1,136 @@
 ---
-title: 类文件结构详解
+title: 類文件結構詳解
 category: Java
 tag:
   - JVM
 head:
   - - meta
     - name: keywords
-      content: Class 文件,常量池,魔数,版本,字段,方法,属性
+      content: Class 文件,常量池,魔數,版本,字段,方法,屬性
   - - meta
     - name: description
-      content: 介绍 Java 字节码 Class 文件结构与常量池等核心组成，辅助理解编译产物。
+      content: 介紹 Java 字節碼 Class 文件結構與常量池等核心組成，輔助理解編譯產物。
 ---
 
-## 回顾一下字节码
+## 回顧一下字節碼
 
-在 Java 中，JVM 可以理解的代码就叫做`字节码`（即扩展名为 `.class` 的文件），它不面向任何特定的处理器，只面向虚拟机。Java 语言通过字节码的方式，在一定程度上解决了传统解释型语言执行效率低的问题，同时又保留了解释型语言可移植的特点。所以 Java 程序运行时比较高效，而且，由于字节码并不针对一种特定的机器，因此，Java 程序无须重新编译便可在多种不同操作系统的计算机上运行。
+在 Java 中，JVM 可以理解的代碼就叫做`字節碼`（即擴展名爲 `.class` 的文件），它不面向任何特定的處理器，只面向虛擬機。Java 語言通過字節碼的方式，在一定程度上解決了傳統解釋型語言執行效率低的問題，同時又保留了解釋型語言可移植的特點。所以 Java 程序運行時比較高效，而且，由於字節碼並不針對一種特定的機器，因此，Java 程序無須重新編譯便可在多種不同操作系統的計算機上運行。
 
-Clojure（Lisp 语言的一种方言）、Groovy、Scala、JRuby、Kotlin 等语言都是运行在 Java 虚拟机之上。下图展示了不同的语言被不同的编译器编译成`.class`文件最终运行在 Java 虚拟机之上。`.class`文件的二进制格式可以使用 [WinHex](https://www.x-ways.net/winhex/) 查看。
+Clojure（Lisp 語言的一種方言）、Groovy、Scala、JRuby、Kotlin 等語言都是運行在 Java 虛擬機之上。下圖展示了不同的語言被不同的編譯器編譯成`.class`文件最終運行在 Java 虛擬機之上。`.class`文件的二進制格式可以使用 [WinHex](https://www.x-ways.net/winhex/) 查看。
 
-![运行在 Java 虚拟机之上的编程语言](https://oss.javaguide.cn/github/javaguide/java/basis/java-virtual-machine-program-language-os.png)
+![運行在 Java 虛擬機之上的編程語言](https://oss.javaguide.cn/github/javaguide/java/basis/java-virtual-machine-program-language-os.png)
 
-可以说`.class`文件是不同的语言在 Java 虚拟机之间的重要桥梁，同时也是支持 Java 跨平台很重要的一个原因。
+可以說`.class`文件是不同的語言在 Java 虛擬機之間的重要橋樑，同時也是支持 Java 跨平臺很重要的一個原因。
 
-## Class 文件结构总结
+## Class 文件結構總結
 
-根据 Java 虚拟机规范，Class 文件通过 `ClassFile` 定义，有点类似 C 语言的结构体。
+根據 Java 虛擬機規範，Class 文件通過 `ClassFile` 定義，有點類似 C 語言的結構體。
 
-`ClassFile` 的结构如下：
+`ClassFile` 的結構如下：
 
 ```java
 ClassFile {
-    u4             magic; //Class 文件的标志
-    u2             minor_version;//Class 的小版本号
-    u2             major_version;//Class 的大版本号
-    u2             constant_pool_count;//常量池的数量
+    u4             magic; //Class 文件的標誌
+    u2             minor_version;//Class 的小版本號
+    u2             major_version;//Class 的大版本號
+    u2             constant_pool_count;//常量池的數量
     cp_info        constant_pool[constant_pool_count-1];//常量池
-    u2             access_flags;//Class 的访问标记
-    u2             this_class;//当前类
-    u2             super_class;//父类
-    u2             interfaces_count;//接口数量
-    u2             interfaces[interfaces_count];//一个类可以实现多个接口
-    u2             fields_count;//字段数量
-    field_info     fields[fields_count];//一个类可以有多个字段
-    u2             methods_count;//方法数量
-    method_info    methods[methods_count];//一个类可以有个多个方法
-    u2             attributes_count;//此类的属性表中的属性数
-    attribute_info attributes[attributes_count];//属性表集合
+    u2             access_flags;//Class 的訪問標記
+    u2             this_class;//當前類
+    u2             super_class;//父類
+    u2             interfaces_count;//接口數量
+    u2             interfaces[interfaces_count];//一個類可以實現多個接口
+    u2             fields_count;//字段數量
+    field_info     fields[fields_count];//一個類可以有多個字段
+    u2             methods_count;//方法數量
+    method_info    methods[methods_count];//一個類可以有個多個方法
+    u2             attributes_count;//此類的屬性表中的屬性數
+    attribute_info attributes[attributes_count];//屬性表集合
 }
 ```
 
-通过分析 `ClassFile` 的内容，我们便可以知道 class 文件的组成。
+通過分析 `ClassFile` 的內容，我們便可以知道 class 文件的組成。
 
-![ClassFile 内容分析](https://oss.javaguide.cn/java-guide-blog/16d5ec47609818fc.jpeg)
+![ClassFile 內容分析](https://oss.javaguide.cn/java-guide-blog/16d5ec47609818fc.jpeg)
 
-下面这张图是通过 IDEA 插件 `jclasslib` 查看的，你可以更直观看到 Class 文件结构。
+下面這張圖是通過 IDEA 插件 `jclasslib` 查看的，你可以更直觀看到 Class 文件結構。
 
 ![](https://oss.javaguide.cn/java-guide-blog/image-20210401170711475.png)
 
-使用 `jclasslib` 不光可以直观地查看某个类对应的字节码文件，还可以查看类的基本信息、常量池、接口、属性、函数等信息。
+使用 `jclasslib` 不光可以直觀地查看某個類對應的字節碼文件，還可以查看類的基本信息、常量池、接口、屬性、函數等信息。
 
-下面详细介绍一下 Class 文件结构涉及到的一些组件。
+下面詳細介紹一下 Class 文件結構涉及到的一些組件。
 
-### 魔数（Magic Number）
-
-```java
-    u4             magic; //Class 文件的标志
-```
-
-每个 Class 文件的头 4 个字节称为魔数（Magic Number）,它的唯一作用是**确定这个文件是否为一个能被虚拟机接收的 Class 文件**。Java 规范规定魔数为固定值：0xCAFEBABE。如果读取的文件不是以这个魔数开头，Java 虚拟机将拒绝加载它。
-
-### Class 文件版本号（Minor&Major Version）
+### 魔數（Magic Number）
 
 ```java
-    u2             minor_version;//Class 的小版本号
-    u2             major_version;//Class 的大版本号
+    u4             magic; //Class 文件的標誌
 ```
 
-紧接着魔数的四个字节存储的是 Class 文件的版本号：第 5 和第 6 个字节是**次版本号**，第 7 和第 8 个字节是**主版本号**。
+每個 Class 文件的頭 4 個字節稱爲魔數（Magic Number）,它的唯一作用是**確定這個文件是否爲一個能被虛擬機接收的 Class 文件**。Java 規範規定魔數爲固定值：0xCAFEBABE。如果讀取的文件不是以這個魔數開頭，Java 虛擬機將拒絕加載它。
 
-每当 Java 发布大版本（比如 Java 8，Java9）的时候，主版本号都会加 1。你可以使用 `javap -v` 命令来快速查看 Class 文件的版本号信息。
+### Class 文件版本號（Minor&Major Version）
 
-高版本的 Java 虚拟机可以执行低版本编译器生成的 Class 文件，但是低版本的 Java 虚拟机不能执行高版本编译器生成的 Class 文件。所以，我们在实际开发的时候要确保开发的 JDK 版本和生产环境的 JDK 版本保持一致。
+```java
+    u2             minor_version;//Class 的小版本號
+    u2             major_version;//Class 的大版本號
+```
+
+緊接着魔數的四個字節存儲的是 Class 文件的版本號：第 5 和第 6 個字節是**次版本號**，第 7 和第 8 個字節是**主版本號**。
+
+每當 Java 發佈大版本（比如 Java 8，Java9）的時候，主版本號都會加 1。你可以使用 `javap -v` 命令來快速查看 Class 文件的版本號信息。
+
+高版本的 Java 虛擬機可以執行低版本編譯器生成的 Class 文件，但是低版本的 Java 虛擬機不能執行高版本編譯器生成的 Class 文件。所以，我們在實際開發的時候要確保開發的 JDK 版本和生產環境的 JDK 版本保持一致。
 
 ### 常量池（Constant Pool）
 
 ```java
-    u2             constant_pool_count;//常量池的数量
+    u2             constant_pool_count;//常量池的數量
     cp_info        constant_pool[constant_pool_count-1];//常量池
 ```
 
-紧接着主次版本号之后的是常量池，常量池的数量是 `constant_pool_count-1`（**常量池计数器是从 1 开始计数的，将第 0 项常量空出来是有特殊考虑的，索引值为 0 代表“不引用任何一个常量池项”**）。
+緊接着主次版本號之後的是常量池，常量池的數量是 `constant_pool_count-1`（**常量池計數器是從 1 開始計數的，將第 0 項常量空出來是有特殊考慮的，索引值爲 0 代表“不引用任何一個常量池項”**）。
 
-常量池主要存放两大常量：字面量和符号引用。字面量比较接近于 Java 语言层面的常量概念，如文本字符串、声明为 final 的常量值等。而符号引用则属于编译原理方面的概念。包括下面三类常量：
+常量池主要存放兩大常量：字面量和符號引用。字面量比較接近於 Java 語言層面的常量概念，如文本字符串、聲明爲 final 的常量值等。而符號引用則屬於編譯原理方面的概念。包括下面三類常量：
 
-- 类和接口的全限定名
-- 字段的名称和描述符
-- 方法的名称和描述符
+- 類和接口的全限定名
+- 字段的名稱和描述符
+- 方法的名稱和描述符
 
-常量池中每一项常量都是一个表，这 14 种表有一个共同的特点：**开始的第一位是一个 u1 类型的标志位 -tag 来标识常量的类型，代表当前这个常量属于哪种常量类型．**
+常量池中每一項常量都是一個表，這 14 種表有一個共同的特點：**開始的第一位是一個 u1 類型的標誌位 -tag 來標識常量的類型，代表當前這個常量屬於哪種常量類型．**
 
-|               类型               | 标志（tag） |          描述          |
+|               類型               | 標誌（tag） |          描述          |
 | :------------------------------: | :---------: | :--------------------: |
-|        CONSTANT_utf8_info        |      1      |   UTF-8 编码的字符串   |
+|        CONSTANT_utf8_info        |      1      |   UTF-8 編碼的字符串   |
 |      CONSTANT_Integer_info       |      3      |       整形字面量       |
-|       CONSTANT_Float_info        |      4      |      浮点型字面量      |
-|        CONSTANT_Long_info        |      5      |      长整型字面量      |
-|       CONSTANT_Double_info       |      6      |   双精度浮点型字面量   |
-|       CONSTANT_Class_info        |      7      |   类或接口的符号引用   |
-|       CONSTANT_String_info       |      8      |    字符串类型字面量    |
-|      CONSTANT_FieldRef_info      |      9      |     字段的符号引用     |
-|     CONSTANT_MethodRef_info      |     10      |   类中方法的符号引用   |
-| CONSTANT_InterfaceMethodRef_info |     11      |  接口中方法的符号引用  |
-|    CONSTANT_NameAndType_info     |     12      |  字段或方法的符号引用  |
-|     CONSTANT_MethodType_info     |     16      |      标志方法类型      |
+|       CONSTANT_Float_info        |      4      |      浮點型字面量      |
+|        CONSTANT_Long_info        |      5      |      長整型字面量      |
+|       CONSTANT_Double_info       |      6      |   雙精度浮點型字面量   |
+|       CONSTANT_Class_info        |      7      |   類或接口的符號引用   |
+|       CONSTANT_String_info       |      8      |    字符串類型字面量    |
+|      CONSTANT_FieldRef_info      |      9      |     字段的符號引用     |
+|     CONSTANT_MethodRef_info      |     10      |   類中方法的符號引用   |
+| CONSTANT_InterfaceMethodRef_info |     11      |  接口中方法的符號引用  |
+|    CONSTANT_NameAndType_info     |     12      |  字段或方法的符號引用  |
+|     CONSTANT_MethodType_info     |     16      |      標誌方法類型      |
 |    CONSTANT_MethodHandle_info    |     15      |      表示方法句柄      |
-|   CONSTANT_InvokeDynamic_info    |     18      | 表示一个动态方法调用点 |
+|   CONSTANT_InvokeDynamic_info    |     18      | 表示一個動態方法調用點 |
 
-`.class` 文件可以通过`javap -v class类名` 指令来看一下其常量池中的信息(`javap -v class类名-> temp.txt`：将结果输出到 temp.txt 文件)。
+`.class` 文件可以通過`javap -v class類名` 指令來看一下其常量池中的信息(`javap -v class類名-> temp.txt`：將結果輸出到 temp.txt 文件)。
 
-### 访问标志(Access Flags)
+### 訪問標誌(Access Flags)
 
 ```java
-    u2             access_flags;//Class 的访问标记
+    u2             access_flags;//Class 的訪問標記
 ```
 
-在常量池结束之后，紧接着的两个字节代表访问标志，这个标志用于识别一些类或者接口层次的访问信息，包括：这个 Class 是类还是接口，是否为 `public` 或者 `abstract` 类型，如果是类的话是否声明为 `final` 等等。
+在常量池結束之後，緊接着的兩個字節代表訪問標誌，這個標誌用於識別一些類或者接口層次的訪問信息，包括：這個 Class 是類還是接口，是否爲 `public` 或者 `abstract` 類型，如果是類的話是否聲明爲 `final` 等等。
 
-类访问和属性修饰符:
+類訪問和屬性修飾符:
 
-![类访问和属性修饰符](https://oss.javaguide.cn/github/javaguide/java/%E8%AE%BF%E9%97%AE%E6%A0%87%E5%BF%97.png)
+![類訪問和屬性修飾符](https://oss.javaguide.cn/github/javaguide/java/%E8%AE%BF%E9%97%AE%E6%A0%87%E5%BF%97.png)
 
-我们定义了一个 `Employee` 类
+我們定義了一個 `Employee` 類
 
 ```java
 package top.snailclimb.bean;
@@ -139,45 +139,45 @@ public class Employee {
 }
 ```
 
-通过`javap -v class类名` 指令来看一下类的访问标志。
+通過`javap -v class類名` 指令來看一下類的訪問標誌。
 
-![查看类的访问标志](https://oss.javaguide.cn/github/javaguide/java/%E6%9F%A5%E7%9C%8B%E7%B1%BB%E7%9A%84%E8%AE%BF%E9%97%AE%E6%A0%87%E5%BF%97.png)
+![查看類的訪問標誌](https://oss.javaguide.cn/github/javaguide/java/%E6%9F%A5%E7%9C%8B%E7%B1%BB%E7%9A%84%E8%AE%BF%E9%97%AE%E6%A0%87%E5%BF%97.png)
 
-### 当前类（This Class）、父类（Super Class）、接口（Interfaces）索引集合
+### 當前類（This Class）、父類（Super Class）、接口（Interfaces）索引集合
 
 ```java
-    u2             this_class;//当前类
-    u2             super_class;//父类
-    u2             interfaces_count;//接口数量
-    u2             interfaces[interfaces_count];//一个类可以实现多个接口
+    u2             this_class;//當前類
+    u2             super_class;//父類
+    u2             interfaces_count;//接口數量
+    u2             interfaces[interfaces_count];//一個類可以實現多個接口
 ```
 
-Java 类的继承关系由类索引、父类索引和接口索引集合三项确定。类索引、父类索引和接口索引集合按照顺序排在访问标志之后，
+Java 類的繼承關係由類索引、父類索引和接口索引集合三項確定。類索引、父類索引和接口索引集合按照順序排在訪問標誌之後，
 
-类索引用于确定这个类的全限定名，父类索引用于确定这个类的父类的全限定名，由于 Java 语言的单继承，所以父类索引只有一个，除了 `java.lang.Object` 之外，所有的 Java 类都有父类，因此除了 `java.lang.Object` 外，所有 Java 类的父类索引都不为 0。
+類索引用於確定這個類的全限定名，父類索引用於確定這個類的父類的全限定名，由於 Java 語言的單繼承，所以父類索引只有一個，除了 `java.lang.Object` 之外，所有的 Java 類都有父類，因此除了 `java.lang.Object` 外，所有 Java 類的父類索引都不爲 0。
 
-接口索引集合用来描述这个类实现了哪些接口，这些被实现的接口将按 `implements` (如果这个类本身是接口的话则是`extends`) 后的接口顺序从左到右排列在接口索引集合中。
+接口索引集合用來描述這個類實現了哪些接口，這些被實現的接口將按 `implements` (如果這個類本身是接口的話則是`extends`) 後的接口順序從左到右排列在接口索引集合中。
 
 ### 字段表集合（Fields）
 
 ```java
-    u2             fields_count;//字段数量
-    field_info     fields[fields_count];//一个类会可以有个字段
+    u2             fields_count;//字段數量
+    field_info     fields[fields_count];//一個類會可以有個字段
 ```
 
-字段表（field info）用于描述接口或类中声明的变量。字段包括类级变量以及实例变量，但不包括在方法内部声明的局部变量。
+字段表（field info）用於描述接口或類中聲明的變量。字段包括類級變量以及實例變量，但不包括在方法內部聲明的局部變量。
 
-**field info(字段表) 的结构:**
+**field info(字段表) 的結構:**
 
-![字段表的结构 ](https://oss.javaguide.cn/github/javaguide/java/%E5%AD%97%E6%AE%B5%E8%A1%A8%E7%9A%84%E7%BB%93%E6%9E%84.png)
+![字段表的結構 ](https://oss.javaguide.cn/github/javaguide/java/%E5%AD%97%E6%AE%B5%E8%A1%A8%E7%9A%84%E7%BB%93%E6%9E%84.png)
 
-- **access_flags:** 字段的作用域（`public` ,`private`,`protected`修饰符），是实例变量还是类变量（`static`修饰符）,可否被序列化（transient 修饰符）,可变性（final）,可见性（volatile 修饰符，是否强制从主内存读写）。
-- **name_index:** 对常量池的引用，表示的字段的名称；
-- **descriptor_index:** 对常量池的引用，表示字段和方法的描述符；
-- **attributes_count:** 一个字段还会拥有一些额外的属性，attributes_count 存放属性的个数；
-- **attributes[attributes_count]:** 存放具体属性具体内容。
+- **access_flags:** 字段的作用域（`public` ,`private`,`protected`修飾符），是實例變量還是類變量（`static`修飾符）,可否被序列化（transient 修飾符）,可變性（final）,可見性（volatile 修飾符，是否強制從主內存讀寫）。
+- **name_index:** 對常量池的引用，表示的字段的名稱；
+- **descriptor_index:** 對常量池的引用，表示字段和方法的描述符；
+- **attributes_count:** 一個字段還會擁有一些額外的屬性，attributes_count 存放屬性的個數；
+- **attributes[attributes_count]:** 存放具體屬性具體內容。
 
-上述这些信息中，各个修饰符都是布尔值，要么有某个修饰符，要么没有，很适合使用标志位来表示。而字段叫什么名字、字段被定义为什么数据类型这些都是无法固定的，只能引用常量池中常量来描述。
+上述這些信息中，各個修飾符都是布爾值，要麼有某個修飾符，要麼沒有，很適合使用標誌位來表示。而字段叫什麼名字、字段被定義爲什麼數據類型這些都是無法固定的，只能引用常量池中常量來描述。
 
 **字段的 access_flag 的取值:**
 
@@ -186,38 +186,38 @@ Java 类的继承关系由类索引、父类索引和接口索引集合三项确
 ### 方法表集合（Methods）
 
 ```java
-    u2             methods_count;//方法数量
-    method_info    methods[methods_count];//一个类可以有个多个方法
+    u2             methods_count;//方法數量
+    method_info    methods[methods_count];//一個類可以有個多個方法
 ```
 
-methods_count 表示方法的数量，而 method_info 表示方法表。
+methods_count 表示方法的數量，而 method_info 表示方法表。
 
-Class 文件存储格式中对方法的描述与对字段的描述几乎采用了完全一致的方式。方法表的结构如同字段表一样，依次包括了访问标志、名称索引、描述符索引、属性表集合几项。
+Class 文件存儲格式中對方法的描述與對字段的描述幾乎採用了完全一致的方式。方法表的結構如同字段表一樣，依次包括了訪問標誌、名稱索引、描述符索引、屬性表集合幾項。
 
-**method_info(方法表的) 结构:**
+**method_info(方法表的) 結構:**
 
-![方法表的结构](https://oss.javaguide.cn/github/javaguide/java/%E6%96%B9%E6%B3%95%E8%A1%A8%E7%9A%84%E7%BB%93%E6%9E%84.png)
+![方法表的結構](https://oss.javaguide.cn/github/javaguide/java/%E6%96%B9%E6%B3%95%E8%A1%A8%E7%9A%84%E7%BB%93%E6%9E%84.png)
 
 **方法表的 access_flag 取值：**
 
 ![方法表的 access_flag 取值](https://oss.javaguide.cn/github/javaguide/java/jvm/class-file-methods-access_flag.png)
 
-注意：因为`volatile`修饰符和`transient`修饰符不可以修饰方法，所以方法表的访问标志中没有这两个对应的标志，但是增加了`synchronized`、`native`、`abstract`等关键字修饰方法，所以也就多了这些关键字对应的标志。
+注意：因爲`volatile`修飾符和`transient`修飾符不可以修飾方法，所以方法表的訪問標誌中沒有這兩個對應的標誌，但是增加了`synchronized`、`native`、`abstract`等關鍵字修飾方法，所以也就多了這些關鍵字對應的標誌。
 
-### 属性表集合（Attributes）
+### 屬性表集合（Attributes）
 
 ```java
-   u2             attributes_count;//此类的属性表中的属性数
-   attribute_info attributes[attributes_count];//属性表集合
+   u2             attributes_count;//此類的屬性表中的屬性數
+   attribute_info attributes[attributes_count];//屬性表集合
 ```
 
-在 Class 文件，字段表，方法表中都可以携带自己的属性表集合，以用于描述某些场景专有的信息。与 Class 文件中其它的数据项目要求的顺序、长度和内容不同，属性表集合的限制稍微宽松一些，不再要求各个属性表具有严格的顺序，并且只要不与已有的属性名重复，任何人实现的编译器都可以向属性表中写 入自己定义的属性信息，Java 虚拟机运行时会忽略掉它不认识的属性。
+在 Class 文件，字段表，方法表中都可以攜帶自己的屬性表集合，以用於描述某些場景專有的信息。與 Class 文件中其它的數據項目要求的順序、長度和內容不同，屬性表集合的限制稍微寬鬆一些，不再要求各個屬性表具有嚴格的順序，並且只要不與已有的屬性名重複，任何人實現的編譯器都可以向屬性表中寫 入自己定義的屬性信息，Java 虛擬機運行時會忽略掉它不認識的屬性。
 
-## 参考
+## 參考
 
-- 《实战 Java 虚拟机》
+- 《實戰 Java 虛擬機》
 - Chapter 4. The class File Format - Java Virtual Machine Specification: <https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-4.html>
-- 实例分析 JAVA CLASS 的文件结构：<https://coolshell.cn/articles/9229.html>
-- 《Java 虚拟机原理图解》 1.2.2、Class 文件中的常量池详解（上）：<https://blog.csdn.net/luanlouis/article/details/39960815>
+- 實例分析 JAVA CLASS 的文件結構：<https://coolshell.cn/articles/9229.html>
+- 《Java 虛擬機原理圖解》 1.2.2、Class 文件中的常量池詳解（上）：<https://blog.csdn.net/luanlouis/article/details/39960815>
 
 <!-- @include: @article-footer.snippet.md -->

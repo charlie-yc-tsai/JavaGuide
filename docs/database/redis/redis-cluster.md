@@ -1,11 +1,11 @@
 ---
-title: Redis集群详解(付费)
-category: 数据库
+title: Redis集羣詳解(付費)
+category: 數據庫
 tag:
   - Redis
 ---
 
-**Redis 集群** 相关的面试题为我的 [知识星球](../../about-the-author/zhishixingqiu-two-years.md)（点击链接即可查看详细介绍以及加入方法）专属内容，已经整理到了[《Java 面试指北》](../../zhuanlan/java-mian-shi-zhi-bei.md)中。
+**Redis 集羣** 相關的面試題爲我的 [知識星球](../../about-the-author/zhishixingqiu-two-years.md)（點擊鏈接即可查看詳細介紹以及加入方法）專屬內容，已經整理到了[《Java 面試指北》](../../zhuanlan/java-mian-shi-zhi-bei.md)中。
 
 ![](https://oss.javaguide.cn/xingqiu/mianshizhibei-database.png)
 

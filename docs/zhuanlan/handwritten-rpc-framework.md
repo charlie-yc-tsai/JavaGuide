@@ -1,19 +1,19 @@
 ---
-title: 《手写 RPC 框架》
-category: 知识星球
+title: 《手寫 RPC 框架》
+category: 知識星球
 ---
 
-## 介绍
+## 介紹
 
-**《手写 RPC 框架》** 是我的[知识星球](../about-the-author/zhishixingqiu-two-years.md)的一个内部小册，我写了 12 篇文章来讲解如何从零开始基于 Netty+Kyro+Zookeeper 实现一个简易的 RPC 框架。
+**《手寫 RPC 框架》** 是我的[知識星球](../about-the-author/zhishixingqiu-two-years.md)的一個內部小冊，我寫了 12 篇文章來講解如何從零開始基於 Netty+Kyro+Zookeeper 實現一個簡易的 RPC 框架。
 
-麻雀虽小五脏俱全，项目代码注释详细，结构清晰，并且集成了 Check Style 规范代码结构，非常适合阅读和学习。
+麻雀雖小五臟俱全，項目代碼註釋詳細，結構清晰，並且集成了 Check Style 規範代碼結構，非常適合閱讀和學習。
 
-## 内容概览
+## 內容概覽
 
 ![](https://oss.javaguide.cn/github/javaguide/image-20220308100605485.png)
 
-通过这个简易的轮子，你可以学到 RPC 的底层原理和原理以及各种 Java 编码实践的运用。你甚至可以把它当做你的毕设/项目经验的选择，这是非常不错！对比其他求职者的项目经验都是各种系统，造轮子肯定是更加能赢得面试官的青睐。
+通過這個簡易的輪子，你可以學到 RPC 的底層原理和原理以及各種 Java 編碼實踐的運用。你甚至可以把它當做你的畢設/項目經驗的選擇，這是非常不錯！對比其他求職者的項目經驗都是各種系統，造輪子肯定是更加能贏得面試官的青睞。
 
 - GitHub 地址：[https://github.com/Snailclimb/guide-rpc-framework](https://github.com/Snailclimb/guide-rpc-framework) 。
 - Gitee 地址：[https://gitee.com/SnailClimb/guide-rpc-framework](https://gitee.com/SnailClimb/guide-rpc-framework) 。

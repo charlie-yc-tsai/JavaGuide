@@ -1,5 +1,5 @@
 ---
-title: Java集合常见面试题总结(下)
+title: Java集合常見面試題總結(下)
 category: Java
 tag:
   - Java集合
@@ -9,23 +9,23 @@ head:
       content: HashMap,ConcurrentHashMap,Hashtable,List,Set
   - - meta
     - name: description
-      content: Java集合常见知识点和面试题总结，希望对你有帮助！
+      content: Java集合常見知識點和麪試題總結，希望對你有幫助！
 ---
 
 <!-- @include: @article-header.snippet.md -->
 
 ## Map（重要）
 
-### ⭐️HashMap 和 Hashtable 的区别
+### ⭐️HashMap 和 Hashtable 的區別
 
-- **线程是否安全：** `HashMap` 是非线程安全的，`Hashtable` 是线程安全的,因为 `Hashtable` 内部的方法基本都经过`synchronized` 修饰。（如果你要保证线程安全的话就使用 `ConcurrentHashMap` 吧！）；
-- **效率：** 因为线程安全的问题，`HashMap` 要比 `Hashtable` 效率高一点。另外，`Hashtable` 基本被淘汰，不要在代码中使用它；
-- **对 Null key 和 Null value 的支持：** `HashMap` 可以存储 null 的 key 和 value，但 null 作为键只能有一个，null 作为值可以有多个；Hashtable 不允许有 null 键和 null 值，否则会抛出 `NullPointerException`。
-- **初始容量大小和每次扩充容量大小的不同：** ① 创建时如果不指定容量初始值，`Hashtable` 默认的初始大小为 11，之后每次扩充，容量变为原来的 2n+1。`HashMap` 默认的初始化大小为 16。之后每次扩充，容量变为原来的 2 倍。② 创建时如果给定了容量初始值，那么 `Hashtable` 会直接使用你给定的大小，而 `HashMap` 会将其扩充为 2 的幂次方大小（`HashMap` 中的`tableSizeFor()`方法保证，下面给出了源代码）。也就是说 `HashMap` 总是使用 2 的幂作为哈希表的大小,后面会介绍到为什么是 2 的幂次方。
-- **底层数据结构：** JDK1.8 以后的 `HashMap` 在解决哈希冲突时有了较大的变化，当链表长度大于阈值（默认为 8）时，将链表转化为红黑树（将链表转换成红黑树前会判断，如果当前数组的长度小于 64，那么会选择先进行数组扩容，而不是转换为红黑树），以减少搜索时间（后文中我会结合源码对这一过程进行分析）。`Hashtable` 没有这样的机制。
-- **哈希函数的实现**：`HashMap` 对哈希值进行了高位和低位的混合扰动处理以减少冲突，而 `Hashtable` 直接使用键的 `hashCode()` 值。
+- **線程是否安全：** `HashMap` 是非線程安全的，`Hashtable` 是線程安全的,因爲 `Hashtable` 內部的方法基本都經過`synchronized` 修飾。（如果你要保證線程安全的話就使用 `ConcurrentHashMap` 吧！）；
+- **效率：** 因爲線程安全的問題，`HashMap` 要比 `Hashtable` 效率高一點。另外，`Hashtable` 基本被淘汰，不要在代碼中使用它；
+- **對 Null key 和 Null value 的支持：** `HashMap` 可以存儲 null 的 key 和 value，但 null 作爲鍵只能有一個，null 作爲值可以有多個；Hashtable 不允許有 null 鍵和 null 值，否則會拋出 `NullPointerException`。
+- **初始容量大小和每次擴充容量大小的不同：** ① 創建時如果不指定容量初始值，`Hashtable` 默認的初始大小爲 11，之後每次擴充，容量變爲原來的 2n+1。`HashMap` 默認的初始化大小爲 16。之後每次擴充，容量變爲原來的 2 倍。② 創建時如果給定了容量初始值，那麼 `Hashtable` 會直接使用你給定的大小，而 `HashMap` 會將其擴充爲 2 的冪次方大小（`HashMap` 中的`tableSizeFor()`方法保證，下面給出了源代碼）。也就是說 `HashMap` 總是使用 2 的冪作爲哈希表的大小,後面會介紹到爲什麼是 2 的冪次方。
+- **底層數據結構：** JDK1.8 以後的 `HashMap` 在解決哈希衝突時有了較大的變化，當鏈表長度大於閾值（默認爲 8）時，將鏈表轉化爲紅黑樹（將鏈表轉換成紅黑樹前會判斷，如果當前數組的長度小於 64，那麼會選擇先進行數組擴容，而不是轉換爲紅黑樹），以減少搜索時間（後文中我會結合源碼對這一過程進行分析）。`Hashtable` 沒有這樣的機制。
+- **哈希函數的實現**：`HashMap` 對哈希值進行了高位和低位的混合擾動處理以減少衝突，而 `Hashtable` 直接使用鍵的 `hashCode()` 值。
 
-**`HashMap` 中带有初始容量的构造函数：**
+**`HashMap` 中帶有初始容量的構造函數：**
 
 ```java
     public HashMap(int initialCapacity, float loadFactor) {
@@ -45,7 +45,7 @@ head:
     }
 ```
 
-下面这个方法保证了 `HashMap` 总是使用 2 的幂作为哈希表的大小。
+下面這個方法保證了 `HashMap` 總是使用 2 的冪作爲哈希表的大小。
 
 ```java
 /**
@@ -62,35 +62,35 @@ static final int tableSizeFor(int cap) {
 }
 ```
 
-### HashMap 和 HashSet 区别
+### HashMap 和 HashSet 區別
 
-如果你看过 `HashSet` 源码的话就应该知道：`HashSet` 底层就是基于 `HashMap` 实现的。（`HashSet` 的源码非常非常少，因为除了 `clone()`、`writeObject()`、`readObject()`是 `HashSet` 自己不得不实现之外，其他方法都是直接调用 `HashMap` 中的方法。
+如果你看過 `HashSet` 源碼的話就應該知道：`HashSet` 底層就是基於 `HashMap` 實現的。（`HashSet` 的源碼非常非常少，因爲除了 `clone()`、`writeObject()`、`readObject()`是 `HashSet` 自己不得不實現之外，其他方法都是直接調用 `HashMap` 中的方法。
 
 |               `HashMap`                |                                                        `HashSet`                                                         |
 | :------------------------------------: | :----------------------------------------------------------------------------------------------------------------------: |
-|           实现了 `Map` 接口            |                                                     实现 `Set` 接口                                                      |
-|               存储键值对               |                                                        仅存储对象                                                        |
-|     调用 `put()`向 map 中添加元素      |                                           调用 `add()`方法向 `Set` 中添加元素                                            |
-| `HashMap` 使用键（Key）计算 `hashcode` | `HashSet` 使用成员对象来计算 `hashcode` 值，对于两个对象来说 `hashcode` 可能相同，所以`equals()`方法用来判断对象的相等性 |
+|           實現了 `Map` 接口            |                                                     實現 `Set` 接口                                                      |
+|               存儲鍵值對               |                                                        僅存儲對象                                                        |
+|     調用 `put()`向 map 中添加元素      |                                           調用 `add()`方法向 `Set` 中添加元素                                            |
+| `HashMap` 使用鍵（Key）計算 `hashcode` | `HashSet` 使用成員對象來計算 `hashcode` 值，對於兩個對象來說 `hashcode` 可能相同，所以`equals()`方法用來判斷對象的相等性 |
 
-### ⭐️HashMap 和 TreeMap 区别
+### ⭐️HashMap 和 TreeMap 區別
 
-`TreeMap` 和`HashMap` 都继承自`AbstractMap` ，但是需要注意的是`TreeMap`它还实现了`NavigableMap`接口和`SortedMap` 接口。
+`TreeMap` 和`HashMap` 都繼承自`AbstractMap` ，但是需要注意的是`TreeMap`它還實現了`NavigableMap`接口和`SortedMap` 接口。
 
-![TreeMap 继承关系图](https://oss.javaguide.cn/github/javaguide/java/collection/treemap_hierarchy.png)
+![TreeMap 繼承關係圖](https://oss.javaguide.cn/github/javaguide/java/collection/treemap_hierarchy.png)
 
-实现 `NavigableMap` 接口让 `TreeMap` 有了对集合内元素的搜索的能力。
+實現 `NavigableMap` 接口讓 `TreeMap` 有了對集合內元素的搜索的能力。
 
-`NavigableMap` 接口提供了丰富的方法来探索和操作键值对:
+`NavigableMap` 接口提供了豐富的方法來探索和操作鍵值對:
 
-1. **定向搜索**: `ceilingEntry()`, `floorEntry()`, `higherEntry()`和 `lowerEntry()` 等方法可以用于定位大于等于、小于等于、严格大于、严格小于给定键的最接近的键值对。
-2. **子集操作**: `subMap()`, `headMap()`和 `tailMap()` 方法可以高效地创建原集合的子集视图，而无需复制整个集合。
-3. **逆序视图**:`descendingMap()` 方法返回一个逆序的 `NavigableMap` 视图，使得可以反向迭代整个 `TreeMap`。
-4. **边界操作**: `firstEntry()`, `lastEntry()`, `pollFirstEntry()`和 `pollLastEntry()` 等方法可以方便地访问和移除元素。
+1. **定向搜索**: `ceilingEntry()`, `floorEntry()`, `higherEntry()`和 `lowerEntry()` 等方法可以用於定位大於等於、小於等於、嚴格大於、嚴格小於給定鍵的最接近的鍵值對。
+2. **子集操作**: `subMap()`, `headMap()`和 `tailMap()` 方法可以高效地創建原集合的子集視圖，而無需複製整個集合。
+3. **逆序視圖**:`descendingMap()` 方法返回一個逆序的 `NavigableMap` 視圖，使得可以反向迭代整個 `TreeMap`。
+4. **邊界操作**: `firstEntry()`, `lastEntry()`, `pollFirstEntry()`和 `pollLastEntry()` 等方法可以方便地訪問和移除元素。
 
-这些方法都是基于红黑树数据结构的属性实现的，红黑树保持平衡状态，从而保证了搜索操作的时间复杂度为 O(log n)，这让 `TreeMap` 成为了处理有序集合搜索问题的强大工具。
+這些方法都是基於紅黑樹數據結構的屬性實現的，紅黑樹保持平衡狀態，從而保證了搜索操作的時間複雜度爲 O(log n)，這讓 `TreeMap` 成爲了處理有序集合搜索問題的強大工具。
 
-实现`SortedMap`接口让 `TreeMap` 有了对集合中的元素根据键排序的能力。默认是按 key 的升序排序，不过我们也可以指定排序的比较器。示例代码如下：
+實現`SortedMap`接口讓 `TreeMap` 有了對集合中的元素根據鍵排序的能力。默認是按 key 的升序排序，不過我們也可以指定排序的比較器。示例代碼如下：
 
 ```java
 /**
@@ -128,7 +128,7 @@ public class Person {
 }
 ```
 
-输出:
+輸出:
 
 ```plain
 person1
@@ -137,9 +137,9 @@ person2
 person3
 ```
 
-可以看出，`TreeMap` 中的元素已经是按照 `Person` 的 age 字段的升序来排列了。
+可以看出，`TreeMap` 中的元素已經是按照 `Person` 的 age 字段的升序來排列了。
 
-上面，我们是通过传入匿名内部类的方式实现的，你可以将代码替换成 Lambda 表达式实现的方式：
+上面，我們是通過傳入匿名內部類的方式實現的，你可以將代碼替換成 Lambda 表達式實現的方式：
 
 ```java
 TreeMap<Person, String> treeMap = new TreeMap<>((person1, person2) -> {
@@ -148,60 +148,60 @@ TreeMap<Person, String> treeMap = new TreeMap<>((person1, person2) -> {
 });
 ```
 
-**综上，相比于`HashMap`来说， `TreeMap` 主要多了对集合中的元素根据键排序的能力以及对集合内元素的搜索的能力。**
+**綜上，相比於`HashMap`來說， `TreeMap` 主要多了對集合中的元素根據鍵排序的能力以及對集合內元素的搜索的能力。**
 
-### HashSet 如何检查重复?
+### HashSet 如何檢查重複?
 
-以下内容摘自我的 Java 启蒙书《Head first java》第二版：
+以下內容摘自我的 Java 啓蒙書《Head first java》第二版：
 
-> 当你把对象加入`HashSet`时，`HashSet` 会先计算对象的`hashcode`值来判断对象加入的位置，同时也会与其他加入的对象的 `hashcode` 值作比较，如果没有相符的 `hashcode`，`HashSet` 会假设对象没有重复出现。但是如果发现有相同 `hashcode` 值的对象，这时会调用`equals()`方法来检查 `hashcode` 相等的对象是否真的相同。如果两者相同，`HashSet` 就不会让加入操作成功。
+> 當你把對象加入`HashSet`時，`HashSet` 會先計算對象的`hashcode`值來判斷對象加入的位置，同時也會與其他加入的對象的 `hashcode` 值作比較，如果沒有相符的 `hashcode`，`HashSet` 會假設對象沒有重複出現。但是如果發現有相同 `hashcode` 值的對象，這時會調用`equals()`方法來檢查 `hashcode` 相等的對象是否真的相同。如果兩者相同，`HashSet` 就不會讓加入操作成功。
 
-在 JDK1.8 中，`HashSet`的`add()`方法只是简单的调用了`HashMap`的`put()`方法，并且判断了一下返回值以确保是否有重复元素。直接看一下`HashSet`中的源码：
+在 JDK1.8 中，`HashSet`的`add()`方法只是簡單的調用了`HashMap`的`put()`方法，並且判斷了一下返回值以確保是否有重複元素。直接看一下`HashSet`中的源碼：
 
 ```java
 // Returns: true if this set did not already contain the specified element
-// 返回值：当 set 中没有包含 add 的元素时返回真
+// 返回值：當 set 中沒有包含 add 的元素時返回真
 public boolean add(E e) {
         return map.put(e, PRESENT)==null;
 }
 ```
 
-而在`HashMap`的`putVal()`方法中也能看到如下说明：
+而在`HashMap`的`putVal()`方法中也能看到如下說明：
 
 ```java
 // Returns : previous value, or null if none
-// 返回值：如果插入位置没有元素返回null，否则返回上一个元素
+// 返回值：如果插入位置沒有元素返回null，否則返回上一個元素
 final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
                    boolean evict) {
 ...
 }
 ```
 
-也就是说，在 JDK1.8 中，实际上无论`HashSet`中是否已经存在了某元素，`HashSet`都会直接插入，只是会在`add()`方法的返回值处告诉我们插入前是否存在相同元素。
+也就是說，在 JDK1.8 中，實際上無論`HashSet`中是否已經存在了某元素，`HashSet`都會直接插入，只是會在`add()`方法的返回值處告訴我們插入前是否存在相同元素。
 
-### ⭐️HashMap 的底层实现
+### ⭐️HashMap 的底層實現
 
 #### JDK1.8 之前
 
-JDK1.8 之前 `HashMap` 底层是 **数组和链表** 结合在一起使用也就是 **链表散列**。HashMap 通过 key 的 `hashcode` 经过扰动函数处理过后得到 hash 值，然后通过 `(n - 1) & hash` 判断当前元素存放的位置（这里的 n 指的是数组的长度），如果当前位置存在元素的话，就判断该元素与要存入的元素的 hash 值以及 key 是否相同，如果相同的话，直接覆盖，不相同就通过拉链法解决冲突。
+JDK1.8 之前 `HashMap` 底層是 **數組和鏈表** 結合在一起使用也就是 **鏈表散列**。HashMap 通過 key 的 `hashcode` 經過擾動函數處理過後得到 hash 值，然後通過 `(n - 1) & hash` 判斷當前元素存放的位置（這裏的 n 指的是數組的長度），如果當前位置存在元素的話，就判斷該元素與要存入的元素的 hash 值以及 key 是否相同，如果相同的話，直接覆蓋，不相同就通過拉鍊法解決衝突。
 
-`HashMap` 中的扰动函数（`hash` 方法）是用来优化哈希值的分布。通过对原始的 `hashCode()` 进行额外处理，扰动函数可以减小由于糟糕的 `hashCode()` 实现导致的碰撞，从而提高数据的分布均匀性。
+`HashMap` 中的擾動函數（`hash` 方法）是用來優化哈希值的分佈。通過對原始的 `hashCode()` 進行額外處理，擾動函數可以減小由於糟糕的 `hashCode()` 實現導致的碰撞，從而提高數據的分佈均勻性。
 
-**JDK 1.8 HashMap 的 hash 方法源码:**
+**JDK 1.8 HashMap 的 hash 方法源碼:**
 
-JDK 1.8 的 hash 方法 相比于 JDK 1.7 hash 方法更加简化，但是原理不变。
+JDK 1.8 的 hash 方法 相比於 JDK 1.7 hash 方法更加簡化，但是原理不變。
 
 ```java
     static final int hash(Object key) {
       int h;
       // key.hashCode()：返回散列值也就是hashcode
-      // ^：按位异或
-      // >>>:无符号右移，忽略符号位，空位都以0补齐
+      // ^：按位異或
+      // >>>:無符號右移，忽略符號位，空位都以0補齊
       return (key == null) ? 0 : (h = key.hashCode()) ^ (h >>> 16);
   }
 ```
 
-对比一下 JDK1.7 的 HashMap 的 hash 方法源码.
+對比一下 JDK1.7 的 HashMap 的 hash 方法源碼.
 
 ```java
 static int hash(int h) {
@@ -214,48 +214,48 @@ static int hash(int h) {
 }
 ```
 
-相比于 JDK1.8 的 hash 方法 ，JDK 1.7 的 hash 方法的性能会稍差一点点，因为毕竟扰动了 4 次。
+相比於 JDK1.8 的 hash 方法 ，JDK 1.7 的 hash 方法的性能會稍差一點點，因爲畢竟擾動了 4 次。
 
-所谓 **“拉链法”** 就是：将链表和数组相结合。也就是说创建一个链表数组，数组中每一格就是一个链表。若遇到哈希冲突，则将冲突的值加到链表中即可。
+所謂 **“拉鍊法”** 就是：將鏈表和數組相結合。也就是說創建一個鏈表數組，數組中每一格就是一個鏈表。若遇到哈希衝突，則將衝突的值加到鏈表中即可。
 
-![jdk1.8 之前的内部结构-HashMap](https://oss.javaguide.cn/github/javaguide/java/collection/jdk1.7_hashmap.png)
+![jdk1.8 之前的內部結構-HashMap](https://oss.javaguide.cn/github/javaguide/java/collection/jdk1.7_hashmap.png)
 
-#### JDK1.8 之后
+#### JDK1.8 之後
 
-相比于之前的版本， JDK1.8 之后在解决哈希冲突时有了较大的变化，当链表长度大于阈值（默认为 8）（将链表转换成红黑树前会判断，如果当前数组的长度小于 64，那么会选择先进行数组扩容，而不是转换为红黑树）时，将链表转化为红黑树。
+相比於之前的版本， JDK1.8 之後在解決哈希衝突時有了較大的變化，當鏈表長度大於閾值（默認爲 8）（將鏈表轉換成紅黑樹前會判斷，如果當前數組的長度小於 64，那麼會選擇先進行數組擴容，而不是轉換爲紅黑樹）時，將鏈表轉化爲紅黑樹。
 
-这样做的目的是减少搜索时间：链表的查询效率为 O(n)（n 是链表的长度），红黑树是一种自平衡二叉搜索树，其查询效率为 O(log n)。当链表较短时，O(n) 和 O(log n) 的性能差异不明显。但当链表变长时，查询性能会显著下降。
+這樣做的目的是減少搜索時間：鏈表的查詢效率爲 O(n)（n 是鏈表的長度），紅黑樹是一種自平衡二叉搜索樹，其查詢效率爲 O(log n)。當鏈表較短時，O(n) 和 O(log n) 的性能差異不明顯。但當鏈表變長時，查詢性能會顯著下降。
 
-![jdk1.8之后的内部结构-HashMap](https://oss.javaguide.cn/github/javaguide/java/collection/jdk1.8_hashmap.png)
+![jdk1.8之後的內部結構-HashMap](https://oss.javaguide.cn/github/javaguide/java/collection/jdk1.8_hashmap.png)
 
-**为什么优先扩容而非直接转为红黑树？**
+**爲什麼優先擴容而非直接轉爲紅黑樹？**
 
-数组扩容能减少哈希冲突的发生概率（即将元素重新分散到新的、更大的数组中），这在多数情况下比直接转换为红黑树更高效。
+數組擴容能減少哈希衝突的發生概率（即將元素重新分散到新的、更大的數組中），這在多數情況下比直接轉換爲紅黑樹更高效。
 
-红黑树需要保持自平衡，维护成本较高。并且，过早引入红黑树反而会增加复杂度。
+紅黑樹需要保持自平衡，維護成本較高。並且，過早引入紅黑樹反而會增加複雜度。
 
-**为什么选择阈值 8 和 64？**
+**爲什麼選擇閾值 8 和 64？**
 
-1. 泊松分布表明，链表长度达到 8 的概率极低（小于千万分之一）。在绝大多数情况下，链表长度都不会超过 8。阈值设置为 8，可以保证性能和空间效率的平衡。
-2. 数组长度阈值 64 同样是经过实践验证的经验值。在小数组中扩容成本低，优先扩容可以避免过早引入红黑树。数组大小达到 64 时，冲突概率较高，此时红黑树的性能优势开始显现。
+1. 泊松分佈表明，鏈表長度達到 8 的概率極低（小於千萬分之一）。在絕大多數情況下，鏈表長度都不會超過 8。閾值設置爲 8，可以保證性能和空間效率的平衡。
+2. 數組長度閾值 64 同樣是經過實踐驗證的經驗值。在小數組中擴容成本低，優先擴容可以避免過早引入紅黑樹。數組大小達到 64 時，衝突概率較高，此時紅黑樹的性能優勢開始顯現。
 
-> TreeMap、TreeSet 以及 JDK1.8 之后的 HashMap 底层都用到了红黑树。红黑树就是为了解决二叉查找树的缺陷，因为二叉查找树在某些情况下会退化成一个线性结构。
+> TreeMap、TreeSet 以及 JDK1.8 之後的 HashMap 底層都用到了紅黑樹。紅黑樹就是爲了解決二叉查找樹的缺陷，因爲二叉查找樹在某些情況下會退化成一個線性結構。
 
-我们来结合源码分析一下 `HashMap` 链表到红黑树的转换。
+我們來結合源碼分析一下 `HashMap` 鏈表到紅黑樹的轉換。
 
-**1、 `putVal` 方法中执行链表转红黑树的判断逻辑。**
+**1、 `putVal` 方法中執行鏈表轉紅黑樹的判斷邏輯。**
 
-链表的长度大于 8 的时候，就执行 `treeifyBin` （转换红黑树）的逻辑。
+鏈表的長度大於 8 的時候，就執行 `treeifyBin` （轉換紅黑樹）的邏輯。
 
 ```java
-// 遍历链表
+// 遍歷鏈表
 for (int binCount = 0; ; ++binCount) {
-    // 遍历到链表最后一个节点
+    // 遍歷到鏈表最後一個節點
     if ((e = p.next) == null) {
         p.next = newNode(hash, key, value, null);
-        // 如果链表元素个数大于TREEIFY_THRESHOLD（8）
+        // 如果鏈表元素個數大於TREEIFY_THRESHOLD（8）
         if (binCount >= TREEIFY_THRESHOLD - 1) // -1 for 1st
-            // 红黑树转换（并不会直接转换成红黑树）
+            // 紅黑樹轉換（並不會直接轉換成紅黑樹）
             treeifyBin(tab, hash);
         break;
     }
@@ -266,17 +266,17 @@ for (int binCount = 0; ; ++binCount) {
 }
 ```
 
-**2、`treeifyBin` 方法中判断是否真的转换为红黑树。**
+**2、`treeifyBin` 方法中判斷是否真的轉換爲紅黑樹。**
 
 ```java
 final void treeifyBin(Node<K,V>[] tab, int hash) {
     int n, index; Node<K,V> e;
-    // 判断当前数组的长度是否小于 64
+    // 判斷當前數組的長度是否小於 64
     if (tab == null || (n = tab.length) < MIN_TREEIFY_CAPACITY)
-        // 如果当前数组的长度小于 64，那么会选择先进行数组扩容
+        // 如果當前數組的長度小於 64，那麼會選擇先進行數組擴容
         resize();
     else if ((e = tab[index = (n - 1) & hash]) != null) {
-        // 否则才将列表转换为红黑树
+        // 否則纔將列表轉換爲紅黑樹
 
         TreeNode<K,V> hd = null, tl = null;
         do {
@@ -295,84 +295,84 @@ final void treeifyBin(Node<K,V>[] tab, int hash) {
 }
 ```
 
-将链表转换成红黑树前会判断，如果当前数组的长度小于 64，那么会选择先进行数组扩容，而不是转换为红黑树。
+將鏈表轉換成紅黑樹前會判斷，如果當前數組的長度小於 64，那麼會選擇先進行數組擴容，而不是轉換爲紅黑樹。
 
-### ⭐️HashMap 的长度为什么是 2 的幂次方
+### ⭐️HashMap 的長度爲什麼是 2 的冪次方
 
-为了让 `HashMap` 存取高效并减少碰撞，我们需要确保数据尽量均匀分布。哈希值在 Java 中通常使用 `int` 表示，其范围是 `-2147483648 ~ 2147483647`前后加起来大概 40 亿的映射空间，只要哈希函数映射得比较均匀松散，一般应用是很难出现碰撞的。但是，问题是一个 40 亿长度的数组，内存是放不下的。所以，这个散列值是不能直接拿来用的。用之前还要先做对数组的长度取模运算，得到的余数才能用来要存放的位置也就是对应的数组下标。
+爲了讓 `HashMap` 存取高效並減少碰撞，我們需要確保數據儘量均勻分佈。哈希值在 Java 中通常使用 `int` 表示，其範圍是 `-2147483648 ~ 2147483647`前後加起來大概 40 億的映射空間，只要哈希函數映射得比較均勻鬆散，一般應用是很難出現碰撞的。但是，問題是一個 40 億長度的數組，內存是放不下的。所以，這個散列值是不能直接拿來用的。用之前還要先做對數組的長度取模運算，得到的餘數才能用來要存放的位置也就是對應的數組下標。
 
-**这个算法应该如何设计呢？**
+**這個算法應該如何設計呢？**
 
-我们首先可能会想到采用 % 取余的操作来实现。但是，重点来了：“**取余(%)操作中如果除数是 2 的幂次则等价于与其除数减一的与(&)操作**（也就是说 `hash%length==hash&(length-1)` 的前提是 length 是 2 的 n 次方）。” 并且，**采用二进制位操作 & 相对于 % 能够提高运算效率**。
+我們首先可能會想到採用 % 取餘的操作來實現。但是，重點來了：“**取餘(%)操作中如果除數是 2 的冪次則等價於與其除數減一的與(&)操作**（也就是說 `hash%length==hash&(length-1)` 的前提是 length 是 2 的 n 次方）。” 並且，**採用二進制位操作 & 相對於 % 能夠提高運算效率**。
 
-除了上面所说的位运算比取余效率高之外，我觉得更重要的一个原因是：**长度是 2 的幂次方，可以让 `HashMap` 在扩容的时候更均匀**。例如:
+除了上面所說的位運算比取餘效率高之外，我覺得更重要的一個原因是：**長度是 2 的冪次方，可以讓 `HashMap` 在擴容的時候更均勻**。例如:
 
-- length = 8 时，length - 1 = 7 的二进制位`0111`
-- length = 16 时，length - 1 = 15 的二进制位`1111`
+- length = 8 時，length - 1 = 7 的二進制位`0111`
+- length = 16 時，length - 1 = 15 的二進制位`1111`
 
-这时候原本存在 `HashMap` 中的元素计算新的数组位置时 `hash&(length-1)`，取决 hash 的第四个二进制位（从右数），会出现两种情况：
+這時候原本存在 `HashMap` 中的元素計算新的數組位置時 `hash&(length-1)`，取決 hash 的第四個二進制位（從右數），會出現兩種情況：
 
-1. 第四个二进制位为 0，数组位置不变，也就是说当前元素在新数组和旧数组的位置相同。
-2. 第四个二进制位为 1，数组位置在新数组扩容之后的那一部分。
+1. 第四個二進制位爲 0，數組位置不變，也就是說當前元素在新數組和舊數組的位置相同。
+2. 第四個二進制位爲 1，數組位置在新數組擴容之後的那一部分。
 
-这里列举一个例子：
+這裏列舉一個例子：
 
 ```plain
-假设有一个元素的哈希值为 10101100
+假設有一個元素的哈希值爲 10101100
 
-旧数组元素位置计算：
+舊數組元素位置計算：
 hash        = 10101100
 length - 1  = 00000111
 & -----------------
 index       = 00000100  (4)
 
-新数组元素位置计算：
+新數組元素位置計算：
 hash        = 10101100
 length - 1  = 00001111
 & -----------------
 index       = 00001100  (12)
 
-看第四位（从右数）：
-1.高位为 0：位置不变。
-2.高位为 1：移动到新位置（原索引位置+原容量）。
+看第四位（從右數）：
+1.高位爲 0：位置不變。
+2.高位爲 1：移動到新位置（原索引位置+原容量）。
 ```
 
-⚠️注意：这里列举的场景看的是第四个二进制位，更准确点来说看的是高位（从右数），例如 `length = 32` 时，`length - 1 = 31`，二进制为 `11111`，这里看的就是第五个二进制位。
+⚠️注意：這裏列舉的場景看的是第四個二進制位，更準確點來說看的是高位（從右數），例如 `length = 32` 時，`length - 1 = 31`，二進製爲 `11111`，這裏看的就是第五個二進制位。
 
-也就是说扩容之后，在旧数组元素 hash 值比较均匀（至于 hash 值均不均匀，取决于前面讲的对象的 `hashcode()` 方法和扰动函数）的情况下，新数组元素也会被分配的比较均匀，最好的情况是会有一半在新数组的前半部分，一半在新数组后半部分。
+也就是說擴容之後，在舊數組元素 hash 值比較均勻（至於 hash 值均不均勻，取決於前面講的對象的 `hashcode()` 方法和擾動函數）的情況下，新數組元素也會被分配的比較均勻，最好的情況是會有一半在新數組的前半部分，一半在新數組後半部分。
 
-这样也使得扩容机制变得简单和高效，扩容后只需检查哈希值高位的变化来决定元素的新位置，要么位置不变（高位为 0），要么就是移动到新位置（高位为 1，原索引位置+原容量）。
+這樣也使得擴容機制變得簡單和高效，擴容後只需檢查哈希值高位的變化來決定元素的新位置，要麼位置不變（高位爲 0），要麼就是移動到新位置（高位爲 1，原索引位置+原容量）。
 
-最后，简单总结一下 `HashMap` 的长度是 2 的幂次方的原因：
+最後，簡單總結一下 `HashMap` 的長度是 2 的冪次方的原因：
 
-1. 位运算效率更高：位运算(&)比取余运算(%)更高效。当长度为 2 的幂次方时，`hash % length` 等价于 `hash & (length - 1)`。
-2. 可以更好地保证哈希值的均匀分布：扩容之后，在旧数组元素 hash 值比较均匀的情况下，新数组元素也会被分配的比较均匀，最好的情况是会有一半在新数组的前半部分，一半在新数组后半部分。
-3. 扩容机制变得简单和高效：扩容后只需检查哈希值高位的变化来决定元素的新位置，要么位置不变（高位为 0），要么就是移动到新位置（高位为 1，原索引位置+原容量）。
+1. 位運算效率更高：位運算(&)比取餘運算(%)更高效。當長度爲 2 的冪次方時，`hash % length` 等價於 `hash & (length - 1)`。
+2. 可以更好地保證哈希值的均勻分佈：擴容之後，在舊數組元素 hash 值比較均勻的情況下，新數組元素也會被分配的比較均勻，最好的情況是會有一半在新數組的前半部分，一半在新數組後半部分。
+3. 擴容機制變得簡單和高效：擴容後只需檢查哈希值高位的變化來決定元素的新位置，要麼位置不變（高位爲 0），要麼就是移動到新位置（高位爲 1，原索引位置+原容量）。
 
-### ⭐️HashMap 多线程操作导致死循环问题
+### ⭐️HashMap 多線程操作導致死循環問題
 
-JDK1.7 及之前版本的 `HashMap` 在多线程环境下扩容操作可能存在死循环问题，这是由于当一个桶位中有多个元素需要进行扩容时，多个线程同时对链表进行操作，头插法可能会导致链表中的节点指向错误的位置，从而形成一个环形链表，进而使得查询元素的操作陷入死循环无法结束。
+JDK1.7 及之前版本的 `HashMap` 在多線程環境下擴容操作可能存在死循環問題，這是由於當一個桶位中有多個元素需要進行擴容時，多個線程同時對鏈表進行操作，頭插法可能會導致鏈表中的節點指向錯誤的位置，從而形成一個環形鏈表，進而使得查詢元素的操作陷入死循環無法結束。
 
-为了解决这个问题，JDK1.8 版本的 HashMap 采用了尾插法而不是头插法来避免链表倒置，使得插入的节点永远都是放在链表的末尾，避免了链表中的环形结构。但是还是不建议在多线程下使用 `HashMap`，因为多线程下使用 `HashMap` 还是会存在数据覆盖的问题。并发环境下，推荐使用 `ConcurrentHashMap` 。
+爲了解決這個問題，JDK1.8 版本的 HashMap 採用了尾插法而不是頭插法來避免鏈表倒置，使得插入的節點永遠都是放在鏈表的末尾，避免了鏈表中的環形結構。但是還是不建議在多線程下使用 `HashMap`，因爲多線程下使用 `HashMap` 還是會存在數據覆蓋的問題。併發環境下，推薦使用 `ConcurrentHashMap` 。
 
-一般面试中这样介绍就差不多，不需要记各种细节，个人觉得也没必要记。如果想要详细了解 `HashMap` 扩容导致死循环问题，可以看看耗子叔的这篇文章：[Java HashMap 的死循环](https://coolshell.cn/articles/9606.html)。
+一般面試中這樣介紹就差不多，不需要記各種細節，個人覺得也沒必要記。如果想要詳細瞭解 `HashMap` 擴容導致死循環問題，可以看看耗子叔的這篇文章：[Java HashMap 的死循環](https://coolshell.cn/articles/9606.html)。
 
-### ⭐️HashMap 为什么线程不安全？
+### ⭐️HashMap 爲什麼線程不安全？
 
-`HashMap` 不是线程安全的。在多线程环境下对 `HashMap` 进行并发写操作，可能会导致两种主要问题：
+`HashMap` 不是線程安全的。在多線程環境下對 `HashMap` 進行併發寫操作，可能會導致兩種主要問題：
 
-1. **数据丢失**：并发 `put` 操作可能导致一个线程的写入被另一个线程覆盖。
-2. **无限循环**：在 JDK 7 及以前的版本中，并发扩容时，由于头插法可能导致链表形成环，从而在 `get` 操作时引发无限循环，CPU 飙升至 100%。
+1. **數據丟失**：併發 `put` 操作可能導致一個線程的寫入被另一個線程覆蓋。
+2. **無限循環**：在 JDK 7 及以前的版本中，併發擴容時，由於頭插法可能導致鏈表形成環，從而在 `get` 操作時引發無限循環，CPU 飆升至 100%。
 
-数据丢失这个在 JDK1.7 和 JDK 1.8 中都存在，这里以 JDK 1.8 为例进行介绍。
+數據丟失這個在 JDK1.7 和 JDK 1.8 中都存在，這裏以 JDK 1.8 爲例進行介紹。
 
-JDK 1.8 后，在 `HashMap` 中，多个键值对可能会被分配到同一个桶（bucket），并以链表或红黑树的形式存储。多个线程对 `HashMap` 的 `put` 操作会导致线程不安全，具体来说会有数据覆盖的风险。
+JDK 1.8 後，在 `HashMap` 中，多個鍵值對可能會被分配到同一個桶（bucket），並以鏈表或紅黑樹的形式存儲。多個線程對 `HashMap` 的 `put` 操作會導致線程不安全，具體來說會有數據覆蓋的風險。
 
-举个例子：
+舉個例子：
 
-- 两个线程 1,2 同时进行 put 操作，并且发生了哈希冲突（hash 函数计算出的插入下标是相同的）。
-- 不同的线程可能在不同的时间片获得 CPU 执行的机会，当前线程 1 执行完哈希冲突判断后，由于时间片耗尽挂起。线程 2 先完成了插入操作。
-- 随后，线程 1 获得时间片，由于之前已经进行过 hash 碰撞的判断，所有此时会直接进行插入，这就导致线程 2 插入的数据被线程 1 覆盖了。
+- 兩個線程 1,2 同時進行 put 操作，並且發生了哈希衝突（hash 函數計算出的插入下標是相同的）。
+- 不同的線程可能在不同的時間片獲得 CPU 執行的機會，當前線程 1 執行完哈希衝突判斷後，由於時間片耗盡掛起。線程 2 先完成了插入操作。
+- 隨後，線程 1 獲得時間片，由於之前已經進行過 hash 碰撞的判斷，所有此時會直接進行插入，這就導致線程 2 插入的數據被線程 1 覆蓋了。
 
 ```java
 public V put(K key, V value) {
@@ -382,22 +382,22 @@ public V put(K key, V value) {
 final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
                    boolean evict) {
     // ...
-    // 判断是否出现 hash 碰撞
-    // (n - 1) & hash 确定元素存放在哪个桶中，桶为空，新生成结点放入桶中(此时，这个结点是放在数组中)
+    // 判斷是否出現 hash 碰撞
+    // (n - 1) & hash 確定元素存放在哪個桶中，桶爲空，新生成結點放入桶中(此時，這個結點是放在數組中)
     if ((p = tab[i = (n - 1) & hash]) == null)
         tab[i] = newNode(hash, key, value, null);
-    // 桶中已经存在元素（处理hash冲突）
+    // 桶中已經存在元素（處理hash衝突）
     else {
     // ...
 }
 ```
 
-还有一种情况是这两个线程同时 `put` 操作导致 `size` 的值不正确，进而导致数据覆盖的问题：
+還有一種情況是這兩個線程同時 `put` 操作導致 `size` 的值不正確，進而導致數據覆蓋的問題：
 
-1. 线程 1 执行 `if(++size > threshold)` 判断时，假设获得 `size` 的值为 10，由于时间片耗尽挂起。
-2. 线程 2 也执行 `if(++size > threshold)` 判断，获得 `size` 的值也为 10，并将元素插入到该桶位中，并将 `size` 的值更新为 11。
-3. 随后，线程 1 获得时间片，它也将元素放入桶位中，并将 size 的值更新为 11。
-4. 线程 1、2 都执行了一次 `put` 操作，但是 `size` 的值只增加了 1，也就导致实际上只有一个元素被添加到了 `HashMap` 中。
+1. 線程 1 執行 `if(++size > threshold)` 判斷時，假設獲得 `size` 的值爲 10，由於時間片耗盡掛起。
+2. 線程 2 也執行 `if(++size > threshold)` 判斷，獲得 `size` 的值也爲 10，並將元素插入到該桶位中，並將 `size` 的值更新爲 11。
+3. 隨後，線程 1 獲得時間片，它也將元素放入桶位中，並將 size 的值更新爲 11。
+4. 線程 1、2 都執行了一次 `put` 操作，但是 `size` 的值只增加了 1，也就導致實際上只有一個元素被添加到了 `HashMap` 中。
 
 ```java
 public V put(K key, V value) {
@@ -407,24 +407,24 @@ public V put(K key, V value) {
 final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
                    boolean evict) {
     // ...
-    // 实际大小大于阈值则扩容
+    // 實際大小大於閾值則擴容
     if (++size > threshold)
         resize();
-    // 插入后回调
+    // 插入後回調
     afterNodeInsertion(evict);
     return null;
 }
 ```
 
-### HashMap 常见的遍历方式?
+### HashMap 常見的遍歷方式?
 
-[HashMap 的 7 种遍历方式与性能分析！](https://mp.weixin.qq.com/s/zQBN3UvJDhRTKP6SzcZFKw)
+[HashMap 的 7 種遍歷方式與性能分析！](https://mp.weixin.qq.com/s/zQBN3UvJDhRTKP6SzcZFKw)
 
-**🐛 修正（参见：[issue#1411](https://github.com/Snailclimb/JavaGuide/issues/1411)）**：
+**🐛 修正（參見：[issue#1411](https://github.com/Snailclimb/JavaGuide/issues/1411)）**：
 
-这篇文章对于 parallelStream 遍历方式的性能分析有误，先说结论：**存在阻塞时 parallelStream 性能最高, 非阻塞时 parallelStream 性能最低** 。
+這篇文章對於 parallelStream 遍歷方式的性能分析有誤，先說結論：**存在阻塞時 parallelStream 性能最高, 非阻塞時 parallelStream 性能最低** 。
 
-当遍历不存在阻塞时, parallelStream 的性能是最低的：
+當遍歷不存在阻塞時, parallelStream 的性能是最低的：
 
 ```plain
 Benchmark               Mode  Cnt     Score      Error  Units
@@ -434,7 +434,7 @@ Test.lambda             avgt    5   221.791 ±   10.198  ns/op
 Test.parallelStream     avgt    5  6919.163 ± 1116.139  ns/op
 ```
 
-加入阻塞代码`Thread.sleep(10)`后, parallelStream 的性能才是最高的:
+加入阻塞代碼`Thread.sleep(10)`後, parallelStream 的性能纔是最高的:
 
 ```plain
 Benchmark               Mode  Cnt           Score          Error  Units
@@ -444,39 +444,39 @@ Test.lambda             avgt    5  1551065180.000 ± 19164407.426  ns/op
 Test.parallelStream     avgt    5   186345456.667 ±  3210435.590  ns/op
 ```
 
-### ⭐️ConcurrentHashMap 和 Hashtable 的区别
+### ⭐️ConcurrentHashMap 和 Hashtable 的區別
 
-`ConcurrentHashMap` 和 `Hashtable` 的区别主要体现在实现线程安全的方式上不同。
+`ConcurrentHashMap` 和 `Hashtable` 的區別主要體現在實現線程安全的方式上不同。
 
-- **底层数据结构：** JDK1.7 的 `ConcurrentHashMap` 底层采用 **分段的数组+链表** 实现，在 JDK1.8 中采用的数据结构跟 `HashMap` 的结构一样，数组+链表/红黑二叉树。`Hashtable` 和 JDK1.8 之前的 `HashMap` 的底层数据结构类似都是采用 **数组+链表** 的形式，数组是 HashMap 的主体，链表则是主要为了解决哈希冲突而存在的；
-- **实现线程安全的方式（重要）：**
-  - 在 JDK1.7 的时候，`ConcurrentHashMap` 对整个桶数组进行了分割分段(`Segment`，分段锁)，每一把锁只锁容器其中一部分数据（下面有示意图），多线程访问容器里不同数据段的数据，就不会存在锁竞争，提高并发访问率。
-  - 到了 JDK1.8 的时候，`ConcurrentHashMap` 已经摒弃了 `Segment` 的概念，而是直接用 `Node` 数组+链表+红黑树的数据结构来实现，并发控制使用 `synchronized` 和 CAS 来操作。（JDK1.6 以后 `synchronized` 锁做了很多优化） 整个看起来就像是优化过且线程安全的 `HashMap`，虽然在 JDK1.8 中还能看到 `Segment` 的数据结构，但是已经简化了属性，只是为了兼容旧版本；
-  - **`Hashtable`(同一把锁)** :使用 `synchronized` 来保证线程安全，效率非常低下。当一个线程访问同步方法时，其他线程也访问同步方法，可能会进入阻塞或轮询状态，如使用 put 添加元素，另一个线程不能使用 put 添加元素，也不能使用 get，竞争会越来越激烈效率越低。
+- **底層數據結構：** JDK1.7 的 `ConcurrentHashMap` 底層採用 **分段的數組+鏈表** 實現，在 JDK1.8 中採用的數據結構跟 `HashMap` 的結構一樣，數組+鏈表/紅黑二叉樹。`Hashtable` 和 JDK1.8 之前的 `HashMap` 的底層數據結構類似都是採用 **數組+鏈表** 的形式，數組是 HashMap 的主體，鏈表則是主要爲了解決哈希衝突而存在的；
+- **實現線程安全的方式（重要）：**
+  - 在 JDK1.7 的時候，`ConcurrentHashMap` 對整個桶數組進行了分割分段(`Segment`，分段鎖)，每一把鎖只鎖容器其中一部分數據（下面有示意圖），多線程訪問容器裏不同數據段的數據，就不會存在鎖競爭，提高併發訪問率。
+  - 到了 JDK1.8 的時候，`ConcurrentHashMap` 已經摒棄了 `Segment` 的概念，而是直接用 `Node` 數組+鏈表+紅黑樹的數據結構來實現，併發控制使用 `synchronized` 和 CAS 來操作。（JDK1.6 以後 `synchronized` 鎖做了很多優化） 整個看起來就像是優化過且線程安全的 `HashMap`，雖然在 JDK1.8 中還能看到 `Segment` 的數據結構，但是已經簡化了屬性，只是爲了兼容舊版本；
+  - **`Hashtable`(同一把鎖)** :使用 `synchronized` 來保證線程安全，效率非常低下。當一個線程訪問同步方法時，其他線程也訪問同步方法，可能會進入阻塞或輪詢狀態，如使用 put 添加元素，另一個線程不能使用 put 添加元素，也不能使用 get，競爭會越來越激烈效率越低。
 
-下面，我们再来看看两者底层数据结构的对比图。
+下面，我們再來看看兩者底層數據結構的對比圖。
 
 **Hashtable** :
 
-![Hashtable 的内部结构](https://oss.javaguide.cn/github/javaguide/java/collection/jdk1.7_hashmap.png)
+![Hashtable 的內部結構](https://oss.javaguide.cn/github/javaguide/java/collection/jdk1.7_hashmap.png)
 
 <p style="text-align:right;font-size:13px;color:gray">https://www.cnblogs.com/chengxiao/p/6842045.html></p>
 
 **JDK1.7 的 ConcurrentHashMap**：
 
-![Java7 ConcurrentHashMap 存储结构](https://oss.javaguide.cn/github/javaguide/java/collection/java7_concurrenthashmap.png)
+![Java7 ConcurrentHashMap 存儲結構](https://oss.javaguide.cn/github/javaguide/java/collection/java7_concurrenthashmap.png)
 
-`ConcurrentHashMap` 是由 `Segment` 数组结构和 `HashEntry` 数组结构组成。
+`ConcurrentHashMap` 是由 `Segment` 數組結構和 `HashEntry` 數組結構組成。
 
-`Segment` 数组中的每个元素包含一个 `HashEntry` 数组，每个 `HashEntry` 数组属于链表结构。
+`Segment` 數組中的每個元素包含一個 `HashEntry` 數組，每個 `HashEntry` 數組屬於鏈表結構。
 
 **JDK1.8 的 ConcurrentHashMap**：
 
-![Java8 ConcurrentHashMap 存储结构](https://oss.javaguide.cn/github/javaguide/java/collection/java8_concurrenthashmap.png)
+![Java8 ConcurrentHashMap 存儲結構](https://oss.javaguide.cn/github/javaguide/java/collection/java8_concurrenthashmap.png)
 
-JDK1.8 的 `ConcurrentHashMap` 不再是 **Segment 数组 + HashEntry 数组 + 链表**，而是 **Node 数组 + 链表 / 红黑树**。不过，Node 只能用于链表的情况，红黑树的情况需要使用 **`TreeNode`**。当冲突链表达到一定长度时，链表会转换成红黑树。
+JDK1.8 的 `ConcurrentHashMap` 不再是 **Segment 數組 + HashEntry 數組 + 鏈表**，而是 **Node 數組 + 鏈表 / 紅黑樹**。不過，Node 只能用於鏈表的情況，紅黑樹的情況需要使用 **`TreeNode`**。當衝突鏈表達到一定長度時，鏈表會轉換成紅黑樹。
 
-`TreeNode`是存储红黑树节点，被`TreeBin`包装。`TreeBin`通过`root`属性维护红黑树的根结点，因为红黑树在旋转的时候，根结点可能会被它原来的子节点替换掉，在这个时间点，如果有其他线程要写这棵红黑树就会发生线程不安全问题，所以在 `ConcurrentHashMap` 中`TreeBin`通过`waiter`属性维护当前使用这棵红黑树的线程，来防止其他线程的进入。
+`TreeNode`是存儲紅黑樹節點，被`TreeBin`包裝。`TreeBin`通過`root`屬性維護紅黑樹的根結點，因爲紅黑樹在旋轉的時候，根結點可能會被它原來的子節點替換掉，在這個時間點，如果有其他線程要寫這棵紅黑樹就會發生線程不安全問題，所以在 `ConcurrentHashMap` 中`TreeBin`通過`waiter`屬性維護當前使用這棵紅黑樹的線程，來防止其他線程的進入。
 
 ```java
 static final class TreeBin<K,V> extends Node<K,V> {
@@ -492,172 +492,172 @@ static final class TreeBin<K,V> extends Node<K,V> {
 }
 ```
 
-### ⭐️ConcurrentHashMap 线程安全的具体实现方式/底层具体实现
+### ⭐️ConcurrentHashMap 線程安全的具體實現方式/底層具體實現
 
 #### JDK1.8 之前
 
-![Java7 ConcurrentHashMap 存储结构](https://oss.javaguide.cn/github/javaguide/java/collection/java7_concurrenthashmap.png)
+![Java7 ConcurrentHashMap 存儲結構](https://oss.javaguide.cn/github/javaguide/java/collection/java7_concurrenthashmap.png)
 
-首先将数据分为一段一段（这个“段”就是 `Segment`）的存储，然后给每一段数据配一把锁，当一个线程占用锁访问其中一个段数据时，其他段的数据也能被其他线程访问。
+首先將數據分爲一段一段（這個“段”就是 `Segment`）的存儲，然後給每一段數據配一把鎖，當一個線程佔用鎖訪問其中一個段數據時，其他段的數據也能被其他線程訪問。
 
-**`ConcurrentHashMap` 是由 `Segment` 数组结构和 `HashEntry` 数组结构组成**。
+**`ConcurrentHashMap` 是由 `Segment` 數組結構和 `HashEntry` 數組結構組成**。
 
-`Segment` 继承了 `ReentrantLock`,所以 `Segment` 是一种可重入锁，扮演锁的角色。`HashEntry` 用于存储键值对数据。
+`Segment` 繼承了 `ReentrantLock`,所以 `Segment` 是一種可重入鎖，扮演鎖的角色。`HashEntry` 用於存儲鍵值對數據。
 
 ```java
 static class Segment<K,V> extends ReentrantLock implements Serializable {
 }
 ```
 
-一个 `ConcurrentHashMap` 里包含一个 `Segment` 数组，`Segment` 的个数一旦**初始化就不能改变**。 `Segment` 数组的大小默认是 16，也就是说默认可以同时支持 16 个线程并发写。
+一個 `ConcurrentHashMap` 裏包含一個 `Segment` 數組，`Segment` 的個數一旦**初始化就不能改變**。 `Segment` 數組的大小默認是 16，也就是說默認可以同時支持 16 個線程併發寫。
 
-`Segment` 的结构和 `HashMap` 类似，是一种数组和链表结构，一个 `Segment` 包含一个 `HashEntry` 数组，每个 `HashEntry` 是一个链表结构的元素，每个 `Segment` 守护着一个 `HashEntry` 数组里的元素，当对 `HashEntry` 数组的数据进行修改时，必须首先获得对应的 `Segment` 的锁。也就是说，对同一 `Segment` 的并发写入会被阻塞，不同 `Segment` 的写入是可以并发执行的。
+`Segment` 的結構和 `HashMap` 類似，是一種數組和鏈表結構，一個 `Segment` 包含一個 `HashEntry` 數組，每個 `HashEntry` 是一個鏈表結構的元素，每個 `Segment` 守護着一個 `HashEntry` 數組裏的元素，當對 `HashEntry` 數組的數據進行修改時，必須首先獲得對應的 `Segment` 的鎖。也就是說，對同一 `Segment` 的併發寫入會被阻塞，不同 `Segment` 的寫入是可以併發執行的。
 
-#### JDK1.8 之后
+#### JDK1.8 之後
 
-![Java8 ConcurrentHashMap 存储结构](https://oss.javaguide.cn/github/javaguide/java/collection/java8_concurrenthashmap.png)
+![Java8 ConcurrentHashMap 存儲結構](https://oss.javaguide.cn/github/javaguide/java/collection/java8_concurrenthashmap.png)
 
-Java 8 几乎完全重写了 `ConcurrentHashMap`，代码量从原来 Java 7 中的 1000 多行，变成了现在的 6000 多行。
+Java 8 幾乎完全重寫了 `ConcurrentHashMap`，代碼量從原來 Java 7 中的 1000 多行，變成了現在的 6000 多行。
 
-`ConcurrentHashMap` 取消了 `Segment` 分段锁，采用 `Node + CAS + synchronized` 来保证并发安全。数据结构跟 `HashMap` 1.8 的结构类似，数组+链表/红黑二叉树。Java 8 在链表长度超过一定阈值（8）时将链表（寻址时间复杂度为 O(N)）转换为红黑树（寻址时间复杂度为 O(log(N))）。
+`ConcurrentHashMap` 取消了 `Segment` 分段鎖，採用 `Node + CAS + synchronized` 來保證併發安全。數據結構跟 `HashMap` 1.8 的結構類似，數組+鏈表/紅黑二叉樹。Java 8 在鏈表長度超過一定閾值（8）時將鏈表（尋址時間複雜度爲 O(N)）轉換爲紅黑樹（尋址時間複雜度爲 O(log(N))）。
 
-Java 8 中，锁粒度更细，`synchronized` 只锁定当前链表或红黑二叉树的首节点，这样只要 hash 不冲突，就不会产生并发，就不会影响其他 Node 的读写，效率大幅提升。
+Java 8 中，鎖粒度更細，`synchronized` 只鎖定當前鏈表或紅黑二叉樹的首節點，這樣只要 hash 不衝突，就不會產生併發，就不會影響其他 Node 的讀寫，效率大幅提升。
 
-### ⭐️JDK 1.7 和 JDK 1.8 的 ConcurrentHashMap 实现有什么不同？
+### ⭐️JDK 1.7 和 JDK 1.8 的 ConcurrentHashMap 實現有什麼不同？
 
-- **线程安全实现方式**：JDK 1.7 采用 `Segment` 分段锁来保证安全， `Segment` 是继承自 `ReentrantLock`。JDK1.8 放弃了 `Segment` 分段锁的设计，采用 `Node + CAS + synchronized` 保证线程安全，锁粒度更细，`synchronized` 只锁定当前链表或红黑二叉树的首节点。
-- **Hash 碰撞解决方法** : JDK 1.7 采用拉链法，JDK1.8 采用拉链法结合红黑树（链表长度超过一定阈值时，将链表转换为红黑树）。
-- **并发度**：JDK 1.7 最大并发度是 Segment 的个数，默认是 16。JDK 1.8 最大并发度是 Node 数组的大小，并发度更大。
+- **線程安全實現方式**：JDK 1.7 採用 `Segment` 分段鎖來保證安全， `Segment` 是繼承自 `ReentrantLock`。JDK1.8 放棄了 `Segment` 分段鎖的設計，採用 `Node + CAS + synchronized` 保證線程安全，鎖粒度更細，`synchronized` 只鎖定當前鏈表或紅黑二叉樹的首節點。
+- **Hash 碰撞解決方法** : JDK 1.7 採用拉鍊法，JDK1.8 採用拉鍊法結合紅黑樹（鏈表長度超過一定閾值時，將鏈表轉換爲紅黑樹）。
+- **併發度**：JDK 1.7 最大併發度是 Segment 的個數，默認是 16。JDK 1.8 最大併發度是 Node 數組的大小，併發度更大。
 
-### ConcurrentHashMap 为什么 key 和 value 不能为 null？
+### ConcurrentHashMap 爲什麼 key 和 value 不能爲 null？
 
-`ConcurrentHashMap` 的 key 和 value 不能为 null 主要是为了避免二义性。null 是一个特殊的值，表示没有对象或没有引用。如果你用 null 作为键，那么你就无法区分这个键是否存在于 `ConcurrentHashMap` 中，还是根本没有这个键。同样，如果你用 null 作为值，那么你就无法区分这个值是否是真正存储在 `ConcurrentHashMap` 中的，还是因为找不到对应的键而返回的。
+`ConcurrentHashMap` 的 key 和 value 不能爲 null 主要是爲了避免二義性。null 是一個特殊的值，表示沒有對象或沒有引用。如果你用 null 作爲鍵，那麼你就無法區分這個鍵是否存在於 `ConcurrentHashMap` 中，還是根本沒有這個鍵。同樣，如果你用 null 作爲值，那麼你就無法區分這個值是否是真正存儲在 `ConcurrentHashMap` 中的，還是因爲找不到對應的鍵而返回的。
 
-拿 get 方法取值来说，返回的结果为 null 存在两种情况：
+拿 get 方法取值來說，返回的結果爲 null 存在兩種情況：
 
-- 值没有在集合中 ；
+- 值沒有在集合中 ；
 - 值本身就是 null。
 
-这也就是二义性的由来。
+這也就是二義性的由來。
 
-具体可以参考 [ConcurrentHashMap 源码分析](https://javaguide.cn/java/collection/concurrent-hash-map-source-code.html) 。
+具體可以參考 [ConcurrentHashMap 源碼分析](https://javaguide.cn/java/collection/concurrent-hash-map-source-code.html) 。
 
-多线程环境下，存在一个线程操作该 `ConcurrentHashMap` 时，其他的线程将该 `ConcurrentHashMap` 修改的情况，所以无法通过 `containsKey(key)` 来判断否存在这个键值对，也就没办法解决二义性问题了。
+多線程環境下，存在一個線程操作該 `ConcurrentHashMap` 時，其他的線程將該 `ConcurrentHashMap` 修改的情況，所以無法通過 `containsKey(key)` 來判斷否存在這個鍵值對，也就沒辦法解決二義性問題了。
 
-与此形成对比的是，`HashMap` 可以存储 null 的 key 和 value，但 null 作为键只能有一个，null 作为值可以有多个。如果传入 null 作为参数，就会返回 hash 值为 0 的位置的值。单线程环境下，不存在一个线程操作该 HashMap 时，其他的线程将该 `HashMap` 修改的情况，所以可以通过 `contains(key)`来做判断是否存在这个键值对，从而做相应的处理，也就不存在二义性问题。
+與此形成對比的是，`HashMap` 可以存儲 null 的 key 和 value，但 null 作爲鍵只能有一個，null 作爲值可以有多個。如果傳入 null 作爲參數，就會返回 hash 值爲 0 的位置的值。單線程環境下，不存在一個線程操作該 HashMap 時，其他的線程將該 `HashMap` 修改的情況，所以可以通過 `contains(key)`來做判斷是否存在這個鍵值對，從而做相應的處理，也就不存在二義性問題。
 
-也就是说，多线程下无法正确判定键值对是否存在（存在其他线程修改的情况），单线程是可以的（不存在其他线程修改的情况）。
+也就是說，多線程下無法正確判定鍵值對是否存在（存在其他線程修改的情況），單線程是可以的（不存在其他線程修改的情況）。
 
-如果你确实需要在 ConcurrentHashMap 中使用 null 的话，可以使用一个特殊的静态空对象来代替 null。
+如果你確實需要在 ConcurrentHashMap 中使用 null 的話，可以使用一個特殊的靜態空對象來代替 null。
 
 ```java
 public static final Object NULL = new Object();
 ```
 
-最后，再分享一下 `ConcurrentHashMap` 作者本人 (Doug Lea)对于这个问题的回答：
+最後，再分享一下 `ConcurrentHashMap` 作者本人 (Doug Lea)對於這個問題的回答：
 
 > The main reason that nulls aren't allowed in ConcurrentMaps (ConcurrentHashMaps, ConcurrentSkipListMaps) is that ambiguities that may be just barely tolerable in non-concurrent maps can't be accommodated. The main one is that if `map.get(key)` returns `null`, you can't detect whether the key explicitly maps to `null` vs the key isn't mapped. In a non-concurrent map, you can check this via `map.contains(key)`, but in a concurrent one, the map might have changed between calls.
 
-翻译过来之后的，大致意思还是单线程下可以容忍歧义，而多线程下无法容忍。
+翻譯過來之後的，大致意思還是單線程下可以容忍歧義，而多線程下無法容忍。
 
-### ⭐️ConcurrentHashMap 能保证复合操作的原子性吗？
+### ⭐️ConcurrentHashMap 能保證複合操作的原子性嗎？
 
-`ConcurrentHashMap` 是线程安全的，意味着它可以保证多个线程同时对它进行读写操作时，不会出现数据不一致的情况，也不会导致 JDK1.7 及之前版本的 `HashMap` 多线程操作导致死循环问题。但是，这并不意味着它可以保证所有的复合操作都是原子性的，一定不要搞混了！
+`ConcurrentHashMap` 是線程安全的，意味着它可以保證多個線程同時對它進行讀寫操作時，不會出現數據不一致的情況，也不會導致 JDK1.7 及之前版本的 `HashMap` 多線程操作導致死循環問題。但是，這並不意味着它可以保證所有的複合操作都是原子性的，一定不要搞混了！
 
-复合操作是指由多个基本操作(如`put`、`get`、`remove`、`containsKey`等)组成的操作，例如先判断某个键是否存在`containsKey(key)`，然后根据结果进行插入或更新`put(key, value)`。这种操作在执行过程中可能会被其他线程打断，导致结果不符合预期。
+複合操作是指由多個基本操作(如`put`、`get`、`remove`、`containsKey`等)組成的操作，例如先判斷某個鍵是否存在`containsKey(key)`，然後根據結果進行插入或更新`put(key, value)`。這種操作在執行過程中可能會被其他線程打斷，導致結果不符合預期。
 
-例如，有两个线程 A 和 B 同时对 `ConcurrentHashMap` 进行复合操作，如下：
+例如，有兩個線程 A 和 B 同時對 `ConcurrentHashMap` 進行復合操作，如下：
 
 ```java
-// 线程 A
+// 線程 A
 if (!map.containsKey(key)) {
 map.put(key, value);
 }
-// 线程 B
+// 線程 B
 if (!map.containsKey(key)) {
 map.put(key, anotherValue);
 }
 ```
 
-如果线程 A 和 B 的执行顺序是这样：
+如果線程 A 和 B 的執行順序是這樣：
 
-1. 线程 A 判断 map 中不存在 key
-2. 线程 B 判断 map 中不存在 key
-3. 线程 B 将 (key, anotherValue) 插入 map
-4. 线程 A 将 (key, value) 插入 map
+1. 線程 A 判斷 map 中不存在 key
+2. 線程 B 判斷 map 中不存在 key
+3. 線程 B 將 (key, anotherValue) 插入 map
+4. 線程 A 將 (key, value) 插入 map
 
-那么最终的结果是 (key, value)，而不是预期的 (key, anotherValue)。这就是复合操作的非原子性导致的问题。
+那麼最終的結果是 (key, value)，而不是預期的 (key, anotherValue)。這就是複合操作的非原子性導致的問題。
 
-**那如何保证 `ConcurrentHashMap` 复合操作的原子性呢？**
+**那如何保證 `ConcurrentHashMap` 複合操作的原子性呢？**
 
-`ConcurrentHashMap` 提供了一些原子性的复合操作，如 `putIfAbsent`、`compute`、`computeIfAbsent` 、`computeIfPresent`、`merge`等。这些方法都可以接受一个函数作为参数，根据给定的 key 和 value 来计算一个新的 value，并且将其更新到 map 中。
+`ConcurrentHashMap` 提供了一些原子性的複合操作，如 `putIfAbsent`、`compute`、`computeIfAbsent` 、`computeIfPresent`、`merge`等。這些方法都可以接受一個函數作爲參數，根據給定的 key 和 value 來計算一個新的 value，並且將其更新到 map 中。
 
-上面的代码可以改写为：
+上面的代碼可以改寫爲：
 
 ```java
-// 线程 A
+// 線程 A
 map.putIfAbsent(key, value);
-// 线程 B
+// 線程 B
 map.putIfAbsent(key, anotherValue);
 ```
 
 或者：
 
 ```java
-// 线程 A
+// 線程 A
 map.computeIfAbsent(key, k -> value);
-// 线程 B
+// 線程 B
 map.computeIfAbsent(key, k -> anotherValue);
 ```
 
-很多同学可能会说了，这种情况也能加锁同步呀！确实可以，但不建议使用加锁的同步机制，违背了使用 `ConcurrentHashMap` 的初衷。在使用 `ConcurrentHashMap` 的时候，尽量使用这些原子性的复合操作方法来保证原子性。
+很多同學可能會說了，這種情況也能加鎖同步呀！確實可以，但不建議使用加鎖的同步機制，違背了使用 `ConcurrentHashMap` 的初衷。在使用 `ConcurrentHashMap` 的時候，儘量使用這些原子性的複合操作方法來保證原子性。
 
-## Collections 工具类（不重要）
+## Collections 工具類（不重要）
 
-**`Collections` 工具类常用方法**:
+**`Collections` 工具類常用方法**:
 
 - 排序
-- 查找,替换操作
-- 同步控制(不推荐，需要线程安全的集合类型时请考虑使用 JUC 包下的并发集合)
+- 查找,替換操作
+- 同步控制(不推薦，需要線程安全的集合類型時請考慮使用 JUC 包下的併發集合)
 
 ### 排序操作
 
 ```java
-void reverse(List list)//反转
-void shuffle(List list)//随机排序
+void reverse(List list)//反轉
+void shuffle(List list)//隨機排序
 void sort(List list)//按自然排序的升序排序
-void sort(List list, Comparator c)//定制排序，由Comparator控制排序逻辑
-void swap(List list, int i , int j)//交换两个索引位置的元素
-void rotate(List list, int distance)//旋转。当distance为正数时，将list后distance个元素整体移到前面。当distance为负数时，将 list的前distance个元素整体移到后面
+void sort(List list, Comparator c)//定製排序，由Comparator控制排序邏輯
+void swap(List list, int i , int j)//交換兩個索引位置的元素
+void rotate(List list, int distance)//旋轉。當distance爲正數時，將list後distance個元素整體移到前面。當distance爲負數時，將 list的前distance個元素整體移到後面
 ```
 
-### 查找,替换操作
+### 查找,替換操作
 
 ```java
-int binarySearch(List list, Object key)//对List进行二分查找，返回索引，注意List必须是有序的
-int max(Collection coll)//根据元素的自然顺序，返回最大的元素。 类比int min(Collection coll)
-int max(Collection coll, Comparator c)//根据定制排序，返回最大元素，排序规则由Comparatator类控制。类比int min(Collection coll, Comparator c)
+int binarySearch(List list, Object key)//對List進行二分查找，返回索引，注意List必須是有序的
+int max(Collection coll)//根據元素的自然順序，返回最大的元素。 類比int min(Collection coll)
+int max(Collection coll, Comparator c)//根據定製排序，返回最大元素，排序規則由Comparatator類控制。類比int min(Collection coll, Comparator c)
 void fill(List list, Object obj)//用指定的元素代替指定list中的所有元素
-int frequency(Collection c, Object o)//统计元素出现次数
-int indexOfSubList(List list, List target)//统计target在list中第一次出现的索引，找不到则返回-1，类比int lastIndexOfSubList(List source, list target)
-boolean replaceAll(List list, Object oldVal, Object newVal)//用新元素替换旧元素
+int frequency(Collection c, Object o)//統計元素出現次數
+int indexOfSubList(List list, List target)//統計target在list中第一次出現的索引，找不到則返回-1，類比int lastIndexOfSubList(List source, list target)
+boolean replaceAll(List list, Object oldVal, Object newVal)//用新元素替換舊元素
 ```
 
 ### 同步控制
 
-`Collections` 提供了多个`synchronizedXxx()`方法·，该方法可以将指定集合包装成线程同步的集合，从而解决多线程并发访问集合时的线程安全问题。
+`Collections` 提供了多個`synchronizedXxx()`方法·，該方法可以將指定集合包裝成線程同步的集合，從而解決多線程併發訪問集合時的線程安全問題。
 
-我们知道 `HashSet`，`TreeSet`，`ArrayList`,`LinkedList`,`HashMap`,`TreeMap` 都是线程不安全的。`Collections` 提供了多个静态方法可以把他们包装成线程同步的集合。
+我們知道 `HashSet`，`TreeSet`，`ArrayList`,`LinkedList`,`HashMap`,`TreeMap` 都是線程不安全的。`Collections` 提供了多個靜態方法可以把他們包裝成線程同步的集合。
 
-**最好不要用下面这些方法，效率非常低，需要线程安全的集合类型时请考虑使用 JUC 包下的并发集合。**
+**最好不要用下面這些方法，效率非常低，需要線程安全的集合類型時請考慮使用 JUC 包下的併發集合。**
 
 方法如下：
 
 ```java
-synchronizedCollection(Collection<T>  c) //返回指定 collection 支持的同步（线程安全的）collection。
-synchronizedList(List<T> list)//返回指定列表支持的同步（线程安全的）List。
-synchronizedMap(Map<K,V> m) //返回由指定映射支持的同步（线程安全的）Map。
-synchronizedSet(Set<T> s) //返回指定 set 支持的同步（线程安全的）set。
+synchronizedCollection(Collection<T>  c) //返回指定 collection 支持的同步（線程安全的）collection。
+synchronizedList(List<T> list)//返回指定列表支持的同步（線程安全的）List。
+synchronizedMap(Map<K,V> m) //返回由指定映射支持的同步（線程安全的）Map。
+synchronizedSet(Set<T> s) //返回指定 set 支持的同步（線程安全的）set。
 ```
 
 <!-- @include: @article-footer.snippet.md -->

@@ -1,26 +1,26 @@
 ---
-title: Maven最佳实践
-category: 开发工具
+title: Maven最佳實踐
+category: 開發工具
 head:
   - - meta
     - name: keywords
-      content: Maven坐标,Maven仓库,Maven生命周期,Maven多模块管理
+      content: Maven座標,Maven倉庫,Maven生命週期,Maven多模塊管理
   - - meta
     - name: description
-      content: Maven 是一种广泛使用的 Java 项目构建自动化工具。它简化了构建过程并帮助管理依赖关系，使开发人员的工作更轻松。在这篇博文中，我们将讨论一些最佳实践、提示和技巧，以优化我们在项目中对 Maven 的使用并改善我们的开发体验。
+      content: Maven 是一種廣泛使用的 Java 項目構建自動化工具。它簡化了構建過程並幫助管理依賴關係，使開發人員的工作更輕鬆。在這篇博文中，我們將討論一些最佳實踐、提示和技巧，以優化我們在項目中對 Maven 的使用並改善我們的開發體驗。
 ---
 
-> 本文由 JavaGuide 翻译并完善，原文地址：<https://medium.com/@AlexanderObregon/maven-best-practices-tips-and-tricks-for-java-developers-438eca03f72b> 。
+> 本文由 JavaGuide 翻譯並完善，原文地址：<https://medium.com/@AlexanderObregon/maven-best-practices-tips-and-tricks-for-java-developers-438eca03f72b> 。
 
-Maven 是一种广泛使用的 Java 项目构建自动化工具。它简化了构建过程并帮助管理依赖关系，使开发人员的工作更轻松。Maven 详细介绍可以参考我写的这篇 [Maven 核心概念总结](./maven-core-concepts.md) 。
+Maven 是一種廣泛使用的 Java 項目構建自動化工具。它簡化了構建過程並幫助管理依賴關係，使開發人員的工作更輕鬆。Maven 詳細介紹可以參考我寫的這篇 [Maven 核心概念總結](./maven-core-concepts.md) 。
 
-这篇文章不会涉及到 Maven 概念的介绍，主要讨论一些最佳实践、建议和技巧，以优化我们在项目中对 Maven 的使用并改善我们的开发体验。
+這篇文章不會涉及到 Maven 概念的介紹，主要討論一些最佳實踐、建議和技巧，以優化我們在項目中對 Maven 的使用並改善我們的開發體驗。
 
-## Maven 标准目录结构
+## Maven 標準目錄結構
 
-Maven 遵循标准目录结构来保持项目之间的一致性。遵循这种结构可以让其他开发人员更轻松地理解我们的项目。
+Maven 遵循標準目錄結構來保持項目之間的一致性。遵循這種結構可以讓其他開發人員更輕鬆地理解我們的項目。
 
-Maven 项目的标准目录结构如下：
+Maven 項目的標準目錄結構如下：
 
 ```groovy
 src/
@@ -33,18 +33,18 @@ src/
 pom.xml
 ```
 
-- `src/main/java`：源代码目录
-- `src/main/resources`：资源文件目录
-- `src/test/java`：测试代码目录
-- `src/test/resources`：测试资源文件目录
+- `src/main/java`：源代碼目錄
+- `src/main/resources`：資源文件目錄
+- `src/test/java`：測試代碼目錄
+- `src/test/resources`：測試資源文件目錄
 
-这只是一个最简单的 Maven 项目目录示例。实际项目中，我们还会根据项目规范去做进一步的细分。
+這只是一個最簡單的 Maven 項目目錄示例。實際項目中，我們還會根據項目規範去做進一步的細分。
 
-## 指定 Maven 编译器插件
+## 指定 Maven 編譯器插件
 
-默认情况下，Maven 使用 Java5 编译我们的项目。要使用不同的 JDK 版本，请在 `pom.xml` 文件中配置 Maven 编译器插件。
+默認情況下，Maven 使用 Java5 編譯我們的項目。要使用不同的 JDK 版本，請在 `pom.xml` 文件中配置 Maven 編譯器插件。
 
-例如，如果你想要使用 Java8 来编译你的项目，你可以在`<build>`标签下添加以下的代码片段：
+例如，如果你想要使用 Java8 來編譯你的項目，你可以在`<build>`標籤下添加以下的代碼片段：
 
 ```xml
 <build>
@@ -62,13 +62,13 @@ pom.xml
 </build>
 ```
 
-这样，Maven 就会使用 Java8 的编译器来编译你的项目。如果你想要使用其他版本的 JDK，你只需要修改`<source>`和`<target>`标签的值即可。例如，如果你想要使用 Java11，你可以将它们的值改为 11。
+這樣，Maven 就會使用 Java8 的編譯器來編譯你的項目。如果你想要使用其他版本的 JDK，你只需要修改`<source>`和`<target>`標籤的值即可。例如，如果你想要使用 Java11，你可以將它們的值改爲 11。
 
-## 有效管理依赖关系
+## 有效管理依賴關係
 
-Maven 的依赖管理系统是其最强大的功能之一。在顶层 pom 文件中，通过标签 `dependencyManagement` 定义公共的依赖关系，这有助于避免冲突并确保所有模块使用相同版本的依赖项。
+Maven 的依賴管理系統是其最強大的功能之一。在頂層 pom 文件中，通過標籤 `dependencyManagement` 定義公共的依賴關係，這有助於避免衝突並確保所有模塊使用相同版本的依賴項。
 
-例如，假设我们有一个父模块和两个子模块 A 和 B，我们想要在所有模块中使用 JUnit 5.7.2 作为测试框架。我们可以在父模块的`pom.xml`文件中使用`<dependencyManagement>`标签来定义 JUnit 的版本：
+例如，假設我們有一個父模塊和兩個子模塊 A 和 B，我們想要在所有模塊中使用 JUnit 5.7.2 作爲測試框架。我們可以在父模塊的`pom.xml`文件中使用`<dependencyManagement>`標籤來定義 JUnit 的版本：
 
 ```xml
 <dependencyManagement>
@@ -83,7 +83,7 @@ Maven 的依赖管理系统是其最强大的功能之一。在顶层 pom 文件
 </dependencyManagement>
 ```
 
-在子模块 A 和 B 的 `pom.xml` 文件中，我们只需要引用 JUnit 的 `groupId` 和 `artifactId` 即可:
+在子模塊 A 和 B 的 `pom.xml` 文件中，我們只需要引用 JUnit 的 `groupId` 和 `artifactId` 即可:
 
 ```xml
 <dependencies>
@@ -94,9 +94,9 @@ Maven 的依赖管理系统是其最强大的功能之一。在顶层 pom 文件
 </dependencies>
 ```
 
-## 针对不同环境使用配置文件
+## 針對不同環境使用配置文件
 
-Maven 配置文件允许我们配置不同环境的构建设置，例如开发、测试和生产。在 `pom.xml` 文件中定义配置文件并使用命令行参数激活它们：
+Maven 配置文件允許我們配置不同環境的構建設置，例如開發、測試和生產。在 `pom.xml` 文件中定義配置文件並使用命令行參數激活它們：
 
 ```xml
 <profiles>
@@ -124,13 +124,13 @@ Maven 配置文件允许我们配置不同环境的构建设置，例如开发�
 mvn clean install -P production
 ```
 
-## 保持 pom.xml 干净且井然有序
+## 保持 pom.xml 乾淨且井然有序
 
-组织良好的 `pom.xml` 文件更易于维护和理解。以下是维护干净的 `pom.xml` 的一些技巧：
+組織良好的 `pom.xml` 文件更易於維護和理解。以下是維護乾淨的 `pom.xml` 的一些技巧：
 
-- 将相似的依赖项和插件组合在一起。
-- 使用注释来描述特定依赖项或插件的用途。
-- 将插件和依赖项的版本号保留在 `<properties>` 标签内以便于管理。
+- 將相似的依賴項和插件組合在一起。
+- 使用註釋來描述特定依賴項或插件的用途。
+- 將插件和依賴項的版本號保留在 `<properties>` 標籤內以便於管理。
 
 ```xml
 <properties>
@@ -141,25 +141,25 @@ mvn clean install -P production
 
 ## 使用 Maven Wrapper
 
-Maven Wrapper 是一个用于管理和使用 Maven 的工具，它允许在没有预先安装 Maven 的情况下运行和构建 Maven 项目。
+Maven Wrapper 是一個用於管理和使用 Maven 的工具，它允許在沒有預先安裝 Maven 的情況下運行和構建 Maven 項目。
 
-Maven 官方文档是这样介绍 Maven Wrapper 的：
+Maven 官方文檔是這樣介紹 Maven Wrapper 的：
 
 > The Maven Wrapper is an easy way to ensure a user of your Maven build has everything necessary to run your Maven build.
 >
-> Maven Wrapper 是一种简单的方法，可以确保 Maven 构建的用户拥有运行 Maven 构建所需的一切。
+> Maven Wrapper 是一種簡單的方法，可以確保 Maven 構建的用戶擁有運行 Maven 構建所需的一切。
 
-Maven Wrapper 可以确保构建过程使用正确的 Maven 版本，非常方便。要使用 Maven Wrapper，请在项目目录中运行以下命令：
+Maven Wrapper 可以確保構建過程使用正確的 Maven 版本，非常方便。要使用 Maven Wrapper，請在項目目錄中運行以下命令：
 
 ```bash
 mvn wrapper:wrapper
 ```
 
-此命令会在我们的项目中生成 Maven Wrapper 文件。现在我们可以使用 `./mvnw` （或 Windows 上的 `./mvnw.cmd`）而不是 `mvn` 来执行 Maven 命令。
+此命令會在我們的項目中生成 Maven Wrapper 文件。現在我們可以使用 `./mvnw` （或 Windows 上的 `./mvnw.cmd`）而不是 `mvn` 來執行 Maven 命令。
 
-## 通过持续集成实现构建自动化
+## 通過持續集成實現構建自動化
 
-将 Maven 项目与持续集成 (CI) 系统（例如 Jenkins 或 GitHub Actions）集成，可确保自动构建、测试和部署我们的代码。CI 有助于及早发现问题并在整个团队中提供一致的构建流程。以下是 Maven 项目的简单 GitHub Actions 工作流程示例：
+將 Maven 項目與持續集成 (CI) 系統（例如 Jenkins 或 GitHub Actions）集成，可確保自動構建、測試和部署我們的代碼。CI 有助於及早發現問題並在整個團隊中提供一致的構建流程。以下是 Maven 項目的簡單 GitHub Actions 工作流程示例：
 
 ```groovy
 name: Java CI with Maven
@@ -184,16 +184,16 @@ jobs:
       run: ./mvnw clean install
 ```
 
-## 利用 Maven 插件获得附加功能
+## 利用 Maven 插件獲得附加功能
 
-有许多 Maven 插件可用于扩展 Maven 的功能。一些流行的插件包括（前三个是 Maven 自带的插件，后三个是第三方提供的插件）：
+有許多 Maven 插件可用於擴展 Maven 的功能。一些流行的插件包括（前三個是 Maven 自帶的插件，後三個是第三方提供的插件）：
 
-- maven-surefire-plugin：配置并执行单元测试。
-- maven-failsafe-plugin：配置并执行集成测试。
-- maven-javadoc-plugin：生成 Javadoc 格式的项目文档。
-- maven-checkstyle-plugin：强制执行编码标准和最佳实践。
-- jacoco-maven-plugin: 单测覆盖率。
-- sonar-maven-plugin：分析代码质量。
+- maven-surefire-plugin：配置並執行單元測試。
+- maven-failsafe-plugin：配置並執行集成測試。
+- maven-javadoc-plugin：生成 Javadoc 格式的項目文檔。
+- maven-checkstyle-plugin：強制執行編碼標準和最佳實踐。
+- jacoco-maven-plugin: 單測覆蓋率。
+- sonar-maven-plugin：分析代碼質量。
 - ……
 
 jacoco-maven-plugin 使用示例：
@@ -224,10 +224,10 @@ jacoco-maven-plugin 使用示例：
 </build>
 ```
 
-如果这些已有的插件无法满足我们的需求，我们还可以自定义插件。
+如果這些已有的插件無法滿足我們的需求，我們還可以自定義插件。
 
-探索可用的插件并在 `pom.xml` 文件中配置它们以增强我们的开发过程。
+探索可用的插件並在 `pom.xml` 文件中配置它們以增強我們的開發過程。
 
-## 总结
+## 總結
 
-Maven 是一个强大的工具，可以简化 Java 项目的构建过程和依赖关系管理。通过遵循这些最佳实践和技巧，我们可以优化 Maven 的使用并改善我们的 Java 开发体验。请记住使用标准目录结构，有效管理依赖关系，利用不同环境的配置文件，并将项目与持续集成系统集成，以确保构建一致。
+Maven 是一個強大的工具，可以簡化 Java 項目的構建過程和依賴關係管理。通過遵循這些最佳實踐和技巧，我們可以優化 Maven 的使用並改善我們的 Java 開發體驗。請記住使用標準目錄結構，有效管理依賴關係，利用不同環境的配置文件，並將項目與持續集成系統集成，以確保構建一致。

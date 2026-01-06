@@ -1,35 +1,35 @@
 ---
-title: Java 学习路线(最新版，4w+字)
-category: 面试准备
+title: Java 學習路線(最新版，4w+字)
+category: 面試準備
 icon: path
 ---
 
-::: tip 重要说明
+::: tip 重要說明
 
-本学习路线保持**年度系统性修订**，严格同步 Java 技术生态与招聘市场的最新动态，**确保内容时效性与前瞻性**。
+本學習路線保持**年度系統性修訂**，嚴格同步 Java 技術生態與招聘市場的最新動態，**確保內容時效性與前瞻性**。
 
 :::
 
-历时一个月精心打磨，笔者基于当下 Java 后端开发岗位招聘的最新要求，对既有学习路线进行了全面升级。本次升级涵盖技术栈增删、学习路径优化、配套学习资源更新等维度，力争构建出更符合 Java 开发者成长曲线的知识体系。
+歷時一個月精心打磨，筆者基於當下 Java 後端開發崗位招聘的最新要求，對既有學習路線進行了全面升級。本次升級涵蓋技術棧增刪、學習路徑優化、配套學習資源更新等維度，力爭構建出更符合 Java 開發者成長曲線的知識體系。
 
-亮色板概览：
+亮色板概覽：
 
-![Java 学习路线 PDF 概览 - 亮色板](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-road-map-pdf.png)
+![Java 學習路線 PDF 概覽 - 亮色板](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-road-map-pdf.png)
 
-暗色板概览：
+暗色板概覽：
 
-![Java 学习路线 PDF 概览 - 暗色版](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-road-map-pdf-dark.png)
+![Java 學習路線 PDF 概覽 - 暗色版](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-road-map-pdf-dark.png)
 
-这可能是你见过的最用心、最全面的 Java 后端学习路线。这份学习路线共包含 **4w+** 字，但你完全不用担心内容过多而学不完。我会根据学习难度，划分出适合找小厂工作必学的内容，以及适合逐步提升 Java 后端开发能力的学习路径。
+這可能是你見過的最用心、最全面的 Java 後端學習路線。這份學習路線共包含 **4w+** 字，但你完全不用擔心內容過多而學不完。我會根據學習難度，劃分出適合找小廠工作必學的內容，以及適合逐步提升 Java 後端開發能力的學習路徑。
 
-![Java 学习路线图](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-road-map.png)
+![Java 學習路線圖](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-road-map.png)
 
-对于初学者，你可以按照这篇文章推荐的学习路线和资料进行系统性的学习；对于有经验的开发者，你可以根据这篇文章更一步地深入学习 Java 后端开发，提升个人竞争力。
+對於初學者，你可以按照這篇文章推薦的學習路線和資料進行系統性的學習；對於有經驗的開發者，你可以根據這篇文章更一步地深入學習 Java 後端開發，提升個人競爭力。
 
-在看这份学习路线的过程中，建议搭配 [Java 面试重点总结(重要)](https://javaguide.cn/interview-preparation/key-points-of-interview.html)，可以让你在学习过程中更有目的性。
+在看這份學習路線的過程中，建議搭配 [Java 面試重點總結(重要)](https://javaguide.cn/interview-preparation/key-points-of-interview.html)，可以讓你在學習過程中更有目的性。
 
-由于这份学习路线内容太多，因此我将其整理成了 PDF 版本（共 **55** 页），方便大家阅读。这份 PDF 有黑夜和白天两种阅读版本，满足大家的不同需求。
+由於這份學習路線內容太多，因此我將其整理成了 PDF 版本（共 **55** 頁），方便大家閱讀。這份 PDF 有黑夜和白天兩種閱讀版本，滿足大家的不同需求。
 
-这份学习路线的获取方法很简单：直接在公众号「**JavaGuide**」后台回复“**路线**”即可获取。
+這份學習路線的獲取方法很簡單：直接在公衆號「**JavaGuide**」後臺回覆“**路線**”即可獲取。
 
-![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
+![JavaGuide 官方公衆號](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)

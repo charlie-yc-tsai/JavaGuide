@@ -1,152 +1,152 @@
 ---
-title: IoC & AOP详解（快速搞懂）
+title: IoC & AOP詳解（快速搞懂）
 category: 框架
 tag:
   - Spring
 ---
 
-这篇文章会从下面从以下几个问题展开对 IoC & AOP 的解释
+這篇文章會從下面從以下幾個問題展開對 IoC & AOP 的解釋
 
-- 什么是 IoC？
-- IoC 解决了什么问题？
-- IoC 和 DI 的区别？
-- 什么是 AOP？
-- AOP 解决了什么问题？
-- AOP 的应用场景有哪些？
-- AOP 为什么叫做切面编程？
-- AOP 实现方式有哪些？
+- 什麼是 IoC？
+- IoC 解決了什麼問題？
+- IoC 和 DI 的區別？
+- 什麼是 AOP？
+- AOP 解決了什麼問題？
+- AOP 的應用場景有哪些？
+- AOP 爲什麼叫做切面編程？
+- AOP 實現方式有哪些？
 
-首先声明：IoC & AOP 不是 Spring 提出来的，它们在 Spring 之前其实已经存在了，只不过当时更加偏向于理论。Spring 在技术层次将这两个思想进行了很好的实现。
+首先聲明：IoC & AOP 不是 Spring 提出來的，它們在 Spring 之前其實已經存在了，只不過當時更加偏向於理論。Spring 在技術層次將這兩個思想進行了很好的實現。
 
 ## IoC （Inversion of control ）
 
-### 什么是 IoC?
+### 什麼是 IoC?
 
-IoC （Inversion of Control ）即控制反转/反转控制。它是一种思想不是一个技术实现。描述的是：Java 开发领域对象的创建以及管理的问题。
+IoC （Inversion of Control ）即控制反轉/反轉控制。它是一種思想不是一個技術實現。描述的是：Java 開發領域對象的創建以及管理的問題。
 
-例如：现有类 A 依赖于类 B
+例如：現有類 A 依賴於類 B
 
-- **传统的开发方式** ：往往是在类 A 中手动通过 new 关键字来 new 一个 B 的对象出来
-- **使用 IoC 思想的开发方式** ：不通过 new 关键字来创建对象，而是通过 IoC 容器(Spring 框架) 来帮助我们实例化对象。我们需要哪个对象，直接从 IoC 容器里面去取即可。
+- **傳統的開發方式** ：往往是在類 A 中手動通過 new 關鍵字來 new 一個 B 的對象出來
+- **使用 IoC 思想的開發方式** ：不通過 new 關鍵字來創建對象，而是通過 IoC 容器(Spring 框架) 來幫助我們實例化對象。我們需要哪個對象，直接從 IoC 容器裏面去取即可。
 
-从以上两种开发方式的对比来看：我们 “丧失了一个权力” (创建、管理对象的权力)，从而也得到了一个好处（不用再考虑对象的创建、管理等一系列的事情）
+從以上兩種開發方式的對比來看：我們 “喪失了一個權力” (創建、管理對象的權力)，從而也得到了一個好處（不用再考慮對象的創建、管理等一系列的事情）
 
-**为什么叫控制反转?**
+**爲什麼叫控制反轉?**
 
-- **控制** ：指的是对象创建（实例化、管理）的权力
-- **反转** ：控制权交给外部环境（IoC 容器）
+- **控制** ：指的是對象創建（實例化、管理）的權力
+- **反轉** ：控制權交給外部環境（IoC 容器）
 
-![IoC 图解](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/IoC&Aop-ioc-illustration.png)
+![IoC 圖解](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/IoC&Aop-ioc-illustration.png)
 
-### IoC 解决了什么问题?
+### IoC 解決了什麼問題?
 
-IoC 的思想就是两方之间不互相依赖，由第三方容器来管理相关资源。这样有什么好处呢？
+IoC 的思想就是兩方之間不互相依賴，由第三方容器來管理相關資源。這樣有什麼好處呢？
 
-1. 对象之间的耦合度或者说依赖程度降低；
-2. 资源变的容易管理；比如你用 Spring 容器提供的话很容易就可以实现一个单例。
+1. 對象之間的耦合度或者說依賴程度降低；
+2. 資源變的容易管理；比如你用 Spring 容器提供的話很容易就可以實現一個單例。
 
-例如：现有一个针对 User 的操作，利用 Service 和 Dao 两层结构进行开发
+例如：現有一個針對 User 的操作，利用 Service 和 Dao 兩層結構進行開發
 
-在没有使用 IoC 思想的情况下，Service 层想要使用 Dao 层的具体实现的话，需要通过 new 关键字在`UserServiceImpl` 中手动 new 出 `IUserDao` 的具体实现类 `UserDaoImpl`（不能直接 new 接口类）。
+在沒有使用 IoC 思想的情況下，Service 層想要使用 Dao 層的具體實現的話，需要通過 new 關鍵字在`UserServiceImpl` 中手動 new 出 `IUserDao` 的具體實現類 `UserDaoImpl`（不能直接 new 接口類）。
 
-很完美，这种方式也是可以实现的，但是我们想象一下如下场景：
+很完美，這種方式也是可以實現的，但是我們想象一下如下場景：
 
-开发过程中突然接到一个新的需求，针对`IUserDao` 接口开发出另一个具体实现类。因为 Server 层依赖了`IUserDao`的具体实现，所以我们需要修改`UserServiceImpl`中 new 的对象。如果只有一个类引用了`IUserDao`的具体实现，可能觉得还好，修改起来也不是很费力气，但是如果有许许多多的地方都引用了`IUserDao`的具体实现的话，一旦需要更换`IUserDao` 的实现方式，那修改起来将会非常的头疼。
+開發過程中突然接到一個新的需求，針對`IUserDao` 接口開發出另一個具體實現類。因爲 Server 層依賴了`IUserDao`的具體實現，所以我們需要修改`UserServiceImpl`中 new 的對象。如果只有一個類引用了`IUserDao`的具體實現，可能覺得還好，修改起來也不是很費力氣，但是如果有許許多多的地方都引用了`IUserDao`的具體實現的話，一旦需要更換`IUserDao` 的實現方式，那修改起來將會非常的頭疼。
 
 ![IoC&Aop-ioc-illustration-dao-service](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/IoC&Aop-ioc-illustration-dao-service.png)
 
-使用 IoC 的思想，我们将对象的控制权（创建、管理）交由 IoC 容器去管理，我们在使用的时候直接向 IoC 容器 “要” 就可以了
+使用 IoC 的思想，我們將對象的控制權（創建、管理）交由 IoC 容器去管理，我們在使用的時候直接向 IoC 容器 “要” 就可以了
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/IoC&Aop-ioc-illustration-dao.png)
 
-### IoC 和 DI 有区别吗？
+### IoC 和 DI 有區別嗎？
 
-IoC（Inverse of Control:控制反转）是一种设计思想或者说是某种模式。这个设计思想就是 **将原本在程序中手动创建对象的控制权交给第三方比如 IoC 容器。** 对于我们常用的 Spring 框架来说， IoC 容器实际上就是个 Map（key，value）,Map 中存放的是各种对象。不过，IoC 在其他语言中也有应用，并非 Spring 特有。
+IoC（Inverse of Control:控制反轉）是一種設計思想或者說是某種模式。這個設計思想就是 **將原本在程序中手動創建對象的控制權交給第三方比如 IoC 容器。** 對於我們常用的 Spring 框架來說， IoC 容器實際上就是個 Map（key，value）,Map 中存放的是各種對象。不過，IoC 在其他語言中也有應用，並非 Spring 特有。
 
-IoC 最常见以及最合理的实现方式叫做依赖注入（Dependency Injection，简称 DI）。
+IoC 最常見以及最合理的實現方式叫做依賴注入（Dependency Injection，簡稱 DI）。
 
-老马（Martin Fowler）在一篇文章中提到将 IoC 改名为 DI，原文如下，原文地址：<https://martinfowler.com/articles/injection.html> 。
+老馬（Martin Fowler）在一篇文章中提到將 IoC 改名爲 DI，原文如下，原文地址：<https://martinfowler.com/articles/injection.html> 。
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/martin-fowler-injection.png)
 
-老马的大概意思是 IoC 太普遍并且不表意，很多人会因此而迷惑，所以，使用 DI 来精确指名这个模式比较好。
+老馬的大概意思是 IoC 太普遍並且不表意，很多人會因此而迷惑，所以，使用 DI 來精確指名這個模式比較好。
 
 ## AOP（Aspect oriented programming）
 
-这里不会涉及太多专业的术语，核心目的是将 AOP 的思想说清楚。
+這裏不會涉及太多專業的術語，核心目的是將 AOP 的思想說清楚。
 
-### 什么是 AOP？
+### 什麼是 AOP？
 
-AOP（Aspect Oriented Programming）即面向切面编程，AOP 是 OOP（面向对象编程）的一种延续，二者互补，并不对立。
+AOP（Aspect Oriented Programming）即面向切面編程，AOP 是 OOP（面向對象編程）的一種延續，二者互補，並不對立。
 
-AOP 的目的是将横切关注点（如日志记录、事务管理、权限控制、接口限流、接口幂等等）从核心业务逻辑中分离出来，通过动态代理、字节码操作等技术，实现代码的复用和解耦，提高代码的可维护性和可扩展性。OOP 的目的是将业务逻辑按照对象的属性和行为进行封装，通过类、对象、继承、多态等概念，实现代码的模块化和层次化（也能实现代码的复用），提高代码的可读性和可维护性。
+AOP 的目的是將橫切關注點（如日誌記錄、事務管理、權限控制、接口限流、接口冪等等）從核心業務邏輯中分離出來，通過動態代理、字節碼操作等技術，實現代碼的複用和解耦，提高代碼的可維護性和可擴展性。OOP 的目的是將業務邏輯按照對象的屬性和行爲進行封裝，通過類、對象、繼承、多態等概念，實現代碼的模塊化和層次化（也能實現代碼的複用），提高代碼的可讀性和可維護性。
 
-### AOP 为什么叫面向切面编程？
+### AOP 爲什麼叫面向切面編程？
 
-AOP 之所以叫面向切面编程，是因为它的核心思想就是将横切关注点从核心业务逻辑中分离出来，形成一个个的**切面（Aspect）**。
+AOP 之所以叫面向切面編程，是因爲它的核心思想就是將橫切關注點從核心業務邏輯中分離出來，形成一個個的**切面（Aspect）**。
 
-![面向切面编程图解](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/aop-program-execution.jpg)
+![面向切面編程圖解](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/aop-program-execution.jpg)
 
-这里顺带总结一下 AOP 关键术语（不理解也没关系，可以继续往下看）：
+這裏順帶總結一下 AOP 關鍵術語（不理解也沒關係，可以繼續往下看）：
 
-- **横切关注点（cross-cutting concerns）** ：多个类或对象中的公共行为（如日志记录、事务管理、权限控制、接口限流、接口幂等等）。
-- **切面（Aspect）**：对横切关注点进行封装的类，一个切面是一个类。切面可以定义多个通知，用来实现具体的功能。
-- **连接点（JoinPoint）**：连接点是方法调用或者方法执行时的某个特定时刻（如方法调用、异常抛出等）。
-- **通知（Advice）**：通知就是切面在某个连接点要执行的操作。通知有五种类型，分别是前置通知（Before）、后置通知（After）、返回通知（AfterReturning）、异常通知（AfterThrowing）和环绕通知（Around）。前四种通知都是在目标方法的前后执行，而环绕通知可以控制目标方法的执行过程。
-- **切点（Pointcut）**：一个切点是一个表达式，它用来匹配哪些连接点需要被切面所增强。切点可以通过注解、正则表达式、逻辑运算等方式来定义。比如 `execution(* com.xyz.service..*(..))`匹配 `com.xyz.service` 包及其子包下的类或接口。
-- **织入（Weaving）**：织入是将切面和目标对象连接起来的过程，也就是将通知应用到切点匹配的连接点上。常见的织入时机有两种，分别是编译期织入（Compile-Time Weaving 如：AspectJ）和运行期织入（Runtime Weaving 如：AspectJ、Spring AOP）。
+- **橫切關注點（cross-cutting concerns）** ：多個類或對象中的公共行爲（如日誌記錄、事務管理、權限控制、接口限流、接口冪等等）。
+- **切面（Aspect）**：對橫切關注點進行封裝的類，一個切面是一個類。切面可以定義多個通知，用來實現具體的功能。
+- **連接點（JoinPoint）**：連接點是方法調用或者方法執行時的某個特定時刻（如方法調用、異常拋出等）。
+- **通知（Advice）**：通知就是切面在某個連接點要執行的操作。通知有五種類型，分別是前置通知（Before）、後置通知（After）、返回通知（AfterReturning）、異常通知（AfterThrowing）和環繞通知（Around）。前四種通知都是在目標方法的前後執行，而環繞通知可以控制目標方法的執行過程。
+- **切點（Pointcut）**：一個切點是一個表達式，它用來匹配哪些連接點需要被切面所增強。切點可以通過註解、正則表達式、邏輯運算等方式來定義。比如 `execution(* com.xyz.service..*(..))`匹配 `com.xyz.service` 包及其子包下的類或接口。
+- **織入（Weaving）**：織入是將切面和目標對象連接起來的過程，也就是將通知應用到切點匹配的連接點上。常見的織入時機有兩種，分別是編譯期織入（Compile-Time Weaving 如：AspectJ）和運行期織入（Runtime Weaving 如：AspectJ、Spring AOP）。
 
-### AOP 常见的通知类型有哪些？
+### AOP 常見的通知類型有哪些？
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/aspectj-advice-types.jpg)
 
-- **Before**（前置通知）：目标对象的方法调用之前触发
-- **After** （后置通知）：目标对象的方法调用之后触发
-- **AfterReturning**（返回通知）：目标对象的方法调用完成，在返回结果值之后触发
-- **AfterThrowing**（异常通知）：目标对象的方法运行中抛出 / 触发异常后触发。AfterReturning 和 AfterThrowing 两者互斥。如果方法调用成功无异常，则会有返回值；如果方法抛出了异常，则不会有返回值。
-- **Around** （环绕通知）：编程式控制目标对象的方法调用。环绕通知是所有通知类型中可操作范围最大的一种，因为它可以直接拿到目标对象，以及要执行的方法，所以环绕通知可以任意的在目标对象的方法调用前后搞事，甚至不调用目标对象的方法
+- **Before**（前置通知）：目標對象的方法調用之前觸發
+- **After** （後置通知）：目標對象的方法調用之後觸發
+- **AfterReturning**（返回通知）：目標對象的方法調用完成，在返回結果值之後觸發
+- **AfterThrowing**（異常通知）：目標對象的方法運行中拋出 / 觸發異常後觸發。AfterReturning 和 AfterThrowing 兩者互斥。如果方法調用成功無異常，則會有返回值；如果方法拋出了異常，則不會有返回值。
+- **Around** （環繞通知）：編程式控制目標對象的方法調用。環繞通知是所有通知類型中可操作範圍最大的一種，因爲它可以直接拿到目標對象，以及要執行的方法，所以環繞通知可以任意的在目標對象的方法調用前後搞事，甚至不調用目標對象的方法
 
-### AOP 解决了什么问题？
+### AOP 解決了什麼問題？
 
-OOP 不能很好地处理一些分散在多个类或对象中的公共行为（如日志记录、事务管理、权限控制、接口限流、接口幂等等），这些行为通常被称为 **横切关注点（cross-cutting concerns）** 。如果我们在每个类或对象中都重复实现这些行为，那么会导致代码的冗余、复杂和难以维护。
+OOP 不能很好地處理一些分散在多個類或對象中的公共行爲（如日誌記錄、事務管理、權限控制、接口限流、接口冪等等），這些行爲通常被稱爲 **橫切關注點（cross-cutting concerns）** 。如果我們在每個類或對象中都重複實現這些行爲，那麼會導致代碼的冗餘、複雜和難以維護。
 
-AOP 可以将横切关注点（如日志记录、事务管理、权限控制、接口限流、接口幂等等）从 **核心业务逻辑（core concerns，核心关注点）** 中分离出来，实现关注点的分离。
+AOP 可以將橫切關注點（如日誌記錄、事務管理、權限控制、接口限流、接口冪等等）從 **核心業務邏輯（core concerns，核心關注點）** 中分離出來，實現關注點的分離。
 
 ![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/crosscut-logic-and-businesslogic-separation%20%20%20%20%20%20.png)
 
-以日志记录为例进行介绍，假如我们需要对某些方法进行统一格式的日志记录，没有使用 AOP 技术之前，我们需要挨个写日志记录的逻辑代码，全是重复的逻辑。
+以日誌記錄爲例進行介紹，假如我們需要對某些方法進行統一格式的日誌記錄，沒有使用 AOP 技術之前，我們需要挨個寫日誌記錄的邏輯代碼，全是重複的邏輯。
 
 ```java
 public CommonResponse<Object> method1() {
-      // 业务逻辑
+      // 業務邏輯
       xxService.method1();
-      // 省略具体的业务处理逻辑
-      // 日志记录
+      // 省略具體的業務處理邏輯
+      // 日誌記錄
       ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
       HttpServletRequest request = attributes.getRequest();
-      // 省略记录日志的具体逻辑 如：获取各种信息，写入数据库等操作...
+      // 省略記錄日誌的具體邏輯 如：獲取各種信息，寫入數據庫等操作...
       return CommonResponse.success();
 }
 
 public CommonResponse<Object> method2() {
-      // 业务逻辑
+      // 業務邏輯
       xxService.method2();
-      // 省略具体的业务处理逻辑
-      // 日志记录
+      // 省略具體的業務處理邏輯
+      // 日誌記錄
       ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
       HttpServletRequest request = attributes.getRequest();
-      // 省略记录日志的具体逻辑 如：获取各种信息，写入数据库等操作...
+      // 省略記錄日誌的具體邏輯 如：獲取各種信息，寫入數據庫等操作...
       return CommonResponse.success();
 }
 
 // ...
 ```
 
-使用 AOP 技术之后，我们可以将日志记录的逻辑封装成一个切面，然后通过切入点和通知来指定在哪些方法需要执行日志记录的操作。
+使用 AOP 技術之後，我們可以將日誌記錄的邏輯封裝成一個切面，然後通過切入點和通知來指定在哪些方法需要執行日誌記錄的操作。
 
 ```java
 
-// 日志注解
+// 日誌註解
 @Target({ElementType.PARAMETER,ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
@@ -158,65 +158,65 @@ public @interface Log {
     String description() default "";
 
     /**
-     * 方法类型 INSERT DELETE UPDATE OTHER
+     * 方法類型 INSERT DELETE UPDATE OTHER
      */
     MethodType methodType() default MethodType.OTHER;
 }
 
-// 日志切面
+// 日誌切面
 @Component
 @Aspect
 public class LogAspect {
-  // 切入点，所有被 Log 注解标注的方法
+  // 切入點，所有被 Log 註解標註的方法
   @Pointcut("@annotation(cn.javaguide.annotation.Log)")
   public void webLog() {
   }
 
    /**
-   * 环绕通知
+   * 環繞通知
    */
   @Around("webLog()")
   public Object doAround(ProceedingJoinPoint joinPoint) throws Throwable {
-    // 省略具体的处理逻辑
+    // 省略具體的處理邏輯
   }
 
-  // 省略其他代码
+  // 省略其他代碼
 }
 ```
 
-这样的话，我们一行注解即可实现日志记录：
+這樣的話，我們一行註解即可實現日誌記錄：
 
 ```java
 @Log(description = "method1",methodType = MethodType.INSERT)
 public CommonResponse<Object> method1() {
-      // 业务逻辑
+      // 業務邏輯
       xxService.method1();
-      // 省略具体的业务处理逻辑
+      // 省略具體的業務處理邏輯
       return CommonResponse.success();
 }
 ```
 
-### AOP 的应用场景有哪些？
+### AOP 的應用場景有哪些？
 
-- 日志记录：自定义日志记录注解，利用 AOP，一行代码即可实现日志记录。
-- 性能统计：利用 AOP 在目标方法的执行前后统计方法的执行时间，方便优化和分析。
-- 事务管理：`@Transactional` 注解可以让 Spring 为我们进行事务管理比如回滚异常操作，免去了重复的事务管理逻辑。`@Transactional`注解就是基于 AOP 实现的。
-- 权限控制：利用 AOP 在目标方法执行前判断用户是否具备所需要的权限，如果具备，就执行目标方法，否则就不执行。例如，SpringSecurity 利用`@PreAuthorize` 注解一行代码即可自定义权限校验。
-- 接口限流：利用 AOP 在目标方法执行前通过具体的限流算法和实现对请求进行限流处理。
-- 缓存管理：利用 AOP 在目标方法执行前后进行缓存的读取和更新。
+- 日誌記錄：自定義日誌記錄註解，利用 AOP，一行代碼即可實現日誌記錄。
+- 性能統計：利用 AOP 在目標方法的執行前後統計方法的執行時間，方便優化和分析。
+- 事務管理：`@Transactional` 註解可以讓 Spring 爲我們進行事務管理比如回滾異常操作，免去了重複的事務管理邏輯。`@Transactional`註解就是基於 AOP 實現的。
+- 權限控制：利用 AOP 在目標方法執行前判斷用戶是否具備所需要的權限，如果具備，就執行目標方法，否則就不執行。例如，SpringSecurity 利用`@PreAuthorize` 註解一行代碼即可自定義權限校驗。
+- 接口限流：利用 AOP 在目標方法執行前通過具體的限流算法和實現對請求進行限流處理。
+- 緩存管理：利用 AOP 在目標方法執行前後進行緩存的讀取和更新。
 - ……
 
-### AOP 实现方式有哪些？
+### AOP 實現方式有哪些？
 
-AOP 的常见实现方式有动态代理、字节码操作等方式。
+AOP 的常見實現方式有動態代理、字節碼操作等方式。
 
-Spring AOP 就是基于动态代理的，如果要代理的对象，实现了某个接口，那么 Spring AOP 会使用 **JDK Proxy**，去创建代理对象，而对于没有实现接口的对象，就无法使用 JDK Proxy 去进行代理了，这时候 Spring AOP 会使用 CGLIB 生成一个被代理对象的子类来作为代理，如下图所示：
+Spring AOP 就是基於動態代理的，如果要代理的對象，實現了某個接口，那麼 Spring AOP 會使用 **JDK Proxy**，去創建代理對象，而對於沒有實現接口的對象，就無法使用 JDK Proxy 去進行代理了，這時候 Spring AOP 會使用 CGLIB 生成一個被代理對象的子類來作爲代理，如下圖所示：
 
 ![SpringAOPProcess](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/230ae587a322d6e4d09510161987d346.jpeg)
 
-**Spring Boot 和 Spring 的动态代理的策略是不是也是一样的呢？**其实不一样，很多人都理解错了。
+**Spring Boot 和 Spring 的動態代理的策略是不是也是一樣的呢？**其實不一樣，很多人都理解錯了。
 
-Spring Boot 2.0 之前，默认使用 **JDK 动态代理**。如果目标类没有实现接口，会抛出异常，开发者必须显式配置（`spring.aop.proxy-target-class=true`）使用 **CGLIB 动态代理** 或者注入接口来解决。Spring Boot 1.5.x 自动配置 AOP 代码如下：
+Spring Boot 2.0 之前，默認使用 **JDK 動態代理**。如果目標類沒有實現接口，會拋出異常，開發者必須顯式配置（`spring.aop.proxy-target-class=true`）使用 **CGLIB 動態代理** 或者注入接口來解決。Spring Boot 1.5.x 自動配置 AOP 代碼如下：
 
 ```java
 @Configuration
@@ -226,8 +226,8 @@ public class AopAutoConfiguration {
 
 	@Configuration
 	@EnableAspectJAutoProxy(proxyTargetClass = false)
- // 该配置类只有在 spring.aop.proxy-target-class=false 或未显式配置时才会生效。
- // 也就是说，如果开发者未明确选择代理方式，Spring 会默认加载 JDK 动态代理。
+ // 該配置類只有在 spring.aop.proxy-target-class=false 或未顯式配置時纔會生效。
+ // 也就是說，如果開發者未明確選擇代理方式，Spring 會默認加載 JDK 動態代理。
 	@ConditionalOnProperty(prefix = "spring.aop", name = "proxy-target-class", havingValue = "false", matchIfMissing = true)
 	public static class JdkDynamicAutoProxyConfiguration {
 
@@ -235,8 +235,8 @@ public class AopAutoConfiguration {
 
 	@Configuration
 	@EnableAspectJAutoProxy(proxyTargetClass = true)
- // 该配置类只有在 spring.aop.proxy-target-class=true 时才会生效。
- // 即开发者通过属性配置明确指定使用 CGLIB 动态代理时，Spring 会加载这个配置类。
+ // 該配置類只有在 spring.aop.proxy-target-class=true 時纔會生效。
+ // 即開發者通過屬性配置明確指定使用 CGLIB 動態代理時，Spring 會加載這個配置類。
 	@ConditionalOnProperty(prefix = "spring.aop", name = "proxy-target-class", havingValue = "true", matchIfMissing = false)
 	public static class CglibAutoProxyConfiguration {
 
@@ -245,7 +245,7 @@ public class AopAutoConfiguration {
 }
 ```
 
-Spring Boot 2.0 开始，如果用户什么都不配置的话，默认使用 **CGLIB 动态代理**。如果需要强制使用 JDK 动态代理，可以在配置文件中添加：`spring.aop.proxy-target-class=false`。Spring Boot 2.0 自动配置 AOP 代码如下：
+Spring Boot 2.0 開始，如果用戶什麼都不配置的話，默認使用 **CGLIB 動態代理**。如果需要強制使用 JDK 動態代理，可以在配置文件中添加：`spring.aop.proxy-target-class=false`。Spring Boot 2.0 自動配置 AOP 代碼如下：
 
 ```java
 @Configuration
@@ -256,8 +256,8 @@ public class AopAutoConfiguration {
 
 	@Configuration
 	@EnableAspectJAutoProxy(proxyTargetClass = false)
- // 该配置类只有在 spring.aop.proxy-target-class=false 时才会生效。
- // 即开发者通过属性配置明确指定使用 JDK 动态代理时，Spring 会加载这个配置类。
+ // 該配置類只有在 spring.aop.proxy-target-class=false 時纔會生效。
+ // 即開發者通過屬性配置明確指定使用 JDK 動態代理時，Spring 會加載這個配置類。
 	@ConditionalOnProperty(prefix = "spring.aop", name = "proxy-target-class", havingValue = "false", matchIfMissing = false)
 	public static class JdkDynamicAutoProxyConfiguration {
 
@@ -265,8 +265,8 @@ public class AopAutoConfiguration {
 
 	@Configuration
 	@EnableAspectJAutoProxy(proxyTargetClass = true)
- // 该配置类只有在 spring.aop.proxy-target-class=true 或未显式配置时才会生效。
- // 也就是说，如果开发者未明确选择代理方式，Spring 会默认加载 CGLIB 代理。
+ // 該配置類只有在 spring.aop.proxy-target-class=true 或未顯式配置時纔會生效。
+ // 也就是說，如果開發者未明確選擇代理方式，Spring 會默認加載 CGLIB 代理。
 	@ConditionalOnProperty(prefix = "spring.aop", name = "proxy-target-class", havingValue = "true", matchIfMissing = true)
 	public static class CglibAutoProxyConfiguration {
 
@@ -275,15 +275,15 @@ public class AopAutoConfiguration {
 }
 ```
 
-当然你也可以使用 **AspectJ** ！Spring AOP 已经集成了 AspectJ ，AspectJ 应该算的上是 Java 生态系统中最完整的 AOP 框架了。
+當然你也可以使用 **AspectJ** ！Spring AOP 已經集成了 AspectJ ，AspectJ 應該算的上是 Java 生態系統中最完整的 AOP 框架了。
 
-**Spring AOP 属于运行时增强，而 AspectJ 是编译时增强。** Spring AOP 基于代理(Proxying)，而 AspectJ 基于字节码操作(Bytecode Manipulation)。
+**Spring AOP 屬於運行時增強，而 AspectJ 是編譯時增強。** Spring AOP 基於代理(Proxying)，而 AspectJ 基於字節碼操作(Bytecode Manipulation)。
 
-Spring AOP 已经集成了 AspectJ ，AspectJ 应该算的上是 Java 生态系统中最完整的 AOP 框架了。AspectJ 相比于 Spring AOP 功能更加强大，但是 Spring AOP 相对来说更简单。
+Spring AOP 已經集成了 AspectJ ，AspectJ 應該算的上是 Java 生態系統中最完整的 AOP 框架了。AspectJ 相比於 Spring AOP 功能更加強大，但是 Spring AOP 相對來說更簡單。
 
-如果我们的切面比较少，那么两者性能差异不大。但是，当切面太多的话，最好选择 AspectJ ，它比 Spring AOP 快很多。
+如果我們的切面比較少，那麼兩者性能差異不大。但是，當切面太多的話，最好選擇 AspectJ ，它比 Spring AOP 快很多。
 
-## 参考
+## 參考
 
 - AOP in Spring Boot, is it a JDK dynamic proxy or a Cglib dynamic proxy?：<https://www.springcloud.io/post/2022-01/springboot-aop/>
 - Spring Proxying Mechanisms：<https://docs.spring.io/spring-framework/reference/core/aop/proxying.html>

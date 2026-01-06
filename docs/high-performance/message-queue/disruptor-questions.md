@@ -1,140 +1,140 @@
 ---
-title: Disruptor常见问题总结
+title: Disruptor常見問題總結
 category: 高性能
 tag:
-  - 消息队列
+  - 消息隊列
 ---
 
-Disruptor 是一个相对冷门一些的知识点，不过，如果你的项目经历中用到了 Disruptor 的话，那面试中就很可能会被问到。
+Disruptor 是一個相對冷門一些的知識點，不過，如果你的項目經歷中用到了 Disruptor 的話，那面試中就很可能會被問到。
 
-一位球友之前投稿的面经（社招）中就涉及一些 Disruptor 的问题，文章传送门：[圆梦！顺利拿到字节、淘宝、拼多多等大厂 offer！](https://mp.weixin.qq.com/s/C5QMjwEb6pzXACqZsyqC4A) 。
+一位球友之前投稿的面經（社招）中就涉及一些 Disruptor 的問題，文章傳送門：[圓夢！順利拿到字節、淘寶、拼多多等大廠 offer！](https://mp.weixin.qq.com/s/C5QMjwEb6pzXACqZsyqC4A) 。
 
 ![](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/disruptor-interview-questions.png)
 
-这篇文章可以看作是对 Disruptor 做的一个简单总结，每个问题都不会扯太深入，主要针对面试或者速览 Disruptor。
+這篇文章可以看作是對 Disruptor 做的一個簡單總結，每個問題都不會扯太深入，主要針對面試或者速覽 Disruptor。
 
-## Disruptor 是什么？
+## Disruptor 是什麼？
 
-Disruptor 是一个开源的高性能内存队列，诞生初衷是为了解决内存队列的性能和内存安全问题，由英国外汇交易公司 LMAX 开发。
+Disruptor 是一個開源的高性能內存隊列，誕生初衷是爲了解決內存隊列的性能和內存安全問題，由英國外匯交易公司 LMAX 開發。
 
-根据 Disruptor 官方介绍，基于 Disruptor 开发的系统 LMAX（新的零售金融交易平台），单线程就能支撑每秒 600 万订单。Martin Fowler 在 2011 年写的一篇文章 [The LMAX Architecture](https://martinfowler.com/articles/lmax.html) 中专门介绍过这个 LMAX 系统的架构，感兴趣的可以看看这篇文章。。
+根據 Disruptor 官方介紹，基於 Disruptor 開發的系統 LMAX（新的零售金融交易平臺），單線程就能支撐每秒 600 萬訂單。Martin Fowler 在 2011 年寫的一篇文章 [The LMAX Architecture](https://martinfowler.com/articles/lmax.html) 中專門介紹過這個 LMAX 系統的架構，感興趣的可以看看這篇文章。。
 
-LMAX 公司 2010 年在 QCon 演讲后，Disruptor 获得了业界关注，并获得了 2011 年的 Oracle 官方的 Duke's Choice Awards(Duke 选择大奖)。
+LMAX 公司 2010 年在 QCon 演講後，Disruptor 獲得了業界關注，並獲得了 2011 年的 Oracle 官方的 Duke's Choice Awards(Duke 選擇大獎)。
 
 ![](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/640.png)
 
-> “Duke 选择大奖”旨在表彰过去一年里全球个人或公司开发的、最具影响力的 Java 技术应用，由甲骨文公司主办。含金量非常高！
+> “Duke 選擇大獎”旨在表彰過去一年裏全球個人或公司開發的、最具影響力的 Java 技術應用，由甲骨文公司主辦。含金量非常高！
 
-我专门找到了 Oracle 官方当年颁布获得 Duke's Choice Awards 项目的那篇文章（文章地址：<https://blogs.oracle.com/java/post/and-the-winners-arethe-dukes-choice-award）> 。从文中可以看出，同年获得此大奖荣誉的还有大名鼎鼎的 Netty、JRebel 等项目。
+我專門找到了 Oracle 官方當年頒佈獲得 Duke's Choice Awards 項目的那篇文章（文章地址：<https://blogs.oracle.com/java/post/and-the-winners-arethe-dukes-choice-award）> 。從文中可以看出，同年獲得此大獎榮譽的還有大名鼎鼎的 Netty、JRebel 等項目。
 
 ![2011 年的 Oracle 官方的 Duke's Choice Awards](https://oss.javaguide.cn/javaguide/image-20211015152323898.png)
 
-Disruptor 提供的功能优点类似于 Kafka、RocketMQ 这类分布式队列，不过，其作为范围是 JVM(内存)。
+Disruptor 提供的功能優點類似於 Kafka、RocketMQ 這類分佈式隊列，不過，其作爲範圍是 JVM(內存)。
 
 - Github 地址：<https://github.com/LMAX-Exchange/disruptor>
 - 官方教程： <https://lmax-exchange.github.io/disruptor/user-guide/index.html>
 
-关于如何在 Spring Boot 项目中使用 Disruptor，可以看这篇文章：[Spring Boot + Disruptor 实战入门](https://mp.weixin.qq.com/s/0iG5brK3bYF0BgSjX4jRiA) 。
+關於如何在 Spring Boot 項目中使用 Disruptor，可以看這篇文章：[Spring Boot + Disruptor 實戰入門](https://mp.weixin.qq.com/s/0iG5brK3bYF0BgSjX4jRiA) 。
 
-## 为什么要用 Disruptor？
+## 爲什麼要用 Disruptor？
 
-Disruptor 主要解决了 JDK 内置线程安全队列的性能和内存安全问题。
+Disruptor 主要解決了 JDK 內置線程安全隊列的性能和內存安全問題。
 
-**JDK 中常见的线程安全的队列如下**：
+**JDK 中常見的線程安全的隊列如下**：
 
-| 队列名字                | 锁                      | 是否有界 |
+| 隊列名字                | 鎖                      | 是否有界 |
 | ----------------------- | ----------------------- | -------- |
-| `ArrayBlockingQueue`    | 加锁（`ReentrantLock`） | 有界     |
-| `LinkedBlockingQueue`   | 加锁（`ReentrantLock`） | 有界     |
-| `LinkedTransferQueue`   | 无锁（`CAS`）           | 无界     |
-| `ConcurrentLinkedQueue` | 无锁（`CAS`）           | 无界     |
+| `ArrayBlockingQueue`    | 加鎖（`ReentrantLock`） | 有界     |
+| `LinkedBlockingQueue`   | 加鎖（`ReentrantLock`） | 有界     |
+| `LinkedTransferQueue`   | 無鎖（`CAS`）           | 無界     |
+| `ConcurrentLinkedQueue` | 無鎖（`CAS`）           | 無界     |
 
-从上表中可以看出：这些队列要不就是加锁有界，要不就是无锁无界。而加锁的队列势必会影响性能，无界的队列又存在内存溢出的风险。
+從上表中可以看出：這些隊列要不就是加鎖有界，要不就是無鎖無界。而加鎖的隊列勢必會影響性能，無界的隊列又存在內存溢出的風險。
 
-因此，一般情况下，我们都是不建议使用 JDK 内置线程安全队列。
+因此，一般情況下，我們都是不建議使用 JDK 內置線程安全隊列。
 
-**Disruptor 就不一样了！它在无锁的情况下还能保证队列有界，并且还是线程安全的。**
+**Disruptor 就不一樣了！它在無鎖的情況下還能保證隊列有界，並且還是線程安全的。**
 
-下面这张图是 Disruptor 官网提供的 Disruptor 和 ArrayBlockingQueue 的延迟直方图对比。
+下面這張圖是 Disruptor 官網提供的 Disruptor 和 ArrayBlockingQueue 的延遲直方圖對比。
 
 ![disruptor-latency-histogram](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/disruptor-latency-histogram.png)
 
-Disruptor 真的很快，关于它为什么这么快这个问题，会在后文介绍到。
+Disruptor 真的很快，關於它爲什麼這麼快這個問題，會在後文介紹到。
 
-此外，Disruptor 还提供了丰富的扩展功能比如支持批量操作、支持多种等待策略。
+此外，Disruptor 還提供了豐富的擴展功能比如支持批量操作、支持多種等待策略。
 
-## Kafka 和 Disruptor 什么区别？
+## Kafka 和 Disruptor 什麼區別？
 
-- **Kafka**：分布式消息队列，一般用在系统或者服务之间的消息传递，还可以被用作流式处理平台。
-- **Disruptor**：内存级别的消息队列，一般用在系统内部中线程间的消息传递。
+- **Kafka**：分佈式消息隊列，一般用在系統或者服務之間的消息傳遞，還可以被用作流式處理平臺。
+- **Disruptor**：內存級別的消息隊列，一般用在系統內部中線程間的消息傳遞。
 
-## 哪些组件用到了 Disruptor？
+## 哪些組件用到了 Disruptor？
 
-用到 Disruptor 的开源项目还是挺多的，这里简单举几个例子：
+用到 Disruptor 的開源項目還是挺多的，這裏簡單舉幾個例子：
 
-- **Log4j2**：Log4j2 是一款常用的日志框架，它基于 Disruptor 来实现异步日志。
-- **SOFATracer**：SOFATracer 是蚂蚁金服开源的分布式应用链路追踪工具，它基于 Disruptor 来实现异步日志。
-- **Storm** : Storm 是一个开源的分布式实时计算系统，它基于 Disruptor 来实现工作进程内发生的消息传递（同一 Storm 节点上的线程间，无需网络通信）。
-- **HBase**：HBase 是一个分布式列存储数据库系统，它基于 Disruptor 来提高写并发性能。
+- **Log4j2**：Log4j2 是一款常用的日誌框架，它基於 Disruptor 來實現異步日誌。
+- **SOFATracer**：SOFATracer 是螞蟻金服開源的分佈式應用鏈路追蹤工具，它基於 Disruptor 來實現異步日誌。
+- **Storm** : Storm 是一個開源的分佈式實時計算系統，它基於 Disruptor 來實現工作進程內發生的消息傳遞（同一 Storm 節點上的線程間，無需網絡通信）。
+- **HBase**：HBase 是一個分佈式列存儲數據庫系統，它基於 Disruptor 來提高寫併發性能。
 - ……
 
 ## Disruptor 核心概念有哪些？
 
-- **Event**：你可以把 Event 理解为存放在队列中等待消费的消息对象。
-- **EventFactory**：事件工厂用于生产事件，我们在初始化 `Disruptor` 类的时候需要用到。
-- **EventHandler**：Event 在对应的 Handler 中被处理，你可以将其理解为生产消费者模型中的消费者。
-- **EventProcessor**：EventProcessor 持有特定消费者(Consumer)的 Sequence，并提供用于调用事件处理实现的事件循环(Event Loop)。
-- **Disruptor**：事件的生产和消费需要用到 `Disruptor` 对象。
-- **RingBuffer**：RingBuffer（环形数组）用于保存事件。
-- **WaitStrategy**：等待策略。决定了没有事件可以消费的时候，事件消费者如何等待新事件的到来。
-- **Producer**：生产者，只是泛指调用 `Disruptor` 对象发布事件的用户代码，Disruptor 没有定义特定接口或类型。
-- **ProducerType**：指定是单个事件发布者模式还是多个事件发布者模式（发布者和生产者的意思类似，我个人比较喜欢用发布者）。
-- **Sequencer**：Sequencer 是 Disruptor 的真正核心。此接口有两个实现类 `SingleProducerSequencer`、`MultiProducerSequencer` ，它们定义在生产者和消费者之间快速、正确地传递数据的并发算法。
+- **Event**：你可以把 Event 理解爲存放在隊列中等待消費的消息對象。
+- **EventFactory**：事件工廠用於生產事件，我們在初始化 `Disruptor` 類的時候需要用到。
+- **EventHandler**：Event 在對應的 Handler 中被處理，你可以將其理解爲生產消費者模型中的消費者。
+- **EventProcessor**：EventProcessor 持有特定消費者(Consumer)的 Sequence，並提供用於調用事件處理實現的事件循環(Event Loop)。
+- **Disruptor**：事件的生產和消費需要用到 `Disruptor` 對象。
+- **RingBuffer**：RingBuffer（環形數組）用於保存事件。
+- **WaitStrategy**：等待策略。決定了沒有事件可以消費的時候，事件消費者如何等待新事件的到來。
+- **Producer**：生產者，只是泛指調用 `Disruptor` 對象發佈事件的用戶代碼，Disruptor 沒有定義特定接口或類型。
+- **ProducerType**：指定是單個事件發佈者模式還是多個事件發佈者模式（發佈者和生產者的意思類似，我個人比較喜歡用發佈者）。
+- **Sequencer**：Sequencer 是 Disruptor 的真正核心。此接口有兩個實現類 `SingleProducerSequencer`、`MultiProducerSequencer` ，它們定義在生產者和消費者之間快速、正確地傳遞數據的併發算法。
 
-下面这张图摘自 Disruptor 官网，展示了 LMAX 系统使用 Disruptor 的示例。
+下面這張圖摘自 Disruptor 官網，展示了 LMAX 系統使用 Disruptor 的示例。
 
-![LMAX 系统使用 Disruptor 的示例](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/disruptor-models.png)
+![LMAX 系統使用 Disruptor 的示例](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/disruptor-models.png)
 
 ## Disruptor 等待策略有哪些？
 
-**等待策略（WaitStrategy）** 决定了没有事件可以消费的时候，事件消费者如何等待新事件的到来。
+**等待策略（WaitStrategy）** 決定了沒有事件可以消費的時候，事件消費者如何等待新事件的到來。
 
-常见的等待策略有下面这些：
+常見的等待策略有下面這些：
 
 ![Disruptor 等待策略](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/DisruptorWaitStrategy.png)
 
-- `BlockingWaitStrategy`：基于 `ReentrantLock`+`Condition` 来实现等待和唤醒操作，实现代码非常简单，是 Disruptor 默认的等待策略。虽然最慢，但也是 CPU 使用率最低和最稳定的选项生产环境推荐使用；
-- `BusySpinWaitStrategy`：性能很好，存在持续自旋的风险，使用不当会造成 CPU 负载 100%，慎用；
-- `LiteBlockingWaitStrategy`：基于 `BlockingWaitStrategy` 的轻量级等待策略，在没有锁竞争的时候会省去唤醒操作，但是作者说测试不充分，因此不建议使用;
-- `TimeoutBlockingWaitStrategy`：带超时的等待策略，超时后会执行业务指定的处理逻辑;
-- `LiteTimeoutBlockingWaitStrategy`：基于`TimeoutBlockingWaitStrategy`的策略，当没有锁竞争的时候会省去唤醒操作;
-- `SleepingWaitStrategy`：三段式策略，第一阶段自旋，第二阶段执行 Thread.yield 让出 CPU，第三阶段睡眠执行时间，反复的睡眠；
-- `YieldingWaitStrategy`：二段式策略，第一阶段自旋，第二阶段执行 Thread.yield 交出 CPU;
-- `PhasedBackoffWaitStrategy`：四段式策略，第一阶段自旋指定次数，第二阶段自旋指定时间，第三阶段执行 `Thread.yield` 交出 CPU，第四阶段调用成员变量的`waitFor`方法，该成员变量可以被设置为`BlockingWaitStrategy`、`LiteBlockingWaitStrategy`、`SleepingWaitStrategy`三个中的一个。
+- `BlockingWaitStrategy`：基於 `ReentrantLock`+`Condition` 來實現等待和喚醒操作，實現代碼非常簡單，是 Disruptor 默認的等待策略。雖然最慢，但也是 CPU 使用率最低和最穩定的選項生產環境推薦使用；
+- `BusySpinWaitStrategy`：性能很好，存在持續自旋的風險，使用不當會造成 CPU 負載 100%，慎用；
+- `LiteBlockingWaitStrategy`：基於 `BlockingWaitStrategy` 的輕量級等待策略，在沒有鎖競爭的時候會省去喚醒操作，但是作者說測試不充分，因此不建議使用;
+- `TimeoutBlockingWaitStrategy`：帶超時的等待策略，超時後會執行業務指定的處理邏輯;
+- `LiteTimeoutBlockingWaitStrategy`：基於`TimeoutBlockingWaitStrategy`的策略，當沒有鎖競爭的時候會省去喚醒操作;
+- `SleepingWaitStrategy`：三段式策略，第一階段自旋，第二階段執行 Thread.yield 讓出 CPU，第三階段睡眠執行時間，反覆的睡眠；
+- `YieldingWaitStrategy`：二段式策略，第一階段自旋，第二階段執行 Thread.yield 交出 CPU;
+- `PhasedBackoffWaitStrategy`：四段式策略，第一階段自旋指定次數，第二階段自旋指定時間，第三階段執行 `Thread.yield` 交出 CPU，第四階段調用成員變量的`waitFor`方法，該成員變量可以被設置爲`BlockingWaitStrategy`、`LiteBlockingWaitStrategy`、`SleepingWaitStrategy`三個中的一個。
 
-## Disruptor 为什么这么快？
+## Disruptor 爲什麼這麼快？
 
-- **RingBuffer（环形数组）** : Disruptor 内部的 RingBuffer 是通过数组实现的。由于这个数组中的所有元素在初始化时一次性全部创建，因此这些元素的内存地址一般来说是连续的。这样做的好处是，当生产者不断往 RingBuffer 中插入新的事件对象时，这些事件对象的内存地址就能够保持连续，从而利用 CPU 缓存的局部性原理，将相邻的事件对象一起加载到缓存中，提高程序的性能。这类似于 MySQL 的预读机制，将连续的几个页预读到内存里。除此之外，RingBuffer 基于数组还支持批量操作（一次处理多个元素）、还可以避免频繁的内存分配和垃圾回收（RingBuffer 是一个固定大小的数组，当向数组中添加新元素时，如果数组已满，则新元素将覆盖掉最旧的元素）。
-- **避免了伪共享问题**：CPU 缓存内部是按照 Cache Line（缓存行）管理的，一般的 Cache Line 大小在 64 字节左右。Disruptor 为了确保目标字段独占一个 Cache Line，会在目标字段前后增加字节填充（前 56 个字节和后 56 个字节），这样可以避免 Cache Line 的伪共享（False Sharing）问题。同时，为了让 RingBuffer 存放数据的数组独占缓存行，数组的设计为 无效填充（128 字节）+ 有效数据。
-- **无锁设计**：Disruptor 采用无锁设计，避免了传统锁机制带来的竞争和延迟。Disruptor 的无锁实现起来比较复杂，主要是基于 CAS、内存屏障（Memory Barrier）、RingBuffer 等技术实现的。
+- **RingBuffer（環形數組）** : Disruptor 內部的 RingBuffer 是通過數組實現的。由於這個數組中的所有元素在初始化時一次性全部創建，因此這些元素的內存地址一般來說是連續的。這樣做的好處是，當生產者不斷往 RingBuffer 中插入新的事件對象時，這些事件對象的內存地址就能夠保持連續，從而利用 CPU 緩存的局部性原理，將相鄰的事件對象一起加載到緩存中，提高程序的性能。這類似於 MySQL 的預讀機制，將連續的幾個頁預讀到內存裏。除此之外，RingBuffer 基於數組還支持批量操作（一次處理多個元素）、還可以避免頻繁的內存分配和垃圾回收（RingBuffer 是一個固定大小的數組，當向數組中添加新元素時，如果數組已滿，則新元素將覆蓋掉最舊的元素）。
+- **避免了僞共享問題**：CPU 緩存內部是按照 Cache Line（緩存行）管理的，一般的 Cache Line 大小在 64 字節左右。Disruptor 爲了確保目標字段獨佔一個 Cache Line，會在目標字段前後增加字節填充（前 56 個字節和後 56 個字節），這樣可以避免 Cache Line 的僞共享（False Sharing）問題。同時，爲了讓 RingBuffer 存放數據的數組獨佔緩存行，數組的設計爲 無效填充（128 字節）+ 有效數據。
+- **無鎖設計**：Disruptor 採用無鎖設計，避免了傳統鎖機制帶來的競爭和延遲。Disruptor 的無鎖實現起來比較複雜，主要是基於 CAS、內存屏障（Memory Barrier）、RingBuffer 等技術實現的。
 
-综上所述，Disruptor 之所以能够如此快，是基于一系列优化策略的综合作用，既充分利用了现代 CPU 缓存结构的特点，又避免了常见的并发问题和性能瓶颈。
+綜上所述，Disruptor 之所以能夠如此快，是基於一系列優化策略的綜合作用，既充分利用了現代 CPU 緩存結構的特點，又避免了常見的併發問題和性能瓶頸。
 
-关于 Disruptor 高性能队列原理的详细介绍，可以查看这篇文章：[Disruptor 高性能队列原理浅析](https://qin.news/disruptor/) （参考了美团技术团队的[高性能队列——Disruptor](https://tech.meituan.com/2016/11/18/disruptor.html)这篇文章）。
+關於 Disruptor 高性能隊列原理的詳細介紹，可以查看這篇文章：[Disruptor 高性能隊列原理淺析](https://qin.news/disruptor/) （參考了美團技術團隊的[高性能隊列——Disruptor](https://tech.meituan.com/2016/11/18/disruptor.html)這篇文章）。
 
-🌈 这里额外补充一点：**数组中对象元素地址连续为什么可以提高性能？**
+🌈 這裏額外補充一點：**數組中對象元素地址連續爲什麼可以提高性能？**
 
-CPU 缓存是通过将最近使用的数据存储在高速缓存中来实现更快的读取速度，并使用预取机制提前加载相邻内存的数据以利用局部性原理。
+CPU 緩存是通過將最近使用的數據存儲在高速緩存中來實現更快的讀取速度，並使用預取機制提前加載相鄰內存的數據以利用局部性原理。
 
-在计算机系统中，CPU 主要访问高速缓存和内存。高速缓存是一种速度非常快、容量相对较小的内存，通常被分为多级缓存，其中 L1、L2、L3 分别表示一级缓存、二级缓存、三级缓存。越靠近 CPU 的缓存，速度越快，容量也越小。相比之下，内存容量相对较大，但速度较慢。
+在計算機系統中，CPU 主要訪問高速緩存和內存。高速緩存是一種速度非常快、容量相對較小的內存，通常被分爲多級緩存，其中 L1、L2、L3 分別表示一級緩存、二級緩存、三級緩存。越靠近 CPU 的緩存，速度越快，容量也越小。相比之下，內存容量相對較大，但速度較慢。
 
-![CPU 缓存模型示意图](https://oss.javaguide.cn/github/javaguide/java/concurrent/cpu-cache.png)
+![CPU 緩存模型示意圖](https://oss.javaguide.cn/github/javaguide/java/concurrent/cpu-cache.png)
 
-为了加速数据的读取过程，CPU 会先将数据从内存中加载到高速缓存中，如果下一次需要访问相同的数据，就可以直接从高速缓存中读取，而不需要再次访问内存。这就是所谓的 **缓存命中** 。另外，为了利用 **局部性原理** ，CPU 还会根据之前访问的内存地址预取相邻的内存数据，因为在程序中，连续的内存地址通常会被频繁访问到，这样做可以提高数据的缓存命中率，进而提高程序的性能。
+爲了加速數據的讀取過程，CPU 會先將數據從內存中加載到高速緩存中，如果下一次需要訪問相同的數據，就可以直接從高速緩存中讀取，而不需要再次訪問內存。這就是所謂的 **緩存命中** 。另外，爲了利用 **局部性原理** ，CPU 還會根據之前訪問的內存地址預取相鄰的內存數據，因爲在程序中，連續的內存地址通常會被頻繁訪問到，這樣做可以提高數據的緩存命中率，進而提高程序的性能。
 
-## 参考
+## 參考
 
 - Disruptor 高性能之道-等待策略：<<http://wuwenliang.net/2022/02/28/Disruptor> 高性能之道-等待策略/>
-- 《Java 并发编程实战》- 40 | 案例分析（三）：高性能队列 Disruptor：<https://time.geekbang.org/column/article/98134>
+- 《Java 併發編程實戰》- 40 | 案例分析（三）：高性能隊列 Disruptor：<https://time.geekbang.org/column/article/98134>
 
 <!-- @include: @article-footer.snippet.md -->

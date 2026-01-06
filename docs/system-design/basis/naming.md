@@ -1,76 +1,76 @@
 ---
-title: 代码命名指南
-category: 代码质量
+title: 代碼命名指南
+category: 代碼質量
 ---
 
-我还记得我刚工作那一段时间， 项目 Code Review 的时候，我经常因为变量命名不规范而被 “diss”!
+我還記得我剛工作那一段時間， 項目 Code Review 的時候，我經常因爲變量命名不規範而被 “diss”!
 
-究其原因还是自己那会经验不足，而且，大学那会写项目的时候不太注意这些问题，想着只要把功能实现出来就行了。
+究其原因還是自己那會經驗不足，而且，大學那會寫項目的時候不太注意這些問題，想着只要把功能實現出來就行了。
 
-但是，工作中就不一样，为了代码的可读性、可维护性，项目组对于代码质量的要求还是很高的！
+但是，工作中就不一樣，爲了代碼的可讀性、可維護性，項目組對於代碼質量的要求還是很高的！
 
-前段时间，项目组新来的一个实习生也经常在 Code Review 因为变量命名不规范而被 “diss”，这让我想到自己刚到公司写代码那会的日子。
+前段時間，項目組新來的一個實習生也經常在 Code Review 因爲變量命名不規範而被 “diss”，這讓我想到自己剛到公司寫代碼那會的日子。
 
-于是，我就简单写了这篇关于变量命名规范的文章，希望能对同样有此困扰的小伙伴提供一些帮助。
+於是，我就簡單寫了這篇關於變量命名規範的文章，希望能對同樣有此困擾的小夥伴提供一些幫助。
 
-确实，编程过程中，有太多太多让我们头疼的事情了，比如命名、维护其他人的代码、写测试、与其他人沟通交流等等。
+確實，編程過程中，有太多太多讓我們頭疼的事情了，比如命名、維護其他人的代碼、寫測試、與其他人溝通交流等等。
 
-据说之前在 Quora 网站，由接近 5000 名程序员票选出来的最难的事情就是“命名”。
+據說之前在 Quora 網站，由接近 5000 名程序員票選出來的最難的事情就是“命名”。
 
-大名鼎鼎的《重构》的作者老马（Martin Fowler）曾经在[TwoHardThings](https://martinfowler.com/bliki/TwoHardThings.html)这篇文章中提到过 CS 领域有两大最难的事情：一是 **缓存失效** ，一是 **程序命名** 。
+大名鼎鼎的《重構》的作者老馬（Martin Fowler）曾經在[TwoHardThings](https://martinfowler.com/bliki/TwoHardThings.html)這篇文章中提到過 CS 領域有兩大最難的事情：一是 **緩存失效** ，一是 **程序命名** 。
 
 ![](https://oss.javaguide.cn/java-guide-blog/marting-naming.png)
 
-这个句话实际上也是老马引用别人的，类似的表达还有很多。比如分布式系统领域有两大最难的事情：一是 **保证消息顺序** ，一是 **严格一次传递** 。
+這個句話實際上也是老馬引用別人的，類似的表達還有很多。比如分佈式系統領域有兩大最難的事情：一是 **保證消息順序** ，一是 **嚴格一次傳遞** 。
 
 ![](https://oss.javaguide.cn/java-guide-blog/20210629104844645.png)
 
-今天咱们就单独拎出 “**命名**” 来聊聊！
+今天咱們就單獨拎出 “**命名**” 來聊聊！
 
-这篇文章配合我之前发的 [《编码 5 分钟，命名 2 小时？史上最全的 Java 命名规范参考！》](https://mp.weixin.qq.com/s?__biz=Mzg2OTA0Njk0OA==&mid=2247486449&idx=1&sn=c3b502529ff991c7180281bcc22877af&chksm=cea2443af9d5cd2c1c87049ed15ccf6f88275419c7dbe542406166a703b27d0f3ecf2af901f8&token=999884676&lang=zh_CN#rd) 这篇文章阅读效果更佳哦！
+這篇文章配合我之前發的 [《編碼 5 分鐘，命名 2 小時？史上最全的 Java 命名規範參考！》](https://mp.weixin.qq.com/s?__biz=Mzg2OTA0Njk0OA==&mid=2247486449&idx=1&sn=c3b502529ff991c7180281bcc22877af&chksm=cea2443af9d5cd2c1c87049ed15ccf6f88275419c7dbe542406166a703b27d0f3ecf2af901f8&token=999884676&lang=zh_CN#rd) 這篇文章閱讀效果更佳哦！
 
-## 为什么需要重视命名？
+## 爲什麼需要重視命名？
 
-咱们需要先搞懂为什么要重视编程中的命名这一行为，它对于我们的编码工作有着什么意义。
+咱們需要先搞懂爲什麼要重視編程中的命名這一行爲，它對於我們的編碼工作有着什麼意義。
 
-**为什么命名很重要呢？** 这是因为 **好的命名即是注释，别人一看到你的命名就知道你的变量、方法或者类是做什么的！**
+**爲什麼命名很重要呢？** 這是因爲 **好的命名即是註釋，別人一看到你的命名就知道你的變量、方法或者類是做什麼的！**
 
-简单来说就是 **别人根据你的命名就能知道你的代码要表达的意思** （不过，前提这个人也要有基本的英语知识，对于一些编程中常见的单词比较熟悉）。
+簡單來說就是 **別人根據你的命名就能知道你的代碼要表達的意思** （不過，前提這個人也要有基本的英語知識，對於一些編程中常見的單詞比較熟悉）。
 
-简单举个例子说明一下命名的重要性。
+簡單舉個例子說明一下命名的重要性。
 
-《Clean Code》这本书明确指出：
+《Clean Code》這本書明確指出：
 
-> **好的代码本身就是注释，我们要尽量规范和美化自己的代码来减少不必要的注释。**
+> **好的代碼本身就是註釋，我們要儘量規範和美化自己的代碼來減少不必要的註釋。**
 >
-> **若编程语言足够有表达力，就不需要注释，尽量通过代码来阐述。**
+> **若編程語言足夠有表達力，就不需要註釋，儘量通過代碼來闡述。**
 >
-> 举个例子：
+> 舉個例子：
 >
-> 去掉下面复杂的注释，只需要创建一个与注释所言同一事物的函数即可
+> 去掉下面複雜的註釋，只需要創建一個與註釋所言同一事物的函數即可
 >
 > ```java
 > // check to see if the employee is eligible for full benefits
 > if ((employee.flags & HOURLY_FLAG) && (employee.age > 65))
 > ```
 >
-> 应替换为
+> 應替換爲
 >
 > ```java
 > if (employee.isEligibleForFullBenefits())
 > ```
 
-## 常见命名规则以及适用场景
+## 常見命名規則以及適用場景
 
-这里只介绍 3 种最常见的命名规范。
+這裏只介紹 3 種最常見的命名規範。
 
-### 驼峰命名法（CamelCase）
+### 駝峯命名法（CamelCase）
 
-驼峰命名法应该我们最常见的一个，这种命名方式使用大小写混合的格式来区别各个单词，并且单词之间不使用空格隔开或者连接字符连接的命名方式
+駝峯命名法應該我們最常見的一個，這種命名方式使用大小寫混合的格式來區別各個單詞，並且單詞之間不使用空格隔開或者連接字符連接的命名方式
 
-#### 大驼峰命名法（UpperCamelCase）
+#### 大駝峯命名法（UpperCamelCase）
 
-**类名需要使用大驼峰命名法（UpperCamelCase）**
+**類名需要使用大駝峯命名法（UpperCamelCase）**
 
 正例：
 
@@ -84,9 +84,9 @@ ServiceDiscovery、ServiceInstance、LruCacheFactory
 serviceDiscovery、Serviceinstance、LRUCacheFactory
 ```
 
-#### 小驼峰命名法（lowerCamelCase）
+#### 小駝峯命名法（lowerCamelCase）
 
-**方法名、参数名、成员变量、局部变量需要使用小驼峰命名法（lowerCamelCase）。**
+**方法名、參數名、成員變量、局部變量需要使用小駝峯命名法（lowerCamelCase）。**
 
 正例：
 
@@ -106,13 +106,13 @@ Uservice user_service
 
 ### 蛇形命名法（snake_case）
 
-**测试方法名、常量、枚举名称需要使用蛇形命名法（snake_case）**
+**測試方法名、常量、枚舉名稱需要使用蛇形命名法（snake_case）**
 
-在蛇形命名法中，各个单词之间通过下划线“\_”连接，比如`should_get_200_status_code_when_request_is_valid`、`CLIENT_CONNECT_SERVER_FAILURE`。
+在蛇形命名法中，各個單詞之間通過下劃線“\_”連接，比如`should_get_200_status_code_when_request_is_valid`、`CLIENT_CONNECT_SERVER_FAILURE`。
 
-蛇形命名法的优势是命名所需要的单词比较多的时候，比如我把上面的命名通过小驼峰命名法给大家看一下：“shouldGet200StatusCodeWhenRequestIsValid”。
+蛇形命名法的優勢是命名所需要的單詞比較多的時候，比如我把上面的命名通過小駝峯命名法給大家看一下：“shouldGet200StatusCodeWhenRequestIsValid”。
 
-感觉如何？ 相比于使用蛇形命名法（snake_case）来说是不是不那么易读？
+感覺如何？ 相比於使用蛇形命名法（snake_case）來說是不是不那麼易讀？
 
 正例：
 
@@ -134,41 +134,41 @@ void shouldGet200StatusCodeWhenRequestIsValid() {
 
 ### 串式命名法（kebab-case）
 
-在串式命名法中，各个单词之间通过连接符“-”连接，比如`dubbo-registry`。
+在串式命名法中，各個單詞之間通過連接符“-”連接，比如`dubbo-registry`。
 
-建议项目文件夹名称使用串式命名法（kebab-case），比如 dubbo 项目的各个模块的命名是下面这样的。
+建議項目文件夾名稱使用串式命名法（kebab-case），比如 dubbo 項目的各個模塊的命名是下面這樣的。
 
 ![](https://oss.javaguide.cn/java-guide-blog/dubbo-naming.png)
 
-## 常见命名规范
+## 常見命名規範
 
-### Java 语言基本命名规范
+### Java 語言基本命名規範
 
-**1、类名需要使用大驼峰命名法（UpperCamelCase）风格。方法名、参数名、成员变量、局部变量需要使用小驼峰命名法（lowerCamelCase）。**
+**1、類名需要使用大駝峯命名法（UpperCamelCase）風格。方法名、參數名、成員變量、局部變量需要使用小駝峯命名法（lowerCamelCase）。**
 
-**2、测试方法名、常量、枚举名称需要使用蛇形命名法（snake_case）**，比如`should_get_200_status_code_when_request_is_valid`、`CLIENT_CONNECT_SERVER_FAILURE`。并且，**测试方法名称要求全部小写，常量以及枚举名称需要全部大写。**
+**2、測試方法名、常量、枚舉名稱需要使用蛇形命名法（snake_case）**，比如`should_get_200_status_code_when_request_is_valid`、`CLIENT_CONNECT_SERVER_FAILURE`。並且，**測試方法名稱要求全部小寫，常量以及枚舉名稱需要全部大寫。**
 
-**3、项目文件夹名称使用串式命名法（kebab-case），比如`dubbo-registry`。**
+**3、項目文件夾名稱使用串式命名法（kebab-case），比如`dubbo-registry`。**
 
-**4、包名统一使用小写，尽量使用单个名词作为包名，各个单词通过 "." 分隔符连接，并且各个单词必须为单数。**
+**4、包名統一使用小寫，儘量使用單個名詞作爲包名，各個單詞通過 "." 分隔符連接，並且各個單詞必須爲單數。**
 
 正例：`org.apache.dubbo.common.threadlocal`
 
 反例：~~`org.apache_dubbo.Common.threadLocals`~~
 
-**5、抽象类命名使用 Abstract 开头**。
+**5、抽象類命名使用 Abstract 開頭**。
 
 ```java
-//为远程传输部分抽象出来的一个抽象类（出处：Dubbo源码）
+//爲遠程傳輸部分抽象出來的一個抽象類（出處：Dubbo源碼）
 public abstract class AbstractClient extends AbstractEndpoint implements Client {
 
 }
 ```
 
-**6、异常类命名使用 Exception 结尾。**
+**6、異常類命名使用 Exception 結尾。**
 
 ```java
-//自定义的 NoSuchMethodException（出处：Dubbo源码）
+//自定義的 NoSuchMethodException（出處：Dubbo源碼）
 public class NoSuchMethodException extends RuntimeException {
     private static final long serialVersionUID = -2725364246023268766L;
 
@@ -182,70 +182,70 @@ public class NoSuchMethodException extends RuntimeException {
 }
 ```
 
-**7、测试类命名以它要测试的类的名称开始，以 Test 结尾。**
+**7、測試類命名以它要測試的類的名稱開始，以 Test 結尾。**
 
 ```java
-//为 AnnotationUtils 类写的测试类（出处：Dubbo源码）
+//爲 AnnotationUtils 類寫的測試類（出處：Dubbo源碼）
 public class AnnotationUtilsTest {
   ......
 }
 ```
 
-POJO 类中布尔类型的变量，都不要加 is 前缀，否则部分框架解析会引起序列化错误。
+POJO 類中布爾類型的變量，都不要加 is 前綴，否則部分框架解析會引起序列化錯誤。
 
-如果模块、接口、类、方法使用了设计模式，在命名时需体现出具体模式。
+如果模塊、接口、類、方法使用了設計模式，在命名時需體現出具體模式。
 
-### 命名易读性规范
+### 命名易讀性規範
 
-**1、为了能让命名更加易懂和易读，尽量不要缩写/简写单词，除非这些单词已经被公认可以被这样缩写/简写。比如 `CustomThreadFactory` 不可以被写成 ~~`CustomTF` 。**
+**1、爲了能讓命名更加易懂和易讀，儘量不要縮寫/簡寫單詞，除非這些單詞已經被公認可以被這樣縮寫/簡寫。比如 `CustomThreadFactory` 不可以被寫成 ~~`CustomTF` 。**
 
-**2、命名不像函数一样要尽量追求短，可读性强的名字优先于简短的名字，虽然可读性强的名字会比较长一点。** 这个对应我们上面说的第 1 点。
+**2、命名不像函數一樣要儘量追求短，可讀性強的名字優先於簡短的名字，雖然可讀性強的名字會比較長一點。** 這個對應我們上面說的第 1 點。
 
-**3、避免无意义的命名，你起的每一个名字都要能表明意思。**
+**3、避免無意義的命名，你起的每一個名字都要能表明意思。**
 
 正例：`UserService userService;` `int userCount`;
 
 反例: ~~`UserService service`~~ ~~`int count`~~
 
-**4、避免命名过长（50 个字符以内最好），过长的命名难以阅读并且丑陋。**
+**4、避免命名過長（50 個字符以內最好），過長的命名難以閱讀並且醜陋。**
 
-**5、不要使用拼音，更不要使用中文。** 不过像 alibaba、wuhan、taobao 这种国际通用名词可以当做英文来看待。
+**5、不要使用拼音，更不要使用中文。** 不過像 alibaba、wuhan、taobao 這種國際通用名詞可以當做英文來看待。
 
 正例：discount
 
 反例：~~dazhe~~
 
-## Codelf:变量命名神器?
+## Codelf:變量命名神器?
 
-这是一个由国人开发的网站，网上有很多人称其为变量命名神器， 我在实际使用了几天之后感觉没那么好用。小伙伴们可以自行体验一下，然后再给出自己的判断。
+這是一個由國人開發的網站，網上有很多人稱其爲變量命名神器， 我在實際使用了幾天之後感覺沒那麼好用。小夥伴們可以自行體驗一下，然後再給出自己的判斷。
 
-Codelf 提供了在线网站版本，网址：[https://unbug.github.io/codelf/](https://unbug.github.io/codelf/)，具体使用情况如下：
+Codelf 提供了在線網站版本，網址：[https://unbug.github.io/codelf/](https://unbug.github.io/codelf/)，具體使用情況如下：
 
-我选择了 Java 编程语言，然后搜索了“序列化”这个关键词，然后它就返回了很多关于序列化的命名。
+我選擇了 Java 編程語言，然後搜索了“序列化”這個關鍵詞，然後它就返回了很多關於序列化的命名。
 
 ![](./pictures/Codelf.png)
 
-并且，Codelf 还提供了 VS code 插件，看这个评价，看来大家还是很喜欢这款命名工具的。
+並且，Codelf 還提供了 VS code 插件，看這個評價，看來大家還是很喜歡這款命名工具的。
 
 ![](./pictures/vscode-codelf.png)
 
-## 相关阅读推荐
+## 相關閱讀推薦
 
-1. 《阿里巴巴 Java 开发手册》
+1. 《阿里巴巴 Java 開發手冊》
 2. 《Clean Code》
-3. Google Java 代码指南：<https://google.github.io/styleguide/javaguide.html>
-4. 告别编码 5 分钟，命名 2 小时！史上最全的 Java 命名规范参考：<https://www.cnblogs.com/liqiangchn/p/12000361.html>
+3. Google Java 代碼指南：<https://google.github.io/styleguide/javaguide.html>
+4. 告別編碼 5 分鐘，命名 2 小時！史上最全的 Java 命名規範參考：<https://www.cnblogs.com/liqiangchn/p/12000361.html>
 
-## 总结
+## 總結
 
-作为一个合格的程序员，小伙伴们应该都知道代码表义的重要性。想要写出高质量代码，好的命名就是第一步！
+作爲一個合格的程序員，小夥伴們應該都知道代碼表義的重要性。想要寫出高質量代碼，好的命名就是第一步！
 
-好的命名对于其他人（包括你自己）理解你的代码有着很大的帮助！你的代码越容易被理解，可维护性就越强，侧面也就说明你的代码设计的也就越好！
+好的命名對於其他人（包括你自己）理解你的代碼有着很大的幫助！你的代碼越容易被理解，可維護性就越強，側面也就說明你的代碼設計的也就越好！
 
-在日常编码过程中，我们需要谨记常见命名规范比如类名需要使用大驼峰命名法、不要使用拼音，更不要使用中文……。
+在日常編碼過程中，我們需要謹記常見命名規範比如類名需要使用大駝峯命名法、不要使用拼音，更不要使用中文……。
 
-另外，国人开发的一个叫做 Codelf 的网站被很多人称为“变量命名神器”，当你为命名而头疼的时候，你可以去参考一下上面提供的一些命名示例。
+另外，國人開發的一個叫做 Codelf 的網站被很多人稱爲“變量命名神器”，當你爲命名而頭疼的時候，你可以去參考一下上面提供的一些命名示例。
 
-最后，祝愿大家都不用再为命名而困扰!
+最後，祝願大家都不用再爲命名而困擾!
 
 <!-- @include: @article-footer.snippet.md -->

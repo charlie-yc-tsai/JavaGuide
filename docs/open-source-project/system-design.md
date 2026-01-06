@@ -1,251 +1,251 @@
 ---
-title: Java 优质开源系统设计项目
-category: 开源项目
+title: Java 優質開源系統設計項目
+category: 開源項目
 icon: "xitongsheji"
 ---
 
-## 基础框架
+## 基礎框架
 
 ### Web 框架
 
-- [Spring Boot](https://github.com/spring-projects/spring-boot "spring-boot")：Spring Boot 可以轻松创建独立的生产级基于 Spring 的应用程序，内置 web 服务器让你可以像运行普通 Java 程序一样运行项 目。另外，大部分 Spring Boot 项目只需要少量的配置即可，这有别于 Spring 的重配置。
-- [SOFABoot](https://github.com/sofastack/sofa-boot)：SOFABoot 基于 Spring Boot ，不过在其基础上增加了 Readiness Check，类隔离，日志空间隔离等等能力。 配套提供的还有：SOFARPC（RPC 框架）、SOFABolt（基于 Netty 的远程通信框架）、SOFARegistry（注册中心）...详情请参考：[SOFAStack](https://github.com/sofastack) 。
-- [Solon](https://gitee.com/opensolon/solon)：国产面向全场景的 Java 企业级应用开发框架。
-- [Javalin](https://github.com/tipsy/javalin)：一个轻量级的 Web 框架，同时支持 Java 和 Kotlin，被微软、红帽、Uber 等公司使用。
+- [Spring Boot](https://github.com/spring-projects/spring-boot "spring-boot")：Spring Boot 可以輕鬆創建獨立的生產級基於 Spring 的應用程序，內置 web 服務器讓你可以像運行普通 Java 程序一樣運行項 目。另外，大部分 Spring Boot 項目只需要少量的配置即可，這有別於 Spring 的重配置。
+- [SOFABoot](https://github.com/sofastack/sofa-boot)：SOFABoot 基於 Spring Boot ，不過在其基礎上增加了 Readiness Check，類隔離，日誌空間隔離等等能力。 配套提供的還有：SOFARPC（RPC 框架）、SOFABolt（基於 Netty 的遠程通信框架）、SOFARegistry（註冊中心）...詳情請參考：[SOFAStack](https://github.com/sofastack) 。
+- [Solon](https://gitee.com/opensolon/solon)：國產面向全場景的 Java 企業級應用開發框架。
+- [Javalin](https://github.com/tipsy/javalin)：一個輕量級的 Web 框架，同時支持 Java 和 Kotlin，被微軟、紅帽、Uber 等公司使用。
 - [Play Framework](https://github.com/playframework/playframework)：面向 Java 和 Scala 的高速 Web 框架。
-- [Blade](https://github.com/lets-blade/blade)：一款追求简约、高效的 Web 框架，基于 Java8 + Netty4。
+- [Blade](https://github.com/lets-blade/blade)：一款追求簡約、高效的 Web 框架，基於 Java8 + Netty4。
 
-### 微服务/云原生
+### 微服務/雲原生
 
-- [Armeria](https://github.com/line/armeria)：适合任何情况的微服务框架。你可以用你喜欢的技术构建任何类型的微服务，包括[gRPC](https://grpc.io/)、 [Thrift](https://thrift.apache.org/)、[Kotlin](https://kotlinlang.org/)、 [Retrofit](https://square.github.io/retrofit/)、[Reactive Streams](https://www.reactive-streams.org/)、 [Spring Boot](https://spring.io/projects/spring-boot)和[Dropwizard](https://www.dropwizard.io/)
-- [Quarkus](https://github.com/quarkusio/quarkus) : 用于编写 Java 应用程序的云原生和容器优先的框架。
-- [Helidon](https://github.com/helidon-io/helidon)：一组用于编写微服务的 Java 库，支持 Helidon MP 和 Helidon SE 两种编程模型。
+- [Armeria](https://github.com/line/armeria)：適合任何情況的微服務框架。你可以用你喜歡的技術構建任何類型的微服務，包括[gRPC](https://grpc.io/)、 [Thrift](https://thrift.apache.org/)、[Kotlin](https://kotlinlang.org/)、 [Retrofit](https://square.github.io/retrofit/)、[Reactive Streams](https://www.reactive-streams.org/)、 [Spring Boot](https://spring.io/projects/spring-boot)和[Dropwizard](https://www.dropwizard.io/)
+- [Quarkus](https://github.com/quarkusio/quarkus) : 用於編寫 Java 應用程序的雲原生和容器優先的框架。
+- [Helidon](https://github.com/helidon-io/helidon)：一組用於編寫微服務的 Java 庫，支持 Helidon MP 和 Helidon SE 兩種編程模型。
 
-### API 文档
+### API 文檔
 
-- [Swagger](https://swagger.io/) ：较主流的 RESTful 风格的 API 文档工具，提供了一套工具和规范，让开发人员能够更轻松地创建和维护可读性强、易于使用和交互的 API 文档。
-- [Knife4j](https://doc.xiaominfo.com/)：集 Swagger2 和 OpenAPI3 为一体的增强解决方案。
+- [Swagger](https://swagger.io/) ：較主流的 RESTful 風格的 API 文檔工具，提供了一套工具和規範，讓開發人員能夠更輕鬆地創建和維護可讀性強、易於使用和交互的 API 文檔。
+- [Knife4j](https://doc.xiaominfo.com/)：集 Swagger2 和 OpenAPI3 爲一體的增強解決方案。
 
 ### Bean 映射
 
-- [MapStruct](https://github.com/mapstruct/mapstruct)（推荐）：满足 JSR269 规范的一个 Java 注解处理器，用于为 Java Bean 生成类型安全且高性能的映射。它基于编译阶段生成 get/set 代码，此实现过程中没有反射，不会造成额外的性能损失。
-- [MapStruct Plus](https://github.com/linpeilie/mapstruct-plus)：MapStruct 增强版本，支持自动生成 Mapper 接口。
-- [JMapper](https://github.com/jmapper-framework/jmapper-core) : 一个高性能且易于使用的 Bean 映射框架。
+- [MapStruct](https://github.com/mapstruct/mapstruct)（推薦）：滿足 JSR269 規範的一個 Java 註解處理器，用於爲 Java Bean 生成類型安全且高性能的映射。它基於編譯階段生成 get/set 代碼，此實現過程中沒有反射，不會造成額外的性能損失。
+- [MapStruct Plus](https://github.com/linpeilie/mapstruct-plus)：MapStruct 增強版本，支持自動生成 Mapper 接口。
+- [JMapper](https://github.com/jmapper-framework/jmapper-core) : 一個高性能且易於使用的 Bean 映射框架。
 
 ### 其他
 
-- [Guice](https://github.com/google/guice)：Google 开源的一个轻量级依赖注入框架，相当于一个功能极简化的轻量级 Spring Boot。在某些情况下非常实用，就比如说我们的项目只需要使用依赖注入，不需要 AOP 等功能特性。
-- [Spring Batch](https://github.com/spring-projects/spring-batch) : Spring Batch 是一个轻量级但功能又十分全面的批处理框架，主要用于批处理场景比如从数据库、文件或队列中读取大量记录。不过，需要注意的是：Spring Batch 不是调度框架。商业和开源领域都有许多优秀的企业调度框架比如 Quartz、XXL-JOB、Elastic-Job。它旨在与调度程序一起工作，而不是取代调度程序。
+- [Guice](https://github.com/google/guice)：Google 開源的一個輕量級依賴注入框架，相當於一個功能極簡化的輕量級 Spring Boot。在某些情況下非常實用，就比如說我們的項目只需要使用依賴注入，不需要 AOP 等功能特性。
+- [Spring Batch](https://github.com/spring-projects/spring-batch) : Spring Batch 是一個輕量級但功能又十分全面的批處理框架，主要用於批處理場景比如從數據庫、文件或隊列中讀取大量記錄。不過，需要注意的是：Spring Batch 不是調度框架。商業和開源領域都有許多優秀的企業調度框架比如 Quartz、XXL-JOB、Elastic-Job。它旨在與調度程序一起工作，而不是取代調度程序。
 
-## 认证授权
+## 認證授權
 
-### 权限认证
+### 權限認證
 
-- [Sa-Token](https://github.com/dromara/sa-token)：轻量级 Java 权限认证框架。支持认证授权、单点登录、踢人下线、自动续签等功能。相比于 Spring Security 和 Shiro 来说，Sa-Token 内置的开箱即用的功能更多，使用也更简单。
-- [Spring Security](https://github.com/spring-projects/spring-security)：Spring 官方安全框架，能够用于身份验证、授权、加密和会话管理，是目前使用最广泛的 Java 安全框架。
-- [Shiro](https://github.com/apache/shiro)：Java 安全框架，功能和 Spring Security 类似，但使用起来更简单。
+- [Sa-Token](https://github.com/dromara/sa-token)：輕量級 Java 權限認證框架。支持認證授權、單點登錄、踢人下線、自動續簽等功能。相比於 Spring Security 和 Shiro 來說，Sa-Token 內置的開箱即用的功能更多，使用也更簡單。
+- [Spring Security](https://github.com/spring-projects/spring-security)：Spring 官方安全框架，能夠用於身份驗證、授權、加密和會話管理，是目前使用最廣泛的 Java 安全框架。
+- [Shiro](https://github.com/apache/shiro)：Java 安全框架，功能和 Spring Security 類似，但使用起來更簡單。
 
-### 第三方登录
+### 第三方登錄
 
-- [WxJava](https://github.com/Wechat-Group/WxJava) : WxJava （微信开发 Java SDK），支持包括微信支付、开放平台、小程序、企业微信/企业号和公众号等的后端开发。
-- [JustAuth](https://github.com/justauth/JustAuth)：小而全而美的第三方登录开源组件。目前已经集成了诸如：GitHub、Gitee、支付宝、新浪微博、微信、Google、Facebook、Twitter、StackOverflow 等国内外数十家第三方平台。
+- [WxJava](https://github.com/Wechat-Group/WxJava) : WxJava （微信開發 Java SDK），支持包括微信支付、開放平臺、小程序、企業微信/企業號和公衆號等的後端開發。
+- [JustAuth](https://github.com/justauth/JustAuth)：小而全而美的第三方登錄開源組件。目前已經集成了諸如：GitHub、Gitee、支付寶、新浪微博、微信、Google、Facebook、Twitter、StackOverflow 等國內外數十家第三方平臺。
 
-### 单点登录（SSO）
+### 單點登錄（SSO）
 
-- [CAS](https://github.com/apereo/cas)：企业多语言网络单点登录解决方案。
-- [MaxKey](https://gitee.com/dromara/MaxKey)：单点登录认证系统，提供安全、标准和开放的用户身份管理(IDM)、身份认证(AM)、单点登录(SSO)、RBAC 权限管理和资源管理等。
-- [Keycloak](https://github.com/keycloak/keycloak)：免费、开源身份认证和访问管理系统，支持高度可配置的单点登录功能。
+- [CAS](https://github.com/apereo/cas)：企業多語言網絡單點登錄解決方案。
+- [MaxKey](https://gitee.com/dromara/MaxKey)：單點登錄認證系統，提供安全、標準和開放的用戶身份管理(IDM)、身份認證(AM)、單點登錄(SSO)、RBAC 權限管理和資源管理等。
+- [Keycloak](https://github.com/keycloak/keycloak)：免費、開源身份認證和訪問管理系統，支持高度可配置的單點登錄功能。
 
-## 网络通讯
+## 網絡通訊
 
-- [Netty](https://github.com/netty/netty) : 一个基于 NIO 的 client-server(客户端服务器)框架，使用它可以快速简单地开发网络应用程序。
-- [Retrofit](https://github.com/square/retrofit)：适用于 Android 和 Java 的类型安全的 HTTP 客户端。Retrofit 的 HTTP 请求使用的是 [OkHttp](https://square.github.io/okhttp/) 库（一款被广泛使用网络框架）。
-- [Forest](https://gitee.com/dromara/forest)：轻量级 HTTP 客户端 API 框架，让 Java 发送 HTTP/HTTPS 请求不再难。它比 OkHttp 和 HttpClient 更高层，是封装调用第三方 restful api client 接口的好帮手，是 retrofit 和 feign 之外另一个选择。
-- [netty-websocket-spring-boot-starter](https://github.com/YeautyYE/netty-websocket-spring-boot-starter) :帮助你在 Spring Boot 中使用 Netty 来开发 WebSocket 服务器，并像 spring-websocket 的注解开发一样简单。
+- [Netty](https://github.com/netty/netty) : 一個基於 NIO 的 client-server(客戶端服務器)框架，使用它可以快速簡單地開發網絡應用程序。
+- [Retrofit](https://github.com/square/retrofit)：適用於 Android 和 Java 的類型安全的 HTTP 客戶端。Retrofit 的 HTTP 請求使用的是 [OkHttp](https://square.github.io/okhttp/) 庫（一款被廣泛使用網絡框架）。
+- [Forest](https://gitee.com/dromara/forest)：輕量級 HTTP 客戶端 API 框架，讓 Java 發送 HTTP/HTTPS 請求不再難。它比 OkHttp 和 HttpClient 更高層，是封裝調用第三方 restful api client 接口的好幫手，是 retrofit 和 feign 之外另一個選擇。
+- [netty-websocket-spring-boot-starter](https://github.com/YeautyYE/netty-websocket-spring-boot-starter) :幫助你在 Spring Boot 中使用 Netty 來開發 WebSocket 服務器，並像 spring-websocket 的註解開發一樣簡單。
 
-## 数据库
+## 數據庫
 
-### 数据库连接池
+### 數據庫連接池
 
-- [Druid](https://github.com/alibaba/druid) : 阿里巴巴数据库事业部出品，为监控而生的数据库连接池。
-- [HikariCP](https://github.com/brettwooldridge/HikariCP) : 一个可靠的高性能 JDBC 连接池。Springboot 2.0 选择 HikariCP 作为默认数据库连接池。
+- [Druid](https://github.com/alibaba/druid) : 阿里巴巴數據庫事業部出品，爲監控而生的數據庫連接池。
+- [HikariCP](https://github.com/brettwooldridge/HikariCP) : 一個可靠的高性能 JDBC 連接池。Springboot 2.0 選擇 HikariCP 作爲默認數據庫連接池。
 
-### 数据库框架
+### 數據庫框架
 
-- [MyBatis-Plus](https://github.com/baomidou/mybatis-plus) : [MyBatis](http://www.mybatis.org/mybatis-3/) 增强工具，在 MyBatis 的基础上只做增强不做改变，为简化开发、提高效率而生。
-- [MyBatis-Flex](https://gitee.com/mybatis-flex/mybatis-flex)：一个优雅的 MyBatis 增强框架，无其他任何第三方依赖，支持 CRUD、分页查询、多表查询、批量操作。
-- [jOOQ](https://github.com/jOOQ/jOOQ)：用 Java 编写 SQL 的最佳方式。
-- [Redisson](https://github.com/redisson/redisson "redisson")：Redisson 是一款架设在 Redis 基础之上的 Java 驻内存数据网格 (In-Memory Data Grid)，它充分利用了 Redis 键值数据库的优势，为 Java 开发者提供了一系列具有分布式特性的常用工具类。例如，分布式 Java 对象（`Set`，`SortedSet`，`Map`，`List`，`Queue`，`Deque` 等）、分布式锁等。详细介绍请看：[Redisson 项目介绍](https://github.com/redisson/redisson/wiki/Redisson%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D "Redisson项目介绍")。
+- [MyBatis-Plus](https://github.com/baomidou/mybatis-plus) : [MyBatis](http://www.mybatis.org/mybatis-3/) 增強工具，在 MyBatis 的基礎上只做增強不做改變，爲簡化開發、提高效率而生。
+- [MyBatis-Flex](https://gitee.com/mybatis-flex/mybatis-flex)：一個優雅的 MyBatis 增強框架，無其他任何第三方依賴，支持 CRUD、分頁查詢、多表查詢、批量操作。
+- [jOOQ](https://github.com/jOOQ/jOOQ)：用 Java 編寫 SQL 的最佳方式。
+- [Redisson](https://github.com/redisson/redisson "redisson")：Redisson 是一款架設在 Redis 基礎之上的 Java 駐內存數據網格 (In-Memory Data Grid)，它充分利用了 Redis 鍵值數據庫的優勢，爲 Java 開發者提供了一系列具有分佈式特性的常用工具類。例如，分佈式 Java 對象（`Set`，`SortedSet`，`Map`，`List`，`Queue`，`Deque` 等）、分佈式鎖等。詳細介紹請看：[Redisson 項目介紹](https://github.com/redisson/redisson/wiki/Redisson%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D "Redisson項目介紹")。
 
-### 数据同步
+### 數據同步
 
-- [Canal](https://github.com/alibaba/canal "canal") [kə'næl] : Canal 译意为水道/管道/沟渠，主要用途是基于 MySQL 数据库增量日志解析，提供增量数据订阅和消费。
-- [DataX](https://github.com/alibaba/DataX "DataX")：DataX 是阿里巴巴集团内被广泛使用的离线数据同步工具/平台，实现包括 MySQL、Oracle、SqlServer、Postgre、HDFS、Hive、ADS、HBase、TableStore(OTS)、MaxCompute(ODPS)、DRDS 等各种异构数据源之间高效的数据同步功能。相关项目：[DataX-Web](https://github.com/WeiYe-Jing/datax-web) （DataX 集成可视化页面，选择数据源即可一键生成数据同步任务）。
+- [Canal](https://github.com/alibaba/canal "canal") [kə'næl] : Canal 譯意爲水道/管道/溝渠，主要用途是基於 MySQL 數據庫增量日誌解析，提供增量數據訂閱和消費。
+- [DataX](https://github.com/alibaba/DataX "DataX")：DataX 是阿里巴巴集團內被廣泛使用的離線數據同步工具/平臺，實現包括 MySQL、Oracle、SqlServer、Postgre、HDFS、Hive、ADS、HBase、TableStore(OTS)、MaxCompute(ODPS)、DRDS 等各種異構數據源之間高效的數據同步功能。相關項目：[DataX-Web](https://github.com/WeiYe-Jing/datax-web) （DataX 集成可視化頁面，選擇數據源即可一鍵生成數據同步任務）。
 
-其他：[Flinkx](https://github.com/DTStack/flinkx) （基于 Flink 的分布式数据同步工具）。
+其他：[Flinkx](https://github.com/DTStack/flinkx) （基於 Flink 的分佈式數據同步工具）。
 
-### 时序数据库
+### 時序數據庫
 
-- [IoTDB](https://github.com/apache/iotdb)：一款 Java 语言编写的国产时序数据库，为用户提供数据收集、存储和分析等服务。与 Hadoop、Spark 和可视化工具(如 Grafana)无缝集成，满足了工业 IoT 领域中海量数据存储、高吞吐量数据写入和复杂数据查询分析的需求。
-- [KairosDB](https://github.com/kairosdb/kairosdb)：一个基于 Cassandra 的快速分布式可扩展时间序列数据库。
+- [IoTDB](https://github.com/apache/iotdb)：一款 Java 語言編寫的國產時序數據庫，爲用戶提供數據收集、存儲和分析等服務。與 Hadoop、Spark 和可視化工具(如 Grafana)無縫集成，滿足了工業 IoT 領域中海量數據存儲、高吞吐量數據寫入和複雜數據查詢分析的需求。
+- [KairosDB](https://github.com/kairosdb/kairosdb)：一個基於 Cassandra 的快速分佈式可擴展時間序列數據庫。
 
 ## 搜索引擎
 
-- [Elasticsearch](https://github.com/elastic/elasticsearch "elasticsearch") （推荐）：开源，分布式，RESTful 搜索引擎。
-- [Meilisearch](https://github.com/meilisearch/meilisearch)：一个功能强大、快速、开源、易于使用和部署的搜索引擎，支持中文搜索（不需要添加额外的配置）。
-- [Solr](https://lucene.apache.org/solr/) : Solr（读作“solar”）是 Apache Lucene 项目的开源企业搜索平台。
-- [Easy-ES](https://gitee.com/dromara/easy-es)：傻瓜级 ElasticSearch 搜索引擎 ORM 框架。
+- [Elasticsearch](https://github.com/elastic/elasticsearch "elasticsearch") （推薦）：開源，分佈式，RESTful 搜索引擎。
+- [Meilisearch](https://github.com/meilisearch/meilisearch)：一個功能強大、快速、開源、易於使用和部署的搜索引擎，支持中文搜索（不需要添加額外的配置）。
+- [Solr](https://lucene.apache.org/solr/) : Solr（讀作“solar”）是 Apache Lucene 項目的開源企業搜索平臺。
+- [Easy-ES](https://gitee.com/dromara/easy-es)：傻瓜級 ElasticSearch 搜索引擎 ORM 框架。
 
-## 测试
+## 測試
 
-### 测试框架
+### 測試框架
 
-- [JUnit](http://junit.org/) : Java 测试框架。
-- [Mockito](https://github.com/mockito/mockito)：Mockito 是一个模拟测试框架，可以让你用优雅，简洁的接口写出漂亮的单元测试。（对那些不容易构建的对象用一个虚拟对象来代替，使其在调试期间用来作为真实对象的替代品）
-- [PowerMock](https://github.com/powermock/powermock)：编写单元测试仅靠 Mockito 是不够。因为 Mockito 无法 mock 私有方法、final 方法及静态方法等。PowerMock 这个 framework，主要是为了扩展其他 mock 框架，如 Mockito、EasyMock。它使用一个自定义的类加载器，纂改字节码，突破 Mockito 无法 mock 静态方法、构造方法、final 类、final 方法以及私有方法的限制。
-- [WireMock](https://github.com/tomakehurst/wiremock)：模拟 HTTP 服务的工具（Mock your APIs）。
-- [Testcontainers](https://github.com/testcontainers/testcontainers-java)：一个支持 JUnit 的测试工具库，提供轻量级的且一次性的常见数据库测试支持、Selenium Web 浏览器或者其他任何可以在 Docker 容器中运行的实例支持。
+- [JUnit](http://junit.org/) : Java 測試框架。
+- [Mockito](https://github.com/mockito/mockito)：Mockito 是一個模擬測試框架，可以讓你用優雅，簡潔的接口寫出漂亮的單元測試。（對那些不容易構建的對象用一個虛擬對象來代替，使其在調試期間用來作爲真實對象的替代品）
+- [PowerMock](https://github.com/powermock/powermock)：編寫單元測試僅靠 Mockito 是不夠。因爲 Mockito 無法 mock 私有方法、final 方法及靜態方法等。PowerMock 這個 framework，主要是爲了擴展其他 mock 框架，如 Mockito、EasyMock。它使用一個自定義的類加載器，纂改字節碼，突破 Mockito 無法 mock 靜態方法、構造方法、final 類、final 方法以及私有方法的限制。
+- [WireMock](https://github.com/tomakehurst/wiremock)：模擬 HTTP 服務的工具（Mock your APIs）。
+- [Testcontainers](https://github.com/testcontainers/testcontainers-java)：一個支持 JUnit 的測試工具庫，提供輕量級的且一次性的常見數據庫測試支持、Selenium Web 瀏覽器或者其他任何可以在 Docker 容器中運行的實例支持。
 
-相关阅读：
+相關閱讀：
 
-- [The Practical Test Pyramid- Martin Fowler](https://martinfowler.com/articles/practical-test-pyramid.html) (很赞的一篇文章，不过是英文的)
-- [浅谈测试之 PowerMock](https://juejin.im/post/6844903982058618894)
+- [The Practical Test Pyramid- Martin Fowler](https://martinfowler.com/articles/practical-test-pyramid.html) (很讚的一篇文章，不過是英文的)
+- [淺談測試之 PowerMock](https://juejin.im/post/6844903982058618894)
 
-### 测试平台
+### 測試平臺
 
-- [MeterSphere](https://github.com/metersphere/metersphere) : 一站式开源持续测试平台，涵盖测试跟踪、接口测试、性能测试、团队协作等功能，全面兼容 JMeter、Postman、Swagger 等开源、主流标准。
-- [Apifox](https://www.apifox.cn/)：API 文档、API 调试、API Mock、API 自动化测试。
+- [MeterSphere](https://github.com/metersphere/metersphere) : 一站式開源持續測試平臺，涵蓋測試跟蹤、接口測試、性能測試、團隊協作等功能，全面兼容 JMeter、Postman、Swagger 等開源、主流標準。
+- [Apifox](https://www.apifox.cn/)：API 文檔、API 調試、API Mock、API 自動化測試。
 
-### API 调试
+### API 調試
 
-- [Reqable](https://reqable.com/zh-CN/)：新一代开源 API 开发工具。Reqable = Fiddler + Charles + Postman, 让 API 调试更快。
-- [Insomnia](https://insomnia.rest/) :像人类而不是机器人一样调试 API。我平时经常用的一款 API 开发工具，界面美观且轻量，总之很喜欢。
-- [RapidAPI](https://paw.cloud/)：一款功能齐全的 HTTP 客户端，但仅支持 Mac。
-- [Postcat](https://github.com/Postcatlab/postcat)：一个可扩展的开源 API 工具平台。
-- [Postman](https://www.getpostman.com/)：开发者最常用的 API 测试工具之一。
-- [Hoppscotch](https://github.com/liyasthomas/postwoman "postwoman")（原 Postwoman）：开源 API 测试工具。官方定位是 Postman、Insomnia 等产品的开源替代品。
-- [Restful Fast Request](https://gitee.com/dromara/fast-request)：IDEA 版 Postman，API 调试工具 + API 管理工具 + API 搜索工具。
+- [Reqable](https://reqable.com/zh-CN/)：新一代開源 API 開發工具。Reqable = Fiddler + Charles + Postman, 讓 API 調試更快。
+- [Insomnia](https://insomnia.rest/) :像人類而不是機器人一樣調試 API。我平時經常用的一款 API 開發工具，界面美觀且輕量，總之很喜歡。
+- [RapidAPI](https://paw.cloud/)：一款功能齊全的 HTTP 客戶端，但僅支持 Mac。
+- [Postcat](https://github.com/Postcatlab/postcat)：一個可擴展的開源 API 工具平臺。
+- [Postman](https://www.getpostman.com/)：開發者最常用的 API 測試工具之一。
+- [Hoppscotch](https://github.com/liyasthomas/postwoman "postwoman")（原 Postwoman）：開源 API 測試工具。官方定位是 Postman、Insomnia 等產品的開源替代品。
+- [Restful Fast Request](https://gitee.com/dromara/fast-request)：IDEA 版 Postman，API 調試工具 + API 管理工具 + API 搜索工具。
 
-## 任务调度
+## 任務調度
 
-- [Quartz](https://github.com/quartz-scheduler/quartz)：一个很火的开源任务调度框架，Java 定时任务领域的老大哥或者说参考标准， 很多其他任务调度框架都是基于 `quartz` 开发的，比如当当网的`elastic-job`就是基于`quartz`二次开发之后的分布式调度解决方案
-- [XXL-JOB](https://github.com/xuxueli/xxl-job) :XXL-JOB 是一个分布式任务调度平台，其核心设计目标是开发迅速、学习简单、轻量级、易扩展。现已开放源代码并接入多家公司线上产品线，开箱即用。
-- [Elastic-Job](http://elasticjob.io/index_zh.html)：Elastic-Job 是当当网开源的一个基于 Quartz 和 Zookeeper 的分布式调度解决方案，由两个相互独立的子项目 Elastic-Job-Lite 和 Elastic-Job-Cloud 组成，一般我们只要使用 Elastic-Job-Lite 就好。
-- [EasyScheduler](https://github.com/analysys/EasyScheduler "EasyScheduler") （已经更名为 DolphinScheduler，已经成为 Apache 孵化器项目）：分布式易扩展的可视化工作流任务调度平台，主要解决“复杂任务依赖但无法直接监控任务健康状态”的问题。
-- [PowerJob](https://gitee.com/KFCFans/PowerJob)：新一代分布式任务调度与计算框架，支持 CRON、API、固定频率、固定延迟等调度策略，提供工作流来编排任务解决依赖关系，使用简单，功能强大，文档齐全，欢迎各位接入使用！<http://www.powerjob.tech/> 。
+- [Quartz](https://github.com/quartz-scheduler/quartz)：一個很火的開源任務調度框架，Java 定時任務領域的老大哥或者說參考標準， 很多其他任務調度框架都是基於 `quartz` 開發的，比如噹噹網的`elastic-job`就是基於`quartz`二次開發之後的分佈式調度解決方案
+- [XXL-JOB](https://github.com/xuxueli/xxl-job) :XXL-JOB 是一個分佈式任務調度平臺，其核心設計目標是開發迅速、學習簡單、輕量級、易擴展。現已開放源代碼並接入多家公司線上產品線，開箱即用。
+- [Elastic-Job](http://elasticjob.io/index_zh.html)：Elastic-Job 是噹噹網開源的一個基於 Quartz 和 Zookeeper 的分佈式調度解決方案，由兩個相互獨立的子項目 Elastic-Job-Lite 和 Elastic-Job-Cloud 組成，一般我們只要使用 Elastic-Job-Lite 就好。
+- [EasyScheduler](https://github.com/analysys/EasyScheduler "EasyScheduler") （已經更名爲 DolphinScheduler，已經成爲 Apache 孵化器項目）：分佈式易擴展的可視化工作流任務調度平臺，主要解決“複雜任務依賴但無法直接監控任務健康狀態”的問題。
+- [PowerJob](https://gitee.com/KFCFans/PowerJob)：新一代分佈式任務調度與計算框架，支持 CRON、API、固定頻率、固定延遲等調度策略，提供工作流來編排任務解決依賴關係，使用簡單，功能強大，文檔齊全，歡迎各位接入使用！<http://www.powerjob.tech/> 。
 
 ## 工作流
 
-1. [Flowable](https://github.com/flowable/flowable-engine) ：Activiti5 的一个分支发展而来，功能丰富，在 Activiti 的基础上，引入了更多高级功能，如更强大的 CMMN（案例管理模型与符号）、DMN（决策模型与符号）支持，以及更灵活的集成选项。
-2. [Activiti](https://github.com/Activiti/Activiti)：功能扩展相对保守，适合需要稳定 BPMN 2.0 工作流引擎的传统企业应用。
-3. [Warm-Flow](https://gitee.com/dromara/warm-flow)：国产开源工作流引擎，其特点简洁轻量但又不简单，五脏俱全，组件独立，可扩展。
-4. [FlowLong](https://gitee.com/aizuda/flowlong)：国产开源工作流引擎，专门中国特色流程审批打造。
+1. [Flowable](https://github.com/flowable/flowable-engine) ：Activiti5 的一個分支發展而來，功能豐富，在 Activiti 的基礎上，引入了更多高級功能，如更強大的 CMMN（案例管理模型與符號）、DMN（決策模型與符號）支持，以及更靈活的集成選項。
+2. [Activiti](https://github.com/Activiti/Activiti)：功能擴展相對保守，適合需要穩定 BPMN 2.0 工作流引擎的傳統企業應用。
+3. [Warm-Flow](https://gitee.com/dromara/warm-flow)：國產開源工作流引擎，其特點簡潔輕量但又不簡單，五臟俱全，組件獨立，可擴展。
+4. [FlowLong](https://gitee.com/aizuda/flowlong)：國產開源工作流引擎，專門中國特色流程審批打造。
 
-## 分布式
+## 分佈式
 
-### API 网关
+### API 網關
 
-- [Kong](https://github.com/Kong/kong "kong")：Kong 是一个云原生、快速的、可伸缩的分布式微服务抽象层(也称为 API 网关、API 中间件或在某些情况下称为服务网格)。2015 年作为开源项目发布，其核心价值是高性能和可扩展性。
-- [ShenYu](https://github.com/Dromara/soul "soul")：适用于所有微服务的可伸缩、高性能、响应性 API 网关解决方案。
-- [Spring Cloud Gateway](https://github.com/spring-cloud/spring-cloud-gateway) : 基于 Spring Framework 5.x 和 Spring Boot 2.x 构建的高性能网关。
-- [Zuul](https://github.com/Netflix/zuul) : Zuul 是一个 L7 应用程序网关，它提供了动态路由，监视，弹性，安全性等功能。
+- [Kong](https://github.com/Kong/kong "kong")：Kong 是一個雲原生、快速的、可伸縮的分佈式微服務抽象層(也稱爲 API 網關、API 中間件或在某些情況下稱爲服務網格)。2015 年作爲開源項目發佈，其核心價值是高性能和可擴展性。
+- [ShenYu](https://github.com/Dromara/soul "soul")：適用於所有微服務的可伸縮、高性能、響應性 API 網關解決方案。
+- [Spring Cloud Gateway](https://github.com/spring-cloud/spring-cloud-gateway) : 基於 Spring Framework 5.x 和 Spring Boot 2.x 構建的高性能網關。
+- [Zuul](https://github.com/Netflix/zuul) : Zuul 是一個 L7 應用程序網關，它提供了動態路由，監視，彈性，安全性等功能。
 
 ### 配置中心
 
-- [Apollo](https://github.com/ctripcorp/apollo "apollo")（推荐）：Apollo（阿波罗）是携程框架部门研发的分布式配置中心，能够集中化管理应用不同环境、不同集群的配置，配置修改后能够实时推送到应用端，并且具备规范的权限、流程治理等特性，适用于微服务配置管理场景。
-- [Nacos](https://github.com/alibaba/nacos)（推荐）：Nacos 是 Spring Cloud Alibaba 提供的服务注册发现组件，类似于 Consul、Eureka。并且，提供了分布式配置管理功能。
-- [Spring Cloud Config](https://github.com/spring-cloud/spring-cloud-config)：Spring Cloud Config 是 Spring Cloud 家族中最早的配置中心，虽然后来又发布了 Consul 可以代替配置中心功能，但是 Config 依然适用于 Spring Cloud 项目，通过简单的配置即可实现功能。
-- [Consul](https://github.com/hashicorp/consul)：Consul 是 HashiCorp 公司推出的开源软件，提供了微服务系统中的服务治理、配置中心、控制总线等功能。这些功能中的每一个都可以根据需要单独使用，也可以一起使用以构建全方位的服务网格，总之 Consul 提供了一种完整的服务网格解决方案。
+- [Apollo](https://github.com/ctripcorp/apollo "apollo")（推薦）：Apollo（阿波羅）是攜程框架部門研發的分佈式配置中心，能夠集中化管理應用不同環境、不同集羣的配置，配置修改後能夠實時推送到應用端，並且具備規範的權限、流程治理等特性，適用於微服務配置管理場景。
+- [Nacos](https://github.com/alibaba/nacos)（推薦）：Nacos 是 Spring Cloud Alibaba 提供的服務註冊發現組件，類似於 Consul、Eureka。並且，提供了分佈式配置管理功能。
+- [Spring Cloud Config](https://github.com/spring-cloud/spring-cloud-config)：Spring Cloud Config 是 Spring Cloud 家族中最早的配置中心，雖然後來又發佈了 Consul 可以代替配置中心功能，但是 Config 依然適用於 Spring Cloud 項目，通過簡單的配置即可實現功能。
+- [Consul](https://github.com/hashicorp/consul)：Consul 是 HashiCorp 公司推出的開源軟件，提供了微服務系統中的服務治理、配置中心、控制總線等功能。這些功能中的每一個都可以根據需要單獨使用，也可以一起使用以構建全方位的服務網格，總之 Consul 提供了一種完整的服務網格解決方案。
 
-### 链路追踪
+### 鏈路追蹤
 
-- [Skywalking](https://github.com/apache/skywalking "skywalking") : 针对分布式系统的应用性能监控，尤其是针对微服务、云原生和面向容器的分布式系统架构。
-- [Zipkin](https://github.com/openzipkin/zipkin "zipkin")：Zipkin 是一个分布式跟踪系统。它有助于收集解决服务体系结构中的延迟问题所需的时序数据。功能包括该数据的收集和查找。
-- [CAT](https://github.com/dianping/cat "cat")：CAT 作为服务端项目基础组件，提供了 Java, C/C++, Node.js, Python, Go 等多语言客户端，已经在美团点评的基础架构中间件框架（MVC 框架，RPC 框架，数据库框架，缓存框架等，消息队列，配置系统等）深度集成，为美团点评各业务线提供系统丰富的性能指标、健康状况、实时告警等。
+- [Skywalking](https://github.com/apache/skywalking "skywalking") : 針對分佈式系統的應用性能監控，尤其是針對微服務、雲原生和麪向容器的分佈式系統架構。
+- [Zipkin](https://github.com/openzipkin/zipkin "zipkin")：Zipkin 是一個分佈式跟蹤系統。它有助於收集解決服務體系結構中的延遲問題所需的時序數據。功能包括該數據的收集和查找。
+- [CAT](https://github.com/dianping/cat "cat")：CAT 作爲服務端項目基礎組件，提供了 Java, C/C++, Node.js, Python, Go 等多語言客戶端，已經在美團點評的基礎架構中間件框架（MVC 框架，RPC 框架，數據庫框架，緩存框架等，消息隊列，配置系統等）深度集成，爲美團點評各業務線提供系統豐富的性能指標、健康狀況、實時告警等。
 
-相关阅读：[Skywalking 官网对于主流开源链路追踪系统的对比](https://skywalking.apache.org/zh/blog/2019-03-29-introduction-of-skywalking-and-simple-practice.html)
+相關閱讀：[Skywalking 官網對於主流開源鏈路追蹤系統的對比](https://skywalking.apache.org/zh/blog/2019-03-29-introduction-of-skywalking-and-simple-practice.html)
 
-### 分布式锁
+### 分佈式鎖
 
-- [Lock4j](https://gitee.com/baomidou/lock4j)：支持 Redisson、ZooKeeper 等不同方案的高性能分布式锁。
-- [Redisson](https://github.com/redisson/redisson "redisson")：Redisson 在分布式锁方面提供全面且强大的支持，超越了简单的 Redis 锁实现。
+- [Lock4j](https://gitee.com/baomidou/lock4j)：支持 Redisson、ZooKeeper 等不同方案的高性能分佈式鎖。
+- [Redisson](https://github.com/redisson/redisson "redisson")：Redisson 在分佈式鎖方面提供全面且強大的支持，超越了簡單的 Redis 鎖實現。
 
 ## 高性能
 
-### 多线程
+### 多線程
 
-- [Hippo4j](https://github.com/opengoofy/hippo4j)：异步线程池框架，支持线程池动态变更&监控&报警，无需修改代码轻松引入。支持多种使用模式，轻松引入，致力于提高系统运行保障能力。
-- [Dynamic Tp](https://github.com/dromara/dynamic-tp)：轻量级动态线程池，内置监控告警功能，集成三方中间件线程池管理，基于主流配置中心（已支持 Nacos、Apollo，Zookeeper、Consul、Etcd，可通过 SPI 自定义实现）。
-- [asyncTool](https://gitee.com/jd-platform-opensource/asyncTool) : 京东的一位大佬开源的多线程工具库，里面大量使用到了 `CompletableFuture` ，可以解决任意的多线程并行、串行、阻塞、依赖、回调的并行框架，可以任意组合各线程的执行顺序，带全链路执行结果回调。
+- [Hippo4j](https://github.com/opengoofy/hippo4j)：異步線程池框架，支持線程池動態變更&監控&報警，無需修改代碼輕鬆引入。支持多種使用模式，輕鬆引入，致力於提高系統運行保障能力。
+- [Dynamic Tp](https://github.com/dromara/dynamic-tp)：輕量級動態線程池，內置監控告警功能，集成三方中間件線程池管理，基於主流配置中心（已支持 Nacos、Apollo，Zookeeper、Consul、Etcd，可通過 SPI 自定義實現）。
+- [asyncTool](https://gitee.com/jd-platform-opensource/asyncTool) : 京東的一位大佬開源的多線程工具庫，裏面大量使用到了 `CompletableFuture` ，可以解決任意的多線程並行、串行、阻塞、依賴、回調的並行框架，可以任意組合各線程的執行順序，帶全鏈路執行結果回調。
 
-### 缓存
+### 緩存
 
-#### 本地缓存
+#### 本地緩存
 
-- [Caffeine](https://github.com/ben-manes/caffeine) : 一款强大的本地缓存解决方案，性能非常强大。
-- [Guava](https://github.com/google/guava)：Google Java 核心库，内置了比较完善的本地缓存实现。
-- [OHC](https://github.com/snazy/ohc) ：Java 堆外缓存解决方案（项目从 2021 年开始就不再进行维护了）。
+- [Caffeine](https://github.com/ben-manes/caffeine) : 一款強大的本地緩存解決方案，性能非常強大。
+- [Guava](https://github.com/google/guava)：Google Java 核心庫，內置了比較完善的本地緩存實現。
+- [OHC](https://github.com/snazy/ohc) ：Java 堆外緩存解決方案（項目從 2021 年開始就不再進行維護了）。
 
-#### 分布式缓存
+#### 分佈式緩存
 
-- [Redis](https://github.com/redis/redis)：一个使用 C 语言开发的内存数据库，分布式缓存首选。
-- [Dragonfly](https://github.com/dragonflydb/dragonfly)：一种针对现代应用程序负荷需求而构建的内存数据库，完全兼容 Redis 和 Memcached 的 API，迁移时无需修改任何代码，号称全世界最快的内存数据库。
-- [KeyDB](https://github.com/Snapchat/KeyDB)： Redis 的一个高性能分支，专注于多线程、内存效率和高吞吐量。
+- [Redis](https://github.com/redis/redis)：一個使用 C 語言開發的內存數據庫，分佈式緩存首選。
+- [Dragonfly](https://github.com/dragonflydb/dragonfly)：一種針對現代應用程序負荷需求而構建的內存數據庫，完全兼容 Redis 和 Memcached 的 API，遷移時無需修改任何代碼，號稱全世界最快的內存數據庫。
+- [KeyDB](https://github.com/Snapchat/KeyDB)： Redis 的一個高性能分支，專注於多線程、內存效率和高吞吐量。
 
-#### 多级缓存
+#### 多級緩存
 
-- [J2Cache](https://gitee.com/ld/J2Cache)：基于本地内存和 Redis 的两级 Java 缓存框架。
-- [JetCache](https://github.com/alibaba/jetcache)：阿里开源的缓存框架，支持多级缓存、分布式缓存自动刷新、 TTL 等功能。
+- [J2Cache](https://gitee.com/ld/J2Cache)：基於本地內存和 Redis 的兩級 Java 緩存框架。
+- [JetCache](https://github.com/alibaba/jetcache)：阿里開源的緩存框架，支持多級緩存、分佈式緩存自動刷新、 TTL 等功能。
 
-### 消息队列
+### 消息隊列
 
-**分布式队列**：
+**分佈式隊列**：
 
-- [RocketMQ](https://github.com/apache/rocketmq "RocketMQ")：阿里巴巴开源的一款高性能、高吞吐量的分布式消息中间件。
-- [Kafka](https://github.com/apache/kafka "Kafka"): Kafka 是一种分布式的，基于发布 / 订阅的消息系统。
-- [RabbitMQ](https://github.com/rabbitmq "RabbitMQ") :由 erlang 开发的基于 AMQP（Advanced Message Queue 高级消息队列协议）协议实现的消息队列。
+- [RocketMQ](https://github.com/apache/rocketmq "RocketMQ")：阿里巴巴開源的一款高性能、高吞吐量的分佈式消息中間件。
+- [Kafka](https://github.com/apache/kafka "Kafka"): Kafka 是一種分佈式的，基於發佈 / 訂閱的消息系統。
+- [RabbitMQ](https://github.com/rabbitmq "RabbitMQ") :由 erlang 開發的基於 AMQP（Advanced Message Queue 高級消息隊列協議）協議實現的消息隊列。
 
-**内存队列**：
+**內存隊列**：
 
-- [Disruptor](https://github.com/LMAX-Exchange/disruptor)：Disruptor 是英国外汇交易公司 LMAX 开发的一个高性能队列，研发的初衷是解决内存队列的延迟问题（在性能测试中发现竟然与 I/O 操作处于同样的数量级）。
+- [Disruptor](https://github.com/LMAX-Exchange/disruptor)：Disruptor 是英國外匯交易公司 LMAX 開發的一個高性能隊列，研發的初衷是解決內存隊列的延遲問題（在性能測試中發現竟然與 I/O 操作處於同樣的數量級）。
 
-### 读写分离和分库分表
+### 讀寫分離和分庫分表
 
-- [ShardingSphere](https://github.com/apache/shardingsphere)：ShardingSphere 是一套开源的分布式数据库中间件解决方案组成的生态圈，它由 Sharding-JDBC、Sharding-Proxy 和 Sharding-Sidecar（计划中）这 3 款相互独立的产品组成。
-- [MyCat](https://github.com/MyCatApache/MyCat2) : MyCat 是数据库分库分表的中间件，MyCat 使用最多的两个功能是：读写分离和分库分表。MyCat 是一些社区爱好者在阿里 Cobar 的基础上进行二次开发，解决了 Cobar 当时存 在的一些问题，并且加入了许多新的功能在其中。
-- [dynamic-datasource-spring-boot-starter](https://github.com/baomidou/dynamic-datasource-spring-boot-starter)：一个基于 Spring Boot 的快速集成多数据源的启动器，支持多数据源、动态数据源、主从分离、读写分离和分布式事务。
+- [ShardingSphere](https://github.com/apache/shardingsphere)：ShardingSphere 是一套開源的分佈式數據庫中間件解決方案組成的生態圈，它由 Sharding-JDBC、Sharding-Proxy 和 Sharding-Sidecar（計劃中）這 3 款相互獨立的產品組成。
+- [MyCat](https://github.com/MyCatApache/MyCat2) : MyCat 是數據庫分庫分表的中間件，MyCat 使用最多的兩個功能是：讀寫分離和分庫分表。MyCat 是一些社區愛好者在阿里 Cobar 的基礎上進行二次開發，解決了 Cobar 當時存 在的一些問題，並且加入了許多新的功能在其中。
+- [dynamic-datasource-spring-boot-starter](https://github.com/baomidou/dynamic-datasource-spring-boot-starter)：一個基於 Spring Boot 的快速集成多數據源的啓動器，支持多數據源、動態數據源、主從分離、讀寫分離和分佈式事務。
 
 ## 高可用
 
 ### 限流
 
-分布式限流：
+分佈式限流：
 
-- [Sentinel](https://github.com/alibaba/Sentinel)（推荐）：面向分布式服务架构的高可用防护组件，主要以流量为切入点，从流量控制、熔断降级、系统自适应保护等多个维度来帮助用户保障微服务的稳定性。
-- [Hystrix](https://github.com/Netflix/Hystrix)：类似于 Sentinel 。
+- [Sentinel](https://github.com/alibaba/Sentinel)（推薦）：面向分佈式服務架構的高可用防護組件，主要以流量爲切入點，從流量控制、熔斷降級、系統自適應保護等多個維度來幫助用戶保障微服務的穩定性。
+- [Hystrix](https://github.com/Netflix/Hystrix)：類似於 Sentinel 。
 
-相关阅读：[Sentinel 与 Hystrix 的对比](https://sentinelguard.io/zh-cn/blog/sentinel-vs-hystrix.html)。
+相關閱讀：[Sentinel 與 Hystrix 的對比](https://sentinelguard.io/zh-cn/blog/sentinel-vs-hystrix.html)。
 
-单机限流：
+單機限流：
 
-- [Bucket4j](https://github.com/vladimir-bukhtoyarov/bucket4j)：一个非常不错的基于令牌/漏桶算法的限流库。
-- [Resilience4j](https://github.com/resilience4j/resilience4j)：一个轻量级的容错组件，其灵感来自于 Hystrix。
+- [Bucket4j](https://github.com/vladimir-bukhtoyarov/bucket4j)：一個非常不錯的基於令牌/漏桶算法的限流庫。
+- [Resilience4j](https://github.com/resilience4j/resilience4j)：一個輕量級的容錯組件，其靈感來自於 Hystrix。
 
-### 监控
+### 監控
 
-- [Spring Boot Admin](https://github.com/codecentric/spring-boot-admin)：管理和监控 Spring Boot 应用程序。
-- [Metrics](https://github.com/dropwizard/metrics)：捕获 JVM 和应用程序级别的指标。所以你知道发生了什么事。
+- [Spring Boot Admin](https://github.com/codecentric/spring-boot-admin)：管理和監控 Spring Boot 應用程序。
+- [Metrics](https://github.com/dropwizard/metrics)：捕獲 JVM 和應用程序級別的指標。所以你知道發生了什麼事。
 
-### 日志
+### 日誌
 
-- EKL 老三件套 : 最原始的时候，ELK 是由 3 个开源项目的首字母构成，分别是 Elasticsearch、Logstash、Kibana。
-- 新一代 ELK 架构 : Elasticsearch+Logstash+Kibana+Beats。
+- EKL 老三件套 : 最原始的時候，ELK 是由 3 個開源項目的首字母構成，分別是 Elasticsearch、Logstash、Kibana。
+- 新一代 ELK 架構 : Elasticsearch+Logstash+Kibana+Beats。
 - EFK : EFK 中的 F 代表的是 [Fluentd](https://github.com/fluent/fluentd)。
-- [TLog](https://gitee.com/dromara/TLog)：一个轻量级的分布式日志标记追踪神器，10 分钟即可接入，自动对日志打标签完成微服务的链路追踪。
+- [TLog](https://gitee.com/dromara/TLog)：一個輕量級的分佈式日誌標記追蹤神器，10 分鐘即可接入，自動對日誌打標籤完成微服務的鏈路追蹤。
 
-## 字节码操作
+## 字節碼操作
 
-- [ASM](https://asm.ow2.io/)：通用 Java 字节码操作和分析框架。它可用于直接以二进制形式修改现有类或动态生成类。
-- [Byte Buddy](https://github.com/raphw/byte-buddy)：Java 字节码生成和操作库，用于在 Java 应用程序运行时创建和修改 Java 类，无需使用编译器
-- [Javassist](https://github.com/jboss-javassist/javassist)：动态编辑 Java 字节码的类库。
-- [Recaf](https://github.com/Col-E/Recaf)：现代 Java 字节码编辑器，基于 ASM（Java 字节码操作框架） 来修改字节码，可简化编辑已编译 Java 应用程序的过程。
+- [ASM](https://asm.ow2.io/)：通用 Java 字節碼操作和分析框架。它可用於直接以二進制形式修改現有類或動態生成類。
+- [Byte Buddy](https://github.com/raphw/byte-buddy)：Java 字節碼生成和操作庫，用於在 Java 應用程序運行時創建和修改 Java 類，無需使用編譯器
+- [Javassist](https://github.com/jboss-javassist/javassist)：動態編輯 Java 字節碼的類庫。
+- [Recaf](https://github.com/Col-E/Recaf)：現代 Java 字節碼編輯器，基於 ASM（Java 字節碼操作框架） 來修改字節碼，可簡化編輯已編譯 Java 應用程序的過程。
